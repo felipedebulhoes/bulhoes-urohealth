@@ -39,7 +39,7 @@ const faqs = [
     questions: [
       {
         q: "Qual o valor da consulta?",
-        a: "Os valores de consulta variam conforme o local de atendimento. Aceitamos pagamento via PIX, cartão de crédito ou débito, realizado no local antes da consulta. Para informações sobre valores, envie uma mensagem pelo WhatsApp (11) 98112-4455 ou agende pelo Doctoralia.",
+        a: "A consulta particular custa R$ 1.000, presencial ou teleconsulta, com retorno em até 30 dias incluso. A presencial se reserva com sinal de R$ 300, descontado do valor. O pagamento é por Pix ou cartão. Veja os detalhes e reserve em felipebulhoes.com/consulta.",
       },
       {
         q: "Vocês emitem nota fiscal / recibo para reembolso?",

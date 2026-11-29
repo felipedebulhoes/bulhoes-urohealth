@@ -54,6 +54,7 @@ export const PUBLIC_STATIC_PATHS = [
   "/consultorios",
   "/contato",
   "/agendamento",
+  "/consulta",
   "/sobre",
   "/local/campinas-day-hospital",
   "/local/clinovi-paulista",

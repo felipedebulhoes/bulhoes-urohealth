@@ -117,6 +117,20 @@ describe("links curtos de saída", () => {
     expect(logs[0]).toMatchObject({ path: "/avaliar/doctoralia", utm_source: "feegow" });
   });
 
+  it.each([
+    ["/pagar/sinal", "23144129"],
+    ["/pagar/teleconsulta", "23144131"],
+  ])("redireciona %s ao item certo da página de pagamento", async (path, productId) => {
+    const response = await fetch(`${baseUrl}${path}?utm_source=site&utm_medium=consulta`, { redirect: "manual" });
+
+    expect(response.status).toBe(302);
+    expect(response.headers.get("location")).toBe(
+      `https://jim.com/a/felipe-bulhoes-1de?product=${productId}`
+    );
+    expect(response.headers.get("x-robots-tag")).toContain("noindex");
+    expect(logs[0]).toMatchObject({ path, utm_source: "site", utm_medium: "consulta" });
+  });
+
   it("não aceita destino informado pelo visitante", async () => {
     const response = await fetch(`${baseUrl}/instagram?next=https://exemplo.com`, { redirect: "manual" });
 

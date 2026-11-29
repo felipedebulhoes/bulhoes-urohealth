@@ -51,6 +51,7 @@ const Consultorios = lazy(() => import("./pages/Consultorios"));
 const Contato = lazy(() => import("./pages/Contato"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
 const Agendamento = lazy(() => import("./pages/Agendamento"));
+const Consulta = lazy(() => import("./pages/Consulta"));
 const GuiaGLP1 = lazy(() => import("./pages/GuiaGLP1"));
 const VasectomiaSemBisturi = lazy(() => import("./pages/VasectomiaSemBisturi"));
 const AndrologiaPerformance = lazy(() => import("./pages/AndrologiaPerformance"));
@@ -149,6 +150,7 @@ function Router() {
         <Route path={"/consultorios"} component={Consultorios} />
         <Route path={"/contato"} component={Contato} />
         <Route path={"/agendamento"} component={Agendamento} />
+        <Route path={"/consulta"} component={Consulta} />
         <Route path={"/sobre"} component={SobreDrFelipe} />
         <Route path={"/local/campinas-day-hospital"} component={CampinasDayHospital} />
         <Route path={"/local/clinovi-paulista"} component={ClinoviPaulista} />

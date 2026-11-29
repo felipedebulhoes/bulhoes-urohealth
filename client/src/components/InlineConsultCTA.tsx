@@ -3,6 +3,7 @@
  * Sem promessa de resultado (CFM 2.336/2023).
  */
 import { MessageCircle } from "lucide-react";
+import { Link } from "wouter";
 
 interface InlineConsultCTAProps {
   title: string;
@@ -18,6 +19,12 @@ export default function InlineConsultCTA({ title, note, href, onClick }: InlineC
         <div>
           <p className="font-serif text-lg text-[#2E2520] dark:text-foreground">{title}</p>
           {note && <p className="mt-1 text-xs text-[#4A3A30] dark:text-foreground/70">{note}</p>}
+          <Link
+            href="/consulta"
+            className="mt-2 inline-block text-xs font-semibold text-[#4A3A30] underline underline-offset-4 hover:text-[#2E2520] dark:text-foreground/80"
+          >
+            Valor e reserva da consulta
+          </Link>
         </div>
         <a
           href={href}

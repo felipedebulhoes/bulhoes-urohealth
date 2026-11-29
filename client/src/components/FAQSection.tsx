@@ -6,6 +6,7 @@ import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
 import { HelpCircle, ChevronDown, MessageCircle } from "lucide-react";
 import FAQSchema from "@/components/FAQSchema";
+import { Link } from "wouter";
 import { getWhatsAppUrl } from "@/lib/tracking";
 
 const faqs = [
@@ -39,7 +40,8 @@ const faqs = [
     questions: [
       {
         q: "Qual o valor da consulta?",
-        a: "Os valores de consulta variam conforme o local de atendimento. Aceitamos pagamento via PIX, cartão de crédito ou débito, realizado no local antes da consulta. Para informações sobre valores, envie uma mensagem pelo WhatsApp (11) 98112-4455 ou agende pelo Doctoralia.",
+        a: "A consulta particular custa R$ 1.000, presencial ou teleconsulta, com retorno em até 30 dias incluso. A presencial se reserva com sinal de R$ 300, descontado do valor. O pagamento é por Pix ou cartão. Veja os detalhes e reserve em felipebulhoes.com/consulta.",
+        link: { href: "/consulta", label: "Ver valor e reservar a consulta" },
       },
       {
         q: "Vocês emitem nota fiscal / recibo para reembolso?",
@@ -245,7 +247,7 @@ const faqs = [
   },
 ];
 
-function FAQItem({ q, a }: { q: string; a: string }) {
+function FAQItem({ q, a, link }: { q: string; a: string; link?: { href: string; label: string } }) {
   const [open, setOpen] = useState(false);
   return (
     <div className="border-b border-[#1C3D5A]/6 last:border-0">
@@ -274,6 +276,14 @@ function FAQItem({ q, a }: { q: string; a: string }) {
             <p className="text-sm text-[#1C3D5A] dark:text-foreground/55 leading-relaxed pb-4">
               {a}
             </p>
+            {link && (
+              <Link
+                href={link.href}
+                className="mb-4 inline-block text-sm font-semibold text-[#8B5A2B] underline underline-offset-4 hover:text-[#2E2520] dark:text-foreground/80"
+              >
+                {link.label}
+              </Link>
+            )}
           </motion.div>
         )}
       </AnimatePresence>
@@ -341,7 +351,7 @@ export default function FAQSection() {
           {faqs
             .find((c) => c.category === activeCategory)
             ?.questions.map((item, i) => (
-              <FAQItem key={i} q={item.q} a={item.a} />
+              <FAQItem key={i} q={item.q} a={item.a} link={"link" in item ? item.link : undefined} />
             ))}
         </motion.div>
 

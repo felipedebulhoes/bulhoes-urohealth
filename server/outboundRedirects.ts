@@ -25,6 +25,11 @@ export const outboundRedirects: Record<string, string> = {
   // citar o procedimento, e o clique fica registrado no servidor.
   "/guia":
     "https://wa.me/5511981124455?text=Ol%C3%A1%21%20Li%20o%20guia%20%22Antes%20de%20decidir%22%20e%20gostaria%20de%20agendar%20uma%20consulta.",
+  // Pagamento da consulta (página /consulta): cada link abre o item certo na
+  // página de pagamento do Jim (InfinitePay), com Pix ou cartão. O site não
+  // envia eventos à Meta (categoria saúde); o clique fica no registro do servidor.
+  "/pagar/sinal": "https://jim.com/a/felipe-bulhoes-1de?product=23144129",
+  "/pagar/teleconsulta": "https://jim.com/a/felipe-bulhoes-1de?product=23144131",
   // Pedido de avaliação no Google enviado aos pacientes após a consulta
   // (mensagem automática do Feegow). Cada link abre a janela de avaliação do
   // perfil da unidade; o link curto cabe no SMS de 160 caracteres.

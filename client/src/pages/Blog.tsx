@@ -4,6 +4,7 @@
  */
 import { motion } from "framer-motion";
 import { Link } from "wouter";
+import { SiteSearchButton } from "@/components/SiteSearch";
 import { blogPosts } from "@/lib/blogData";
 import { Calendar, CalendarCheck, Clock, ArrowRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -40,6 +41,7 @@ export default function Blog() {
             />
           </Link>
           <div className="flex items-center gap-3">
+            <SiteSearchButton className="text-white hover:bg-white/10" />
             <Link href="/">
               <Button variant="outline" className="text-white border-white/20 hover:bg-white/10 bg-transparent">
                 <ArrowLeft className="w-4 h-4 mr-2" />

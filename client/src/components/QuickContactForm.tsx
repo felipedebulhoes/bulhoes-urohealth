@@ -4,7 +4,8 @@
  * Atualizado: Conversões Otimizadas Google Ads (Enhanced Conversions)
  */
 import { useState } from "react";
-import { getWhatsAppUrl } from "@/lib/tracking";
+import { getWhatsAppUrl, topicPath } from "@/lib/tracking";
+import { withTopicRef } from "@shared/topicCodes";
 import { motion } from "framer-motion";
 import { Send, CheckCircle, User, Phone, FileText } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -30,7 +31,7 @@ export default function QuickContactForm() {
 
     // Redireciona para WhatsApp com os dados preenchidos
     const message = `Olá, meu nome é ${formData.name}. ${formData.message ? `Mensagem: ${formData.message}. ` : ""}Meu telefone: ${formData.phone}`;
-    const encoded = encodeURIComponent(message);
+    const encoded = encodeURIComponent(withTopicRef(message, topicPath()));
     window.open(`https://wa.me/5511981124455?text=${encoded}`, "_blank");
     setSubmitted(true);
     setLoading(false);

@@ -80,7 +80,8 @@ export default function Consulta() {
     customMessage: "Olá! Paguei pelo site e quero escolher o horário da consulta.",
   });
   const preEvalUrl = getWhatsAppUrl({
-    page: "consulta",
+    // O assunto é sempre estética íntima (AR-02), venha a pessoa de onde vier.
+    page: "estetica-intima-masculina",
     customMessage: "Olá! Gostaria de marcar a pré-avaliação online de estética íntima.",
   });
 

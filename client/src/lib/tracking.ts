@@ -11,6 +11,8 @@
  * Google Ads ID: AW-18050357375
  * GA4 ID: G-PJHFGVQPS6
  */
+import { withTopicRef } from "@shared/topicCodes";
+
 
 import { hasAnalyticsConsent, hasMarketingConsent } from "./consent";
 
@@ -496,7 +498,9 @@ export function getWhatsAppUrl(options: {
     "default": "Olá! Gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.",
   };
 
-  const message = customMessage || messages[page] || messages[campaign || ""] || messages["default"];
+  const baseMessage = customMessage || messages[page] || messages[campaign || ""] || messages["default"];
+  // Código discreto do assunto (Ref: AR-xx) para a Bianca e o Gabriel não perguntarem de novo.
+  const message = withTopicRef(baseMessage, topicPath(page));
 
   // Adicionar origem do tráfego (UTM) na mensagem para rastrear campanhas
   const attribution = getAttribution();
@@ -513,6 +517,39 @@ export function getWhatsAppUrl(options: {
   }
 
   return `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(finalMessage)}`;
+}
+
+const SEARCH_TOPIC_KEY = "busca_ultima_pagina";
+/** Avisa o App que o assunto da busca mudou, para a página aberta refazer os links de WhatsApp. */
+export const SEARCH_TOPIC_EVENT = "busca-assunto-mudou";
+
+/** Guarda, só nesta aba, a página que a pessoa escolheu na busca do site. */
+export function rememberSearchedPage(path: string): void {
+  if (searchedPage() === path) return;
+  try {
+    sessionStorage.setItem(SEARCH_TOPIC_KEY, path);
+  } catch {
+    /* navegação privada ou armazenamento bloqueado: segue sem lembrar */
+    return;
+  }
+  window.dispatchEvent(new Event(SEARCH_TOPIC_EVENT));
+}
+
+function searchedPage(): string {
+  try {
+    return sessionStorage.getItem(SEARCH_TOPIC_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Candidatos para achar o código do assunto, em ordem: a página aberta, o nome da
+ * origem do botão e, por último, a página que a pessoa escolheu na busca do site.
+ */
+export function topicPath(page = ""): string {
+  if (typeof window === "undefined") return page;
+  return `${window.location.pathname} ${page} ${searchedPage()}`;
 }
 
 /**

@@ -4,6 +4,7 @@ import { trackDoctoraliaClick, trackWhatsAppClick } from "@/lib/analytics";
  * Blog post detail page with rich typography and reading experience
  */
 import { useParams, Link } from "wouter";
+import { SiteSearchButton } from "@/components/SiteSearch";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { getPostBySlug } from "@/lib/blogData";
@@ -86,6 +87,7 @@ export default function BlogPost() {
             />
           </Link>
           <div className="flex items-center gap-3">
+            <SiteSearchButton className="text-white hover:bg-white/10" />
             <Link href="/blog">
               <Button variant="outline" className="text-white border-white/20 hover:bg-white/10 bg-transparent">
                 <ArrowLeft className="w-4 h-4 mr-2" />

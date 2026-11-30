@@ -10,6 +10,7 @@ import { motion, AnimatePresence } from "framer-motion";
 import { Link } from "wouter";
 import { trackCtaClick } from "@/lib/analytics";
 import ThemeToggle from "@/components/ThemeToggle";
+import { SiteSearchButton } from "@/components/SiteSearch";
 
 const mainNavLinks = [
   { label: "Início", href: "#inicio" },
@@ -222,6 +223,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
 
         {/* CTA + Theme Toggle */}
         <div className="hidden xl:flex items-center gap-2">
+          <SiteSearchButton />
           <ThemeToggle />
           <Link
             href="/agendamento"
@@ -235,7 +237,9 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
           </Link>
         </div>
 
-        {/* Mobile toggle */}
+        {/* Mobile: busca + menu */}
+        <div className="xl:hidden flex items-center gap-1">
+        <SiteSearchButton />
         <button
           onClick={() => setMobileOpen(!mobileOpen)}
           className={`xl:hidden p-2 rounded-md transition-colors ${
@@ -244,6 +248,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
         >
           {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
         </button>
+        </div>
       </div>
 
       {/* Mobile Menu */}

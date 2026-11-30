@@ -4,6 +4,7 @@
  */
 import { useEffect } from "react";
 import { Link } from "wouter";
+import { SiteSearchButton } from "@/components/SiteSearch";
 import { motion } from "framer-motion";
 import { ArrowLeft, Phone } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -102,6 +103,7 @@ export default function EducationalLayout({
             />
           </Link>
           <div className="flex items-center gap-3">
+            <SiteSearchButton className="text-[#2E2520]" />
             <Link href="/">
               <Button variant="outline" className="brand-campaign-outline text-[#2E2520] border-[#4A3A30]/35 hover:bg-[#4A3A30]/10 bg-transparent">
                 <ArrowLeft className="w-4 h-4 mr-2" />

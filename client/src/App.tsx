@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/sonner";
+import SiteSearch from "@/components/SiteSearch";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -72,7 +73,7 @@ const PrototypeIntimateHealth = lazy(() => import("./pages/PrototypePatientJourn
 const PrototypeGirthEnhancement = lazy(() => import("./pages/PrototypePatientJourney").then((m) => ({ default: m.PrototypeGirthEnhancement })));
 const PrototypeScheduling = lazy(() => import("./pages/PrototypePatientJourney").then((m) => ({ default: m.PrototypeScheduling })));
 
-import { captureAttribution, initGlobalContactListener, initEngagementTracking } from "@/lib/tracking";
+import { SEARCH_TOPIC_EVENT, captureAttribution, initGlobalContactListener, initEngagementTracking } from "@/lib/tracking";
 import CanonicalTag from "./components/CanonicalTag";
 import PageTransition from "./components/PageTransition";
 import SplashScreen from "./components/SplashScreen";
@@ -197,6 +198,13 @@ function App() {
   const isQuietLuxuryPreview = location === "/preview-quiet-luxury";
   const isPublicBrandedRoute = !isPrototypeRoute && !isInternalRoute;
   const [consent, setConsent] = useState(readConsent);
+  const [searchTopicVersion, setSearchTopicVersion] = useState(0);
+
+  useEffect(() => {
+    const bump = () => setSearchTopicVersion((v) => v + 1);
+    window.addEventListener(SEARCH_TOPIC_EVENT, bump);
+    return () => window.removeEventListener(SEARCH_TOPIC_EVENT, bump);
+  }, []);
 
   useEffect(() => {
     const syncConsent = () => setConsent(readConsent());
@@ -225,7 +233,9 @@ function App() {
             {!isPrototypeRoute && !isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <SplashScreen />}
             {!isBrandPalettePreview && !isQuietLuxuryPreview && <PageTransition />}
             <div className={isPublicBrandedRoute ? "brand-site" : undefined}>
-              <Router />
+              {/* Remonta a página quando o assunto da busca muda: os botões de WhatsApp recalculam o código (Ref: AR-xx). */}
+              <Router key={searchTopicVersion} />
+              {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <SiteSearch />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <CookieBanner />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <GoogleTagManager />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <MetaPixel />}

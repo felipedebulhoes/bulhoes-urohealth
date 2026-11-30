@@ -94,9 +94,12 @@ function PlacesGrid() {
             <h3 className="font-semibold text-[#2E2520] dark:text-foreground">{place.name}</h3>
           </div>
           <p className="text-sm text-[#4A3A30] dark:text-foreground/80">{place.address}, São Paulo - SP</p>
-          <p className="mt-2 flex items-start gap-2 text-sm text-[#64748B]">
-            <Train className="w-4 h-4 mt-0.5 shrink-0" /> {place.access}
-          </p>
+          <div className="mt-2 flex items-center gap-2 text-sm text-[#64748B]">
+            <IconBadge>
+              <Train className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} />
+            </IconBadge>
+            {place.access}
+          </div>
           <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-medium">
             <Link href={place.href} className="inline-block py-2 text-[#4A3A30] underline underline-offset-4 hover:text-[#2E2520]">
               Ver o consultório
@@ -284,10 +287,12 @@ export function UrologistaSaoPaulo() {
 
       <Section title="Onde fica">
         <PlacesGrid />
-        <p className="mt-4 flex items-start gap-2 text-sm text-[#64748B]">
-          <Video className="w-4 h-4 mt-0.5 shrink-0" />
+        <div className="mt-4 flex items-center gap-2 text-sm text-[#64748B]">
+          <IconBadge>
+            <Video className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} />
+          </IconBadge>
           Mora longe ou fora de São Paulo? A consulta também pode ser feita por vídeo, para todo o Brasil.
-        </p>
+        </div>
       </Section>
 
       <Section title="O que é tratado na consulta" muted>

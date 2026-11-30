@@ -7,6 +7,7 @@ import { FaviconInjector } from "@/components/FaviconInjector";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
+import { FAQSchema } from "@/components/SchemaMarkup";
 
 export default function EngrossamentoPeniano() {
   const faqItems = [
@@ -50,6 +51,26 @@ export default function EngrossamentoPeniano() {
       answer:
         "Recomenda-se evitar atividade sexual por 4 semanas. Atividade física moderada pode ser retomada após 3 a 5 dias. Monitoramento de sinais de complicação (inchaço excessivo, infecção) é importante. Seguimento em 2 semanas e 1 mês é recomendado.",
     },
+    {
+      question: "Botox peniano ou preenchimento: qual é a diferença?",
+      answer:
+        "São procedimentos diferentes. O preenchimento com ácido hialurônico aumenta a circunferência (a espessura) do pênis. O botox peniano (toxina botulínica) não engrossa: ele relaxa o músculo de Dartos e diminui a retração do pênis no estado flácido, comum no frio ou no estresse. Os dois podem ser feitos isolados ou juntos, e a indicação é definida na consulta, depois do exame.",
+    },
+    {
+      question: "O preenchimento aumenta o comprimento do pênis?",
+      answer:
+        "Não. O ácido hialurônico aumenta a circunferência. Com menos retração, o pênis pode parecer mais projetado em repouso, mas o comprimento em ereção não muda com o preenchimento.",
+    },
+    {
+      question: "Quanto custa o engrossamento peniano?",
+      answer:
+        "O valor depende da quantidade de ácido hialurônico e do número de sessões indicados no exame, por isso é informado depois da consulta. A consulta particular com o Dr. Felipe de Bulhões custa R$ 1.000, com retorno em até 30 dias incluso; os detalhes estão em felipebulhoes.com/consulta.",
+    },
+    {
+      question: "Onde fazer engrossamento peniano em São Paulo e Campinas?",
+      answer:
+        "O Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) atende de forma particular na Clinovi Paulista (Av. Paulista, 1048), na Clinovi Pinheiros (Av. Rebouças, 2636) e no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí). O agendamento pode ser feito pelo WhatsApp sem citar o procedimento.",
+    },
   ];
 
   return (
@@ -63,7 +84,9 @@ export default function EngrossamentoPeniano() {
       metaTitle={getPageMetadata("/educativo/engrossamento-peniano").title}
       metaDescription={getPageMetadata("/educativo/engrossamento-peniano").description}
       medicalCondition="Engrossamento Peniano"
+      answerSummary="O engrossamento peniano com ácido hialurônico aumenta a circunferência (a espessura) do pênis, não o comprimento. É feito em consultório, com anestesia local e cânula, em cerca de 30 a 45 minutos; o efeito dura em média 12 a 18 meses e pode ser revertido com hialuronidase. A indicação depende de consulta com o urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538), que atende em São Paulo (Av. Paulista e Pinheiros) e em Campinas."
     >
+      <FAQSchema questions={faqItems} />
       {/* Aviso Importante */}
       <Alert className="border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-blue-950 mb-6">
         <AlertCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
@@ -470,6 +493,19 @@ export default function EngrossamentoPeniano() {
           </div>
         </CardContent>
       </Card>
+
+      {/* Veja também */}
+      <nav aria-label="Veja também" className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
+        <Link href="/estetica-intima-masculina" className="underline text-[#1C3D5A] hover:text-[#B87333]">
+          Botox peniano e estética íntima masculina
+        </Link>
+        <Link href="/preenchimento-peniano" className="underline text-[#1C3D5A] hover:text-[#B87333]">
+          Preenchimento peniano em São Paulo e Campinas
+        </Link>
+        <Link href="/consulta" className="underline text-[#1C3D5A] hover:text-[#B87333]">
+          Valor e reserva da consulta
+        </Link>
+      </nav>
 
       {/* Referências */}
       <Card className="mb-8">

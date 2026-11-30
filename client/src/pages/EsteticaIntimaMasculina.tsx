@@ -348,6 +348,34 @@ const config: AreaLandingPageConfig = {
       answer:
         "Não. Ao iniciar o contato pelo WhatsApp usando o modo '100% Discreta (Código Reservado)', seu agendamento entra no sistema apenas como consulta urológica particular. Na recepção, ninguém perguntará o motivo da sua consulta.",
     },
+    {
+      id: "faq-botox-engrossa",
+      category: "procedimento",
+      question: "O botox peniano engrossa o pênis?",
+      answer:
+        "Não. A toxina botulínica relaxa o músculo de Dartos e diminui a retração do pênis no estado flácido, mas não aumenta a espessura. Quem quer mais circunferência precisa do preenchimento com ácido hialurônico; os dois podem ser combinados, conforme a avaliação na consulta.",
+    },
+    {
+      id: "faq-botox-duracao",
+      category: "recuperacao",
+      question: "Quanto tempo dura o efeito do botox peniano?",
+      answer:
+        "O efeito médio da toxina botulínica na região genital é de 4 a 6 meses. Depois disso, a aplicação pode ser repetida se o urologista confirmar a indicação no retorno.",
+    },
+    {
+      id: "faq-onde-campinas-sp",
+      category: "indicacoes",
+      question: "Onde fazer harmonização peniana em Campinas e São Paulo?",
+      answer:
+        "O Dr. Felipe de Bulhões atende de forma particular no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí, Campinas), na Clinovi Paulista (Av. Paulista, 1048) e na Clinovi Pinheiros (Av. Rebouças, 2636), em São Paulo. A primeira etapa é a consulta, com exame; o valor e a reserva estão em felipebulhoes.com/consulta.",
+    },
+    {
+      id: "faq-valor-procedimento",
+      category: "indicacoes",
+      question: "Quanto custa o preenchimento ou o botox peniano?",
+      answer:
+        "O valor do procedimento depende do que for indicado no exame (quantidade de ácido hialurônico, número de sessões, aplicação de toxina botulínica) e é informado depois da consulta. A consulta particular custa R$ 1.000, presencial ou teleconsulta, com retorno em até 30 dias incluso.",
+    },
   ],
   references: {
     guideLinkHref: "/preenchimento-peniano",

@@ -389,7 +389,7 @@ const FILLER_STEPS = [
   },
   {
     title: "Procedimento",
-    text: "Em consultório, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
+    text: "No próprio consultório da Clinovi, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
   },
   {
     title: "Acompanhamento",
@@ -406,7 +406,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Onde é feito o preenchimento peniano em São Paulo?",
     answer:
-      "A avaliação é feita na Clinovi Paulista (Av. Paulista, 1048, 18º andar) ou na Clinovi Pinheiros (Av. Rebouças, 2636), com o urologista Dr. Felipe de Bulhões. O local do procedimento é combinado na consulta.",
+      "A avaliação e o procedimento são feitos na Clinovi Paulista (Av. Paulista, 1048, 18º andar) ou na Clinovi Pinheiros (Av. Rebouças, 2636), com o urologista Dr. Felipe de Bulhões.",
   },
   {
     question: "Quanto tempo dura o resultado?",

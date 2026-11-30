@@ -2,9 +2,11 @@
  * Busca interna do site. Um único diálogo, montado no App, que abre pelo botão
  * de lupa dos cabeçalhos (evento "abrir-busca-site") ou pelas teclas Ctrl+K e "/".
  *
- * O que fica registrado: só o código do assunto do primeiro resultado (AR-xx) e,
- * se a busca achou alguma página. O texto digitado nunca sai do navegador. A página escolhida
- * fica guardada nesta aba para o WhatsApp levar o código certo depois.
+ * O que fica registrado: só as palavras da lista fechada (shared/searchVocabulary.ts),
+ * a intenção (preço, agendar, local...), o código do assunto achado e o da página onde
+ * a busca começou. Texto livre nunca sai do navegador: o que não está na lista vira só
+ * uma contagem. A página escolhida fica guardada nesta aba para o WhatsApp levar o
+ * código certo depois.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
 import { useLocation } from "wouter";
@@ -20,7 +22,8 @@ import {
 import { getWhatsAppUrl, rememberSearchedPage } from "@/lib/tracking";
 import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
 import { searchSite } from "@shared/siteSearch";
-import { withTopicRef } from "@shared/topicCodes";
+import { searchSignal } from "@shared/searchVocabulary";
+import { topicForPath, withTopicRef } from "@shared/topicCodes";
 
 const OPEN_EVENT = "abrir-busca-site";
 
@@ -28,11 +31,39 @@ export function openSiteSearch() {
   window.dispatchEvent(new Event(OPEN_EVENT));
 }
 
-function logSearch(query: string, topCode: string | undefined) {
-  const params = new URLSearchParams({ tema: topCode ?? "AR-00", resultados: topCode ? "sim" : "nao" });
-  fetch(`/registro/busca?${params.toString()}`, { keepalive: true }).catch(() => undefined);
-  // GA4 (só com consentimento): o código neutro, nunca o texto digitado.
-  trackEvent("site_search", { tema: topCode ?? "sem_resultado" });
+type SearchAction = "busca" | "abriu" | "whatsapp";
+
+function logSearch(query: string, topCode: string | undefined, acao: SearchAction = "busca") {
+  const { termos, outros, intencao } = searchSignal(query);
+  const body = JSON.stringify({
+    acao,
+    tema: topCode ?? "AR-00",
+    origem: topicForPath(window.location.pathname).code,
+    resultados: topCode ? "sim" : "nao",
+    termos,
+    outros,
+    intencao,
+  });
+  // No corpo, e não no endereço: o log de acesso do servidor (que guarda o IP) não vê as palavras.
+  fetch("/registro/busca", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body,
+    keepalive: true,
+  }).catch(() => undefined);
+  // GA4 (só com consentimento): evento "search" padrão, com as mesmas palavras da lista.
+  if (acao === "busca") {
+    trackEvent("search", {
+      search_term: termos.length ? termos.join(" ") : "(fora da lista)",
+      tema: topCode ?? "sem_resultado",
+      intencao,
+    });
+  } else {
+    trackEvent(acao === "abriu" ? "site_search_open" : "site_search_whatsapp", {
+      tema: topCode ?? "sem_resultado",
+      intencao,
+    });
+  }
 }
 
 export function SiteSearchButton({ className = "" }: { className?: string }) {
@@ -73,6 +104,8 @@ export default function SiteSearch() {
   }, []);
 
   const results = useMemo(() => searchSite(query), [query]);
+  // Assunto da busca: o primeiro resultado com assunto próprio ("quanto custa vasectomia" é AR-04, não a página de valores).
+  const topicResult = results.find((r) => r.code !== "AR-00") ?? results[0];
 
   // Registra uma vez por busca, quando a pessoa para de digitar.
   useEffect(() => {
@@ -80,10 +113,10 @@ export default function SiteSearch() {
     if (q.length < 3 || q === loggedQuery.current) return;
     const timer = window.setTimeout(() => {
       loggedQuery.current = q;
-      logSearch(q, results[0]?.code);
+      logSearch(q, topicResult?.code);
     }, 1200);
     return () => window.clearTimeout(timer);
-  }, [query, results]);
+  }, [query, topicResult]);
 
   const close = (value: boolean) => {
     setOpen(value);
@@ -93,14 +126,27 @@ export default function SiteSearch() {
     }
   };
 
+  // Quem clica antes de parar de digitar também conta como uma busca.
+  const flushSearch = () => {
+    const q = query.trim();
+    if (q.length >= 3 && q !== loggedQuery.current) {
+      loggedQuery.current = q;
+      logSearch(q, topicResult?.code);
+    }
+  };
+
   const goTo = (path: string) => {
-    rememberSearchedPage(path);
+    flushSearch();
+    logSearch(query, topicForPath(path).code, "abriu");
+    // Quem buscou "quanto custa vasectomia" e abriu a página de valores segue com o código da vasectomia.
+    const general = topicForPath(path).code === "AR-00";
+    rememberSearchedPage(general && topicResult ? topicResult.path : path);
     close(false);
     navigate(path);
     window.scrollTo({ top: 0 });
   };
 
-  const topPath = results[0]?.path ?? "";
+  const topPath = topicResult?.path ?? "";
   const searchMessage = "Olá! Procurei no site e gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.";
   // O assunto buscado vence a página aberta: quem busca vasectomia estando em varicocele quer vasectomia.
   const whatsappUrl = getWhatsAppUrl({
@@ -150,6 +196,8 @@ export default function SiteSearch() {
               value="whatsapp"
               onSelect={() => {
                 if (topPath) rememberSearchedPage(topPath);
+                flushSearch();
+                logSearch(query, topicResult?.code, "whatsapp");
                 trackWhatsAppClick("site_search");
                 window.open(whatsappUrl, "_blank", "noopener,noreferrer");
                 close(false);

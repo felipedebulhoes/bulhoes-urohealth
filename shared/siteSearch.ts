@@ -19,7 +19,7 @@ export interface SearchResult extends SearchEntry {
 }
 
 /** Palavras do dia a dia levadas ao termo que aparece nas páginas. */
-const SYNONYMS: Record<string, string[]> = {
+export const SYNONYMS: Record<string, string[]> = {
   brochar: ["disfuncao", "eretil", "erecao"],
   broxar: ["disfuncao", "eretil", "erecao"],
   brocha: ["disfuncao", "eretil", "erecao"],

@@ -159,8 +159,14 @@ export default function Footer() {
             Procedimentos e Áreas de Atuação em Destaque
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-sans text-white/65">
+            <Link href="/urologista-sao-paulo" className="hover:text-white transition-colors">
+              Urologista em São Paulo
+            </Link>
             <Link href="/preenchimento-peniano" className="hover:text-white transition-colors">
               Preenchimento Peniano com Ácido Hialurônico
+            </Link>
+            <Link href="/preenchimento-peniano-sao-paulo" className="hover:text-white transition-colors">
+              Preenchimento Peniano em São Paulo
             </Link>
             <Link href="/estetica-intima-masculina" className="hover:text-white transition-colors">
               Estética Íntima Masculina

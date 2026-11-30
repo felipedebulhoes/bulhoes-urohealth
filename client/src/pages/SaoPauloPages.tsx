@@ -1,0 +1,531 @@
+/*
+ * Páginas locais de São Paulo, escritas para quem busca dentro da capital:
+ *  - /urologista-sao-paulo
+ *  - /preenchimento-peniano-sao-paulo
+ *
+ * As páginas gerais (/preenchimento-peniano, /local/...) explicam o assunto e
+ * cada consultório; estas respondem "onde, como agendar e quanto custa a
+ * consulta em São Paulo" e levam para elas. Sem promessa de resultado
+ * (CFM 2.336/2023). Valores iguais aos da página /consulta.
+ */
+import type { ReactNode } from "react";
+import { Link } from "wouter";
+import { motion } from "framer-motion";
+import {
+  Calendar,
+  CheckCircle2,
+  ChevronRight,
+  Clock,
+  CreditCard,
+  MapPin,
+  MessageCircle,
+  ShieldCheck,
+  Stethoscope,
+  Train,
+  Video,
+} from "lucide-react";
+import PageBreadcrumbs from "@/components/PageBreadcrumbs";
+import MobileBottomBar from "@/components/MobileBottomBar";
+import { FAQSchema, MedicalPageSchema } from "@/components/SchemaMarkup";
+import { usePageMeta } from "@/hooks/usePageMeta";
+import { trackWhatsAppClick } from "@/lib/analytics";
+import { getWhatsAppUrl } from "@/lib/tracking";
+import { getPageMetadata } from "@shared/pageMetadata";
+
+const fadeUp = {
+  hidden: { opacity: 0, y: 20 },
+  visible: { opacity: 1, y: 0, transition: { duration: 0.45 } },
+};
+
+const SP_PLACES = [
+  {
+    name: "Clinovi Paulista",
+    address: "Av. Paulista, 1048, 18º andar · Bela Vista",
+    access: "Na Avenida Paulista, com acesso por metrô. Estacionamentos conveniados na região.",
+    href: "/local/clinovi-paulista",
+    map: "https://maps.google.com/?q=Av.+Paulista,+1048,+S%C3%A3o+Paulo",
+  },
+  {
+    name: "Clinovi Pinheiros",
+    address: "Av. Rebouças, 2636 · Pinheiros (ComVem Rebouças)",
+    access: "Dentro do ComVem Rebouças, com estacionamento no próprio edifício.",
+    href: "/local/clinovi-pinheiros",
+    map: "https://maps.google.com/?q=Av.+Rebou%C3%A7as,+2636,+S%C3%A3o+Paulo",
+  },
+];
+
+interface Faq {
+  question: string;
+  answer: string;
+}
+
+function Section({ title, children, muted = false }: { title: string; children: ReactNode; muted?: boolean }) {
+  return (
+    <section className={`py-12 lg:py-14 ${muted ? "bg-[#F7F5F2] dark:bg-card" : ""}`}>
+      <motion.div
+        className="container max-w-4xl"
+        initial="hidden"
+        whileInView="visible"
+        viewport={{ once: true }}
+        variants={fadeUp}
+      >
+        <h2 className="text-2xl lg:text-3xl font-serif text-[#2E2520] dark:text-foreground mb-6">{title}</h2>
+        {children}
+      </motion.div>
+    </section>
+  );
+}
+
+function IconBadge({ children }: { children: ReactNode }) {
+  return (
+    <div className="w-7 h-7 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">{children}</div>
+  );
+}
+
+function PlacesGrid() {
+  return (
+    <div className="grid sm:grid-cols-2 gap-4">
+      {SP_PLACES.map((place) => (
+        <div key={place.name} className="rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5">
+          <div className="flex items-center gap-2 mb-2">
+            <IconBadge>
+              <MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} />
+            </IconBadge>
+            <h3 className="font-semibold text-[#2E2520] dark:text-foreground">{place.name}</h3>
+          </div>
+          <p className="text-sm text-[#4A3A30] dark:text-foreground/80">{place.address}, São Paulo - SP</p>
+          <p className="mt-2 flex items-start gap-2 text-sm text-[#64748B]">
+            <Train className="w-4 h-4 mt-0.5 shrink-0" /> {place.access}
+          </p>
+          <div className="mt-3 flex flex-wrap gap-x-5 text-sm font-medium">
+            <Link href={place.href} className="inline-block py-2 text-[#4A3A30] underline underline-offset-4 hover:text-[#2E2520]">
+              Ver o consultório
+            </Link>
+            <a
+              href={place.map}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-block py-2 text-[#4A3A30] underline underline-offset-4 hover:text-[#2E2520]"
+            >
+              Abrir no Google Maps
+            </a>
+          </div>
+        </div>
+      ))}
+    </div>
+  );
+}
+
+function FaqList({ items }: { items: Faq[] }) {
+  return (
+    <div className="space-y-3">
+      {items.map((item) => (
+        <details key={item.question} className="group rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5">
+          <summary className="cursor-pointer list-none font-semibold text-[#2E2520] dark:text-foreground flex items-start justify-between gap-4">
+            {item.question}
+            <ChevronRight className="w-4 h-4 mt-1 shrink-0 transition-transform group-open:rotate-90" />
+          </summary>
+          <p className="mt-3 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{item.answer}</p>
+        </details>
+      ))}
+    </div>
+  );
+}
+
+function DoctorCard({ text }: { text: string }) {
+  return (
+    <div className="flex items-start gap-4 rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5">
+      <img
+        src="/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp"
+        alt="Dr. Felipe de Bulhões, urologista em São Paulo"
+        width={64}
+        height={64}
+        loading="lazy"
+        className="h-16 w-16 shrink-0 rounded-full border border-[#C9B6A3] object-cover"
+        onError={(event) => {
+          event.currentTarget.style.display = "none";
+        }}
+      />
+      <div>
+        <p className="font-semibold text-[#2E2520] dark:text-foreground">Dr. Felipe de Bulhões</p>
+        <p className="text-sm text-[#4A3A30] dark:text-foreground/70">
+          Urologista · CRM-SP 202291 · RQE 146538 (Urologia) · RQE 114019 (Cirurgia Geral)
+        </p>
+        <p className="mt-2 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/70">{text}</p>
+        <Link href="/sobre" className="inline-block py-3 text-sm font-medium text-[#4A3A30] underline underline-offset-4 hover:text-[#2E2520]">
+          Conheça o médico
+        </Link>
+      </div>
+    </div>
+  );
+}
+
+function Hero({
+  eyebrow,
+  title,
+  lead,
+  whatsappUrl,
+  whatsappLabel,
+  trackId,
+}: {
+  eyebrow: string;
+  title: string;
+  lead: string;
+  whatsappUrl: string;
+  whatsappLabel: string;
+  trackId: string;
+}) {
+  return (
+    <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-28 pb-14">
+      <div className="container max-w-4xl">
+        <PageBreadcrumbs className="mb-7" />
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#C9B6A3]/15 text-[#C9B6A3] mb-4">
+            {eyebrow}
+          </span>
+          <h1 className="text-3xl lg:text-5xl font-serif mb-4">{title}</h1>
+          <p className="text-white/85 text-lg leading-relaxed max-w-3xl">{lead}</p>
+          <p className="mt-4 text-sm text-white/60">Dr. Felipe de Bulhões · CRM-SP 202291 · RQE 146538</p>
+          <div className="mt-7 flex flex-col gap-3 sm:flex-row">
+            <a
+              href={whatsappUrl}
+              onClick={() => trackWhatsAppClick(`${trackId}_hero`)}
+              target="_blank"
+              rel="noopener noreferrer"
+              className="schedule-cta schedule-cta--primary inline-flex min-h-12 items-center justify-center gap-2 rounded-lg px-6 font-semibold"
+            >
+              <MessageCircle className="w-4 h-4" />
+              {whatsappLabel}
+            </a>
+            <Link
+              href="/consulta"
+              className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 px-6 font-semibold text-white transition-colors hover:bg-white/10"
+            >
+              <Calendar className="w-4 h-4" />
+              Valor e reserva da consulta
+            </Link>
+          </div>
+        </motion.div>
+      </div>
+    </section>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// /urologista-sao-paulo
+// ---------------------------------------------------------------------------
+
+const UROLOGY_TOPICS = [
+  { label: "Próstata: PSA, exame e próstata aumentada", href: "/saude-da-prostata" },
+  { label: "Pedra no rim e cólica renal", href: "/litotripsia-calculo-renal" },
+  { label: "Vasectomia sem bisturi", href: "/vasectomia-sem-bisturi" },
+  { label: "Ereção, ejaculação e testosterona", href: "/andrologia-performance-masculina" },
+  { label: "Estética íntima e preenchimento peniano", href: "/preenchimento-peniano-sao-paulo" },
+  { label: "Infecção urinária", href: "/educativo/infeccao-urinaria" },
+  { label: "Incontinência e exame urodinâmico", href: "/avaliacao-urodinamica" },
+  { label: "Câncer de próstata, bexiga, rim e testículo", href: "/uro-oncologia" },
+  { label: "Cirurgia robótica e minimamente invasiva", href: "/cirurgia-robotica-urologia" },
+  { label: "Fertilidade e varicocele", href: "/educativo/varicocele" },
+];
+
+const UROLOGY_FAQ: Faq[] = [
+  {
+    question: "Onde o Dr. Felipe de Bulhões atende em São Paulo?",
+    answer:
+      "Em dois consultórios particulares: Clinovi Paulista (Av. Paulista, 1048, 18º andar, Bela Vista) e Clinovi Pinheiros (Av. Rebouças, 2636, Pinheiros). Também há teleconsulta por vídeo e atendimento em Campinas.",
+  },
+  {
+    question: "Quanto custa a consulta com urologista particular?",
+    answer:
+      "A consulta custa R$ 1.000, presencial ou por vídeo. Na presencial, o sinal de R$ 300 reserva o horário e os R$ 700 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso.",
+  },
+  {
+    question: "Atende convênio?",
+    answer:
+      "O atendimento é particular. Você recebe recibo para pedir reembolso ao seu plano; vale perguntar antes ao plano quanto ele reembolsa por consulta com urologista.",
+  },
+  {
+    question: "Quanto tempo dura a consulta?",
+    answer:
+      "Cerca de 1 hora, com conversa detalhada, exame físico quando indicado e explicação das opções de tratamento, com pedido de exames se for preciso.",
+  },
+  {
+    question: "Com que idade o homem deve ir ao urologista?",
+    answer:
+      "Não é só depois dos 45. Dúvidas sobre ereção, ejaculação, fertilidade, vasectomia, dor ou alteração na urina são motivo de consulta em qualquer idade. A partir dos 45 a 50 anos entra também a conversa sobre a próstata e o PSA.",
+  },
+  {
+    question: "Como agendar?",
+    answer:
+      "Pelo WhatsApp (11) 98112-4455, só mensagens, ou pela página de consulta, onde é possível pagar o sinal e reservar o horário.",
+  },
+];
+
+export function UrologistaSaoPaulo() {
+  const meta = getPageMetadata("/urologista-sao-paulo");
+  usePageMeta({ title: meta.title, description: meta.description });
+  const whatsappUrl = getWhatsAppUrl({
+    page: "urologista-sao-paulo",
+    customMessage: "Olá! Vi a página do urologista em São Paulo e gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.",
+  });
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-background">
+      <MedicalPageSchema title={meta.title} description={meta.description} path="/urologista-sao-paulo" />
+      <FAQSchema questions={UROLOGY_FAQ} />
+      <Hero
+        eyebrow="Atendimento particular · São Paulo"
+        title="Urologista em São Paulo"
+        lead="O Dr. Felipe de Bulhões atende em dois consultórios na capital: na Avenida Paulista e em Pinheiros. A consulta é particular, dura cerca de 1 hora e inclui o retorno para ver os exames."
+        whatsappUrl={whatsappUrl}
+        whatsappLabel="Agendar pelo WhatsApp"
+        trackId="urologista_sp"
+      />
+
+      <Section title="Onde fica">
+        <PlacesGrid />
+        <p className="mt-4 flex items-start gap-2 text-sm text-[#64748B]">
+          <Video className="w-4 h-4 mt-0.5 shrink-0" />
+          Mora longe ou fora de São Paulo? A consulta também pode ser feita por vídeo, para todo o Brasil.
+        </p>
+      </Section>
+
+      <Section title="O que é tratado na consulta" muted>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {UROLOGY_TOPICS.map((topic) => (
+            <Link
+              key={topic.href}
+              href={topic.href}
+              className="group flex items-center gap-3 rounded-lg border border-[#2E2520]/10 bg-white dark:bg-card p-4 hover:border-[#B87333]/40 transition-colors"
+            >
+              <div className="w-7 h-7 rounded-md bg-[#B87333]/15 group-hover:bg-[#B87333]/25 transition-colors flex items-center justify-center shrink-0">
+                <Stethoscope className="w-3.5 h-3.5" style={{ color: "#D9C58A" }} />
+              </div>
+              <span className="text-sm text-[#2E2520] dark:text-foreground">{topic.label}</span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Como é a consulta">
+        <div className="grid sm:grid-cols-2 gap-4 mb-6">
+          {[
+            { icon: Clock, color: "#B7C0A1", text: "Cerca de 1 hora com o Dr. Felipe de Bulhões, sem pressa para ouvir a sua história." },
+            { icon: Stethoscope, color: "#AFC1D0", text: "Exame físico quando indicado e explicação clara das opções." },
+            { icon: CheckCircle2, color: "#D9C58A", text: "Retorno em até 30 dias incluso, para ver os exames pedidos." },
+            { icon: CreditCard, color: "#D5B18D", text: "R$ 1.000, com sinal de R$ 300 para reservar. Pix ou cartão." },
+          ].map(({ icon: Icon, color, text }) => (
+            <div key={text} className="flex items-start gap-3">
+              <IconBadge>
+                <Icon className="w-3.5 h-3.5" style={{ color }} />
+              </IconBadge>
+              <p className="text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{text}</p>
+            </div>
+          ))}
+        </div>
+        <DoctorCard text="Membro Titular do Colégio Brasileiro de Cirurgiões e membro da Sociedade Brasileira de Urologia. Formação no Instituto D'Or de Ensino e Pesquisa, em São Paulo." />
+        <div className="mt-5 flex flex-wrap gap-x-6 text-sm font-medium">
+          <Link href="/primeira-consulta" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">
+            O que levar na primeira consulta
+          </Link>
+          <Link href="/blog/quando-procurar-urologista" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">
+            Quando procurar um urologista
+          </Link>
+        </div>
+      </Section>
+
+      <Section title="Perguntas frequentes" muted>
+        <FaqList items={UROLOGY_FAQ} />
+      </Section>
+
+      <Section title="Também atende em Campinas">
+        <p className="text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">
+          Às sextas, no{" "}
+          <Link href="/local/campinas-day-hospital" className="underline underline-offset-4">
+            Campinas Day Hospital
+          </Link>{" "}
+          (Cambuí) e no{" "}
+          <Link href="/local/cemed-sao-luiz-campinas" className="underline underline-offset-4">
+            CEMED Rede D&apos;Or São Luiz Campinas
+          </Link>
+          . Veja todos os{" "}
+          <Link href="/consultorios" className="underline underline-offset-4">
+            consultórios
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <div className="h-16 md:hidden" aria-hidden="true" />
+      <MobileBottomBar source="urologista-sao-paulo" />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// /preenchimento-peniano-sao-paulo
+// ---------------------------------------------------------------------------
+
+const FILLER_FACTS = [
+  { icon: Stethoscope, color: "#D9C58A", text: "Injeções de ácido hialurônico feitas em consultório, com anestesia local e sem cortes." },
+  { icon: Clock, color: "#B7C0A1", text: "O procedimento leva de 30 a 45 minutos e não precisa de internação." },
+  { icon: CheckCircle2, color: "#AFC1D0", text: "Aumenta a espessura (circunferência). Não muda o comprimento em ereção." },
+  { icon: ShieldCheck, color: "#C7A9C8", text: "O efeito é temporário: o corpo reabsorve o gel aos poucos, em geral de 12 a 18 meses, e ele pode ser desfeito com hialuronidase." },
+];
+
+const FILLER_STEPS = [
+  {
+    title: "Pré-avaliação por vídeo",
+    text: "Uma primeira conversa por vídeo, sem custo, para entender o que você procura e explicar se o procedimento faz sentido. Peça pelo WhatsApp.",
+  },
+  {
+    title: "Consulta com exame",
+    text: "Na Clinovi Paulista ou na Clinovi Pinheiros. O exame define a quantidade de produto e se há alguma contraindicação, como infecção ativa.",
+  },
+  {
+    title: "Procedimento",
+    text: "Em consultório, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
+  },
+  {
+    title: "Acompanhamento",
+    text: "Retornos programados para ver a acomodação do gel e orientar os cuidados. A pausa nas relações sexuais é de 4 semanas.",
+  },
+];
+
+const FILLER_FAQ: Faq[] = [
+  {
+    question: "Quanto custa o preenchimento peniano em São Paulo?",
+    answer:
+      "O valor depende da quantidade de produto, que só é definida depois do exame. Por isso ele é informado na avaliação, conforme as regras do Conselho Federal de Medicina. A pré-avaliação por vídeo não tem custo; a consulta presencial custa R$ 1.000.",
+  },
+  {
+    question: "Onde é feito o preenchimento peniano em São Paulo?",
+    answer:
+      "A avaliação é feita na Clinovi Paulista (Av. Paulista, 1048, 18º andar) ou na Clinovi Pinheiros (Av. Rebouças, 2636), com o urologista Dr. Felipe de Bulhões. O local do procedimento é combinado na consulta.",
+  },
+  {
+    question: "Quanto tempo dura o resultado?",
+    answer:
+      "Em geral de 12 a 18 meses, variando de pessoa para pessoa. O gel não some de uma vez: a reabsorção é lenta e gradual.",
+  },
+  {
+    question: "Dói?",
+    answer:
+      "O procedimento é feito com creme anestésico e anestesia local na base do pênis. Depois da anestesia, a sensação costuma ser de toque e pressão. O inchaço dos primeiros dias regride aos poucos.",
+  },
+  {
+    question: "Quando posso voltar a treinar e ter relações?",
+    answer:
+      "Trabalho de escritório no mesmo dia ou no dia seguinte, exercícios moderados depois de 3 a 5 dias, intensos depois de 7 dias e relações sexuais depois de 4 semanas.",
+  },
+  {
+    question: "Por que fazer com um urologista?",
+    answer:
+      "Porque o procedimento é feito numa região com vasos, nervos e a uretra, e o urologista conhece essa anatomia, avalia a saúde sexual e urinária antes e sabe conduzir uma complicação, se ela acontecer.",
+  },
+  {
+    question: "O atendimento é sigiloso?",
+    answer:
+      "Sim. A mensagem do WhatsApp chega com um código neutro, sem o assunto escrito, e todo o atendimento segue o sigilo médico.",
+  },
+  {
+    question: "Moro fora de São Paulo. Como faço?",
+    answer:
+      "A pré-avaliação é por vídeo. Depois, a consulta e o procedimento podem ser combinados numa mesma visita, em São Paulo ou em Campinas.",
+  },
+];
+
+export function PreenchimentoPenianoSaoPaulo() {
+  const meta = getPageMetadata("/preenchimento-peniano-sao-paulo");
+  usePageMeta({ title: meta.title, description: meta.description });
+  const whatsappUrl = getWhatsAppUrl({
+    page: "preenchimento-peniano-sao-paulo",
+    customMessage: "Olá! Vi a página do site e gostaria de uma pré-avaliação em São Paulo com o Dr. Felipe de Bulhões.",
+  });
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-background">
+      <MedicalPageSchema
+        title={meta.title}
+        description={meta.description}
+        path="/preenchimento-peniano-sao-paulo"
+      />
+      <FAQSchema questions={FILLER_FAQ} />
+      <Hero
+        eyebrow="Estética íntima masculina · Sigilo médico"
+        title="Preenchimento peniano em São Paulo"
+        lead="Preenchimento com ácido hialurônico para aumentar a espessura do pênis, feito pelo urologista Dr. Felipe de Bulhões, com avaliação na Avenida Paulista e em Pinheiros."
+        whatsappUrl={whatsappUrl}
+        whatsappLabel="Pedir pré-avaliação sem custo"
+        trackId="preenchimento_sp"
+      />
+
+      <Section title="Em resumo">
+        <div className="grid sm:grid-cols-2 gap-4">
+          {FILLER_FACTS.map(({ icon: Icon, color, text }) => (
+            <div key={text} className="flex items-start gap-3">
+              <IconBadge>
+                <Icon className="w-3.5 h-3.5" style={{ color }} />
+              </IconBadge>
+              <p className="text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{text}</p>
+            </div>
+          ))}
+        </div>
+        <p className="mt-6 text-sm text-[#4A3A30] dark:text-foreground/80">
+          A técnica, os riscos e as perguntas mais comuns estão na página completa do{" "}
+          <Link href="/preenchimento-peniano" className="underline underline-offset-4">
+            preenchimento peniano com ácido hialurônico
+          </Link>{" "}
+          e no guia do{" "}
+          <Link href="/educativo/engrossamento-peniano" className="underline underline-offset-4">
+            engrossamento peniano
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <Section title="Como é o atendimento em São Paulo" muted>
+        <ol className="space-y-4">
+          {FILLER_STEPS.map((step, index) => (
+            <li key={step.title} className="flex items-start gap-4 rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5">
+              <span className="w-8 h-8 rounded-full bg-[#B87333]/15 text-[#4A3A30] dark:text-foreground flex items-center justify-center text-sm font-semibold shrink-0">
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="font-semibold text-[#2E2520] dark:text-foreground">{step.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+      </Section>
+
+      <Section title="Onde fica">
+        <PlacesGrid />
+      </Section>
+
+      <Section title="Quem faz" muted>
+        <DoctorCard text="Urologista e cirurgião geral. Avalia a saúde sexual e urinária antes de indicar qualquer procedimento estético e acompanha cada caso depois dele." />
+        <p className="mt-5 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">
+          Procura reduzir a retração do pênis no frio ou no estresse? Isso é outro procedimento, a toxina botulínica (botox
+          peniano), explicado na página de{" "}
+          <Link href="/estetica-intima-masculina" className="underline underline-offset-4">
+            estética íntima masculina
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <Section title="Perguntas frequentes">
+        <FaqList items={FILLER_FAQ} />
+        <p className="mt-6 text-xs text-[#64748B]">
+          Conteúdo informativo. A indicação, a quantidade de produto e o resultado esperado variam de pessoa para pessoa e
+          são discutidos na consulta.
+        </p>
+      </Section>
+
+      <div className="h-16 md:hidden" aria-hidden="true" />
+      <MobileBottomBar source="preenchimento-peniano-sao-paulo" />
+    </div>
+  );
+}

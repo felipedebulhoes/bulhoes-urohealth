@@ -862,6 +862,12 @@ export default function PreenchimentoPeniano() {
                       <p className="text-xs text-[#64748B]">
                         Clinovi Paulista (Av. Paulista, 1048 — 18° andar) e Clinovi Pinheiros (Av. Rebouças, 2636)
                       </p>
+                      <Link
+                        href="/preenchimento-peniano-sao-paulo"
+                        className="mt-1 inline-block py-2 text-xs font-medium text-[#4A3A30] underline underline-offset-4"
+                      >
+                        Como é o atendimento em São Paulo
+                      </Link>
                     </div>
                     <div className="rounded-xl bg-[#FCFAF7] p-4 border border-[#2E2520]/10">
                       <div className="flex items-center gap-2 text-sm font-semibold text-[#2E2520] mb-1">

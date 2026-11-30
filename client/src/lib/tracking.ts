@@ -520,14 +520,19 @@ export function getWhatsAppUrl(options: {
 }
 
 const SEARCH_TOPIC_KEY = "busca_ultima_pagina";
+/** Avisa o App que o assunto da busca mudou, para a página aberta refazer os links de WhatsApp. */
+export const SEARCH_TOPIC_EVENT = "busca-assunto-mudou";
 
 /** Guarda, só nesta aba, a página que a pessoa escolheu na busca do site. */
 export function rememberSearchedPage(path: string): void {
+  if (searchedPage() === path) return;
   try {
     sessionStorage.setItem(SEARCH_TOPIC_KEY, path);
   } catch {
     /* navegação privada ou armazenamento bloqueado: segue sem lembrar */
+    return;
   }
+  window.dispatchEvent(new Event(SEARCH_TOPIC_EVENT));
 }
 
 function searchedPage(): string {

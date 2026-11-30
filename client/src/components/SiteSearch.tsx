@@ -12,7 +12,6 @@ import { FileText, MessageCircle, Search } from "lucide-react";
 import { Dialog, DialogContent, DialogDescription, DialogTitle } from "@/components/ui/dialog";
 import {
   Command,
-  CommandEmpty,
   CommandGroup,
   CommandInput,
   CommandItem,
@@ -21,6 +20,7 @@ import {
 import { getWhatsAppUrl, rememberSearchedPage } from "@/lib/tracking";
 import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
 import { loggableSearchTerm, searchSite } from "@shared/siteSearch";
+import { withTopicRef } from "@shared/topicCodes";
 
 const OPEN_EVENT = "abrir-busca-site";
 
@@ -105,9 +105,11 @@ export default function SiteSearch() {
   };
 
   const topPath = results[0]?.path ?? "";
+  const searchMessage = "Olá! Procurei no site e gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.";
+  // O assunto buscado vence a página aberta: quem busca vasectomia estando em varicocele quer vasectomia.
   const whatsappUrl = getWhatsAppUrl({
     page: topPath || "busca",
-    customMessage: "Olá! Procurei no site e gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.",
+    customMessage: topPath ? withTopicRef(searchMessage, topPath) : searchMessage,
   });
 
   return (
@@ -124,17 +126,20 @@ export default function SiteSearch() {
         placeholder="O que você procura? Ex.: vasectomia, pedra no rim, próstata"
       />
       <CommandList className="max-h-[60vh]">
-        {query.trim().length >= 2 && (
-          <CommandEmpty>
+        {/* Mensagem própria: o CommandEmpty do cmdk não aparece porque o item do WhatsApp conta como resultado. */}
+        {query.trim().length >= 2 && results.length === 0 && (
+          <div className="py-6 text-center" role="status">
             <p className="text-sm text-muted-foreground">Não achamos uma página sobre isso.</p>
             <p className="text-sm text-muted-foreground mt-1">Fale com a equipe pelo WhatsApp que a gente orienta.</p>
-          </CommandEmpty>
+          </div>
         )}
         {results.length > 0 && (
           <CommandGroup heading="Páginas">
             {results.map((r) => (
               <CommandItem key={r.path} value={r.path} onSelect={() => goTo(r.path)} className="items-start">
-                <FileText className="mt-0.5 text-[#B87333]" />
+                <span className="mt-0.5 w-7 h-7 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                  <FileText className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} />
+                </span>
                 <div className="min-w-0">
                   <p className="font-medium text-[#1C3D5A] dark:text-foreground leading-snug">{r.title}</p>
                   <p className="text-xs text-muted-foreground line-clamp-2">{r.description}</p>
@@ -154,7 +159,9 @@ export default function SiteSearch() {
                 close(false);
               }}
             >
-              <MessageCircle className="text-[#147A3F]" />
+              <span className="w-7 h-7 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                <MessageCircle className="w-3.5 h-3.5" style={{ color: "#D9C58A" }} />
+              </span>
               <span>Falar com a equipe pelo WhatsApp</span>
             </CommandItem>
           </CommandGroup>

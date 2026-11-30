@@ -66,6 +66,8 @@ export const PUBLIC_STATIC_PATHS = [
   "/andrologia-performance-masculina",
   "/estetica-intima-masculina",
   "/preenchimento-peniano",
+  "/preenchimento-peniano-sao-paulo",
+  "/urologista-sao-paulo",
   "/saude-da-prostata",
   "/litotripsia-calculo-renal",
   "/cirurgia-robotica-urologia",

@@ -58,6 +58,8 @@ const VasectomiaSemBisturi = lazy(() => import("./pages/VasectomiaSemBisturi"));
 const AndrologiaPerformance = lazy(() => import("./pages/AndrologiaPerformance"));
 const EsteticaIntimaMasculina = lazy(() => import("./pages/EsteticaIntimaMasculina"));
 const PreenchimentoPeniano = lazy(() => import("./pages/PreenchimentoPeniano"));
+const UrologistaSaoPaulo = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.UrologistaSaoPaulo })));
+const PreenchimentoPenianoSaoPaulo = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.PreenchimentoPenianoSaoPaulo })));
 const SaudeProstata = lazy(() => import("./pages/SaudeProstata"));
 const LitotripsiaCalculoRenal = lazy(() => import("./pages/LitotripsiaCalculoRenal"));
 const CirurgiaRoboticaUrologia = lazy(() => import("./pages/CirurgiaRoboticaUrologia"));
@@ -166,6 +168,8 @@ function Router() {
         <Route path={"/andrologia-performance-masculina"} component={AndrologiaPerformance} />
         <Route path={"/estetica-intima-masculina"} component={EsteticaIntimaMasculina} />
         <Route path={"/preenchimento-peniano"} component={PreenchimentoPeniano} />
+        <Route path={"/preenchimento-peniano-sao-paulo"} component={PreenchimentoPenianoSaoPaulo} />
+        <Route path={"/urologista-sao-paulo"} component={UrologistaSaoPaulo} />
         <Route path={"/saude-da-prostata"} component={SaudeProstata} />
         <Route path={"/litotripsia-calculo-renal"} component={LitotripsiaCalculoRenal} />
         <Route path={"/cirurgia-robotica-urologia"} component={CirurgiaRoboticaUrologia} />

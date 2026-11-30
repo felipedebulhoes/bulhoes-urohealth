@@ -158,6 +158,24 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     type: "website",
     breadcrumb: "Preenchimento peniano",
   },
+  "/urologista-sao-paulo": {
+    title: "Urologista em São Paulo: Paulista e Pinheiros | Particular",
+    description:
+      "Dr. Felipe de Bulhões, urologista particular em São Paulo: Av. Paulista e Pinheiros. Consulta de cerca de 1 hora, retorno incluso e teleconsulta.",
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: "Dr. Felipe de Bulhões, urologista em São Paulo",
+    type: "website",
+    breadcrumb: "Urologista em São Paulo",
+  },
+  "/preenchimento-peniano-sao-paulo": {
+    title: "Preenchimento peniano em SP: Paulista e Pinheiros",
+    description:
+      "Preenchimento peniano com ácido hialurônico feito por urologista em São Paulo, na Av. Paulista e em Pinheiros. Pré-avaliação por vídeo sem custo.",
+    image: OG_IMAGE_ESTETICA_INTIMA,
+    imageAlt: "Preenchimento peniano em São Paulo com o Dr. Felipe de Bulhões",
+    type: "website",
+    breadcrumb: "Preenchimento peniano em São Paulo",
+  },
   "/saude-da-prostata": {
     title: "Saúde da Próstata e HPB em SP | Dr. Felipe de Bulhões",
     description:

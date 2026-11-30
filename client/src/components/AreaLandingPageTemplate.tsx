@@ -7,6 +7,7 @@
 import { useEffect, useState } from "react";
 import { getIndexedDocumentMeta } from "@shared/pageMetadata";
 import { Link } from "wouter";
+import { SiteSearchButton } from "@/components/SiteSearch";
 import AnswerSummary from "@/components/AnswerSummary";
 import { motion } from "framer-motion";
 import {
@@ -418,6 +419,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
             </nav>
 
             <div className="flex items-center gap-2.5">
+              <SiteSearchButton className="text-[#2E2520]" />
               <a
                 href={whatsappSpUrl}
                 target="_blank"

@@ -519,10 +519,32 @@ export function getWhatsAppUrl(options: {
   return `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(finalMessage)}`;
 }
 
-/** Endereço usado para achar o código do assunto: a página aberta e, como reserva, o nome da origem. */
+const SEARCH_TOPIC_KEY = "busca_ultima_pagina";
+
+/** Guarda, só nesta aba, a página que a pessoa escolheu na busca do site. */
+export function rememberSearchedPage(path: string): void {
+  try {
+    sessionStorage.setItem(SEARCH_TOPIC_KEY, path);
+  } catch {
+    /* navegação privada ou armazenamento bloqueado: segue sem lembrar */
+  }
+}
+
+function searchedPage(): string {
+  try {
+    return sessionStorage.getItem(SEARCH_TOPIC_KEY) ?? "";
+  } catch {
+    return "";
+  }
+}
+
+/**
+ * Candidatos para achar o código do assunto, em ordem: a página aberta, o nome da
+ * origem do botão e, por último, a página que a pessoa escolheu na busca do site.
+ */
 export function topicPath(page = ""): string {
-  const current = typeof window !== "undefined" ? window.location.pathname : "";
-  return `${current} ${page}`;
+  if (typeof window === "undefined") return page;
+  return `${window.location.pathname} ${page} ${searchedPage()}`;
 }
 
 /**

@@ -1,4 +1,5 @@
 import { Toaster } from "@/components/ui/sonner";
+import SiteSearch from "@/components/SiteSearch";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
 import { lazy, Suspense, useEffect, useState } from "react";
@@ -226,6 +227,7 @@ function App() {
             {!isBrandPalettePreview && !isQuietLuxuryPreview && <PageTransition />}
             <div className={isPublicBrandedRoute ? "brand-site" : undefined}>
               <Router />
+              {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <SiteSearch />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <CookieBanner />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <GoogleTagManager />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <MetaPixel />}

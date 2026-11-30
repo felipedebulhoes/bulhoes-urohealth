@@ -4,6 +4,8 @@ Para a Bianca e para o Gabriel. Atualizada em 30/11/2026.
 
 Toda mensagem que chega pelo site termina com um código, por exemplo **(Ref: AR-04)**. O código diz qual assunto a pessoa estava lendo quando clicou no WhatsApp. Ele é neutro de propósito: quem está perto do celular não lê o assunto.
 
+Se a pessoa usou a busca do site (a lupa no topo) e depois chamou de uma página geral, como a de valores, o código mostra o assunto da página que ela escolheu na busca.
+
 **A regra:** se a mensagem tem o código, **não pergunte de novo o que a pessoa quer.** Comece pelo assunto, com discrição. Exemplo para AR-04: "Que bom que você escreveu! Posso te passar os horários para a consulta sobre o procedimento que você viu no site?"
 
 | Código | Assunto que a pessoa estava lendo |

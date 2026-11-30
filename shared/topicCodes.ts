@@ -45,8 +45,19 @@ export function topicForPath(path: string): TopicCode {
   return TOPIC_CODES.find((t) => t.patterns.some((pattern) => p.includes(pattern))) ?? GENERAL_TOPIC;
 }
 
-/** Acrescenta "(Ref: AR-xx)" ao fim da mensagem, a não ser que ela já traga um código. */
-export function withTopicRef(message: string, path: string): string {
+/**
+ * Acrescenta "(Ref: AR-xx)" ao fim da mensagem, a não ser que ela já traga um código.
+ * `paths` pode trazer vários candidatos separados por espaço, em ordem de prioridade
+ * (página aberta, origem do botão, última página escolhida na busca): vale o primeiro
+ * que indicar um assunto.
+ */
+export function withTopicRef(message: string, paths: string): string {
   if (/\bAR-\d{2}\b/.test(message)) return message;
-  return `${message} (Ref: ${topicForPath(path).code})`;
+  const topic =
+    paths
+      .split(/\s+/)
+      .filter(Boolean)
+      .map((p) => topicForPath(p))
+      .find((t) => t.code !== GENERAL_TOPIC.code) ?? GENERAL_TOPIC;
+  return `${message} (Ref: ${topic.code})`;
 }

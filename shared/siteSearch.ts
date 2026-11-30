@@ -1,7 +1,7 @@
 /**
  * Busca interna do site: índice das páginas públicas e pontuação simples,
  * sem serviço externo. O registro do uso guarda só o código do assunto
- * (AR-xx, ver topicCodes.ts) e, quando nada foi encontrado, o termo limpo.
+ * (AR-xx, ver topicCodes.ts) e se houve resultado. O texto digitado nunca é registrado.
  */
 import { getPageMetadata } from "./pageMetadata";
 import { BLOG_SLUGS, PUBLIC_STATIC_PATHS, isIndexableSitePath } from "./siteRoutes";
@@ -74,6 +74,11 @@ const SYNONYMS: Record<string, string[]> = {
   pinheiros: ["pinheiros"],
 };
 
+/** Sinônimos só das chaves próprias ("constructor" não pode virar função herdada). */
+function synonymsOf(term: string): string[] {
+  return Object.prototype.hasOwnProperty.call(SYNONYMS, term) ? SYNONYMS[term] : [];
+}
+
 /** Termos que não ajudam a achar a página. */
 const STOPWORDS = new Set([
   "a", "o", "as", "os", "de", "da", "do", "das", "dos", "e", "em", "no", "na", "nos", "nas",
@@ -126,7 +131,7 @@ export function searchSite(query: string, limit = 8): SearchResult[] {
   const expanded = new Map<string, number>();
   for (const t of base) {
     expanded.set(t, 1);
-    for (const syn of SYNONYMS[t] ?? []) if (!expanded.has(syn)) expanded.set(syn, 0.8);
+    for (const syn of synonymsOf(t)) if (!expanded.has(syn)) expanded.set(syn, 0.8);
   }
 
   // Compara pelo começo de cada palavra ("prost" acha "próstata"; "rim" não acha "primeira").
@@ -141,7 +146,7 @@ export function searchSite(query: string, limit = 8): SearchResult[] {
     let score = 0;
     let matchedBase = 0;
     for (const t of base) {
-      const variants = [t, ...(SYNONYMS[t] ?? [])];
+      const variants = [t, ...synonymsOf(t)];
       if (variants.some((v) => has(title, v) || has(path, v) || has(description, v))) matchedBase++;
     }
     if (!matchedBase) continue;
@@ -157,18 +162,4 @@ export function searchSite(query: string, limit = 8): SearchResult[] {
     results.push({ ...entry, score });
   }
   return results.sort((a, b) => b.score - a.score).slice(0, limit);
-}
-
-/**
- * Termo que pode ir ao registro quando a busca não achou nada: só letras e
- * espaços, até 4 palavras e 40 caracteres. Número, e-mail ou texto longo não
- * é registrado, para não guardar telefone, nome completo ou relato pessoal.
- */
-export function loggableSearchTerm(query: string): string | null {
-  const clean = normalizeSearchText(query);
-  if (!clean || clean.length > 40) return null;
-  if (/[0-9@]/.test(query)) return null;
-  if (!/^[a-z\s-]+$/.test(clean)) return null;
-  if (clean.split(" ").length > 4) return null;
-  return clean;
 }

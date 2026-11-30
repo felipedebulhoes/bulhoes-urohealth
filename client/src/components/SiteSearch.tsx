@@ -3,7 +3,7 @@
  * de lupa dos cabeçalhos (evento "abrir-busca-site") ou pelas teclas Ctrl+K e "/".
  *
  * O que fica registrado: só o código do assunto do primeiro resultado (AR-xx) e,
- * quando nada é achado, o termo limpo, no log do servidor. A página escolhida
+ * se a busca achou alguma página. O texto digitado nunca sai do navegador. A página escolhida
  * fica guardada nesta aba para o WhatsApp levar o código certo depois.
  */
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -19,7 +19,7 @@ import {
 } from "@/components/ui/command";
 import { getWhatsAppUrl, rememberSearchedPage } from "@/lib/tracking";
 import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
-import { loggableSearchTerm, searchSite } from "@shared/siteSearch";
+import { searchSite } from "@shared/siteSearch";
 import { withTopicRef } from "@shared/topicCodes";
 
 const OPEN_EVENT = "abrir-busca-site";
@@ -30,10 +30,6 @@ export function openSiteSearch() {
 
 function logSearch(query: string, topCode: string | undefined) {
   const params = new URLSearchParams({ tema: topCode ?? "AR-00", resultados: topCode ? "sim" : "nao" });
-  if (!topCode) {
-    const termo = loggableSearchTerm(query);
-    if (termo) params.set("termo", termo);
-  }
   fetch(`/registro/busca?${params.toString()}`, { keepalive: true }).catch(() => undefined);
   // GA4 (só com consentimento): o código neutro, nunca o texto digitado.
   trackEvent("site_search", { tema: topCode ?? "sem_resultado" });

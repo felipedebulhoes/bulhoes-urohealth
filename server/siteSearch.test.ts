@@ -1,7 +1,7 @@
 import express from "express";
 import { createServer, type Server } from "node:http";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
-import { getSearchIndex, loggableSearchTerm, searchSite } from "../shared/siteSearch";
+import { getSearchIndex, searchSite } from "../shared/siteSearch";
 import { withTopicRef } from "../shared/topicCodes";
 import { registerSiteSearchLog, type SiteSearchLog } from "./siteSearchLog";
 
@@ -38,11 +38,10 @@ describe("busca interna do site", () => {
     expect(searchSite("de para com")).toEqual([]);
   });
 
-  it("só registra termo curto, sem número nem e-mail", () => {
-    expect(loggableSearchTerm("Cisto no testículo")).toBe("cisto no testiculo");
-    expect(loggableSearchTerm("11 98765 4321")).toBeNull();
-    expect(loggableSearchTerm("joao@exemplo.com")).toBeNull();
-    expect(loggableSearchTerm("tenho dor forte faz tres semanas no lado")).toBeNull();
+  it("palavras herdadas do JavaScript não quebram a busca", () => {
+    for (const q of ["constructor", "toString", "__proto__", "hasOwnProperty"]) {
+      expect(() => searchSite(q)).not.toThrow();
+    }
   });
 });
 
@@ -86,12 +85,13 @@ describe("registro anônimo da busca", () => {
     expect(JSON.stringify(logs)).not.toMatch(/203\.0\.113\.7|teste/);
   });
 
-  it("guarda o termo limpo quando nada foi achado", async () => {
-    await fetch(`${baseUrl}/registro/busca?tema=AR-00&resultados=nao&termo=Cisto%20no%20test%C3%ADculo`);
-    expect(logs[0]).toMatchObject({ tema: "AR-00", resultados: "nao", termo: "cisto no testiculo" });
+  it("nunca guarda o texto digitado, nem quando nada foi achado", async () => {
+    await fetch(`${baseUrl}/registro/busca?tema=AR-00&resultados=nao&termo=Jo%C3%A3o%20da%20Silva`);
+    expect(logs[0]).toEqual({ severity: "INFO", message: "site_search", tema: "AR-00", resultados: "nao" });
+    expect(JSON.stringify(logs)).not.toMatch(/silva/i);
   });
 
-  it("descarta termo com número e código inválido", async () => {
+  it("descarta código inválido", async () => {
     await fetch(`${baseUrl}/registro/busca?tema=XX-99&resultados=nao&termo=11987654321`);
     expect(logs[0]).toEqual({ severity: "INFO", message: "site_search", tema: "AR-00", resultados: "nao" });
   });

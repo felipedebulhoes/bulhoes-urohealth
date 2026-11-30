@@ -4,6 +4,8 @@
  */
 import { MessageCircle } from 'lucide-react';
 import { motion, useReducedMotion } from 'framer-motion';
+import { topicPath } from '@/lib/tracking';
+import { withTopicRef } from '@shared/topicCodes';
 
 interface WhatsAppFloatingButtonProps {
   phoneNumber?: string;
@@ -19,7 +21,7 @@ export function WhatsAppFloatingButton({
   const shouldReduceMotion = useReducedMotion();
 
   const handleWhatsAppClick = () => {
-    const encodedMessage = encodeURIComponent(message);
+    const encodedMessage = encodeURIComponent(withTopicRef(message, topicPath(campaignName)));
     const whatsappUrl = `https://wa.me/${phoneNumber}?text=${encodedMessage}`;
     window.open(whatsappUrl, '_blank');
   };

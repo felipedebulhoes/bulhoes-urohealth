@@ -11,6 +11,8 @@
  * Google Ads ID: AW-18050357375
  * GA4 ID: G-PJHFGVQPS6
  */
+import { withTopicRef } from "@shared/topicCodes";
+
 
 import { hasAnalyticsConsent, hasMarketingConsent } from "./consent";
 
@@ -496,7 +498,9 @@ export function getWhatsAppUrl(options: {
     "default": "Olá! Gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.",
   };
 
-  const message = customMessage || messages[page] || messages[campaign || ""] || messages["default"];
+  const baseMessage = customMessage || messages[page] || messages[campaign || ""] || messages["default"];
+  // Código discreto do assunto (Ref: AR-xx) para a Bianca e o Gabriel não perguntarem de novo.
+  const message = withTopicRef(baseMessage, topicPath(page));
 
   // Adicionar origem do tráfego (UTM) na mensagem para rastrear campanhas
   const attribution = getAttribution();
@@ -513,6 +517,12 @@ export function getWhatsAppUrl(options: {
   }
 
   return `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(finalMessage)}`;
+}
+
+/** Endereço usado para achar o código do assunto: a página aberta e, como reserva, o nome da origem. */
+export function topicPath(page = ""): string {
+  const current = typeof window !== "undefined" ? window.location.pathname : "";
+  return `${current} ${page}`;
 }
 
 /**

@@ -8,7 +8,8 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Loader2, MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { trackWhatsAppClick } from "@/lib/analytics";
-import { getAttribution } from "@/lib/tracking";
+import { getAttribution, topicPath } from "@/lib/tracking";
+import { withTopicRef } from "@shared/topicCodes";
 
 interface WhatsAppButtonProps {
   /** Mensagem pré-preenchida no WhatsApp. Se não informada, usa mensagem padrão. */
@@ -53,7 +54,7 @@ export default function WhatsAppButton({ message, source }: WhatsAppButtonProps 
     setIsOpening(true);
     trackWhatsAppClick(source || "educational_page");
     
-    const baseMessage = message || DEFAULT_MESSAGE;
+    const baseMessage = withTopicRef(message || DEFAULT_MESSAGE, topicPath(source));
     const trafficTag = buildTrafficOriginTag();
     const fullMessage = baseMessage + trafficTag;
     const encodedMessage = encodeURIComponent(fullMessage);

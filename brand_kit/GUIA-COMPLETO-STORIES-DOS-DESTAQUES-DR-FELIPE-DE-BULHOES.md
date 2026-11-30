@@ -15,7 +15,7 @@ Os Destaques do Instagram funcionam como as **páginas estáticas de um site ins
 1. **Linguagem de Alto Padrão (*Quiet Luxury*):** Tons sóbrios, sem sensacionalismo, sem promessas milagrosas e sem vulgaridade.
 2. **Exploração Ética de Dor e Desejo:** Foco em autoconfiança masculina, funcionalidade preservada, técnica cirúrgica apurada e segurança anatômica.
 3. **Oratória de Confiança e Acolhimento:** Voz firme, empática e acolhedora, demonstrando que queixas íntimas são tratadas no consultório com naturalidade científica e discrição absoluta.
-4. **Conformidade CFM nº 2.336/2023:** antes/depois só no formato educativo do Art. 14, II (e nenhum até o Dr. Felipe decidir o formato e a autorização), sem promessa de resultado garantido e aviso claro de que conteúdo em rede social não substitui consulta médica presencial.
+4. **Conformidade CFM nº 2.336/2023:** Sem exposição de antes/depois, sem promessa de resultado garantido e aviso claro de que conteúdo em rede social não substitui consulta médica presencial.
 
 ---
 

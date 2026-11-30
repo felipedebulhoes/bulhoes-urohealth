@@ -139,6 +139,11 @@ export function intentOf(termos: string[]): SearchIntent {
   return "informacao";
 }
 
+/** A busca cita um assunto clínico, e não só preço, agenda ou local? ("preço" não; "preço vasectomia" sim.) */
+export function hasClinicalTerm(query: string): boolean {
+  return searchSignal(query).termos.some((t) => !INTENT_ORDER.some((k) => INTENT_SETS[k].has(t)));
+}
+
 /** Filtro do servidor: aceita só palavras da lista, mesmo que o pedido venha montado à mão. */
 export function sanitizeTerms(value: unknown): string[] {
   if (!Array.isArray(value)) return [];

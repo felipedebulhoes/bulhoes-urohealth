@@ -22,7 +22,7 @@ import {
 import { getWhatsAppUrl, rememberSearchedPage } from "@/lib/tracking";
 import { trackEvent, trackWhatsAppClick } from "@/lib/analytics";
 import { searchSite } from "@shared/siteSearch";
-import { searchSignal } from "@shared/searchVocabulary";
+import { hasClinicalTerm, searchSignal } from "@shared/searchVocabulary";
 import { topicForPath, withTopicRef } from "@shared/topicCodes";
 
 const OPEN_EVENT = "abrir-busca-site";
@@ -105,7 +105,11 @@ export default function SiteSearch() {
 
   const results = useMemo(() => searchSite(query), [query]);
   // Assunto da busca: o primeiro resultado com assunto próprio ("quanto custa vasectomia" é AR-04, não a página de valores).
-  const topicResult = results.find((r) => r.code !== "AR-00") ?? results[0];
+  // Só troca a página geral por outra quando a busca cita um assunto clínico ("preço" fica em /consulta).
+  const topicResult = useMemo(
+    () => (hasClinicalTerm(query) ? results.find((r) => r.code !== "AR-00") : undefined) ?? results[0],
+    [query, results]
+  );
 
   // Registra uma vez por busca, quando a pessoa para de digitar.
   useEffect(() => {

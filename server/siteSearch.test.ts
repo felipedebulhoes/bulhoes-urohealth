@@ -2,7 +2,7 @@ import express from "express";
 import { createServer, type Server } from "node:http";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { getSearchIndex, searchSite } from "../shared/siteSearch";
-import { isVocabularyWord, sanitizeTerms, searchSignal } from "../shared/searchVocabulary";
+import { hasClinicalTerm, isVocabularyWord, sanitizeTerms, searchSignal } from "../shared/searchVocabulary";
 import { withTopicRef } from "../shared/topicCodes";
 import { registerSiteSearchLog, type SiteSearchLog } from "./siteSearchLog";
 
@@ -86,6 +86,12 @@ describe("lista fechada de palavras da busca", () => {
   it("registra assuntos que o site ainda não tem", () => {
     expect(searchSignal("hidrocele").termos).toEqual(["hidrocele"]);
     expect(searchSignal("pedras nos rins").termos).toEqual(["pedra", "rins"]);
+  });
+
+  it("só preço, agenda ou local não conta como assunto clínico", () => {
+    expect(hasClinicalTerm("preço")).toBe(false);
+    expect(hasClinicalTerm("agendar consulta em Campinas")).toBe(false);
+    expect(hasClinicalTerm("quanto custa vasectomia")).toBe(true);
   });
 
   it("limita a 5 palavras", () => {

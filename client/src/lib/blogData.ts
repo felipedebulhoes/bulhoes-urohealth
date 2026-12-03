@@ -780,7 +780,7 @@ Se você mora em Campinas ou região e precisa de acompanhamento urológico, nã
     readTime: "12 min",
     author: defaultAuthor,
     content: `
-A **vasectomia** é o método contraceptivo definitivo masculino mais eficaz e seguro disponível atualmente. Segundo o **AUA Vasectomy Guideline 2026**, a taxa de falha é inferior a 1% quando realizada corretamente e confirmada pelo espermograma de controle. Se você está considerando realizar uma vasectomia em Campinas, este guia traz todas as informações que você precisa saber.
+A **vasectomia** é o método contraceptivo definitivo masculino mais eficaz e seguro disponível atualmente. Segundo o **AUA Vasectomy Guideline 2026**, a taxa de falha é inferior a 1% quando realizada corretamente e confirmada pelo espermograma de controle. Se você está considerando realizar uma vasectomia em Campinas, este guia traz todas as informações que você precisa saber. Veja também [como é feita a vasectomia sem bisturi](/vasectomia-sem-bisturi) e [quanto custa a consulta pré-operatória](/consulta).
 
 ---
 

@@ -84,6 +84,8 @@ export default function EngrossamentoPeniano() {
       metaTitle={getPageMetadata("/educativo/engrossamento-peniano").title}
       metaDescription={getPageMetadata("/educativo/engrossamento-peniano").description}
       medicalCondition="Engrossamento Peniano"
+      answerQuestion="Como é feito o engrossamento peniano?"
+      answerLead="Com ácido hialurônico aplicado por cânula, sob anestesia local, em 30 a 45 minutos no consultório. Aumenta a espessura, não o comprimento."
       answerSummary="O engrossamento peniano com ácido hialurônico aumenta a circunferência (a espessura) do pênis, não o comprimento. É feito em consultório, com anestesia local e cânula, em cerca de 30 a 45 minutos; o efeito dura em média 12 a 18 meses e pode ser revertido com hialuronidase. A indicação depende de consulta com o urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538), que atende em São Paulo (Av. Paulista e Pinheiros) e em Campinas."
     >
       <FAQSchema questions={faqItems} />

@@ -16,6 +16,9 @@ const config: AreaLandingPageConfig = {
   medicalCondition: "Estética Genital Masculina, Botox Peniano, Doença de Peyronie e Reconstrução Urológica",
   heroBadge: "Estética e Reconstrução Genital · Sigilo médico",
   heroTitle: "Estética Íntima Masculina e Harmonia Genital",
+  answerQuestion: "O que é o botox peniano?",
+  answerLead:
+    "É a toxina botulínica aplicada no músculo da pele do pênis e do escroto para reduzir a retração em repouso. Não engrossa; dura de 4 a 6 meses.",
   answerSummary:
     "A estética íntima masculina reúne procedimentos urológicos para a aparência e o conforto da região genital do homem, como o preenchimento peniano com ácido hialurônico, a aplicação de toxina botulínica, a postectomia e a escrotoplastia. A indicação depende de consulta e exame com o urologista, que explica benefícios, limites e riscos de cada opção. O Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) atende em São Paulo (Av. Paulista e Pinheiros) e em Campinas.",
   heroSubtitleHtml: (

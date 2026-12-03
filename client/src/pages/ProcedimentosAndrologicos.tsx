@@ -423,7 +423,10 @@ export default function ProcedimentosAndrologicos() {
           </div>
           <p className="mt-6 text-sm text-center text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">
             Para avaliação de testosterona, fertilidade e função sexual, veja o{" "}
-            <Link href="/andrologia-performance-masculina" className="underline hover:text-[#B87333]">atendimento em andrologia em São Paulo</Link>.
+            <Link href="/andrologia-performance-masculina" className="underline hover:text-[#B87333]">atendimento em andrologia em São Paulo</Link>.{" "}
+            Para contracepção definitiva, conheça a{" "}
+            <Link href="/vasectomia-sem-bisturi" className="underline hover:text-[#B87333]">vasectomia sem bisturi em consultório</Link>; o{" "}
+            <Link href="/consulta" className="underline hover:text-[#B87333]">valor da consulta urológica particular</Link> está em página própria.
           </p>
         </div>
       </section>

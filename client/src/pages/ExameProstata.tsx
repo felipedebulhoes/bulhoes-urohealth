@@ -33,6 +33,8 @@ export default function ExameProstata() {
       subtitle="Guia Completo"
       description="Entenda como funciona o exame de próstata, quando é indicado, como se preparar e por que ele é fundamental para a saúde masculina. Informações baseadas nas diretrizes da EAU, AUA e SBU."
       accentColor="#8D7B6B"
+      answerQuestion="Como é feito o exame de próstata?"
+      answerLead="O toque retal dura poucos segundos e é feito no consultório; o PSA é um exame de sangue comum. Os dois juntos avaliam melhor a próstata."
       metaTitle="Exame de Próstata: Como Funciona, Preparo e Quando Fazer | Dr. Felipe de Bulhões"
       metaDescription="Guia completo sobre o exame de próstata (toque retal e PSA): como funciona, preparo, quando fazer, mitos e verdades. Urologista em São Paulo e Campinas."
     >

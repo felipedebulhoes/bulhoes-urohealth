@@ -141,9 +141,9 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     breadcrumb: "Andrologia e performance masculina",
   },
   "/estetica-intima-masculina": {
-    title: "Estética Íntima Masculina em SP | Dr. Felipe de Bulhões",
+    title: "Botox Peniano e Estética Íntima em SP | Dr. Felipe de Bulhões",
     description:
-      "Estética íntima masculina com preenchimento peniano com ácido hialurônico e toxina botulínica (botox peniano e escrotal), em São Paulo e Campinas.",
+      "O botox peniano (toxina botulínica) reduz a retração do pênis em repouso e não engrossa. Também preenchimento e escrotoplastia, em São Paulo e Campinas.",
     image: OG_IMAGE_ESTETICA_INTIMA,
     imageAlt: "Estética íntima masculina e botox peniano — Dr. Felipe de Bulhões",
     type: "website",
@@ -264,6 +264,11 @@ const LOCATION_LABELS: Record<string, string> = {
  * impressões e poucos cliques. Sem promessa de resultado (CFM 2.336/2023).
  */
 const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description">> = {
+  "/blog/ejaculacao-precoce-causas-e-tratamentos": {
+    title: "Ejaculação precoce tem cura? Causas e tratamento",
+    description:
+      "Ejaculação precoce tem tratamento. Entenda os tipos, as causas e as opções que o urologista discute na consulta, em linguagem simples. Dr. Felipe de Bulhões.",
+  },
   "/educativo/tratamentos-hpb": {
     title: "Tratamentos para próstata aumentada (HPB): opções",
     description:
@@ -290,9 +295,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Como prevenir pedra nos rins, quais são os tratamentos minimamente invasivos e o que saber sobre o cateter duplo J. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/hipogonadismo": {
-    title: "Hipogonadismo: testosterona baixa, diagnóstico e reposição",
+    title: "Hipogonadismo: sintomas, exames e quando repor testosterona",
     description:
-      "O que é o hipogonadismo, como é diagnosticado e quando a reposição de testosterona é indicada. Guia do urologista Dr. Felipe de Bulhões.",
+      "Como saber se tem hipogonadismo: sintomas, 2 dosagens de testosterona pela manhã e quando a reposição é indicada. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/sindrome-metabolica": {
     title: "Síndrome metabólica e testosterona no homem",
@@ -310,9 +315,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Causas da disfunção erétil, como é feito o diagnóstico e as opções de tratamento discutidas com o médico. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/exame-prostata": {
-    title: "Exame de próstata: como é, preparo e quando fazer",
+    title: "Como é feito o exame de próstata: toque retal e PSA",
     description:
-      "Como funcionam o toque retal e o PSA, preparo, quando fazer, mitos e verdades. Guia do urologista Dr. Felipe de Bulhões.",
+      "Como é feito o exame de próstata: o toque retal leva segundos e o PSA é exame de sangue. Preparo, quando fazer e mitos. Guia do Dr. Felipe de Bulhões.",
   },
   "/educativo/urodinamica": {
     title: "Urodinâmica: o que é, como é feita e quando fazer",
@@ -405,9 +410,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Vasectomia: como é feita, preparo, recuperação, riscos e espermograma de controle. Guia baseado em diretrizes, do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/engrossamento-peniano": {
-    title: "Engrossamento peniano com ácido hialurônico: guia e riscos",
+    title: "Engrossamento peniano com ácido hialurônico: como é feito",
     description:
-      "Como é feito o engrossamento peniano com ácido hialurônico: técnica, duração, riscos e evidências. Guia do urologista Dr. Felipe de Bulhões.",
+      "Como é feito o engrossamento peniano com ácido hialurônico: anestesia local, cânula, duração de 12 a 18 meses, riscos e reversão. Urologista em SP e Campinas.",
   },
   "/local/campinas-day-hospital": {
     title: "Urologista no Campinas Day Hospital, Cambuí | Particular",
@@ -551,7 +556,7 @@ export function getPageMetadata(input: string): PageMetadata {
   if (pathname.startsWith("/blog/")) {
     const slug = pathname.slice("/blog/".length);
     const title = BLOG_TITLES[slug];
-    if (title) return genericBlogMetadata(title, BLOG_IMAGES[slug]);
+    if (title) return { ...genericBlogMetadata(title, BLOG_IMAGES[slug]), ...SEARCH_SNIPPETS[pathname] };
   }
 
   return DEFAULT_METADATA;

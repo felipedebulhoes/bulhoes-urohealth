@@ -33,6 +33,9 @@ interface EducationalLayoutProps {
   medicalCondition?: string;
   /** Resumo direto (2 ou 3 frases) mostrado logo abaixo da descrição. */
   answerSummary?: string;
+  /** Cápsula de resposta: pergunta (H2) e resposta de 120 a 150 caracteres, sem link. */
+  answerQuestion?: string;
+  answerLead?: string;
   children: React.ReactNode;
 }
 
@@ -45,6 +48,8 @@ export default function EducationalLayout({
   metaDescription,
   medicalCondition,
   answerSummary,
+  answerQuestion,
+  answerLead,
   children,
 }: EducationalLayoutProps) {
   const [currentPath] = useLocation();
@@ -148,7 +153,9 @@ export default function EducationalLayout({
               {title}
             </h1>
             <p className="text-white/60 text-lg leading-relaxed">{description}</p>
-            {answerSummary && <AnswerSummary text={answerSummary} className="mt-5" />}
+            {(answerSummary || (answerQuestion && answerLead)) && (
+              <AnswerSummary text={answerSummary} question={answerQuestion} lead={answerLead} className="mt-5" />
+            )}
             <div className="mt-7 flex items-center gap-3 border-t border-white/12 pt-5">
               <img
                 src="/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp"

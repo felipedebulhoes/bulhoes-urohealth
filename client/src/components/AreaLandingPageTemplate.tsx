@@ -115,6 +115,9 @@ export interface AreaLandingPageConfig {
   heroSubtitleHtml: React.ReactNode;
   /** Resumo direto (2 ou 3 frases) mostrado logo abaixo do subtítulo. */
   answerSummary?: string;
+  /** Cápsula de resposta: pergunta (H2) e resposta de 120 a 150 caracteres, sem link. */
+  answerQuestion?: string;
+  answerLead?: string;
   heroHighlights: Array<{
     icon?: LucideIcon;
     title: string;
@@ -476,7 +479,14 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                   {config.heroSubtitleHtml}
                 </p>
 
-                {config.answerSummary && <AnswerSummary text={config.answerSummary} className="mb-7" />}
+                {(config.answerSummary || (config.answerQuestion && config.answerLead)) && (
+                  <AnswerSummary
+                    text={config.answerSummary}
+                    question={config.answerQuestion}
+                    lead={config.answerLead}
+                    className="mb-7"
+                  />
+                )}
 
                 {/* Destaques rápidos */}
                 <div className="grid sm:grid-cols-3 gap-3 mb-8">

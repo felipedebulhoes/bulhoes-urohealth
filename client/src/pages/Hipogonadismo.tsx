@@ -84,6 +84,8 @@ export default function Hipogonadismo() {
       subtitle="Deficiência de Testosterona e Reposição Hormonal"
       description="Entenda o que é o hipogonadismo, como é diagnosticado e as opções de reposição de testosterona para melhora da qualidade de vida."
       accentColor="#7C3AED"
+      answerQuestion="Como saber se tenho hipogonadismo?"
+      answerLead="Pelos sintomas, como queda da libido, cansaço e ereção mais fraca, com 2 dosagens de testosterona baixas, colhidas pela manhã em dias diferentes."
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">

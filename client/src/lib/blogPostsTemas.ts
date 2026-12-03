@@ -28,6 +28,12 @@ export const temaPosts: BlogPost[] = [
     readTime: "6 min de leitura",
     author,
     content: `
+## Ejaculação precoce tem cura?
+
+Tem tratamento. Remédios, técnicas comportamentais e terapia sexual, sozinhos ou juntos, aumentam o tempo e o controle. A escolha depende do tipo.
+
+---
+
 Ejaculação precoce é quando o homem ejacula **mais rápido do que gostaria**, quase sempre logo no começo da relação, **sem conseguir controlar** — e isso incomoda ele ou o casal.
 
 É uma das queixas sexuais mais comuns entre os homens. Diferente da dificuldade de ereção, ela **não aumenta com a idade**: pode aparecer em jovens e em homens mais velhos. Muitos nunca procuram ajuda por vergonha, mas é uma condição médica e **tem tratamento**.

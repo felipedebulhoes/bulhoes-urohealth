@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
             Política de Privacidade
           </h1>
           <p className="text-[#C4C4C4] mt-3 text-sm">
-            Última atualização: 8 de novembro de 2026
+            Última atualização: 4 de dezembro de 2026
           </p>
         </div>
       </div>
@@ -189,6 +189,27 @@ export default function PrivacyPolicy() {
             </p>
             <p className="mt-4 leading-relaxed">
               <strong>Não vendemos, alugamos ou cedemos</strong> seus dados pessoais a terceiros para fins comerciais.
+            </p>
+
+            <h3 className="text-xl text-[#1C3D5A] dark:text-gray-100 mt-6">5.1 Aplicativo de publicação nas redes sociais</h3>
+            <p className="leading-relaxed">
+              O aplicativo <strong>Painel Dr Felipe de Bulhoes</strong> é uma ferramenta interna, usada somente pelo
+              Dr. Felipe de Bulhões e pela equipe dele para publicar o próprio conteúdo educativo nas contas oficiais
+              dele, como a do TikTok. Ele não é oferecido ao público e não pede login de outras pessoas.
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><strong>Dados acessados:</strong> somente da conta do próprio Dr. Felipe, com a autorização dada por ele na plataforma: informações básicas do perfil (nome de exibição, foto e identificador da conta), os vídeos e textos que ele escolhe publicar e o status de cada publicação</li>
+              <li><strong>Finalidade:</strong> enviar e publicar os vídeos dele e conferir se a publicação foi concluída</li>
+              <li><strong>O que o aplicativo não faz:</strong> não lê mensagens, não coleta dados de seguidores ou de outros usuários, não cria públicos de anúncio e não publica em contas de terceiros</li>
+              <li><strong>Credenciais de acesso:</strong> ficam guardadas com acesso restrito, não são compartilhadas e podem ser revogadas a qualquer momento nas configurações de segurança da plataforma, o que encerra o acesso do aplicativo</li>
+              <li><strong>Retenção:</strong> os dados da conta são mantidos só enquanto a autorização estiver ativa; o histórico de status das publicações é mantido pelo tempo necessário à organização do conteúdo</li>
+            </ul>
+            <p className="mt-4 leading-relaxed">
+              O uso do aplicativo também segue os{" "}
+              <Link href="/termos-de-uso" className="text-[#B87333] hover:underline font-semibold">
+                Termos de Uso
+              </Link>{" "}
+              deste site.
             </p>
           </section>
 

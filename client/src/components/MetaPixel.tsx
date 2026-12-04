@@ -20,6 +20,7 @@ const institutionalPaths: Record<string, true> = {
   "/agendamento": true,
   "/consultorios": true,
   "/privacidade": true,
+  "/termos-de-uso": true,
 };
 
 type PixelFunction = ((...args: unknown[]) => void) & {

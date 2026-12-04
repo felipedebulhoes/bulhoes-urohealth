@@ -42,6 +42,7 @@ import { Button } from "@/components/ui/button";
 import { FaviconInjector } from "@/components/FaviconInjector";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import AnswerSummary from "@/components/AnswerSummary";
+import CamadasEmRolagem from "@/components/CamadasEmRolagem";
 import SocialShareButtons from "@/components/SocialShareButtons";
 import MobileBottomBar from "@/components/MobileBottomBar";
 import WhatsAppButton from "@/components/WhatsAppButton";
@@ -1013,6 +1014,9 @@ export default function PreenchimentoPeniano() {
                   </div>
                 </motion.div>
               </div>
+
+              {/* Camadas em rolagem: explica o plano do gel passo a passo antes do atlas detalhado */}
+              <CamadasEmRolagem />
 
               {/* Diagramas Anatômicos Didáticos (Corte Transversal + Pontos de Entrada e Vetores) */}
               <motion.div

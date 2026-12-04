@@ -74,6 +74,7 @@ export const PUBLIC_STATIC_PATHS = [
   "/avaliacao-urodinamica",
   "/uro-oncologia",
   "/privacidade",
+  "/termos-de-uso",
 ] as const;
 
 export const NOINDEX_STATIC_PATHS = [

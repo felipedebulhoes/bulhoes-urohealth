@@ -122,6 +122,15 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     type: "website",
     breadcrumb: "Política de Privacidade",
   },
+  "/termos-de-uso": {
+    title: "Termos de Uso | Dr. Felipe de Bulhões",
+    description:
+      "Termos de Uso do site e dos canais do Dr. Felipe de Bulhões: conteúdo educativo, agendamento, uso permitido e aplicativo de publicação nas redes.",
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: "Termos de Uso do site do Dr. Felipe de Bulhões",
+    type: "website",
+    breadcrumb: "Termos de Uso",
+  },
   "/vasectomia-sem-bisturi": {
     title: "Vasectomia Sem Bisturi em SP e Campinas | Dr. Felipe de Bulhões",
     description:

@@ -51,6 +51,7 @@ const QuietLuxuryPreview = lazy(() => import("./pages/QuietLuxuryPreview"));
 const Consultorios = lazy(() => import("./pages/Consultorios"));
 const Contato = lazy(() => import("./pages/Contato"));
 const PrivacyPolicy = lazy(() => import("./pages/PrivacyPolicy"));
+const TermsOfUse = lazy(() => import("./pages/TermsOfUse"));
 const Agendamento = lazy(() => import("./pages/Agendamento"));
 const Consulta = lazy(() => import("./pages/Consulta"));
 const GuiaGLP1 = lazy(() => import("./pages/GuiaGLP1"));
@@ -181,6 +182,7 @@ function Router() {
         <Route path={"/agendar/whatsapp"} component={AgendarWhatsApp} />
         <Route path={"/canetas-emagrecedoras"} component={GuiaGLP1} />
         <Route path={"/privacidade"} component={PrivacyPolicy} />
+        <Route path={"/termos-de-uso"} component={TermsOfUse} />
         <Route path={"/prototipo-jornada-paciente"} component={PrototypePatientJourneyHome} />
         <Route path={"/prototipo-jornada-paciente/saude-do-homem"} component={PrototypeMensHealth} />
         <Route path={"/prototipo-jornada-paciente/saude-intima-performance"} component={PrototypeIntimateHealth} />

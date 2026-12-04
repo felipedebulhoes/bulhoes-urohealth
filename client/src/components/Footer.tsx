@@ -207,6 +207,10 @@ export default function Footer() {
             <p className="text-xs text-white/30 font-sans">
               &copy; {currentYear} Dr. Felipe de Bulhões Ojeda. Todos os direitos reservados.
             </p>
+            <p className="text-xs text-white/30 font-sans flex flex-wrap items-center justify-center gap-x-3 gap-y-1">
+              <Link href="/privacidade" className="hover:text-white transition-colors">Política de Privacidade</Link>
+              <Link href="/termos-de-uso" className="hover:text-white transition-colors">Termos de Uso</Link>
+            </p>
             <p className="text-xs text-white/30 font-sans">
               CRM-SP 202291 | RQE 146538 / RQE 114019 | TCBC
             </p>

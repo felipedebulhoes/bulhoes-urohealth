@@ -460,7 +460,14 @@
   <!-- Privacidade -->
   <url>
     <loc>https://felipebulhoes.com/privacidade</loc>
-    <lastmod>2026-11-09</lastmod>
+    <lastmod>2026-12-04</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.3</priority>
+  </url>
+  <!-- Termos de Uso -->
+  <url>
+    <loc>https://felipebulhoes.com/termos-de-uso</loc>
+    <lastmod>2026-12-04</lastmod>
     <changefreq>yearly</changefreq>
     <priority>0.3</priority>
   </url>

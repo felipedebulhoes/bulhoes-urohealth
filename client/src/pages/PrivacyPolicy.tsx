@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
             Política de Privacidade
           </h1>
           <p className="text-[#C4C4C4] mt-3 text-sm">
-            Última atualização: 4 de dezembro de 2026
+            Última atualização: 5 de dezembro de 2026
           </p>
         </div>
       </div>
@@ -70,6 +70,13 @@ export default function PrivacyPolicy() {
             <p className="mt-4 leading-relaxed">
               O formulário de contato deste site não armazena o que você digita. Ele apenas prepara uma mensagem
               no WhatsApp, que só é enviada quando você a confirma no aplicativo.
+            </p>
+            <p className="mt-4 leading-relaxed">
+              A mensagem pronta do WhatsApp termina com um código curto de assunto e de origem do acesso (por
+              exemplo, "Ref: AR-00 · IG-BIO") e, quando houver, com as etiquetas do link pelo qual você chegou ao
+              site. Esse registro não identifica você: usa só o nome genérico do canal (Instagram, Google, anúncio,
+              etc.), nunca o endereço completo da página anterior. Sem o aceite de cookies, ele fica apenas na
+              memória da página aberta e some ao fechá-la. O código aparece no texto antes do envio e pode ser apagado.
             </p>
 
             <h3 className="text-xl text-[#1C3D5A] dark:text-gray-100 mt-4">1.2 Dados coletados automaticamente</h3>

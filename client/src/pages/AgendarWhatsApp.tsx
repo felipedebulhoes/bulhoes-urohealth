@@ -5,7 +5,7 @@
  */
 import { useEffect, useState, useRef } from "react";
 import { trackWhatsAppClick, trackEvent } from "@/lib/analytics";
-import { getAttribution } from "@/lib/tracking";
+import { originViaLine, withOriginRef } from "@/lib/tracking";
 import { MessageCircle } from "lucide-react";
 
 const WHATSAPP_NUMBER = "5511981124455";
@@ -33,20 +33,9 @@ export default function AgendarWhatsApp() {
     });
 
     // Construir URL do WhatsApp com mensagem personalizada
-    const attribution = getAttribution();
-    let message = "Olá! Gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.";
-    
-    // Adicionar origem do tráfego se disponível
-    const trafficParts: string[] = [];
-    if (attribution?.utm_source) trafficParts.push(attribution.utm_source);
-    if (attribution?.utm_medium) trafficParts.push(attribution.utm_medium);
-    if (attribution?.utm_campaign) trafficParts.push(attribution.utm_campaign);
-    if (!trafficParts.length && (attribution?.gclid || attribution?.gbraid || attribution?.wbraid)) {
-      trafficParts.push("google", "cpc");
-    }
-    if (trafficParts.length > 0) {
-      message += `\n[via: ${trafficParts.join("/")}]`;
-    }
+    // Código "(Ref: AR-00 · ORIGEM)" e linha "[via: …]" com a origem da visita.
+    const message =
+      withOriginRef("Olá! Gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.", "") + originViaLine();
 
     const encodedMessage = encodeURIComponent(message);
     const url = `https://wa.me/${WHATSAPP_NUMBER}?text=${encodedMessage}`;

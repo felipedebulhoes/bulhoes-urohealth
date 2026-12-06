@@ -8,8 +8,7 @@ import { motion, useReducedMotion } from "framer-motion";
 import { Loader2, MessageCircle } from "lucide-react";
 import { useEffect, useRef, useState } from "react";
 import { trackWhatsAppClick } from "@/lib/analytics";
-import { getAttribution, topicPath } from "@/lib/tracking";
-import { withTopicRef } from "@shared/topicCodes";
+import { originViaLine, topicPath, withOriginRef } from "@/lib/tracking";
 
 interface WhatsAppButtonProps {
   /** Mensagem pré-preenchida no WhatsApp. Se não informada, usa mensagem padrão. */
@@ -19,26 +18,6 @@ interface WhatsAppButtonProps {
 }
 
 const DEFAULT_MESSAGE = "Olá, gostaria de tirar dúvidas com o Dr. Felipe de Bulhões.";
-
-/**
- * Constrói sufixo de rastreamento baseado nos UTMs capturados.
- * Formato discreto no final da mensagem para não poluir a conversa.
- */
-function buildTrafficOriginTag(): string {
-  const attribution = getAttribution();
-  if (!attribution) return "";
-
-  const parts: string[] = [];
-  if (attribution.utm_source) parts.push(attribution.utm_source);
-  if (attribution.utm_medium) parts.push(attribution.utm_medium);
-  if (attribution.utm_campaign) parts.push(attribution.utm_campaign);
-  if (attribution.gclid) parts.push("gads");
-  else if (attribution.gbraid || attribution.wbraid) parts.push("gads");
-
-  if (parts.length === 0) return "";
-
-  return `\n[via: ${parts.join("/")}]`;
-}
 
 export default function WhatsAppButton({ message, source }: WhatsAppButtonProps = {}) {
   const [isOpening, setIsOpening] = useState(false);
@@ -54,9 +33,7 @@ export default function WhatsAppButton({ message, source }: WhatsAppButtonProps 
     setIsOpening(true);
     trackWhatsAppClick(source || "educational_page");
     
-    const baseMessage = withTopicRef(message || DEFAULT_MESSAGE, topicPath(source));
-    const trafficTag = buildTrafficOriginTag();
-    const fullMessage = baseMessage + trafficTag;
+    const fullMessage = withOriginRef(message || DEFAULT_MESSAGE, topicPath(source)) + originViaLine();
     const encodedMessage = encodeURIComponent(fullMessage);
     
     window.open(`https://wa.me/5511981124455?text=${encodedMessage}`, "_blank");

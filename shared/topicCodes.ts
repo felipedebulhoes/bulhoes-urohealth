@@ -46,18 +46,23 @@ export function topicForPath(path: string): TopicCode {
 }
 
 /**
- * Acrescenta "(Ref: AR-xx)" ao fim da mensagem, a não ser que ela já traga um código.
+ * Acrescenta "(Ref: AR-xx · ORIGEM)" ao fim da mensagem (ORIGEM é opcional; ver
+ * shared/trafficOrigin.ts). Se a mensagem já traz o código do assunto, só encaixa a origem.
  * `paths` pode trazer vários candidatos separados por espaço, em ordem de prioridade
  * (página aberta, origem do botão, última página escolhida na busca): vale o primeiro
  * que indicar um assunto.
  */
-export function withTopicRef(message: string, paths: string): string {
-  if (/\bAR-\d{2}\b/.test(message)) return message;
+export function withTopicRef(message: string, paths: string, origin?: string): string {
+  if (/\bAR-\d{2}\b/.test(message)) {
+    // Já tem o assunto: só acrescenta a origem dentro do mesmo parêntese, uma vez.
+    if (!origin || /\(Ref:[^)]*·[^)]*\)/.test(message)) return message;
+    return message.replace(/(\(Ref:[^)]*\bAR-\d{2})\)/, `$1 · ${origin})`);
+  }
   const topic =
     paths
       .split(/\s+/)
       .filter(Boolean)
       .map((p) => topicForPath(p))
       .find((t) => t.code !== GENERAL_TOPIC.code) ?? GENERAL_TOPIC;
-  return `${message} (Ref: ${topic.code})`;
+  return `${message} (Ref: ${topic.code}${origin ? ` · ${origin}` : ""})`;
 }

@@ -12,6 +12,16 @@
  * GA4 ID: G-PJHFGVQPS6
  */
 import { withTopicRef } from "@shared/topicCodes";
+import {
+  cleanTag,
+  originCode,
+  originFromUrl,
+  referrerName,
+  sameOrigin,
+  viaText,
+  type OriginCode,
+  type TrafficOrigin,
+} from "@shared/trafficOrigin";
 
 
 import { hasAnalyticsConsent, hasMarketingConsent } from "./consent";
@@ -118,7 +128,16 @@ function getFromCookies(): Partial<AttributionData> | null {
 export function captureAttribution(): void {
   if (typeof window === "undefined" || !hasMarketingConsent()) return;
 
+  rememberFirstOrigin();
   const params = new URLSearchParams(window.location.search);
+  // Aceite dado depois de navegar: as etiquetas já saíram do endereço, mas
+  // continuam na memória da visita.
+  if (!params.has("utm_source") && visitOrigin) {
+    if (visitOrigin.source) params.set("utm_source", visitOrigin.source);
+    if (visitOrigin.medium) params.set("utm_medium", visitOrigin.medium);
+    if (visitOrigin.campaign) params.set("utm_campaign", visitOrigin.campaign);
+    if (visitOrigin.content) params.set("utm_content", visitOrigin.content);
+  }
   const gclid = params.get("gclid");
   const gbraid = params.get("gbraid");
   const wbraid = params.get("wbraid");
@@ -194,6 +213,130 @@ export function getAttribution(): AttributionData | null {
   }
 
   return null;
+}
+
+// ===== ORIGEM DA VISITA (código "(Ref: AR-xx · ORIGEM)") =====
+//
+// Sem aceite de cookies: a origem fica só na memória da página aberta (variável
+// deste módulo). Não grava cookie nem nada no navegador e some ao fechar a aba.
+// Com aceite de marketing: guarda também a primeira origem por 90 dias, além da
+// última, que já fica em fb_ads_attribution.
+
+const FIRST_ORIGIN_KEY = "fb_first_origin";
+let visitOrigin: TrafficOrigin | null = null;
+let visitOriginRead = false;
+
+/** Lê a origem do endereço de entrada. Chamar uma vez, antes da primeira navegação. */
+export function captureVisitOrigin(): void {
+  if (typeof window === "undefined" || visitOriginRead) return;
+  visitOriginRead = true;
+  visitOrigin = originFromUrl(window.location.search, document.referrer, window.location.hostname);
+  rememberFirstOrigin();
+}
+
+/** Com aceite de marketing, guarda a primeira origem conhecida (uma vez, 90 dias). */
+export function rememberFirstOrigin(): void {
+  if (typeof window === "undefined" || !hasMarketingConsent()) return;
+  const current = currentOrigin();
+  if (!current) return;
+  try {
+    const raw = localStorage.getItem(FIRST_ORIGIN_KEY);
+    if (raw && Date.now() < (JSON.parse(raw) as { expiry: number }).expiry) return;
+    localStorage.setItem(
+      FIRST_ORIGIN_KEY,
+      JSON.stringify({ origin: current, expiry: Date.now() + EXPIRY_DAYS * 24 * 60 * 60 * 1000 })
+    );
+  } catch {
+    // armazenamento indisponível
+  }
+}
+
+function storedFirstOrigin(): TrafficOrigin | null {
+  if (typeof window === "undefined" || !hasMarketingConsent()) return null;
+  try {
+    const raw = localStorage.getItem(FIRST_ORIGIN_KEY);
+    if (!raw) return null;
+    const data = JSON.parse(raw) as { origin: TrafficOrigin; expiry: number };
+    return Date.now() < data.expiry ? data.origin : null;
+  } catch {
+    return null;
+  }
+}
+
+/** Origem desta visita; sem ela, a última guardada com aceite de cookies. */
+export function currentOrigin(): TrafficOrigin | null {
+  if (!visitOriginRead) captureVisitOrigin();
+  if (visitOrigin) return visitOrigin;
+  if (!hasMarketingConsent()) return null;
+  const a = getAttribution();
+  if (!a) return null;
+  const stored: TrafficOrigin = {
+    ...(a.utm_source && { source: cleanTag(a.utm_source) }),
+    ...(a.utm_medium && { medium: cleanTag(a.utm_medium) }),
+    ...(a.utm_campaign && { campaign: cleanTag(a.utm_campaign) }),
+    ...(a.utm_content && { content: cleanTag(a.utm_content) }),
+    ...((a.gclid || a.gbraid || a.wbraid) && { googleAd: true }),
+  };
+  return Object.values(stored).some(Boolean) ? stored : null;
+}
+
+/** Código de origem para o "(Ref: AR-xx · ORIGEM)". */
+export function currentOriginCode(): OriginCode {
+  return originCode(currentOrigin());
+}
+
+/** withTopicRef com a origem da visita. */
+export function withOriginRef(message: string, paths: string): string {
+  return withTopicRef(message, paths, currentOriginCode());
+}
+
+/** Linha "\n[via: …]" com as etiquetas da origem e, se houver, a primeira origem anterior. */
+export function originViaLine(): string {
+  const current = currentOrigin();
+  const first = storedFirstOrigin();
+  let text = viaText(current);
+  if (first && current && !sameOrigin(first, current)) text += ` · antes: ${viaText(first)}`;
+  else if (first && !current) text = viaText(first);
+  return text ? `\n[via: ${text}]` : "";
+}
+
+/**
+ * Links da Doctoralia: troca o utm_source=site pela origem de entrada, quando há.
+ * O lugar do botão no site vai para utm_content. Outros links ficam como estão.
+ */
+export function doctoraliaHrefWithOrigin(href: string, origin: TrafficOrigin | null = currentOrigin()): string {
+  if (!origin || !/doctoralia\.com\.br/.test(href)) return href;
+  let url: URL;
+  try {
+    url = new URL(href);
+  } catch {
+    return href;
+  }
+  if (url.searchParams.get("utm_source") !== "site") return href;
+  const source = origin.source ?? referrerName(origin.referrerHost) ?? (origin.metaAd ? "meta" : undefined) ?? (origin.googleAd ? "google" : undefined);
+  if (!source) return href;
+  const placement = [url.searchParams.get("utm_medium"), url.searchParams.get("utm_campaign")].filter(Boolean).join("-");
+  const medium = origin.medium ?? (origin.metaAd || origin.googleAd ? "paid" : "referral");
+  url.searchParams.set("utm_source", source);
+  url.searchParams.set("utm_medium", medium);
+  if (origin.campaign) url.searchParams.set("utm_campaign", origin.campaign);
+  else url.searchParams.delete("utm_campaign");
+  url.searchParams.set("utm_content", cleanTag(`site-${placement}`.slice(0, 64)) ?? "site");
+  return url.toString();
+}
+
+/** Reescreve o link da Doctoralia na hora do clique (vale sem aceite de cookies). */
+export function initDoctoraliaOriginLinks(): void {
+  if (typeof window === "undefined") return;
+  const rewrite = (e: Event) => {
+    const link = (e.target as HTMLElement | null)?.closest?.("a") as HTMLAnchorElement | null;
+    if (!link?.href || !link.href.includes("doctoralia.com.br")) return;
+    const next = doctoraliaHrefWithOrigin(link.href);
+    if (next !== link.href) link.href = next;
+  };
+  document.addEventListener("pointerdown", rewrite, true);
+  document.addEventListener("click", rewrite, true);
+  document.addEventListener("auxclick", rewrite, true);
 }
 
 // ===== ENGAGEMENT METRICS =====
@@ -500,21 +643,8 @@ export function getWhatsAppUrl(options: {
 
   const baseMessage = customMessage || messages[page] || messages[campaign || ""] || messages["default"];
   // Código discreto do assunto (Ref: AR-xx) para a Bianca e o Gabriel não perguntarem de novo.
-  const message = withTopicRef(baseMessage, topicPath(page));
-
-  // Adicionar origem do tráfego (UTM) na mensagem para rastrear campanhas
-  const attribution = getAttribution();
-  let finalMessage = message;
-  const trafficParts: string[] = [];
-  if (attribution?.utm_source) trafficParts.push(attribution.utm_source);
-  if (attribution?.utm_medium) trafficParts.push(attribution.utm_medium);
-  if (attribution?.utm_campaign) trafficParts.push(attribution.utm_campaign);
-  if (!trafficParts.length && (attribution?.gclid || attribution?.gbraid || attribution?.wbraid)) {
-    trafficParts.push("google", "cpc");
-  }
-  if (trafficParts.length > 0) {
-    finalMessage += `\n[via: ${trafficParts.join("/")}]`;
-  }
+  // e a origem da visita: "(Ref: AR-xx · ORIGEM)", mais a linha "[via: …]".
+  const finalMessage = withOriginRef(baseMessage, topicPath(page)) + originViaLine();
 
   return `https://wa.me/${phone.replace(/[^0-9]/g, "")}?text=${encodeURIComponent(finalMessage)}`;
 }

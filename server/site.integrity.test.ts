@@ -31,6 +31,14 @@ describe("Integridade das páginas públicas", () => {
     expect(pixel).toContain("fbq.disablePushState = true");
     expect(pixel).toContain('fbq("set", "autoConfig", false, PIXEL_ID)');
     expect(pixel).toContain("[location]");
+    // Clique de WhatsApp: só em página institucional, com consentimento, nome neutro e sem parâmetros.
+    const whatsappClick = pixel.slice(pixel.indexOf("function onWhatsAppClick"), pixel.indexOf("export default function MetaPixel"));
+    expect(whatsappClick).toContain("if (!hasMarketingConsent()) return");
+    // O Pixel só dispara em página institucional; nas outras, quem avisa é o servidor, sem a página.
+    expect(whatsappClick).toMatch(/if \(isInstitutionalPage\(\)\) \{\s*getPixelWindow\(\)\.fbq\?\.\("trackCustom", WHATSAPP_CLICK_EVENT\);\s*return;/);
+    expect(whatsappClick).toContain('postToServer("whatsapp")');
+    expect(pixel).toContain('WHATSAPP_CLICK_EVENT = "Contato Via Whatsapp"');
+    expect(pixel.match(/trackCustom/g)).toHaveLength(1);
     // Um "revoke" antes do init trava a fila do fbevents.js: o pixel nunca envia nada.
     expect(pixel.indexOf('fbq("consent", "grant")')).toBeGreaterThan(-1);
     expect(pixel.indexOf('fbq("consent", "grant")')).toBeLessThan(pixel.indexOf('fbq("init", PIXEL_ID)'));

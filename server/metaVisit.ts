@@ -9,7 +9,9 @@ import express, { type Express, type Request, type Response } from "express";
  * qualquer que seja a página que a pessoa estava lendo, e mesmo que a Meta
  * mude a restrição do conjunto de dados.
  *
- * O que vai: nome do evento (PageView), hora, o domínio fixo, o IP e o
+ * O mesmo vale para o clique num link de WhatsApp (tipo "whatsapp").
+ *
+ * O que vai: nome do evento (PageView ou o do clique de WhatsApp), hora, o domínio fixo, o IP e o
  * navegador de quem visitou (exigidos pela Meta para evento de site) e, se
  * existir, o identificador do próprio Pixel (_fbp).
  *
@@ -29,8 +31,16 @@ const EVENT_ID = /^[A-Za-z0-9_-]{8,64}$/;
 const FBP = /^fb\.\d\.\d{6,20}\.\d{1,25}$/;
 const OWN_HOST = /(^|\.)(felipebulhoes\.com(\.br)?|bulhoesurohealth\.com|drfelipebulhoesurologia\.com\.br)$/;
 
+/**
+ * Clique num link de WhatsApp. Evento personalizado de nome neutro que o
+ * conjunto de dados já conhece (o padrão "Contact" é bloqueado pela Meta para
+ * a categoria do site). Vai com o mesmo domínio fixo: a Meta não sabe de qual
+ * página veio o clique.
+ */
+export const META_WHATSAPP_EVENT = "Contato Via Whatsapp";
+
 export type MetaVisitEvent = {
-  event_name: "PageView";
+  event_name: "PageView" | typeof META_WHATSAPP_EVENT;
   event_time: number;
   event_id: string;
   action_source: "website";
@@ -74,7 +84,8 @@ export function buildMetaVisitEvent(req: Request, now: () => number = Date.now):
 
   const fbp = typeof body.fbp === "string" && FBP.test(body.fbp) ? body.fbp : undefined;
   return {
-    event_name: "PageView",
+    // Só dois valores possíveis, escolhidos aqui: nada do navegador vira nome de evento.
+    event_name: body.tipo === "whatsapp" ? META_WHATSAPP_EVENT : "PageView",
     event_time: Math.floor(now() / 1000),
     event_id: eventId,
     action_source: "website",
@@ -91,8 +102,16 @@ function graphSender(token: string): MetaVisitSender {
       body: JSON.stringify({ data: [event] }),
       signal: AbortSignal.timeout(3000),
     });
-    // Só o código da resposta entra no log: nada do evento, do IP ou do token.
-    if (!response.ok) console.warn(JSON.stringify({ severity: "WARNING", message: "meta_visit", status: response.status }));
+    // Só o código da resposta e o tipo do evento entram no log: nada do IP,
+    // do navegador, do identificador ou do token.
+    console.info(
+      JSON.stringify({
+        severity: response.ok ? "INFO" : "WARNING",
+        message: "meta_visit",
+        status: response.status,
+        evento: event.event_name === "PageView" ? "visita" : "whatsapp",
+      })
+    );
   };
 }
 

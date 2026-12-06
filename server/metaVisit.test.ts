@@ -92,6 +92,19 @@ describe("visita avisada à Meta pelo servidor, sem a página", () => {
     expect(Object.keys(sent[0].user_data).sort()).toEqual(["client_ip_address", "client_user_agent"]);
   });
 
+  it("clique de WhatsApp vira o evento de nome neutro, no mesmo domínio fixo e sem a página", async () => {
+    await start({ send: async (event) => void sent.push(event) });
+    await post(
+      { id: "abc12345-clique", tipo: "whatsapp", mensagem: "Olá (Ref: AR-01 · IG-BIO)", path: "/preenchimento-peniano" },
+      { Referer: "https://felipebulhoes.com/preenchimento-peniano" }
+    );
+    await post({ id: "abc12345-outro", tipo: "Vasectomia" });
+    expect(sent.map((event) => event.event_name)).toEqual(["Contato Via Whatsapp", "PageView"]);
+    expect(sent[0].event_source_url).toBe(META_VISIT_SOURCE_URL);
+    const texto = JSON.stringify(sent);
+    for (const proibido of ["preenchimento", "AR-01", "IG-BIO", "Vasectomia", "Olá"]) expect(texto).not.toContain(proibido);
+  });
+
   it("ignora pedido de outro site, sem identificador válido ou com _fbp fora do padrão", async () => {
     await start({ send: async (event) => void sent.push(event) });
     expect((await post({ id: "abc12345-evento" }, { Origin: "https://outro-site.com" })).status).toBe(204);
@@ -123,7 +136,7 @@ describe("visita avisada à Meta pelo servidor, sem a página", () => {
     expect(notify).toContain("institutionalPaths[path]) return");
     expect(notify).toContain("isIndexableSitePath(path)");
     expect(notify).toContain('referrerPolicy: "origin"');
-    expect(notify).toContain("JSON.stringify({ id, ...(fbp ? { fbp } : {}) })");
+    expect(notify).toContain("JSON.stringify({ id, tipo, ...(fbp ? { fbp } : {}) })");
     expect(notify).not.toContain("location.href");
     expect(notify).not.toContain("document.title");
     expect(pixel).toMatch(/if \(hasMarketingConsent\(\)\) \{\s*loadPixel\(\);\s*notifyServerVisit\(\);/);

@@ -1,6 +1,7 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GENERAL_TOPIC, TOPIC_CODES, topicForPath, withTopicRef } from "../shared/topicCodes";
+import { ORIGIN_CODES } from "../shared/trafficOrigin";
 
 describe("códigos de assunto do WhatsApp (Ref: AR-xx)", () => {
   it.each([
@@ -59,5 +60,6 @@ describe("códigos de assunto do WhatsApp (Ref: AR-xx)", () => {
   it("a legenda da Bianca traz todos os códigos da tabela", () => {
     const legenda = readFileSync("brand_kit/LEGENDA-CODIGOS-WHATSAPP.md", "utf8");
     for (const t of [GENERAL_TOPIC, ...TOPIC_CODES]) expect(legenda).toContain(t.code);
+    for (const code of ORIGIN_CODES) expect(legenda).toContain(`| ${code} |`);
   });
 });

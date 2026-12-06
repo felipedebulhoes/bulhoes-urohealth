@@ -1,4 +1,5 @@
 import { useEffect } from "react";
+import { useLocation } from "wouter";
 import { hasMarketingConsent } from "@/lib/consent";
 
 const PIXEL_ID = "1730608694762791";
@@ -29,19 +30,35 @@ type PixelFunction = ((...args: unknown[]) => void) & {
   push?: PixelFunction;
   loaded?: boolean;
   version?: string;
+  /** Impede o fbevents.js de mandar PageView sozinho a cada troca de página. */
+  disablePushState?: boolean;
 };
+
+/** Última página institucional já contada, para não mandar PageView duas vezes. */
+let lastTrackedPath: string | null = null;
 
 function getPixelWindow() {
   return window as Window & { fbq?: PixelFunction; _fbq?: PixelFunction };
 }
 
-function isInstitutionalPage() {
-  const pathname = window.location.pathname.replace(/\/+$/, "") || "/";
-  return Boolean(allowedHosts[window.location.hostname] && institutionalPaths[pathname]);
+function currentPath() {
+  return window.location.pathname.replace(/\/+$/, "") || "/";
 }
 
+function isInstitutionalPage() {
+  return Boolean(allowedHosts[window.location.hostname] && institutionalPaths[currentPath()]);
+}
+
+/**
+ * Manda PageView só em página institucional, com consentimento de marketing.
+ * Vale para a primeira página e para a navegação dentro do site. Páginas de
+ * assunto de saúde nunca são contadas: o PageView automático do fbevents.js
+ * (pushState) fica desligado e só este código decide quando contar.
+ */
 function loadPixel() {
   if (!isInstitutionalPage()) return;
+  const path = currentPath();
+  if (lastTrackedPath === path) return;
   const browser = getPixelWindow();
 
   if (!browser.fbq) {
@@ -53,9 +70,11 @@ function loadPixel() {
     fbq.push = fbq;
     fbq.loaded = true;
     fbq.version = "2.0";
+    fbq.disablePushState = true;
     browser.fbq = fbq;
     browser._fbq = fbq;
     fbq("consent", "revoke");
+    fbq("set", "autoConfig", false, PIXEL_ID);
     fbq("init", PIXEL_ID);
 
     const script = document.createElement("script");
@@ -67,9 +86,12 @@ function loadPixel() {
 
   browser.fbq?.("consent", "grant");
   browser.fbq?.("track", "PageView");
+  lastTrackedPath = path;
 }
 
 export default function MetaPixel() {
+  const [location] = useLocation();
+
   useEffect(() => {
     const sync = () => {
       if (hasMarketingConsent()) loadPixel();
@@ -79,7 +101,12 @@ export default function MetaPixel() {
     sync();
     window.addEventListener("cookie_consent_updated", sync);
     return () => window.removeEventListener("cookie_consent_updated", sync);
-  }, []);
+  }, [location]);
+
+  useEffect(() => {
+    // Saiu da página contada: na volta a ela, conta de novo.
+    if (lastTrackedPath && lastTrackedPath !== currentPath()) lastTrackedPath = null;
+  }, [location]);
 
   return null;
 }

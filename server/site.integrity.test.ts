@@ -31,6 +31,10 @@ describe("Integridade das páginas públicas", () => {
     expect(pixel).toContain("fbq.disablePushState = true");
     expect(pixel).toContain('fbq("set", "autoConfig", false, PIXEL_ID)');
     expect(pixel).toContain("[location]");
+    // Um "revoke" antes do init trava a fila do fbevents.js: o pixel nunca envia nada.
+    expect(pixel.indexOf('fbq("consent", "grant")')).toBeGreaterThan(-1);
+    expect(pixel.indexOf('fbq("consent", "grant")')).toBeLessThan(pixel.indexOf('fbq("init", PIXEL_ID)'));
+    expect(pixel.slice(0, pixel.indexOf('fbq("init", PIXEL_ID)'))).not.toContain('"revoke"');
     expect(pixel).not.toContain("manus.computer\": true");
     expect(html).not.toContain("facebook.com/tr?id=");
     expect(analytics).not.toContain("trackMetaLead");

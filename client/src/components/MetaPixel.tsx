@@ -73,7 +73,10 @@ function loadPixel() {
     fbq.disablePushState = true;
     browser.fbq = fbq;
     browser._fbq = fbq;
-    fbq("consent", "revoke");
+    // Este código só roda com consentimento de marketing. A concessão precisa vir
+    // antes do init: negar o consentimento aqui trava a fila do fbevents.js e nada é
+    // enviado para quem já tinha aceitado os cookies numa visita anterior.
+    fbq("consent", "grant");
     fbq("set", "autoConfig", false, PIXEL_ID);
     fbq("init", PIXEL_ID);
 

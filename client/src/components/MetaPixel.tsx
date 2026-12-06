@@ -118,8 +118,30 @@ function notifyServerVisit() {
   }).catch(() => undefined);
 }
 
+/**
+ * Clique em qualquer link de WhatsApp numa página institucional, com
+ * consentimento: avisa a Meta com o evento personalizado que o conjunto de
+ * dados já conhece. O nome é neutro e o evento vai sem parâmetros (nada da
+ * mensagem, do código de origem ou do assunto). O evento padrão "Contact" não
+ * serve: a Meta o bloqueia para a categoria deste site.
+ */
+export const WHATSAPP_CLICK_EVENT = "Contato Via Whatsapp";
+
+function onWhatsAppClick(event: MouseEvent) {
+  const link = (event.target as Element | null)?.closest?.("a[href]");
+  const href = link?.getAttribute("href") ?? "";
+  if (!/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) return;
+  if (!hasMarketingConsent() || !isInstitutionalPage()) return;
+  getPixelWindow().fbq?.("trackCustom", WHATSAPP_CLICK_EVENT);
+}
+
 export default function MetaPixel() {
   const [location] = useLocation();
+
+  useEffect(() => {
+    document.addEventListener("click", onWhatsAppClick, true);
+    return () => document.removeEventListener("click", onWhatsAppClick, true);
+  }, []);
 
   useEffect(() => {
     const sync = () => {

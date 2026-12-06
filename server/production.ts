@@ -7,6 +7,7 @@ import { getRequestHostname, getSeoRedirectTarget, getSpaResponseStatus, injectC
 import { isIndexableSitePath, normalizeSitePath } from "../shared/siteRoutes";
 import { registerOutboundRedirects } from "./outboundRedirects";
 import { registerSiteSearchLog } from "./siteSearchLog";
+import { registerMetaVisit } from "./metaVisit";
 
 const NOINDEX_VALUE = "noindex, nofollow, noarchive, nosnippet";
 const DEFAULT_LEGACY_ASSET_ORIGIN = "https://felipebulhoes.com";
@@ -221,6 +222,7 @@ export function createPortablePublicApp(options: PortablePublicAppOptions = {}) 
 
   registerOutboundRedirects(app);
   registerSiteSearchLog(app);
+  registerMetaVisit(app);
 
   app.get("/manus-storage/*", async (req, res, next) => {
     const assetKey = (req.params as { 0?: string })[0];

@@ -1,6 +1,7 @@
 import { useEffect } from "react";
 import { useLocation } from "wouter";
 import { hasMarketingConsent } from "@/lib/consent";
+import { isIndexableSitePath } from "@shared/siteRoutes";
 
 const PIXEL_ID = "1730608694762791";
 const SCRIPT_ID = "meta-pixel-script";
@@ -92,13 +93,40 @@ function loadPixel() {
   lastTrackedPath = path;
 }
 
+/** Última página avisada pelo servidor, para não avisar duas vezes seguidas. */
+let lastServerPath: string | null = null;
+
+/**
+ * Páginas de assunto (serviços, guias, blog): o Pixel não roda aqui. O site só
+ * pede ao próprio servidor que avise a Meta de uma visita ao domínio. O pedido
+ * não leva o endereço, o título nem o assunto da página (ver server/metaVisit.ts).
+ */
+function notifyServerVisit() {
+  const path = currentPath();
+  if (!allowedHosts[window.location.hostname] || institutionalPaths[path]) return;
+  if (!isIndexableSitePath(path) || lastServerPath === path) return;
+  lastServerPath = path;
+
+  const fbp = document.cookie.match(/(?:^|;\s*)_fbp=(fb\.[0-9.]+)/)?.[1];
+  const id = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
+  fetch("/registro/visita", {
+    method: "POST",
+    headers: { "Content-Type": "application/json" },
+    body: JSON.stringify({ id, ...(fbp ? { fbp } : {}) }),
+    keepalive: true,
+    referrerPolicy: "origin",
+  }).catch(() => undefined);
+}
+
 export default function MetaPixel() {
   const [location] = useLocation();
 
   useEffect(() => {
     const sync = () => {
-      if (hasMarketingConsent()) loadPixel();
-      else getPixelWindow().fbq?.("consent", "revoke");
+      if (hasMarketingConsent()) {
+        loadPixel();
+        notifyServerVisit();
+      } else getPixelWindow().fbq?.("consent", "revoke");
     };
 
     sync();
@@ -109,6 +137,7 @@ export default function MetaPixel() {
   useEffect(() => {
     // Saiu da página contada: na volta a ela, conta de novo.
     if (lastTrackedPath && lastTrackedPath !== currentPath()) lastTrackedPath = null;
+    if (lastServerPath && lastServerPath !== currentPath()) lastServerPath = null;
   }, [location]);
 
   return null;

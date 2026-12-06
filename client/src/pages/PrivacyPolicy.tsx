@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
             Política de Privacidade
           </h1>
           <p className="text-[#C4C4C4] mt-3 text-sm">
-            Última atualização: 5 de dezembro de 2026
+            Última atualização: 6 de dezembro de 2026
           </p>
         </div>
       </div>
@@ -182,7 +182,7 @@ export default function PrivacyPolicy() {
             <p className="leading-relaxed">Seus dados pessoais podem ser compartilhados com:</p>
             <ul className="list-disc pl-6 space-y-2">
               <li><strong>Google LLC:</strong> para serviços de analytics e publicidade (Google Analytics, Google Ads) e para exibição do mapa dos consultórios (Google Maps), carregado somente depois que você aceita cookies ou escolhe mostrar o mapa</li>
-              <li><strong>Meta Platforms:</strong> para mensuração de campanhas por meio do Meta Pixel, conforme as preferências de cookies</li>
+              <li><strong>Meta Platforms:</strong> para mensuração de campanhas por meio do Meta Pixel e da API de Conversões, somente se você aceitar os cookies de marketing. Nas páginas sobre assuntos de saúde, o Pixel não é carregado: o nosso servidor informa à Meta apenas que houve uma visita ao site (endereço do domínio, IP e navegador), sem a página visitada, o título ou o assunto</li>
               <li><strong>TikTok Ads:</strong> quando você preenche um formulário instantâneo, para receber e encaminhar os dados administrativos necessários à solicitação de contato</li>
               <li><strong>Plataformas de agendamento:</strong> Doctoralia e Rede D'Or para marcação de consultas</li>
               <li><strong>Serviços de comunicação:</strong> WhatsApp, e-mail e telefonia para responder à solicitação pelo canal escolhido</li>

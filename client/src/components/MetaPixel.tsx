@@ -106,13 +106,17 @@ function notifyServerVisit() {
   if (!allowedHosts[window.location.hostname] || institutionalPaths[path]) return;
   if (!isIndexableSitePath(path) || lastServerPath === path) return;
   lastServerPath = path;
+  postToServer("visita");
+}
 
+/** O pedido leva só o tipo, um identificador do evento e o _fbp. Nunca o endereço. */
+function postToServer(tipo: "visita" | "whatsapp") {
   const fbp = document.cookie.match(/(?:^|;\s*)_fbp=(fb\.[0-9.]+)/)?.[1];
   const id = crypto.randomUUID?.() ?? `${Date.now()}-${Math.random().toString(36).slice(2, 12)}`;
   fetch("/registro/visita", {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ id, ...(fbp ? { fbp } : {}) }),
+    body: JSON.stringify({ id, tipo, ...(fbp ? { fbp } : {}) }),
     keepalive: true,
     referrerPolicy: "origin",
   }).catch(() => undefined);
@@ -131,8 +135,13 @@ function onWhatsAppClick(event: MouseEvent) {
   const link = (event.target as Element | null)?.closest?.("a[href]");
   const href = link?.getAttribute("href") ?? "";
   if (!/^https?:\/\/(wa\.me|api\.whatsapp\.com)\//.test(href)) return;
-  if (!hasMarketingConsent() || !isInstitutionalPage()) return;
-  getPixelWindow().fbq?.("trackCustom", WHATSAPP_CLICK_EVENT);
+  if (!hasMarketingConsent()) return;
+  if (isInstitutionalPage()) {
+    getPixelWindow().fbq?.("trackCustom", WHATSAPP_CLICK_EVENT);
+    return;
+  }
+  // Páginas de assunto: o servidor avisa, sem dizer de qual página veio o clique.
+  if (allowedHosts[window.location.hostname] && isIndexableSitePath(currentPath())) postToServer("whatsapp");
 }
 
 export default function MetaPixel() {

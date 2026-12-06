@@ -80,17 +80,29 @@ describe("links curtos de saída", () => {
   });
 
   it.each([
-    ["/agendar", "Instagram"],
-    ["/yt", "YouTube"],
-  ])("redireciona %s ao WhatsApp Business com a origem %s", async (path, origem) => {
+    ["/agendar", "Instagram", "IG-BIO"],
+    ["/yt", "YouTube", "YT"],
+  ])("redireciona %s ao WhatsApp Business com a origem %s", async (path, origem, code) => {
     const response = await fetch(`${baseUrl}${path}`, { redirect: "manual" });
 
     expect(response.status).toBe(302);
     const location = new URL(response.headers.get("location") ?? "");
     expect(location.origin + location.pathname).toBe("https://wa.me/5511981124455");
     expect(location.searchParams.get("text")).toBe(
-      `Olá! Vim pelo ${origem} e gostaria de agendar uma consulta.`
+      `Olá! Vim pelo ${origem} e gostaria de agendar uma consulta. (Ref: ${code})`
     );
+  });
+
+  it.each([
+    ["/agendar?utm_source=instagram&utm_medium=bio", "(Ref: IG-BIO)"],
+    ["/agendar?utm_source=linktree&utm_medium=social", "(Ref: IG-LINK)"],
+    ["/agendar?utm_source=facebook&utm_medium=paid", "(Ref: META-ANUNCIO)"],
+    ["/agendar?utm_source=taggo&utm_medium=cartao_digital", "(Ref: CARTAO)"],
+    ["/guia?utm_source=%3Cx%3E", "(Ref: GUIA)"],
+  ])("%s gera o código %s a partir da UTM do link", async (path, ref) => {
+    const response = await fetch(`${baseUrl}${path}`, { redirect: "manual" });
+    const text = new URL(response.headers.get("location") ?? "").searchParams.get("text") ?? "";
+    expect(text.endsWith(ref)).toBe(true);
   });
 
   it("redireciona /guia ao WhatsApp com a mensagem do guia", async () => {
@@ -100,7 +112,7 @@ describe("links curtos de saída", () => {
     const location = new URL(response.headers.get("location") ?? "");
     expect(location.origin + location.pathname).toBe("https://wa.me/5511981124455");
     expect(location.searchParams.get("text")).toBe(
-      'Olá! Li o guia "Antes de decidir" e gostaria de agendar uma consulta.'
+      'Olá! Li o guia "Antes de decidir" e gostaria de agendar uma consulta. (Ref: GUIA)'
     );
     expect(logs[0]).toMatchObject({ path: "/guia" });
   });

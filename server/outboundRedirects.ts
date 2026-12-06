@@ -1,4 +1,5 @@
 import type { Express, Request, Response } from "express";
+import { originCode, type OriginCode } from "../shared/trafficOrigin";
 
 /**
  * Links curtos de saída (ex.: /instagram) usados em canais externos como o
@@ -43,6 +44,31 @@ export const outboundRedirects: Record<string, string> = {
   "/avaliar/doctoralia": "https://www.doctoralia.com.br/adicionar-opiniao/felipe-de-bulhoes",
 };
 
+/**
+ * Links curtos que abrem o WhatsApp: a mensagem termina com "(Ref: ORIGEM)"
+ * (formato da seção 2 do PLANO-ATRIBUICAO-EXECUCAO.md). A origem sai das
+ * etiquetas UTM do link; sem etiqueta, vale a origem padrão de cada link.
+ */
+export const whatsappOriginDefaults: Record<string, OriginCode> = {
+  "/agendar": "IG-BIO",
+  "/yt": "YT",
+  "/guia": "GUIA",
+};
+
+export function whatsappDestination(path: string, utm: Partial<Record<(typeof UTM_KEYS)[number], string>>): string {
+  const destination = outboundRedirects[path];
+  const fallback = whatsappOriginDefaults[path];
+  if (!fallback) return destination;
+  const fromLink = originCode({
+    source: utm.utm_source,
+    medium: utm.utm_medium,
+    campaign: utm.utm_campaign,
+    content: utm.utm_content,
+  });
+  const code = fromLink === "SITE" ? fallback : fromLink;
+  return `${destination}${encodeURIComponent(` (Ref: ${code})`)}`;
+}
+
 const UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content"] as const;
 const SAFE_UTM_VALUE = /^[a-z0-9_-]{1,64}$/;
 
@@ -71,16 +97,17 @@ export function registerOutboundRedirects(
 ) {
   for (const [path, destination] of Object.entries(outboundRedirects)) {
     app.get(path, (req: Request, res: Response) => {
+      const utm = readUtm(req.query);
       log({
         severity: "INFO",
         message: "outbound_redirect",
         path,
         destination,
-        ...readUtm(req.query),
+        ...utm,
       });
       res.setHeader("Cache-Control", "no-store");
       res.setHeader("X-Robots-Tag", "noindex, nofollow, noarchive, nosnippet");
-      res.redirect(302, destination);
+      res.redirect(302, whatsappDestination(path, utm));
     });
   }
 }

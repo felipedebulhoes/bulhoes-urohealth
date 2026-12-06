@@ -4,8 +4,7 @@
  */
 import { useState, useEffect } from "react";
 import { trackWhatsAppClick } from "@/lib/analytics";
-import { getWhatsAppUrl, topicPath } from "@/lib/tracking";
-import { withTopicRef } from "@shared/topicCodes";
+import { getWhatsAppUrl, topicPath, withOriginRef } from "@/lib/tracking";
 import { motion, AnimatePresence } from "framer-motion";
 import { MessageCircle, X, Send, Clock } from "lucide-react";
 
@@ -30,7 +29,7 @@ export default function WhatsAppWidget() {
   const sendMessage = (msg: string) => {
     trackWhatsAppClick("whatsapp_widget");
     window.open(
-      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(withTopicRef(msg, topicPath()))}`,
+      `https://wa.me/${WHATSAPP_NUMBER}?text=${encodeURIComponent(withOriginRef(msg, topicPath()))}`,
       "_blank"
     );
     setIsOpen(false);

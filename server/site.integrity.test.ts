@@ -27,6 +27,10 @@ describe("Integridade das páginas públicas", () => {
     expect(pixel).toContain('"/agendamento": true');
     expect(pixel).toContain("if (!isInstitutionalPage()) return");
     expect(pixel).toContain("hasMarketingConsent()");
+    // Navegação interna: só este código conta PageView, nunca o automático do fbevents.js.
+    expect(pixel).toContain("fbq.disablePushState = true");
+    expect(pixel).toContain('fbq("set", "autoConfig", false, PIXEL_ID)');
+    expect(pixel).toContain("[location]");
     expect(pixel).not.toContain("manus.computer\": true");
     expect(html).not.toContain("facebook.com/tr?id=");
     expect(analytics).not.toContain("trackMetaLead");

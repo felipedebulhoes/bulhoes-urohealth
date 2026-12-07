@@ -67,16 +67,23 @@ O projeto é um aplicativo full-stack moderno, de alta performance e acessível:
 
 A identidade visual do projeto segue o padrão internacional de precisão cirúrgica e acolhimento humano.
 
+> **Guia completo:** [`DESIGN-DR-FELIPE.md`](DESIGN-DR-FELIPE.md) (paleta, tipografia, componentes, espaçamento, tom e checklist das 12 marcas de "cara de IA"). Leia antes de criar ou alterar qualquer interface. Em conflito, vale o manual de marca em `brand_kit/`.
+
 ### 3.1. Tipografia da Marca
 - **Fonte de Títulos:** `Trajan Pro 3` (Adobe Fonts, kit `mjm5ecu`).
 - **Fonte de Conteúdo e Interface:** `Montserrat` (Google Fonts).
 - **Logotipo:** `Callingstone`, somente no nome.
 
 ### 3.2. Paleta de Cores e Superfícies
-- **Fundo Escuro Primário (Hero / Seções Especiais):** `#1C3D5A` (Navy ardósia profundo).
-- **Fundo do Rodapé:** `#0F2A3F` (Azul noturno médico).
-- **Fundo Claro Neutro:** `#FEFEFE` / `#F8FAFB`.
-- **Destaque Metálico da Marca (Copper / Terracotta):** `#B87333` e `#D4884A`.
+Paleta oficial (manual de marca, 2026):
+- **Marrom Profundo:** `#2E2520`, fundo escuro principal e rodapé.
+- **Café:** `#4A3A30`, fundos secundários.
+- **Taupe:** `#8D7B6B`, divisores; sobre marrom, `#A08E7E`.
+- **Bege Bronze:** `#C9B6A3`, acento de 10%.
+- **Cinza Claro:** `#E7E1DA`.
+- **Off White:** `#F7F5F2`.
+
+O azul antigo (`#1C3D5A`, `#0F2A3F`) ainda aparece em classes do código e é convertido para marrom pelo `index.css`. Não crie classes novas com ele. O cobre `#B87333` continua só no container dos ícones (3.4).
 
 ### 3.3. Paleta Mineral Harmoniosa (Ícones e Destaques)
 Todos os ícones informativos e educativos do site **devem seguir rigorosamente** a paleta mineral de 8 tons:
@@ -134,5 +141,13 @@ npm test
 # 3. Rodar o servidor de desenvolvimento
 npm run dev
 ```
+
+**Revisão de segurança antes de publicar (decidido em 06/12/2026):** todo PR do site passa pelo `/security-review` do Claude Code antes de pedir a aprovação do Dr. Felipe para publicar.
+- O resultado vai junto do pedido de aprovação: "nenhum problema" ou "achei X, corrigi assim".
+- Achado sério (chave ou token exposto, dado pessoal ou de saúde saindo do site, rota aberta, injeção) é corrigido antes, e a revisão roda de novo.
+- PR que só mexe em texto ou documentação pode dispensar a revisão; diga isso no pedido.
+- Não usar a GitHub Action da Anthropic para isso (parada desde 02/2026 e pede chave paga).
+
+Para PR que muda interface, passe também o checklist das 12 marcas de "cara de IA" do `DESIGN-DR-FELIPE.md`.
 
 > **Aviso Importante:** Nunca modifique regras de rotas existentes sem preservar os redirecionamentos 301 (especialmente URLs legadas de clínicas e artigos indexados no Google).

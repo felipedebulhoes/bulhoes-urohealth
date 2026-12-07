@@ -28,6 +28,9 @@ export default function Footer() {
           {/* Campinas Day Hospital */}
           <div>
             <h3 className="text-sm font-semibold text-white font-sans mb-3">Campinas Day Hospital</h3>
+            <span className="inline-block text-[10px] uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded mb-3">
+              Particular
+            </span>
 
             <div className="space-y-3">
               <div className="flex items-start gap-2.5">

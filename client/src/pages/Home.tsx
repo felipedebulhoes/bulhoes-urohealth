@@ -44,7 +44,7 @@ export default function Home({
     title: isVisualPreview ? previewTitle : "Urologista em São Paulo e Campinas",
     description: isVisualPreview
       ? previewDescription
-      : "Dr. Felipe de Bulhões — Urologista em São Paulo e Campinas. Cirurgia robótica, endourologia e saúde do homem. Atendimento particular. Formado Instituto D'Or. Agende.",
+      : "Dr. Felipe de Bulhões — Urologista em São Paulo e Campinas. Cirurgia robótica, endourologia e saúde do homem. Atendimento particular. Formado pelo Instituto D'Or. Agende.",
     canonical: isVisualPreview ? undefined : "https://felipebulhoes.com/",
   });
 

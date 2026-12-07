@@ -70,7 +70,7 @@ const educationalPages = [
   {
     title: "Estética Íntima e Procedimentos",
     description:
-      "Engrossamento peniano com ácido hialurônico, postectomia (fimose), correção de varicocele e HPV.",
+      "Engrossamento peniano com ácido hialurônico, postectomia (fimose), correção de varicocele e tratamento de lesões por HPV.",
     href: "/educativo/engrossamento-peniano",
   },
   {
@@ -91,7 +91,7 @@ export default function EducationalPreviewSection() {
             Informação de Qualidade para o Paciente
           </h2>
           <p className="editorial-intro">
-            Material educativo baseado em evidências científicas das principais guidelines
+            Material educativo baseado em evidências científicas das principais diretrizes
             internacionais (EAU, AUA, SBU) e livros de referência.
           </p>
         </div>

@@ -12,7 +12,7 @@ const credentials = [
   { title: "CRM-SP 202291", detail: "RQE 146538 Urologia · RQE 114019 Cirurgia Geral" },
   { title: "TCBC", detail: "Membro Titular do Colégio Brasileiro de Cirurgiões" },
   { title: "SBU · AUA · EAU", detail: "Sociedades de urologia do Brasil, dos Estados Unidos e da Europa" },
-  { title: "Instituto D'Or", detail: "Formação em Ensino e Pesquisa, São Paulo" },
+  { title: "Instituto D'Or", detail: "Residência em Urologia, São Paulo" },
 ];
 
 const patientShortcuts = [

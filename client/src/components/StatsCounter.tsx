@@ -11,6 +11,8 @@ interface Stat {
   icon: typeof Users;
   iconColor: string;
   value: number;
+  /** Casas decimais fixas (ex.: nota 5,0). */
+  decimals?: number;
   suffix: string;
   label: string;
   description: string;
@@ -36,15 +38,16 @@ const stats: Stat[] = [
   {
     icon: Award,
     iconColor: "#E1C79F",
-    value: 1,
+    value: 2,
     suffix: "",
-    label: "Título de Especialista",
-    description: "TCBC",
+    label: "Títulos de Especialista",
+    description: "Urologia e Cirurgia Geral (RQE)",
   },
   {
     icon: Star,
     iconColor: "#D9C58A",
     value: 5.0,
+    decimals: 1,
     suffix: "",
     label: "Nota no Doctoralia",
     description: "Avaliação máxima dos pacientes",
@@ -60,10 +63,10 @@ const stats: Stat[] = [
   {
     icon: MapPin,
     iconColor: "#C89F9C",
-    value: 3,
+    value: 4,
     suffix: "",
     label: "Locais de Atendimento",
-    description: "Campinas e São Paulo",
+    description: "Campinas e São Paulo, além da teleconsulta",
   },
 ];
 
@@ -120,7 +123,11 @@ function StatCard({ stat, index }: { stat: Stat; index: number }) {
     return () => observer.disconnect();
   }, []);
 
-  const displayValue = stat.value % 1 !== 0 ? count.toFixed(1) : count.toLocaleString("pt-BR");
+  const decimals = stat.decimals ?? (stat.value % 1 !== 0 ? 1 : 0);
+  const displayValue = count.toLocaleString("pt-BR", {
+    minimumFractionDigits: decimals,
+    maximumFractionDigits: decimals,
+  });
 
   return (
     <motion.div
@@ -166,7 +173,7 @@ export default function StatsCounter() {
           className="text-center mb-14"
         >
           <h2 className="text-3xl md:text-4xl font-bold text-white mb-4" style={{ fontFamily: "'DM Serif Display', serif" }}>
-            Números que Refletem Compromisso
+            Números que refletem compromisso
           </h2>
           <p className="text-white/60 max-w-xl mx-auto">
             Cada número representa a confiança depositada pelos nossos pacientes e o compromisso com a excelência em urologia.

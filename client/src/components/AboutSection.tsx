@@ -19,13 +19,13 @@ const credentials = [
   },
   {
     icon: Stethoscope,
-    title: "Título de Especialista",
-    desc: "Membro Titular do Colégio Brasileiro de Cirurgiões (TCBC). Membro da Sociedade Brasileira de Urologia (SBU), American Urological Association (AUA) e European Association of Urology (EAU)",
+    title: "Títulos de Especialista",
+    desc: "Urologia (RQE 146538) e Cirurgia Geral (RQE 114019). Membro Titular do Colégio Brasileiro de Cirurgiões (TCBC)",
   },
   {
     icon: Globe,
-    title: "Afiliações Internacionais",
-    desc: "Membro da SBU, AUA e EAU",
+    title: "Sociedades de Urologia",
+    desc: "Membro da Sociedade Brasileira de Urologia (SBU), da American Urological Association (AUA) e da European Association of Urology (EAU)",
   },
   {
     icon: BookOpen,

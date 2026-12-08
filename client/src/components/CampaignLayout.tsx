@@ -42,7 +42,7 @@ export default function CampaignLayout({
   metaDescription,
   ogImage,
   medicalCondition,
-  trustBadges = ["Formado Instituto D'Or", "CRM-SP 202291", "Atendimento Particular"],
+  trustBadges = ["Formado pelo Instituto D'Or", "CRM-SP 202291", "Atendimento Particular"],
   children,
 }: CampaignLayoutProps) {
   const [currentPath] = useLocation();

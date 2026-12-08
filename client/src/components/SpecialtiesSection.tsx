@@ -32,7 +32,7 @@ const specialties = [
   },
   {
     title: "Cálculos Renais",
-    desc: "Tratamento de litíase urinária com litotripsia a laser, ureteroscopia flexível e cirurgia percutânea sem cortes externos.",
+    desc: "Tratamento de litíase urinária com litotripsia a laser, ureteroscopia flexível sem cortes e cirurgia percutânea por pequena incisão.",
     href: "/litotripsia-calculo-renal",
     cta: "Ver tratamento de cálculos",
     trackingId: "calculo_renal",
@@ -53,7 +53,7 @@ const specialties = [
   },
   {
     title: "Cirurgia Robótica & Laparoscópica",
-    desc: "Prostatectomia, nefrectomia parcial e reconstruções urológicas com visão 3D em 10x e rápida recuperação.",
+    desc: "Prostatectomia, nefrectomia parcial e reconstruções urológicas com visão 3D ampliada em até 10 vezes e rápida recuperação.",
     href: "/cirurgia-robotica-urologia",
     cta: "Ver cirurgia robótica",
     trackingId: "cirurgia_robotica",

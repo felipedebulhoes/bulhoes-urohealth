@@ -86,7 +86,7 @@ export default function GuiaGoogleBusiness() {
           </Link>
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }}>
             <span className="text-[#B87333] text-sm font-medium uppercase tracking-wider">Guia Interno</span>
-            <h1 className="text-3xl md:text-4xl font-bold text-white mt-2 mb-4" style={{ fontFamily: "'DM Serif Display', serif" }}>
+            <h1 className="text-3xl md:text-4xl font-serif font-bold text-white mt-2 mb-4">
               Como Otimizar seu Google Business Profile
             </h1>
             <p className="text-white/70 max-w-2xl">
@@ -157,7 +157,7 @@ export default function GuiaGoogleBusiness() {
         {/* CTA */}
         <div className="max-w-3xl mx-auto mt-12 text-center">
           <div className="bg-[#1C3D5A] rounded-2xl p-8">
-            <h3 className="text-xl font-bold text-white mb-3" style={{ fontFamily: "'DM Serif Display', serif" }}>
+            <h3 className="text-xl font-serif font-bold text-white mb-3">
               Comece Agora
             </h3>
             <p className="text-white/70 text-sm mb-6">

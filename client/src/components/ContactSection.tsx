@@ -1,6 +1,6 @@
 /*
  * Design: Clinical Precision — Swiss Medical Design
- * Contact: CTA section + social links + teleconsulta + 3 locais
+ * Contact: CTA section + social links + teleconsulta + 4 locais
  */
 import { motion, useInView } from "framer-motion";
 import { getWhatsAppUrl } from "@/lib/tracking";

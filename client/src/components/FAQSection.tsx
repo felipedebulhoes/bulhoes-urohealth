@@ -15,7 +15,7 @@ const faqs = [
     questions: [
       {
         q: "Quando devo procurar um urologista?",
-        a: "Todo homem a partir dos 40 anos (ou 35 anos com histórico familiar de câncer de próstata) deve fazer acompanhamento urológico anual. Porém, o ideal é que o acompanhamento comece desde a adolescência — assim como as mulheres fazem com o ginecologista. Procure um urologista se apresentar: dificuldade para urinar, sangue na urina, dor lombar intensa, disfunção erétil, infertilidade, dor testicular ou qualquer alteração genital.",
+        a: "Para a próstata, a Sociedade Brasileira de Urologia recomenda avaliação a partir dos 50 anos, ou dos 45 anos para homens negros ou com histórico familiar de câncer de próstata. Porém, o ideal é que o acompanhamento comece desde a adolescência — assim como as mulheres fazem com o ginecologista. Procure um urologista se apresentar: dificuldade para urinar, sangue na urina, dor lombar intensa, disfunção erétil, infertilidade, dor testicular ou qualquer alteração genital.",
       },
       {
         q: "Como é a primeira consulta urológica?",
@@ -221,7 +221,7 @@ const faqs = [
       },
       {
         q: "A partir de que idade o homem deve ir ao urologista?",
-        a: "O acompanhamento urológico pode e deve começar na adolescência, para avaliação de varicocele, fimose, criptorquidia e orientação sobre saúde sexual. Na fase adulta jovem (20-40 anos), o urologista avalia fertilidade, ISTs, saúde hormonal e prevenção. A partir dos 40-45 anos, inicia-se o rastreamento de câncer de próstata e HPB. Não existe idade mínima para procurar um urologista.",
+        a: "O acompanhamento urológico pode e deve começar na adolescência, para avaliação de varicocele, fimose, criptorquidia e orientação sobre saúde sexual. Na fase adulta jovem (20-40 anos), o urologista avalia fertilidade, ISTs, saúde hormonal e prevenção. A partir dos 45 a 50 anos, conforme o risco, inicia-se a avaliação para câncer de próstata e HPB. Não existe idade mínima para procurar um urologista.",
       },
       {
         q: "O que o urologista avalia além da próstata?",

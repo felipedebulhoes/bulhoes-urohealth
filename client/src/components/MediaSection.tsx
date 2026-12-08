@@ -82,7 +82,7 @@ export default function MediaSection() {
             <Award className="w-4 h-4" />
             Congressos e Formação
           </div>
-          <h2 className="text-3xl md:text-4xl font-bold text-[#1C3D5A] dark:text-foreground mb-4" style={{ fontFamily: "'DM Serif Display', serif" }}>
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-[#1C3D5A] dark:text-foreground mb-4">
             Atualização Contínua e Excelência
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto">

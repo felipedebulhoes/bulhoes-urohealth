@@ -23,7 +23,7 @@ const config: AreaLandingPageConfig = {
       Tratamento minimamente invasivo de{" "}
       <strong className="text-white font-semibold">pedras nos rins e no ureter</strong> com
       ureterorrenololitotripsia flexível a laser (Holmium / Thulium) —{" "}
-      <strong className="text-white font-semibold">100% sem cortes externos</strong>, alta
+      <strong className="text-white font-semibold">sem cortes na pele</strong>, alta
       hospitalar precoce e investigação metabólica para evitar novas crises em{" "}
       <strong className="text-white font-semibold">São Paulo</strong> e{" "}
       <strong className="text-white font-semibold">Campinas</strong>.

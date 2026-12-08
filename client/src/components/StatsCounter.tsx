@@ -141,7 +141,7 @@ function StatCard({ stat, index }: { stat: Stat; index: number }) {
       <div className="inline-flex items-center justify-center w-14 h-14 bg-white/10 rounded-xl mb-4 group-hover:bg-white/20 transition-colors">
         <Icon className="w-7 h-7" style={{ color: stat.iconColor }} />
       </div>
-      <div className="text-4xl md:text-5xl font-bold text-white mb-1" style={{ fontFamily: "'DM Serif Display', serif" }}>
+      <div className="text-4xl md:text-5xl font-serif font-bold text-white mb-1">
         {displayValue}
         <span style={{ color: stat.iconColor }}>{stat.suffix}</span>
       </div>
@@ -172,7 +172,7 @@ export default function StatsCounter() {
           viewport={{ once: true }}
           className="text-center mb-14"
         >
-          <h2 className="text-3xl md:text-4xl font-bold text-white mb-4" style={{ fontFamily: "'DM Serif Display', serif" }}>
+          <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mb-4">
             Números que refletem compromisso
           </h2>
           <p className="text-white/60 max-w-xl mx-auto">

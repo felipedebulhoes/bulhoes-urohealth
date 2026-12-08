@@ -178,8 +178,8 @@ function ReviewSchema() {
       ratingValue: "5.0",
       bestRating: "5",
       worstRating: "1",
-      ratingCount: "38",
-      reviewCount: "38",
+      ratingCount: "45",
+      reviewCount: "45",
     },
     review: testimonials.map((t) => ({
       "@type": "Review",

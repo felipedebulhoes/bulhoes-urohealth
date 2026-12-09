@@ -657,4 +657,22 @@ describe("Integridade das páginas públicas", () => {
     expect(boundary).not.toContain("An unexpected error occurred");
     expect(boundary).not.toContain("error?.stack");
   });
+
+  it("os 5 guias têm perguntas frequentes com resposta no HTML (AEO)", () => {
+    const faq = readFileSync(resolve(projectRoot, "client/src/components/GuideFAQ.tsx"), "utf8");
+    expect(faq).toContain("<details");
+    expect(faq).toContain("<FAQSchema");
+
+    const guides = {
+      DisfuncaoEretil: "disfuncaoEretil",
+      CalculosRenais: "calculosRenais",
+      Hipogonadismo: "hipogonadismo",
+      CancerProstata: "cancerProstata",
+      InfeccaoUrinaria: "infeccaoUrinaria",
+    };
+    for (const [file, key] of Object.entries(guides)) {
+      const page = readFileSync(resolve(projectRoot, `client/src/pages/${file}.tsx`), "utf8");
+      expect(page, file).toContain(`<GuideFAQ {...GUIDE_FAQS.${key}} />`);
+    }
+  });
 });

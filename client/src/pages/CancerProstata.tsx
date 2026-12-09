@@ -18,6 +18,8 @@ import {
   Pill,
 } from "lucide-react";
 import EducationalLayout from "@/components/EducationalLayout";
+import GuideFAQ from "@/components/GuideFAQ";
+import { GUIDE_FAQS } from "@/lib/guideFaqs";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -196,6 +198,7 @@ export default function CancerProstata() {
           </motion.div>
         </div>
       </section>
+      <GuideFAQ {...GUIDE_FAQS.cancerProstata} />
     </EducationalLayout>
   );
 }

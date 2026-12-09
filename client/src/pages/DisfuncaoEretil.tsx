@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import EducationalLayout from "@/components/EducationalLayout";
+import GuideFAQ from "@/components/GuideFAQ";
+import { GUIDE_FAQS } from "@/lib/guideFaqs";
 import {
   Heart, Brain, Activity, Pill, Zap, Shield, AlertTriangle,
   Check, ChevronDown, ChevronUp, Stethoscope, Dumbbell,
@@ -397,6 +399,7 @@ export default function DisfuncaoEretil() {
           </ol>
         </div>
       </section>
+      <GuideFAQ {...GUIDE_FAQS.disfuncaoEretil} />
     </EducationalLayout>
   );
 }

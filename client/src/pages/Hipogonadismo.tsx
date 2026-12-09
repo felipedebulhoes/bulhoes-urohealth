@@ -7,6 +7,8 @@ import { motion } from "framer-motion";
 import { useEffect } from "react";
 import { Link } from "wouter";
 import EducationalLayout from "@/components/EducationalLayout";
+import GuideFAQ from "@/components/GuideFAQ";
+import { GUIDE_FAQS } from "@/lib/guideFaqs";
 import {
   Activity, AlertTriangle, ArrowDown, ArrowUp,
   Check, Heart, Pill, Shield, Thermometer, TrendingDown,
@@ -317,6 +319,7 @@ export default function Hipogonadismo() {
           </ol>
         </div>
       </section>
+      <GuideFAQ {...GUIDE_FAQS.hipogonadismo} />
     </EducationalLayout>
   );
 }

@@ -10,6 +10,15 @@ const PAGES = [
   "client/src/pages/EngrossamentoPeniano.tsx",
   "client/src/pages/ExameProstata.tsx",
   "client/src/pages/Hipogonadismo.tsx",
+  "client/src/pages/Urodinamica.tsx",
+  "client/src/pages/Vasectomia.tsx",
+  "client/src/pages/ProtesePeniana.tsx",
+];
+
+// Artigos do blog que começam pela pergunta e pela resposta curta.
+const BLOG_CAPSULES: [string, string][] = [
+  ["client/src/lib/blogPostsTemas.ts", "Fimose em adulto é normal?"],
+  ["client/src/lib/blogData.ts", "Qual é o médico da saúde do homem?"],
 ];
 
 function leadsOf(file: string): string[] {
@@ -37,7 +46,21 @@ describe("cápsulas de resposta", () => {
     expect(m![1].length).toBeLessThanOrEqual(150);
   });
 
+  it.each(BLOG_CAPSULES)("%s começa o artigo com \"%s\" e a resposta curta", (file, question) => {
+    const src = readFileSync(resolve(__dirname, "..", file), "utf-8");
+    const escaped = question.replace(/[?]/g, "\\?");
+    const m = src.match(new RegExp(`## ${escaped}\\r?\\n\\r?\\n([^\\r\\n]+)\\r?\\n`));
+    expect(m).not.toBeNull();
+    expect(m![1].length).toBeGreaterThanOrEqual(120);
+    expect(m![1].length).toBeLessThanOrEqual(150);
+  });
+
   it.each([
+    "/educativo/urodinamica",
+    "/educativo/vasectomia",
+    "/educativo/protese-peniana",
+    "/blog/fimose-em-adultos-e-criancas-tratamento",
+    "/blog/urologista-medico-do-homem-desde-jovem",
     "/estetica-intima-masculina",
     "/educativo/engrossamento-peniano",
     "/educativo/exame-prostata",

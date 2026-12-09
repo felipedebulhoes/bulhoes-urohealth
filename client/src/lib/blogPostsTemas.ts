@@ -303,6 +303,10 @@ O acompanhamento dura alguns anos e inclui exames de sangue e de imagem.
     readTime: "6 min de leitura",
     author,
     content: `
+## Fimose em adulto é normal?
+
+Não é o esperado. No adulto, a pele deve recuar e mostrar a cabeça do pênis; se não recua ou dói, há pomada e, se preciso, cirurgia.
+
 Fimose é quando **a pele que cobre a cabeça do pênis** (o prepúcio) **não consegue ser puxada para trás**, ou só vai com dificuldade.
 
 É uma das dúvidas mais comuns no consultório, de pais e de homens adultos. O mais importante para saber: **nem toda fimose é doença**, e muitas não precisam de cirurgia.

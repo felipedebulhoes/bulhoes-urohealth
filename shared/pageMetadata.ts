@@ -273,6 +273,16 @@ const LOCATION_LABELS: Record<string, string> = {
  * impressões e poucos cliques. Sem promessa de resultado (CFM 2.336/2023).
  */
 const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description">> = {
+  "/blog/fimose-em-adultos-e-criancas-tratamento": {
+    title: "Fimose em adulto é normal? Quando tratar",
+    description:
+      "Fimose no adulto não é o esperado. Veja quando a pomada resolve, quando a cirurgia é indicada e o que é normal na criança. Dr. Felipe de Bulhões.",
+  },
+  "/blog/urologista-medico-do-homem-desde-jovem": {
+    title: "Médico da saúde do homem: por que é o urologista",
+    description:
+      "O urologista é o médico da saúde do homem: próstata, rins, bexiga, ereção, fertilidade e hormônios, da adolescência em diante. Dr. Felipe de Bulhões.",
+  },
   "/blog/ejaculacao-precoce-causas-e-tratamentos": {
     title: "Ejaculação precoce tem cura? Causas e tratamento",
     description:
@@ -329,9 +339,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Como é feito o exame de próstata: o toque retal leva segundos e o PSA é exame de sangue. Preparo, quando fazer e mitos. Guia do Dr. Felipe de Bulhões.",
   },
   "/educativo/urodinamica": {
-    title: "Urodinâmica: o que é, como é feita e quando fazer",
+    title: "Urodinâmica: o que é o exame e como é feito",
     description:
-      "O que é o exame de urodinâmica, como funciona, indicações, preparo e resultados. Guia do urologista Dr. Felipe de Bulhões.",
+      "Urodinâmica é o exame que mede como a bexiga enche e esvazia. Veja como é feito, quanto dura, o preparo e quando é indicado. Dr. Felipe de Bulhões.",
   },
   "/educativo/infeccao-urinaria": {
     title: "Infecção urinária no homem: causas, sintomas e tratamento",
@@ -379,9 +389,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Curvatura peniana adquirida: fases da doença, tratamento clínico, plicatura, enxerto e prótese. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/protese-peniana": {
-    title: "Prótese peniana em São Paulo e Campinas: inflável ou maleável",
+    title: "Prótese peniana inflável: como funciona e como fica",
     description:
-      "Quando a prótese peniana é indicada, diferenças entre inflável e maleável, cirurgia, recuperação e riscos. Guia do urologista Dr. Felipe de Bulhões.",
+      "Como funciona a prótese peniana inflável, como fica em repouso, a diferença para a maleável, a cirurgia e os riscos. Dr. Felipe de Bulhões, SP e Campinas.",
   },
   "/educativo/varicocele": {
     title: "Varicocele: sintomas, diagnóstico e tratamento cirúrgico",
@@ -414,9 +424,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Como é feita a litotripsia a laser para pedra nos rins e no ureter: indicações, preparo, recuperação e riscos. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/vasectomia": {
-    title: "Vasectomia: como é feita, recuperação, riscos e cuidados",
+    title: "Como funciona a vasectomia: cirurgia e recuperação",
     description:
-      "Vasectomia: como é feita, preparo, recuperação, riscos e espermograma de controle. Guia baseado em diretrizes, do urologista Dr. Felipe de Bulhões.",
+      "Como funciona a vasectomia: anestesia local, duração, recuperação, riscos e o espermograma de controle. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/engrossamento-peniano": {
     title: "Engrossamento peniano com ácido hialurônico: como é feito",

@@ -7,6 +7,7 @@ import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import EducationalLayout from "@/components/EducationalLayout";
+import { getPageMetadata } from "@shared/pageMetadata";
 import { FAQSchema } from "@/components/SchemaMarkup";
 import {
   Check, ChevronDown, ChevronUp, Stethoscope, Clock, ArrowRight,
@@ -181,8 +182,10 @@ export default function ProtesePeniana() {
       description="Guia sobre a prótese peniana para disfunção erétil: quando é indicada, diferenças entre prótese inflável e maleável, como é a cirurgia, recuperação e riscos. Baseado nas diretrizes EAU 2026 e AUA."
       accentColor="#7C3AED"
       answerSummary="A prótese peniana é um implante colocado por cirurgia nos corpos cavernosos para tratar a disfunção erétil quando os remédios e outras opções não funcionam ou não são bem tolerados. Existem modelos infláveis e maleáveis; a escolha é feita em consulta, depois de explicar riscos como infecção e falha mecânica. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) faz a avaliação em São Paulo (Av. Paulista e Pinheiros) e em Campinas."
-      metaTitle="Prótese Peniana em São Paulo e Campinas | Dr. Felipe de Bulhões"
-      metaDescription="Prótese peniana para disfunção erétil: indicação, tipos inflável e maleável, cirurgia, recuperação e riscos. Urologista em São Paulo e Campinas."
+      answerQuestion="Como funciona a prótese peniana inflável?"
+        answerLead="Dois cilindros ficam dentro do pênis e uma pequena bomba, na bolsa escrotal. Apertar a bomba enche os cilindros; um botão esvazia depois."
+        metaTitle={getPageMetadata("/educativo/protese-peniana").title}
+      metaDescription={getPageMetadata("/educativo/protese-peniana").description}
     >
       <FAQSchema questions={faqs.map(item => ({ question: item.q, answer: item.a }))} />
 

@@ -65,6 +65,8 @@ export default function Vasectomia() {
       subtitle="Contracepção Masculina Definitiva"
       description="Tudo o que você precisa saber sobre a vasectomia: indicações, preparo, como é realizada, pós-operatório, complicações e perguntas frequentes. Informações baseadas no AUA Vasectomy Guideline 2026."
       accentColor="#8D7B6B"
+      answerQuestion="Como funciona a vasectomia?"
+      answerLead="Com anestesia local, o urologista corta e fecha os canais que levam os espermatozoides. A ejaculação continua; o espermograma confirma o efeito."
       metaTitle={getPageMetadata("/educativo/vasectomia").title}
       metaDescription={getPageMetadata("/educativo/vasectomia").description}
     >

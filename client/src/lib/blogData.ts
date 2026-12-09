@@ -142,6 +142,10 @@ Como urologista formado pelo Instituto D'Or de Ensino e Pesquisa, com atuação 
     readTime: "10 min de leitura",
     author: defaultAuthor,
     content: `
+## Qual é o médico da saúde do homem?
+
+É o urologista. Ele cuida de próstata, rins, bexiga, ereção, fertilidade e hormônios, e o acompanhamento pode começar ainda na adolescência.
+
 ## O gap da saúde masculina: um problema cultural
 
 Existe uma assimetria preocupante na saúde brasileira. Enquanto as mulheres são orientadas desde a adolescência a procurar o ginecologista — para acompanhamento menstrual, orientação contraceptiva, prevenção de doenças e check-ups regulares — os homens crescem sem um médico de referência equivalente. O resultado é alarmante: segundo dados do IBGE e do Ministério da Saúde, **os homens brasileiros vivem em média 7 anos menos que as mulheres** e são responsáveis por 60% das mortes prematuras (antes dos 70 anos).

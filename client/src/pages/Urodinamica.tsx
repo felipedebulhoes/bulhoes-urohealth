@@ -17,6 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import EducationalLayout from "@/components/EducationalLayout";
+import { getPageMetadata } from "@shared/pageMetadata";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -34,8 +35,10 @@ export default function Urodinamica() {
       subtitle="Exame Especializado"
       description="Guia completo sobre o estudo urodinâmico: indicações, como é realizado, preparo, resultados e importância para o diagnóstico de disfunções do trato urinário inferior."
       accentColor="#6366F1"
-      metaTitle="Urodinâmica: O Que É, Como Funciona e Quando Fazer | Dr. Felipe de Bulhões"
-      metaDescription="Guia completo sobre urodinâmica: o que é, como funciona, indicações, preparo e resultados. Urologista especialista em urodinâmica em São Paulo e Campinas."
+      answerQuestion="O que é o exame de urodinâmica?"
+      answerLead="É um exame que mede como a bexiga enche e esvazia, com sondas finas e soro, para achar a causa de perda de urina, jato fraco ou urgência."
+      metaTitle={getPageMetadata("/educativo/urodinamica").title}
+      metaDescription={getPageMetadata("/educativo/urodinamica").description}
     >
       {/* Introdução */}
       <section className="py-16 bg-white dark:bg-card">

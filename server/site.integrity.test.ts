@@ -647,4 +647,14 @@ describe("Integridade das páginas públicas", () => {
     // O texto do carregamento fica no CSS, para não aparecer no HTML lido pelos robôs.
     expect(html).not.toContain(">Preparando sua experiência<");
   });
+
+  it("mostra o texto pré-renderizado quando um pedaço do código falha (evita soft 404)", () => {
+    const boundary = readFileSync(resolve(projectRoot, "client/src/components/ErrorBoundary.tsx"), "utf8");
+    const main = readFileSync(resolve(projectRoot, "client/src/main.tsx"), "utf8");
+
+    expect(main).toContain("capturePrerenderSnapshot(root)");
+    expect(boundary).toContain("getPrerenderSnapshot()");
+    expect(boundary).not.toContain("An unexpected error occurred");
+    expect(boundary).not.toContain("error?.stack");
+  });
 });

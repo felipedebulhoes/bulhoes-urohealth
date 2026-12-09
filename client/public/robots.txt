@@ -1,4 +1,21 @@
 User-agent: *
 Allow: /
 
+# Robôs de busca e de assistentes de IA, liberados por nome.
+User-agent: Googlebot
+User-agent: Google-Extended
+User-agent: Bingbot
+User-agent: OAI-SearchBot
+User-agent: ChatGPT-User
+User-agent: GPTBot
+User-agent: ClaudeBot
+User-agent: Claude-SearchBot
+User-agent: Claude-User
+User-agent: PerplexityBot
+User-agent: Perplexity-User
+User-agent: Applebot
+User-agent: Applebot-Extended
+User-agent: DuckAssistBot
+Allow: /
+
 Sitemap: https://felipebulhoes.com/sitemap.xml

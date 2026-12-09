@@ -2,10 +2,14 @@
 
 > Conteúdo educativo em urologia. Dr. Felipe de Bulhões Ojeda, CRM-SP 202291, RQE 146538 (Urologia), RQE 114019 (Cirurgia Geral). Atendimento em São Paulo, Campinas e por teleconsulta. As informações não substituem a consulta médica.
 
+Texto completo de todas as páginas, em um só arquivo: [llms-full.txt](https://felipebulhoes.com/llms-full.txt)
+
 ## Médico e atendimento
 
 - [Sobre](https://felipebulhoes.com/sobre): formação e áreas de atuação
+- [Urologista em São Paulo](https://felipebulhoes.com/urologista-sao-paulo): atendimento na Av. Paulista e em Pinheiros
 - [Consultórios](https://felipebulhoes.com/consultorios): endereços e locais de atendimento
+- [Consulta e teleconsulta](https://felipebulhoes.com/consulta): valores e forma de pagamento
 - [Primeira consulta](https://felipebulhoes.com/primeira-consulta): como funciona
 - [Agendamento](https://felipebulhoes.com/agendamento): como marcar consulta
 - [Campinas Day Hospital](https://felipebulhoes.com/local/campinas-day-hospital): Av. Benjamin Constant, 1991, Cambuí, Campinas
@@ -22,6 +26,9 @@
 - [Andrologia](https://felipebulhoes.com/andrologia-performance-masculina): saúde hormonal e sexual
 - [Avaliação urodinâmica](https://felipebulhoes.com/avaliacao-urodinamica): exame e indicações
 - [Vasectomia sem bisturi](https://felipebulhoes.com/vasectomia-sem-bisturi): procedimento
+- [Estética íntima masculina](https://felipebulhoes.com/estetica-intima-masculina): procedimentos e avaliação
+- [Preenchimento peniano](https://felipebulhoes.com/preenchimento-peniano): ácido hialurônico, indicações e cuidados
+- [Preenchimento peniano em São Paulo](https://felipebulhoes.com/preenchimento-peniano-sao-paulo): onde é feito e como é a avaliação
 
 ## Guias educativos
 
@@ -33,6 +40,15 @@
 - [Disfunção erétil](https://felipebulhoes.com/educativo/disfuncao-eretil): causas e tratamento
 - [Hipogonadismo](https://felipebulhoes.com/educativo/hipogonadismo): sintomas e avaliação
 - [Prótese peniana](https://felipebulhoes.com/educativo/protese-peniana): indicações, tipos e recuperação
+- [Engrossamento peniano](https://felipebulhoes.com/educativo/engrossamento-peniano): ácido hialurônico, segurança e limites
+- [Doença de Peyronie](https://felipebulhoes.com/educativo/doenca-peyronie): curvatura peniana
+- [Litotripsia a laser](https://felipebulhoes.com/educativo/litotripsia-laser): como é feita
+- [Infertilidade masculina](https://felipebulhoes.com/educativo/infertilidade-masculina): avaliação
+- [Varicocele](https://felipebulhoes.com/educativo/varicocele): quando tratar
+- [Incontinência urinária](https://felipebulhoes.com/educativo/incontinencia-urinaria): causas e tratamento
+- [Câncer de bexiga](https://felipebulhoes.com/educativo/cancer-bexiga): sinais e tratamento
+- [Biópsia de próstata](https://felipebulhoes.com/educativo/biopsia-prostata): como é feita
+- [Cirurgia robótica](https://felipebulhoes.com/educativo/cirurgia-robotica): o que é
 
 ## Blog
 

@@ -630,4 +630,21 @@ describe("Integridade das páginas públicas", () => {
     expect(privacyPolicy).toContain("Resolução CD/ANPD nº 19/2024");
     expect(privacyPolicy).not.toContain("Privacy Shield");
   });
+
+  it("deixa o site legível para buscadores e assistentes de IA", () => {
+    const robots = readFileSync(resolve(projectRoot, "client/public/robots.txt"), "utf8");
+    const llms = readFileSync(resolve(projectRoot, "client/public/llms.txt"), "utf8");
+    const prerender = readFileSync(resolve(projectRoot, "scripts/prerender.mjs"), "utf8");
+    const html = readFileSync(resolve(projectRoot, "client/index.html"), "utf8");
+
+    expect(robots).not.toMatch(/Disallow:\s*\/\s*$/m);
+    for (const bot of ["OAI-SearchBot", "GPTBot", "ClaudeBot", "PerplexityBot", "Google-Extended", "Bingbot"]) {
+      expect(robots).toContain(`User-agent: ${bot}`);
+    }
+    expect(llms).toContain("https://felipebulhoes.com/llms-full.txt");
+    expect(llms).toContain("/preenchimento-peniano");
+    expect(prerender).toContain("llms-full.txt");
+    // O texto do carregamento fica no CSS, para não aparecer no HTML lido pelos robôs.
+    expect(html).not.toContain(">Preparando sua experiência<");
+  });
 });

@@ -7,6 +7,8 @@ import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import { Link } from "wouter";
 import EducationalLayout from "@/components/EducationalLayout";
+import GuideFAQ from "@/components/GuideFAQ";
+import { GUIDE_FAQS } from "@/lib/guideFaqs";
 import {
   Droplets, Flame, Zap, Target, Shield, AlertTriangle,
   Check, X, ChevronDown, ChevronUp, Clock, Ruler,
@@ -433,6 +435,7 @@ export default function CalculosRenais() {
           </ol>
         </div>
       </section>
+      <GuideFAQ {...GUIDE_FAQS.calculosRenais} />
     </EducationalLayout>
   );
 }

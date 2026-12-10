@@ -58,6 +58,8 @@ export default function BiopsiaProstata() {
       subtitle="Procedimento Diagnóstico"
       description="Tudo o que você precisa saber sobre a biópsia de próstata: indicações, preparo, como é realizada, pós-procedimento e possíveis complicações. Informações baseadas nas diretrizes da EAU 2026, AUA e SBU."
       accentColor="#8D7B6B"
+      answerQuestion="Como é feita a biópsia de próstata?"
+      answerLead="Uma agulha fina retira fragmentos da próstata, guiada por ultrassom e, quando há, pela ressonância. A via pelo períneo tem menor risco de infecção."
       metaTitle="Biópsia de Próstata: Como é Feita, Preparo e Complicações | Dr. Felipe de Bulhões"
       metaDescription="Guia completo sobre biópsia de próstata: indicações, preparo, técnicas (transperineal e transretal), pós-biópsia e complicações. Procedimento realizado no Campinas Day Hospital."
     >

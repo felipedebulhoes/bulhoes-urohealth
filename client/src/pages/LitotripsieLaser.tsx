@@ -65,6 +65,8 @@ export default function LitotripsieLaser() {
       subtitle="Tratamento de Cálculos Renais e Ureterais"
       description="Tudo sobre litotripsia a laser para cálculos renais e ureterais: como funciona, indicações, tipos de laser, preparo, pós-operatório e complicações. Baseado nas diretrizes da EAU 2026 e AUA."
       accentColor="#2563EB"
+      answerQuestion="Como funciona a litotripsia a laser?"
+      answerLead="Um aparelho fino entra pela uretra até a pedra, sem cortes na pele, e o laser a quebra em pedaços ou pó, que saem pela urina ou são retirados."
       metaTitle={getPageMetadata("/educativo/litotripsia-laser").title}
       metaDescription={getPageMetadata("/educativo/litotripsia-laser").description}
     >
@@ -370,7 +372,7 @@ export default function LitotripsieLaser() {
 
           {/* Preparo */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Preparo para o Procedimento</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como é o preparo para a litotripsia?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               O preparo adequado é essencial para a segurança e o sucesso do procedimento. As orientações devem ser seguidas rigorosamente conforme indicação do urologista:
             </p>
@@ -458,7 +460,7 @@ export default function LitotripsieLaser() {
 
           {/* Pós-operatório */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={6} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Pós-Operatório e Recuperação</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como é a recuperação da litotripsia a laser?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               A recuperação após a litotripsia a laser é geralmente rápida. A maioria dos pacientes recebe alta no mesmo dia (day clinic) ou no dia seguinte. Veja o que esperar em cada fase:
             </p>
@@ -560,7 +562,7 @@ export default function LitotripsieLaser() {
 
           {/* Complicações */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={7} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Possíveis Complicações</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Quais os riscos da litotripsia a laser?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               A litotripsia a laser por ureteroscopia é um procedimento seguro, mas como qualquer cirurgia, pode apresentar complicações. A taxa geral de complicações é de <strong>4 a 25%</strong>, sendo a maioria de grau leve (Clavien I-II) e sem necessidade de intervenção adicional.
             </p>

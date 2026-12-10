@@ -404,7 +404,11 @@ Se houver **inflamações que voltam, dor, dificuldade para fazer xixi, sangrame
     readTime: "7 min de leitura",
     author,
     content: `
-Prostatite é o nome dado a problemas que causam **inflamação ou dor ligada à próstata** — a glândula que fica logo abaixo da bexiga, no homem.
+## O que é prostatite?
+
+É a inflamação ou dor ligada à próstata. Pode ser infecção aguda, infecção que volta ou dor pélvica crônica, e cada tipo tem um tratamento.
+
+A próstata é a glândula que fica logo abaixo da bexiga, no homem.
 
 Ela pode acontecer em **qualquer idade adulta**, inclusive em jovens. Saber qual é o tipo é o primeiro passo para tratar do jeito certo.
 

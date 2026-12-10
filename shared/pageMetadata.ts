@@ -159,7 +159,7 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     breadcrumb: "Estética íntima masculina",
   },
   "/preenchimento-peniano": {
-    title: "Preenchimento Peniano em São Paulo | Dr. Felipe de Bulhões",
+    title: "Preenchimento peniano: avaliação, técnica e cuidados",
     description:
       "Preenchimento peniano com ácido hialurônico realizado por urologista em São Paulo e Campinas. Procedimento ambulatorial sem cortes, reversível e com sigilo.",
     image: OG_IMAGE_ESTETICA_INTIMA,
@@ -177,7 +177,7 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     breadcrumb: "Urologista em São Paulo",
   },
   "/preenchimento-peniano-sao-paulo": {
-    title: "Preenchimento peniano em SP: Paulista e Pinheiros",
+    title: "Preenchimento peniano em São Paulo: Paulista e Pinheiros",
     description:
       "Preenchimento peniano com ácido hialurônico feito por urologista em São Paulo, na Av. Paulista e em Pinheiros. Pré-avaliação por vídeo sem custo.",
     image: OG_IMAGE_ESTETICA_INTIMA,
@@ -273,6 +273,11 @@ const LOCATION_LABELS: Record<string, string> = {
  * impressões e poucos cliques. Sem promessa de resultado (CFM 2.336/2023).
  */
 const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description">> = {
+  "/blog/prostatite-aguda-cronica-dor-pelvica": {
+    title: "Dor na próstata: prostatite aguda e crônica",
+    description:
+      "Prostatite é inflamação ou dor ligada à próstata: infecção aguda, infecção que volta ou dor pélvica crônica. Sintomas, exames e tratamento de cada tipo.",
+  },
   "/blog/fimose-em-adultos-e-criancas-tratamento": {
     title: "Fimose em adulto é normal? Quando tratar",
     description:
@@ -384,7 +389,7 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Espermograma, varicocele, azoospermia, terapia hormonal, micro-TESE e reprodução assistida. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/doenca-peyronie": {
-    title: "Doença de Peyronie: curvatura peniana e tratamentos",
+    title: "Doença de Peyronie tem tratamento? Fases e opções",
     description:
       "Curvatura peniana adquirida: fases da doença, tratamento clínico, plicatura, enxerto e prótese. Guia do urologista Dr. Felipe de Bulhões.",
   },

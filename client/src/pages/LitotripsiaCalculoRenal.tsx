@@ -89,7 +89,7 @@ const config: AreaLandingPageConfig = {
           "Para cálculos renais muito volumosos (acima de 2 cm ou coraliformes), utilizamos a nefrolitotripsia percutânea miniaturizada combinada ao acesso flexível (ECIRS), garantindo altíssima taxa livre de cálculos em uma única abordagem.",
           "Após resolver a pedra, realizamos o estudo metabólico no sangue e na urina para identificar a causa (ácido úrico, cálcio, oxalato, baixo citrato) e reduzir a chance de novas crises.",
         ],
-        footer: "Em São Paulo, a cirurgia é feita em hospital da Rede D'Or; a consulta, na Clinovi Paulista ou na Clinovi Pinheiros.",
+        footer: "Consulta na Clinovi Paulista ou na Clinovi Pinheiros. A cirurgia pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso.",
       },
     ],
     metrics: [
@@ -307,7 +307,7 @@ const config: AreaLandingPageConfig = {
       category: "indicacoes",
       question: "Onde é feita a cirurgia de pedra no rim em São Paulo?",
       answer:
-        "A consulta é na Clinovi Paulista (Av. Paulista, 1048) ou na Clinovi Pinheiros (Av. Rebouças, 2636). A cirurgia a laser é feita em hospital da Rede D'Or em São Paulo, com o urologista Dr. Felipe de Bulhões.",
+        "A consulta é na Clinovi Paulista (Av. Paulista, 1048) ou na Clinovi Pinheiros (Av. Rebouças, 2636). A cirurgia a laser pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso, sempre com o urologista Dr. Felipe de Bulhões.",
     },
     {
       id: "faq-tamanho-pedra",

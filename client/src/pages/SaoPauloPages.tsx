@@ -580,7 +580,7 @@ const ED_FAQ: Faq[] = [
   {
     question: "Onde tratar disfunção erétil em Campinas?",
     answer:
-      "Com o urologista Dr. Felipe de Bulhões, no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí), às sextas-feiras, em consulta particular. Quando há indicação de cirurgia, ela é feita em hospital da Rede D'Or.",
+      "Com o urologista Dr. Felipe de Bulhões, no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí), às sextas-feiras, em consulta particular. Quando há indicação de cirurgia, ela pode ser feita no Hospital São Luiz, da Rede D'Or, ou em outro hospital, conforme o caso.",
   },
   {
     question: "Brochar de vez em quando é disfunção erétil?",

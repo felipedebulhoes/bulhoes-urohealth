@@ -223,7 +223,7 @@ export default function Vasectomia() {
 
           {/* Preparo */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Preparo para a Vasectomia</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como se preparar para a vasectomia?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               O preparo para a vasectomia é simples. As orientações abaixo seguem as recomendações do AUA Guideline 2026:
             </p>
@@ -394,7 +394,7 @@ export default function Vasectomia() {
 
           {/* Pós-operatório */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={6} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Pós-Operatório: O que Esperar</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como é a recuperação da vasectomia?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               A recuperação após a vasectomia é rápida. A maioria dos homens retorna às atividades leves em 2-3 dias. Veja o que é normal e o que requer atenção:
             </p>
@@ -486,7 +486,7 @@ export default function Vasectomia() {
 
           {/* Espermograma de Controle */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={7} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Espermograma de Controle (PVSA)</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Quando fazer o espermograma depois da vasectomia?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               A vasectomia <strong>não é imediatamente eficaz</strong>. Espermatozoides residuais permanecem nos ductos deferentes acima do ponto de oclusão e precisam ser eliminados. O espermograma pós-vasectomia (PVSA) é <strong>obrigatório</strong> para confirmar o sucesso do procedimento.
             </p>
@@ -538,7 +538,7 @@ export default function Vasectomia() {
 
           {/* Complicações */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={8} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Possíveis Complicações</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Quais as complicações da vasectomia?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               A vasectomia é um procedimento seguro, mas como qualquer cirurgia, pode apresentar complicações. O AUA Guideline 2026 destaca que o cirurgião deve ser capaz de reconhecer e tratar as seguintes complicações:
             </p>

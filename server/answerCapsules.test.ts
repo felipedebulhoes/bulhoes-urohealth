@@ -13,12 +13,16 @@ const PAGES = [
   "client/src/pages/Urodinamica.tsx",
   "client/src/pages/Vasectomia.tsx",
   "client/src/pages/ProtesePeniana.tsx",
+  "client/src/pages/BiopsiaProstata.tsx",
+  "client/src/pages/LitotripsieLaser.tsx",
+  "client/src/pages/DoencaPeyronie.tsx",
 ];
 
 // Artigos do blog que começam pela pergunta e pela resposta curta.
 const BLOG_CAPSULES: [string, string][] = [
   ["client/src/lib/blogPostsTemas.ts", "Fimose em adulto é normal?"],
   ["client/src/lib/blogData.ts", "Qual é o médico da saúde do homem?"],
+  ["client/src/lib/blogPostsTemas.ts", "O que é prostatite?"],
 ];
 
 function leadsOf(file: string): string[] {
@@ -66,6 +70,12 @@ describe("cápsulas de resposta", () => {
     "/educativo/exame-prostata",
     "/educativo/hipogonadismo",
     "/blog/ejaculacao-precoce-causas-e-tratamentos",
+    "/educativo/doenca-peyronie",
+    "/blog/prostatite-aguda-cronica-dor-pelvica",
+    "/preenchimento-peniano",
+    "/preenchimento-peniano-sao-paulo",
+    "/educativo/biopsia-prostata",
+    "/educativo/litotripsia-laser",
   ])("%s tem título e descrição dentro do limite do Google", (path) => {
     const meta = getPageMetadata(path);
     expect(meta.title.length).toBeLessThanOrEqual(65);

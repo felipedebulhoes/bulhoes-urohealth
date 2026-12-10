@@ -99,7 +99,7 @@ export default function Urodinamica() {
 
           {/* Como é feito */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={3} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como É Realizado o Exame?</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como é feito o exame de urodinâmica?</h2>
             <div className="space-y-4 mb-8">
               {[
                 { step: "1", title: "Fluxometria Livre", desc: "O paciente urina normalmente em um aparelho que mede o fluxo. É a etapa mais simples e não invasiva. Deve-se chegar com a bexiga confortavelmente cheia." },
@@ -135,7 +135,7 @@ export default function Urodinamica() {
 
           {/* Preparo */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Preparo para o Exame</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como é o preparo para a urodinâmica?</h2>
             <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm">
               <ul className="space-y-3">
                 {[

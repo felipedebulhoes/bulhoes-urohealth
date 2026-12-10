@@ -8,6 +8,7 @@ import { useEffect, useState } from "react";
 import { Link } from "wouter";
 import EducationalLayout from "@/components/EducationalLayout";
 import { FAQSchema } from "@/components/SchemaMarkup";
+import { getPageMetadata } from "@shared/pageMetadata";
 import {
   AlertTriangle, Check, ChevronDown, ChevronUp, Stethoscope, Clock,
   ArrowRight, TrendingUp, Zap, Heart, Shield, Activity,
@@ -342,8 +343,10 @@ export default function DoencaPeyronie() {
       subtitle="Curvatura Peniana Adquirida: Diagnóstico e Tratamentos Baseados em Evidências"
       description="Guia completo sobre a Doença de Peyronie: fases da doença, diagnóstico, tratamento conservador (CCH/Xiaflex, tração, injeções intralesionais), cirurgia (plicatura, enxerto, prótese peniana). Baseado nas guidelines EAU 2026 e AUA."
       accentColor="#7C3AED"
-      metaTitle="Doença de Peyronie: Curvatura Peniana — Tratamentos | Dr. Felipe de Bulhões"
-      metaDescription="Guia completo sobre Doença de Peyronie (curvatura peniana adquirida). Xiaflex, plicatura, enxerto, prótese peniana. EAU 2026 + AUA. Urologista em São Paulo e Campinas."
+      answerQuestion="A doença de Peyronie tem tratamento?"
+      answerLead="Tem. Na fase inicial, o foco é aliviar a dor e acompanhar a curva; quando ela estabiliza e atrapalha a relação, há cirurgia para reduzir a curva."
+      metaTitle={getPageMetadata("/educativo/doenca-peyronie").title}
+      metaDescription={getPageMetadata("/educativo/doenca-peyronie").description}
     >
       <FAQSchema questions={faqs.map(item => ({ question: item.q, answer: item.a }))} />
 
@@ -421,7 +424,7 @@ export default function DoencaPeyronie() {
       <section className="py-16 bg-gray-50 dark:bg-card">
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Fases da Doença</h2>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Quais são as fases da doença de Peyronie?</h2>
             <p className="text-gray-600 dark:text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
               Distinguir entre fase aguda e crônica é fundamental — as opções de tratamento são diferentes em cada fase.
             </p>
@@ -469,7 +472,7 @@ export default function DoencaPeyronie() {
       <section className="py-16 bg-white dark:bg-card">
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Investigação Diagnóstica</h2>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Como é feito o diagnóstico?</h2>
             <p className="text-gray-600 dark:text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
               Avaliação sistemática em 4 etapas — EAU Guidelines 2026
             </p>
@@ -512,7 +515,7 @@ export default function DoencaPeyronie() {
       <section className="py-16 bg-gray-50 dark:bg-card">
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Tratamento Conservador</h2>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Como é o tratamento sem cirurgia?</h2>
             <p className="text-gray-600 dark:text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
               Opções não cirúrgicas baseadas em evidências — EAU 2026 e AUA
             </p>
@@ -626,7 +629,7 @@ export default function DoencaPeyronie() {
       <section className="py-16 bg-gray-50 dark:bg-card">
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
-            <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Opções Cirúrgicas</h2>
+            <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Quais são as opções de cirurgia?</h2>
             <p className="text-gray-600 dark:text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
               Três abordagens principais, escolhidas conforme grau de curvatura e função erétil. Saiba mais sobre a{" "}
               <Link href="/educativo/protese-peniana" className="underline hover:text-[#B87333]">prótese peniana</Link>.

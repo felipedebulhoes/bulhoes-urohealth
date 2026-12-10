@@ -322,7 +322,7 @@ export default function PreenchimentoPeniano() {
     simetria: "melhorar proporção e simetria",
   };
   const quizCityLabel: Record<string, string> = {
-    sp: "São Paulo (Av. Paulista ou Pinheiros)",
+    sp: "São Paulo (Vila Olímpia)",
     campinas: "Campinas (Cambuí)",
     outra_cidade: "pré-avaliação por Teleconsulta (sou de outra cidade)",
   };
@@ -614,7 +614,7 @@ export default function PreenchimentoPeniano() {
                   </span>
                   <span className="flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-[#C9B6A3]" />
-                    Av. Paulista · Pinheiros · Campinas
+                    Vila Olímpia · Campinas
                   </span>
                 </div>
               </motion.div>
@@ -861,7 +861,7 @@ export default function PreenchimentoPeniano() {
                         São Paulo (Capital)
                       </div>
                       <p className="text-xs text-[#64748B]">
-                        Clinovi Paulista (Av. Paulista, 1048 — 18° andar) e Clinovi Pinheiros (Av. Rebouças, 2636)
+                        CULT Méd (Rua do Rocio, 199, 8º andar, Vila Olímpia)
                       </p>
                       <Link
                         href="/preenchimento-peniano-sao-paulo"
@@ -2103,7 +2103,7 @@ export default function PreenchimentoPeniano() {
                     </p>
                     <div className="space-y-2">
                       {[
-                        { id: "sp", label: "São Paulo (Av. Paulista ou Pinheiros)" },
+                        { id: "sp", label: "São Paulo (Vila Olímpia)" },
                         { id: "campinas", label: "Campinas (Cambuí)" },
                         { id: "outra_cidade", label: "Outra cidade / Estado (Fluxo Executivo)" },
                       ].map((opt) => (
@@ -2197,7 +2197,7 @@ export default function PreenchimentoPeniano() {
                         {
                           step: "2",
                           title: "Recepção sem Exposição",
-                          desc: "Na chegada à clínica (Paulista, Pinheiros ou Campinas), nenhuma pergunta sobre o motivo da consulta é feita na recepção.",
+                          desc: "Na chegada à clínica (Vila Olímpia ou Campinas), nenhuma pergunta sobre o motivo da consulta é feita na recepção.",
                         },
                         {
                           step: "3",

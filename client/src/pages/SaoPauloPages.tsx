@@ -22,7 +22,6 @@ import {
   MessageCircle,
   ShieldCheck,
   Stethoscope,
-  Train,
   Video,
 } from "lucide-react";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
@@ -40,18 +39,11 @@ const fadeUp = {
 
 const SP_PLACES = [
   {
-    name: "Clinovi Paulista",
-    address: "Av. Paulista, 1048, 18º andar · Bela Vista, São Paulo - SP",
-    access: "Na Avenida Paulista, com acesso por metrô. Estacionamentos conveniados na região.",
-    href: "/local/clinovi-paulista",
-    map: "https://maps.google.com/?q=Av.+Paulista,+1048,+S%C3%A3o+Paulo",
-  },
-  {
-    name: "Clinovi Pinheiros",
-    address: "Av. Rebouças, 2636 · Pinheiros (ComVem Rebouças), São Paulo - SP",
-    access: "Dentro do ComVem Rebouças, com estacionamento no próprio edifício.",
-    href: "/local/clinovi-pinheiros",
-    map: "https://maps.google.com/?q=Av.+Rebou%C3%A7as,+2636,+S%C3%A3o+Paulo",
+    name: "CULT Méd Vila Olímpia",
+    address: "Rua do Rocio, 199, conjunto 81, 8º andar · Vila Olímpia, São Paulo - SP",
+    access: "Consultas às segundas e quartas, das 14h às 21h.",
+    href: "/local/cult-med-vila-olimpia",
+    map: "https://maps.google.com/?q=Rua+do+Rocio,+199,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo",
   },
 ];
 
@@ -97,7 +89,7 @@ function PlacesGrid({ places = SP_PLACES }: { places?: typeof SP_PLACES }) {
           <p className="text-sm text-[#4A3A30] dark:text-foreground/80">{place.address}</p>
           <div className="mt-2 flex items-center gap-2 text-sm text-[#64748B]">
             <IconBadge>
-              <Train className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} />
+              <Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} />
             </IconBadge>
             {place.access}
           </div>
@@ -236,7 +228,7 @@ const UROLOGY_FAQ: Faq[] = [
   {
     question: "Onde o Dr. Felipe de Bulhões atende em São Paulo?",
     answer:
-      "Em dois consultórios particulares: Clinovi Paulista (Av. Paulista, 1048, 18º andar, Bela Vista) e Clinovi Pinheiros (Av. Rebouças, 2636, Pinheiros). Também há teleconsulta por vídeo e atendimento em Campinas.",
+      "No consultório particular da CULT Méd, na Rua do Rocio, 199, 8º andar, Vila Olímpia, às segundas e quartas. Também há teleconsulta por vídeo e atendimento em Campinas.",
   },
   {
     question: "Quanto custa a consulta com urologista particular?",
@@ -280,7 +272,7 @@ export function UrologistaSaoPaulo() {
       <Hero
         eyebrow="Atendimento particular · São Paulo"
         title="Urologista em São Paulo"
-        lead="O Dr. Felipe de Bulhões atende em dois consultórios na capital: na Avenida Paulista e em Pinheiros. A consulta é particular, dura cerca de 1 hora e inclui o retorno para ver os exames."
+        lead="O Dr. Felipe de Bulhões atende na capital na CULT Méd, na Vila Olímpia. A consulta é particular, dura cerca de 1 hora e inclui o retorno para ver os exames."
         whatsappUrl={whatsappUrl}
         whatsappLabel="Agendar pelo WhatsApp"
         trackId="urologista_sp"
@@ -386,11 +378,11 @@ const FILLER_STEPS = [
   },
   {
     title: "Consulta com exame",
-    text: "Na Clinovi Paulista ou na Clinovi Pinheiros. O exame define a quantidade de produto e se há alguma contraindicação, como infecção ativa.",
+    text: "Na CULT Méd, na Vila Olímpia. O exame define a quantidade de produto e se há alguma contraindicação, como infecção ativa.",
   },
   {
     title: "Procedimento",
-    text: "No próprio consultório da Clinovi, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
+    text: "No próprio consultório da CULT Méd, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
   },
   {
     title: "Acompanhamento",
@@ -407,7 +399,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Onde é feito o preenchimento peniano em São Paulo?",
     answer:
-      "A avaliação e o procedimento são feitos na Clinovi Paulista (Av. Paulista, 1048, 18º andar) ou na Clinovi Pinheiros (Av. Rebouças, 2636), com o urologista Dr. Felipe de Bulhões.",
+      "A avaliação e o procedimento são feitos na CULT Méd (Rua do Rocio, 199, 8º andar, Vila Olímpia), com o urologista Dr. Felipe de Bulhões.",
   },
   {
     question: "Quanto tempo dura o resultado?",
@@ -460,7 +452,7 @@ export function PreenchimentoPenianoSaoPaulo() {
       <Hero
         eyebrow="Estética íntima masculina · Sigilo médico"
         title="Preenchimento peniano em São Paulo"
-        lead="Preenchimento com ácido hialurônico para aumentar a espessura do pênis, feito pelo urologista Dr. Felipe de Bulhões, com avaliação na Avenida Paulista e em Pinheiros."
+        lead="Preenchimento com ácido hialurônico para aumentar a espessura do pênis, feito pelo urologista Dr. Felipe de Bulhões, com avaliação e procedimento na Vila Olímpia."
         whatsappUrl={whatsappUrl}
         whatsappLabel="Pedir pré-avaliação sem custo"
         trackId="preenchimento_sp"

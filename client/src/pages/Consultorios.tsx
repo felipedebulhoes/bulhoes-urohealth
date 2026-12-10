@@ -29,8 +29,7 @@ import { getWhatsAppUrl } from "@/lib/tracking";
 
 const LOGO_URL = "/brand/logo-site-fundo-escuro.png";
 const CAMPINAS_IMG = "/manus-storage/campinas-day-hospital_47df2b14_d5a9cb24.webp";
-const CLINOVI_PAULISTA_IMG = "/manus-storage/clinovi-paulista_42fff2fa_cecba450.webp";
-const CLINOVI_PINHEIROS_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/clinovi-pinheiros_cec58be4.webp";
+const CULT_MED_IMG = "/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp";
 const CEMED_IMG = "/manus-storage/sao-luiz-campinas-fachada_a326a12f.webp";
 const BADGE_CLASS = "text-[#6B5A4C] bg-[#C9B6A3]/25";
 
@@ -52,34 +51,18 @@ const locations = [
     payment: null,
   },
   {
-    name: "Clinovi Paulista",
-    slug: "clinovi-paulista",
+    name: "CULT Méd Vila Olímpia",
+    slug: "cult-med-vila-olimpia",
     type: "Particular",
     typeColor: BADGE_CLASS,
-    image: CLINOVI_PAULISTA_IMG,
-    address: "Av. Paulista, 1048, 18° andar",
-    neighborhood: "Bela Vista, São Paulo - SP",
-    cep: "CEP 01310-100",
+    image: CULT_MED_IMG,
+    address: "Rua do Rocio, 199, conjunto 81, 8º andar",
+    neighborhood: "Vila Olímpia, São Paulo - SP",
+    cep: "CEP 04552-000",
     phone: "(11) 98112-4455",
-    hours: "Segundas e quartas, 13h às 22h",
-    highlight: "Cobertura de alto padrão",
-    description: "Localizada na icônica Avenida Paulista, no coração de São Paulo. Ambiente moderno e acolhedor, com fácil acesso por metrô e transporte público.",
-    insurances: null,
-    payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
-  },
-  {
-    name: "Clinovi Pinheiros",
-    slug: "clinovi-pinheiros",
-    type: "Particular",
-    typeColor: BADGE_CLASS,
-    image: CLINOVI_PINHEIROS_IMG,
-    address: "Av. Rebouças, 2636",
-    neighborhood: "Pinheiros, São Paulo - SP",
-    cep: "",
-    phone: "(11) 98112-4455",
-    hours: "Segundas e quartas, 13h às 22h",
-    highlight: "Espaço moderno no ComVem Rebouças",
-    description: "Localizada dentro do ComVem Rebouças, um espaço moderno e estratégico no bairro de Pinheiros. Infraestrutura de alto padrão com fácil acesso por transporte público.",
+    hours: "Segundas e quartas, 14h às 21h",
+    highlight: "Consulta e preenchimento peniano",
+    description: "Consultório particular na Vila Olímpia, em São Paulo, onde são feitas as consultas e procedimentos de consultório, como o preenchimento peniano.",
     insurances: null,
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
   },

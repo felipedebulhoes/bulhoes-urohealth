@@ -69,7 +69,7 @@ export default function EngrossamentoPeniano() {
     {
       question: "Onde fazer engrossamento peniano em São Paulo e Campinas?",
       answer:
-        "O Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) atende de forma particular na Clinovi Paulista (Av. Paulista, 1048), na Clinovi Pinheiros (Av. Rebouças, 2636) e no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí). O agendamento pode ser feito pelo WhatsApp sem citar o procedimento.",
+        "O Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) atende de forma particular na CULT Méd (Rua do Rocio, 199, Vila Olímpia), em São Paulo, e no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí). O agendamento pode ser feito pelo WhatsApp sem citar o procedimento.",
     },
   ];
 

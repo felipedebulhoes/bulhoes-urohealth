@@ -82,7 +82,10 @@ describe("SEO Redirects & Real Pages", () => {
   describe("Removed location and local-content page redirects", () => {
     const removedRedirects = [
       { from: "/local/clinovi-campinas", to: "/local/campinas-day-hospital" },
-      { from: "/local/clinovi-moema", to: "/consultorios" },
+      { from: "/local/clinovi-moema", to: "/local/cult-med-vila-olimpia" },
+      { from: "/local/clinovi-paulista", to: "/local/cult-med-vila-olimpia" },
+      { from: "/local/clinovi-pinheiros", to: "/local/cult-med-vila-olimpia" },
+      { from: "/blog/urologista-pinheiros-zona-oeste-sp", to: "/urologista-sao-paulo" },
       { from: "/local/clinovi-sbc", to: "/consultorios" },
       { from: "/blog/urologista-sao-paulo-paulista-moema", to: "/consultorios" },
       { from: "/blog/urologista-abc-sao-bernardo-santo-andre", to: "/consultorios" },
@@ -105,7 +108,7 @@ describe("SEO Redirects & Real Pages", () => {
       "/educativo/hiperplasia-prostatica",
       "/blog",
       "/local/campinas-day-hospital",
-      "/local/clinovi-paulista",
+      "/local/cult-med-vila-olimpia",
     ];
 
     for (const route of validRoutes) {

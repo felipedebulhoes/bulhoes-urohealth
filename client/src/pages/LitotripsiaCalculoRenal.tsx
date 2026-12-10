@@ -17,7 +17,7 @@ const config: AreaLandingPageConfig = {
   heroBadge: "Endourologia Avançada · Ureteroscopia Flexível e Laser",
   heroTitle: "Cálculos Renais e Litotripsia a Laser",
   answerSummary:
-    "A litotripsia a laser (ureteroscopia flexível) quebra o cálculo do rim ou do ureter com um laser levado por dentro das vias urinárias, sem cortes na pele. Observar, usar remédio, fazer laser ou outra técnica depende do tamanho e da posição do cálculo e dos sintomas, avaliados com tomografia. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) faz a avaliação em São Paulo (Av. Paulista e Pinheiros) e em Campinas.",
+    "A litotripsia a laser (ureteroscopia flexível) quebra o cálculo do rim ou do ureter com um laser levado por dentro das vias urinárias, sem cortes na pele. Observar, usar remédio, fazer laser ou outra técnica depende do tamanho e da posição do cálculo e dos sintomas, avaliados com tomografia. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) faz a avaliação em São Paulo (Vila Olímpia) e em Campinas.",
   heroSubtitleHtml: (
     <>
       Tratamento minimamente invasivo de{" "}
@@ -89,7 +89,7 @@ const config: AreaLandingPageConfig = {
           "Para cálculos renais muito volumosos (acima de 2 cm ou coraliformes), utilizamos a nefrolitotripsia percutânea miniaturizada combinada ao acesso flexível (ECIRS), garantindo altíssima taxa livre de cálculos em uma única abordagem.",
           "Após resolver a pedra, realizamos o estudo metabólico no sangue e na urina para identificar a causa (ácido úrico, cálcio, oxalato, baixo citrato) e reduzir a chance de novas crises.",
         ],
-        footer: "Consulta na Clinovi Paulista ou na Clinovi Pinheiros. A cirurgia pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso.",
+        footer: "Consulta na CULT Méd, na Vila Olímpia. A cirurgia pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso.",
       },
     ],
     metrics: [
@@ -307,7 +307,7 @@ const config: AreaLandingPageConfig = {
       category: "indicacoes",
       question: "Onde é feita a cirurgia de pedra no rim em São Paulo?",
       answer:
-        "A consulta é na Clinovi Paulista (Av. Paulista, 1048) ou na Clinovi Pinheiros (Av. Rebouças, 2636). A cirurgia a laser pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso, sempre com o urologista Dr. Felipe de Bulhões.",
+        "A consulta é na CULT Méd (Rua do Rocio, 199, 8º andar, Vila Olímpia). A cirurgia a laser pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso, sempre com o urologista Dr. Felipe de Bulhões.",
     },
     {
       id: "faq-tamanho-pedra",

@@ -291,7 +291,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
     config.quiz.question1Options.find((o) => o.id === quizGoal) ?? config.quiz.question1Options[0];
 
   const quizCityLabel: Record<string, string> = {
-    sp: "São Paulo (Av. Paulista ou Pinheiros)",
+    sp: "São Paulo (Vila Olímpia)",
     campinas: "Campinas (Cambuí / Rede D'Or)",
     outra_cidade: "pré-avaliação por Teleconsulta (sou de outra cidade)",
   };
@@ -586,7 +586,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                   </span>
                   <span className="flex items-center gap-1.5">
                     <MapPin className="w-4 h-4 text-[#C9B6A3]" />
-                    Av. Paulista · Pinheiros · Campinas
+                    Vila Olímpia · Campinas
                   </span>
                 </div>
               </motion.div>
@@ -785,7 +785,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                         São Paulo (Capital)
                       </div>
                       <p className="text-xs text-[#64748B]">
-                        Clinovi Paulista (Av. Paulista, 1048 — 18° andar) e Clinovi Pinheiros (Av. Rebouças, 2636)
+                        CULT Méd (Rua do Rocio, 199, 8º andar, Vila Olímpia)
                       </p>
                     </div>
                     <div className="rounded-xl bg-[#FCFAF7] p-4 border border-[#2E2520]/10">
@@ -1338,7 +1338,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                     </p>
                     <div className="space-y-2">
                       {[
-                        { id: "sp", label: "São Paulo (Av. Paulista ou Pinheiros)" },
+                        { id: "sp", label: "São Paulo (Vila Olímpia)" },
                         { id: "campinas", label: "Campinas (Cambuí / Rede D'Or)" },
                         { id: "outra_cidade", label: "Outra cidade / Teleconsulta Executiva" },
                       ].map((opt) => (
@@ -1434,7 +1434,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                         {
                           step: "2",
                           title: "Privacidade da Recepção ao Consultório",
-                          desc: "Fluxo discreto nas unidades da Av. Paulista, Pinheiros e Campinas, com opção de agendamento reservado pelo WhatsApp.",
+                          desc: "Fluxo discreto nos consultórios da Vila Olímpia e de Campinas, com opção de agendamento reservado pelo WhatsApp.",
                         },
                         {
                           step: "3",
@@ -1512,7 +1512,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                           <p className="text-xs text-[#64748B] leading-relaxed mt-0.5">
                             Exames complementares ou procedimentos ambulatoriais/cirúrgicos
                             coordenados com antecedência em centros de excelência (Rede D&apos;Or,
-                            Campinas Day Hospital e Clinovi).
+                            Campinas Day Hospital e CULT Méd).
                           </p>
                         </div>
                       </div>

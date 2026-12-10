@@ -18,7 +18,10 @@ const CONTENT_SECURITY_POLICY =
 
 const removedPageRedirects: Record<string, string> = {
   "/local/clinovi-campinas": "/local/campinas-day-hospital",
-  "/local/clinovi-moema": "/consultorios",
+  "/local/clinovi-moema": "/local/cult-med-vila-olimpia",
+  "/local/clinovi-paulista": "/local/cult-med-vila-olimpia",
+  "/local/clinovi-pinheiros": "/local/cult-med-vila-olimpia",
+  "/blog/urologista-pinheiros-zona-oeste-sp": "/urologista-sao-paulo",
   "/local/clinovi-sbc": "/consultorios",
   "/blog/urologista-sao-paulo-paulista-moema": "/consultorios",
   "/blog/urologista-abc-sao-bernardo-santo-andre": "/consultorios",

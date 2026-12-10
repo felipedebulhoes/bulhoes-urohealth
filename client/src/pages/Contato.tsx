@@ -58,10 +58,10 @@ const offices = [
     link: "/local/campinas-day-hospital",
   },
   {
-    name: "Clinovi Paulista",
-    address: "Av. Paulista, 1048, 18° andar — Bela Vista, São Paulo - SP",
+    name: "CULT Méd Vila Olímpia",
+    address: "Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia, São Paulo - SP",
     type: "Particular",
-    link: "/local/clinovi-paulista",
+    link: "/local/cult-med-vila-olimpia",
   },
 ];
 
@@ -261,7 +261,7 @@ export default function Contato() {
                   <div>
                     <p className="font-semibold text-[#1C3D5A] dark:text-foreground">Horário de atendimento</p>
                     <p>Campinas Day Hospital: Sextas, 18h às 20h</p>
-                    <p>Clinovi (Paulista e Pinheiros): Segundas e quartas, 13h às 22h</p>
+                    <p>CULT Méd Vila Olímpia: Segundas e quartas, 14h às 21h</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

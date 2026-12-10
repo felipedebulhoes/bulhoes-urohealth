@@ -225,7 +225,7 @@ describe("runtime público portátil", () => {
     const response = await fetch(`${baseUrl}/local/clinovi-moema`, { redirect: "manual" });
 
     expect(response.status).toBe(301);
-    expect(response.headers.get("location")).toBe("/consultorios");
+    expect(response.headers.get("location")).toBe("/local/cult-med-vila-olimpia");
   });
 
   it("redireciona o link curto /instagram antes do fallback da SPA", async () => {

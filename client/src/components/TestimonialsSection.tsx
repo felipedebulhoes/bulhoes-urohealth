@@ -61,7 +61,7 @@ const testimonials: Testimonial[] = [
     initials: "LE",
     text: "Excelente profissional. Extremamente atencioso e pontual.",
     type: "Consulta Urologia",
-    location: "Clinovi Paulista",
+    location: "São Paulo",
     date: "Agosto 2026",
   },
   {
@@ -141,18 +141,10 @@ function ReviewSchema() {
     address: [
       {
         "@type": "PostalAddress",
-        streetAddress: "Av. Paulista, 1048, 18° andar",
+        streetAddress: "Rua do Rocio, 199, conjunto 81, 8º andar",
         addressLocality: "São Paulo",
         addressRegion: "SP",
-        postalCode: "01310-100",
-        addressCountry: "BR",
-      },
-      {
-        "@type": "PostalAddress",
-        streetAddress: "Av. Rebouças, 2636",
-        addressLocality: "São Paulo",
-        addressRegion: "SP",
-        postalCode: "05402-400",
+        postalCode: "04552-000",
         addressCountry: "BR",
       },
       {

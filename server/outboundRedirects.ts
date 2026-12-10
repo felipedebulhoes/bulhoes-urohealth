@@ -36,10 +36,14 @@ export const outboundRedirects: Record<string, string> = {
   // perfil da unidade; o link curto cabe no SMS de 160 caracteres.
   "/avaliar/campinas":
     "https://search.google.com/local/writereview?placeid=ChIJm5WrOkDPyJQR0-eiwlzpcoM",
+  // Desde 10/12/2026 São Paulo é a CULT Méd Vila Olímpia; os links antigos
+  // da Clinovi (já enviados por SMS) levam ao mesmo perfil.
+  "/avaliar/vila-olimpia":
+    "https://search.google.com/local/writereview?placeid=ChIJ-e79la5bzpQRxTxwmmf9AxQ",
   "/avaliar/paulista":
-    "https://search.google.com/local/writereview?placeid=ChIJe7OX8KZZzpQRFd2o_S6x7oM",
+    "https://search.google.com/local/writereview?placeid=ChIJ-e79la5bzpQRxTxwmmf9AxQ",
   "/avaliar/pinheiros":
-    "https://search.google.com/local/writereview?placeid=ChIJ0Qew-nZXzpQRHtNRJkjD4jg",
+    "https://search.google.com/local/writereview?placeid=ChIJ-e79la5bzpQRxTxwmmf9AxQ",
   // Formulário de opinião do perfil Doctoralia (fonte mais citada pelas IAs).
   "/avaliar/doctoralia": "https://www.doctoralia.com.br/adicionar-opiniao/felipe-de-bulhoes",
 };

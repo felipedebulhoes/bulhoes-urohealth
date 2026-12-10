@@ -176,6 +176,15 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     type: "website",
     breadcrumb: "Urologista em São Paulo",
   },
+  "/disfuncao-eretil-campinas": {
+    title: "Disfunção erétil em Campinas: urologista no Cambuí",
+    description:
+      "Tratamento da disfunção erétil em Campinas com o urologista Dr. Felipe de Bulhões, no Campinas Day Hospital (Cambuí). Consulta particular e sigilosa.",
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: "Dr. Felipe de Bulhões, urologista em Campinas",
+    type: "website",
+    breadcrumb: "Disfunção erétil em Campinas",
+  },
   "/preenchimento-peniano-sao-paulo": {
     title: "Preenchimento peniano em São Paulo: Paulista e Pinheiros",
     description:
@@ -195,7 +204,7 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     breadcrumb: "Saúde da próstata",
   },
   "/litotripsia-calculo-renal": {
-    title: "Cirurgia de Pedra no Rim em São Paulo | Dr. Felipe de Bulhões",
+    title: "Pedra no rim em São Paulo: cirurgia a laser sem cortes",
     description:
       "Tratamento de cálculos renais (pedra nos rins) e ureterais em São Paulo e Campinas: litotripsia a laser flexível sem cortes, cólica renal e prevenção.",
     image: DEFAULT_OG_IMAGE,

@@ -165,6 +165,9 @@ export default function Footer() {
             <Link href="/urologista-sao-paulo" className="hover:text-white transition-colors">
               Urologista em São Paulo
             </Link>
+            <Link href="/disfuncao-eretil-campinas" className="hover:text-white transition-colors">
+              Disfunção Erétil em Campinas
+            </Link>
             <Link href="/preenchimento-peniano" className="hover:text-white transition-colors">
               Preenchimento Peniano com Ácido Hialurônico
             </Link>

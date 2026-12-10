@@ -76,6 +76,8 @@ describe("cápsulas de resposta", () => {
     "/preenchimento-peniano-sao-paulo",
     "/educativo/biopsia-prostata",
     "/educativo/litotripsia-laser",
+    "/disfuncao-eretil-campinas",
+    "/litotripsia-calculo-renal",
   ])("%s tem título e descrição dentro do limite do Google", (path) => {
     const meta = getPageMetadata(path);
     expect(meta.title.length).toBeLessThanOrEqual(65);

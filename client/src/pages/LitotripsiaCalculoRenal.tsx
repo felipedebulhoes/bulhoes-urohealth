@@ -10,7 +10,7 @@ import AreaLandingPageTemplate, {
 const config: AreaLandingPageConfig = {
   campaignSlug: "litotripsia-calculo-renal",
   path: "/litotripsia-calculo-renal",
-  pageTitle: "Cirurgia de Pedra no Rim em São Paulo | Dr. Felipe de Bulhões",
+  pageTitle: "Pedra no rim em São Paulo: cirurgia a laser sem cortes",
   pageDescription:
     "Tratamento especializado de cálculos renais (pedra nos rins) e ureterais em São Paulo e Campinas. Litotripsia a laser flexível sem cortes, alívio rápido da cólica renal e prevenção metabólica.",
   medicalCondition: "Litíase Urinária (Cálculo Renal e Ureteral)",
@@ -48,7 +48,7 @@ const config: AreaLandingPageConfig = {
   ],
   synthesisCard: {
     eyebrow: "Síntese em Endourologia",
-    title: "Resolução definitiva sem cortes e com proteção renal",
+    title: "Tratamento sem cortes, com cuidado para proteger o rim",
     items: [
       {
         title: "Ureteroscopia Flexível Digital de Alta Definição",
@@ -87,9 +87,9 @@ const config: AreaLandingPageConfig = {
         title: "Mini-Percutânea (Mini-ECIRS) e Investigação Metabólica",
         paragraphs: [
           "Para cálculos renais muito volumosos (acima de 2 cm ou coraliformes), utilizamos a nefrolitotripsia percutânea miniaturizada combinada ao acesso flexível (ECIRS), garantindo altíssima taxa livre de cálculos em uma única abordagem.",
-          "Após resolver a pedra, realizamos o estudo metabólico no sangue e na urina para identificar a causa (ácido úrico, cálcio, oxalato, baixo citrato) e blindar seus rins contra novas crises.",
+          "Após resolver a pedra, realizamos o estudo metabólico no sangue e na urina para identificar a causa (ácido úrico, cálcio, oxalato, baixo citrato) e reduzir a chance de novas crises.",
         ],
-        footer: "Hospitais credenciados de referência em São Paulo (Rede D'Or) e Campinas.",
+        footer: "Em São Paulo, a cirurgia é feita em hospital da Rede D'Or; a consulta, na Clinovi Paulista ou na Clinovi Pinheiros.",
       },
     ],
     metrics: [
@@ -302,6 +302,13 @@ const config: AreaLandingPageConfig = {
   specialistFocusParagraph:
     "Especialista em Endourologia e Cirurgia Minimamente Invasiva com formação pelo Instituto D'Or (IDOR), o Dr. Felipe de Bulhões realiza procedimentos de alta precisão com ureteroscópios flexíveis digitais e tecnologia a laser nos principais hospitais de São Paulo e Campinas, aliando resolução cirúrgica eficiente à prevenção metabólica de longo prazo.",
   faqs: [
+    {
+      id: "faq-onde-sao-paulo",
+      category: "indicacoes",
+      question: "Onde é feita a cirurgia de pedra no rim em São Paulo?",
+      answer:
+        "A consulta é na Clinovi Paulista (Av. Paulista, 1048) ou na Clinovi Pinheiros (Av. Rebouças, 2636). A cirurgia a laser é feita em hospital da Rede D'Or em São Paulo, com o urologista Dr. Felipe de Bulhões.",
+    },
     {
       id: "faq-tamanho-pedra",
       category: "indicacoes",

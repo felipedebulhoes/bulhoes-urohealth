@@ -9,8 +9,7 @@ import { MapPin, Clock, Phone, CreditCard, Monitor, Building2, ShieldCheck, Wall
 import InteractiveMap from "@/components/InteractiveMap";
 
 const CAMPINAS_IMG = "/manus-storage/campinas-day-hospital_47df2b14_d5a9cb24.webp";
-const CLINOVI_PAULISTA_IMG = "/manus-storage/clinovi-paulista_42fff2fa_cecba450.webp";
-const CLINOVI_PINHEIROS_IMG = "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/clinovi-pinheiros_cec58be4.webp";
+const CULT_MED_IMG = "/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp";
 const SAO_LUIZ_CAMPINAS_IMG = "/manus-storage/sao-luiz-campinas-fachada_a326a12f.webp";
 
 const locations = [
@@ -29,30 +28,16 @@ const locations = [
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
   },
   {
-    name: "Clinovi Paulista",
+    name: "CULT Méd Vila Olímpia",
     type: "Particular",
     typeColor: "text-amber-400 bg-amber-400/10",
-    image: CLINOVI_PAULISTA_IMG,
-    address: "Av. Paulista, 1048, 18° andar",
-    neighborhood: "Bela Vista, São Paulo - SP",
-    cep: "CEP 01310-100",
+    image: CULT_MED_IMG,
+    address: "Rua do Rocio, 199, conjunto 81, 8º andar",
+    neighborhood: "Vila Olímpia, São Paulo - SP",
+    cep: "CEP 04552-000",
     phone: "(11) 98112-4455",
-    hours: "Segundas e quartas, 13h às 22h",
-    highlight: "Cobertura de alto padrão",
-    insurances: null,
-    payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
-  },
-  {
-    name: "Clinovi Pinheiros",
-    type: "Particular",
-    typeColor: "text-amber-400 bg-amber-400/10",
-    image: CLINOVI_PINHEIROS_IMG,
-    address: "Av. Rebouças, 2636",
-    neighborhood: "Pinheiros, São Paulo - SP",
-    cep: "",
-    phone: "(11) 98112-4455",
-    hours: "Segundas e quartas, 13h às 22h",
-    highlight: "Espaço moderno no ComVem Rebouças",
+    hours: "Segundas e quartas, 14h às 21h",
+    highlight: "Consulta e preenchimento peniano",
     insurances: null,
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
   },
@@ -164,7 +149,7 @@ export default function LocationSection() {
                   </div>
                 </div>
 
-                {/* Payment methods (Clinovi) */}
+                {/* Payment methods */}
                 {loc.payment && (
                   <div className="mt-4 pt-4 border-t border-[#1C3D5A]/6">
                     <div className="flex items-center gap-2 mb-2">

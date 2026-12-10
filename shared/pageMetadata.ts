@@ -143,7 +143,7 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
   "/andrologia-performance-masculina": {
     title: "Andrologia em São Paulo e Campinas | Dr. Felipe de Bulhões",
     description:
-      "Procura andrologista em São Paulo? Urologista com atendimento em andrologia na Paulista, Pinheiros e Campinas: testosterona, fertilidade e disfunção erétil.",
+      "Procura andrologista em São Paulo? Urologista com atendimento em andrologia na Vila Olímpia (SP) e em Campinas: testosterona, fertilidade e disfunção erétil.",
     image: OG_IMAGE_ANDROLOGIA,
     imageAlt: "Andrologia e saúde masculina — Dr. Felipe de Bulhões",
     type: "website",
@@ -168,18 +168,27 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     breadcrumb: "Preenchimento peniano",
   },
   "/urologista-sao-paulo": {
-    title: "Urologista em São Paulo: Paulista e Pinheiros | Particular",
+    title: "Urologista em São Paulo: Vila Olímpia | Particular",
     description:
-      "Dr. Felipe de Bulhões, urologista particular em São Paulo: Av. Paulista e Pinheiros. Consulta de cerca de 1 hora, retorno incluso e teleconsulta.",
+      "Dr. Felipe de Bulhões, urologista particular em São Paulo, na Vila Olímpia (Rua do Rocio, 199). Consulta de cerca de 1 hora, retorno incluso e teleconsulta.",
     image: DEFAULT_OG_IMAGE,
     imageAlt: "Dr. Felipe de Bulhões, urologista em São Paulo",
     type: "website",
     breadcrumb: "Urologista em São Paulo",
   },
-  "/preenchimento-peniano-sao-paulo": {
-    title: "Preenchimento peniano em São Paulo: Paulista e Pinheiros",
+  "/disfuncao-eretil-campinas": {
+    title: "Disfunção erétil em Campinas: urologista no Cambuí",
     description:
-      "Preenchimento peniano com ácido hialurônico feito por urologista em São Paulo, na Av. Paulista e em Pinheiros. Pré-avaliação por vídeo sem custo.",
+      "Tratamento da disfunção erétil em Campinas com o urologista Dr. Felipe de Bulhões, no Campinas Day Hospital (Cambuí). Consulta particular e sigilosa.",
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: "Dr. Felipe de Bulhões, urologista em Campinas",
+    type: "website",
+    breadcrumb: "Disfunção erétil em Campinas",
+  },
+  "/preenchimento-peniano-sao-paulo": {
+    title: "Preenchimento peniano em São Paulo: Vila Olímpia",
+    description:
+      "Preenchimento peniano com ácido hialurônico feito por urologista em São Paulo, na Vila Olímpia. Pré-avaliação por vídeo sem custo.",
     image: OG_IMAGE_ESTETICA_INTIMA,
     imageAlt: "Preenchimento peniano em São Paulo com o Dr. Felipe de Bulhões",
     type: "website",
@@ -195,7 +204,7 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     breadcrumb: "Saúde da próstata",
   },
   "/litotripsia-calculo-renal": {
-    title: "Cirurgia de Pedra no Rim em São Paulo | Dr. Felipe de Bulhões",
+    title: "Pedra no rim em São Paulo: cirurgia a laser sem cortes",
     description:
       "Tratamento de cálculos renais (pedra nos rins) e ureterais em São Paulo e Campinas: litotripsia a laser flexível sem cortes, cólica renal e prevenção.",
     image: DEFAULT_OG_IMAGE,
@@ -263,8 +272,7 @@ const EDUCATIONAL_LABELS: Record<string, string> = {
 
 const LOCATION_LABELS: Record<string, string> = {
   "/local/campinas-day-hospital": "Campinas Day Hospital",
-  "/local/clinovi-paulista": "Clinovi Paulista",
-  "/local/clinovi-pinheiros": "Clinovi Pinheiros",
+  "/local/cult-med-vila-olimpia": "CULT Méd Vila Olímpia",
   "/local/cemed-sao-luiz-campinas": "CEMED Rede D'Or São Luiz Campinas",
 };
 
@@ -408,15 +416,10 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
     description:
       "O que é a hiperplasia prostática benigna, sintomas, diagnóstico, medicamentos e cirurgias. Guia do urologista Dr. Felipe de Bulhões.",
   },
-  "/local/clinovi-paulista": {
-    title: "Urologista na Av. Paulista: Clinovi Paulista | Particular",
+  "/local/cult-med-vila-olimpia": {
+    title: "Urologista na Vila Olímpia: CULT Méd | Particular",
     description:
-      "Dr. Felipe de Bulhões atende na Clinovi Paulista: Av. Paulista, 1048, 18° andar, Bela Vista, São Paulo. Atendimento particular e teleconsulta.",
-  },
-  "/local/clinovi-pinheiros": {
-    title: "Urologista em Pinheiros: Clinovi, Av. Rebouças | Particular",
-    description:
-      "Dr. Felipe de Bulhões atende na Clinovi Pinheiros: Av. Rebouças, 2636, São Paulo. Atendimento particular e teleconsulta.",
+      "Dr. Felipe de Bulhões atende na CULT Méd: Rua do Rocio, 199, 8º andar, Vila Olímpia, São Paulo. Consulta particular às segundas e quartas.",
   },
   "/local/cemed-sao-luiz-campinas": {
     title: "Urologista em Campinas: CEMED Rede D'Or São Luiz",
@@ -457,7 +460,6 @@ const BLOG_TITLES: Record<string, string> = {
   "incontinencia-urinaria-pos-prostatectomia": "Incontinência urinária pós-prostatectomia",
   "psa-rastreamento-cancer-prostata-2026": "PSA e rastreamento do câncer de próstata",
   "hiperplasia-prostatica-benigna-tratamentos-modernos": "HPB: tratamentos modernos",
-  "urologista-pinheiros-zona-oeste-sp": "Urologista em Pinheiros",
   "ejaculacao-precoce-causas-e-tratamentos": "Ejaculação precoce: causas e tratamentos",
   "cancer-de-rim-sintomas-diagnostico-tratamento": "Câncer de rim: sintomas, diagnóstico e tratamento",
   "cancer-de-testiculo-sinais-e-autoexame": "Câncer de testículo: sinais de alerta e tratamento",
@@ -492,8 +494,6 @@ const BLOG_IMAGES: Record<string, string> = {
     `${SITE_ORIGIN}/manus-storage/og-banner-blog-psa-rastreamento-cancer-prostata-2026-marrom-neutro_48bbf9f6.png`,
   "hiperplasia-prostatica-benigna-tratamentos-modernos":
     `${SITE_ORIGIN}/manus-storage/og-banner-blog-hiperplasia-prostatica-benigna-tratamentos-modernos-marrom-neutro_8a3fc8ef.png`,
-  "urologista-pinheiros-zona-oeste-sp":
-    `${SITE_ORIGIN}/manus-storage/og-banner-blog-urologista-pinheiros-zona-oeste-sp-marrom-neutro_97d3fdbf.png`,
   "ejaculacao-precoce-causas-e-tratamentos":
     `${SITE_ORIGIN}/manus-storage/og-banner-blog-ejaculacao-precoce-causas-e-tratamentos-marrom-neutro.jpg`,
   "cancer-de-rim-sintomas-diagnostico-tratamento":

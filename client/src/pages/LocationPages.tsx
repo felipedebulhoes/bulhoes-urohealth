@@ -84,45 +84,25 @@ const locations: Record<string, LocationData> = {
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
     accentColor: "#2563EB",
   },
-  "clinovi-paulista": {
-    name: "Clinovi Paulista",
-    fullName: "Clinovi — Av. Paulista",
-    address: "Av. Paulista, 1048, 18° andar",
-    postalCode: "01310-100",
+  "cult-med-vila-olimpia": {
+    name: "CULT Méd Vila Olímpia",
+    fullName: "CULT Méd — Vila Olímpia",
+    address: "Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia",
+    postalCode: "04552-000",
     city: "São Paulo, SP",
     type: "particular",
     typeLabel: "Particular",
     phone: "(11) 98112-4455",
-    mapUrl: "https://maps.google.com/?q=Clinovi+Paulista+São+Paulo",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0!2d-46.65!3d-23.56!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzM2LjAiUyA0NsKwMzknMDAuMCJX!5e0!3m2!1spt-BR!2sbr!4v1",
-    hours: ["Segunda e quarta: 13h às 22h"],
-    services: ["Consultas", "Teleconsulta", "Procedimentos ambulatoriais", "Acompanhamento pós-operatório"],
-    parking: "Estacionamentos conveniados na região",
-    description: "A Clinovi Paulista está localizada na icônica Avenida Paulista, no coração de São Paulo. Oferece atendimento particular em ambiente moderno e acolhedor, com fácil acesso por metrô e transporte público. Ideal para consultas, acompanhamento e procedimentos ambulatoriais. Pagamento no local via PIX, cartão de crédito ou débito.",
-    metaTitle: getPageMetadata("/local/clinovi-paulista").title,
-    metaDescription: getPageMetadata("/local/clinovi-paulista").description,
+    mapUrl: "https://maps.google.com/?q=Rua+do+Rocio,+199,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo",
+    mapEmbed: "https://www.google.com/maps?q=Rua+do+Rocio,+199,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo&output=embed",
+    hours: ["Segunda e quarta: 14h às 21h"],
+    services: ["Consultas", "Teleconsulta", "Preenchimento peniano", "Acompanhamento pós-operatório"],
+    parking: "Pergunte pelo WhatsApp as opções de estacionamento perto do consultório",
+    description: "A CULT Méd fica na Rua do Rocio, 199, na Vila Olímpia, em São Paulo. É onde o Dr. Felipe de Bulhões faz as consultas particulares na capital e procedimentos de consultório, como o preenchimento peniano. Pagamento no local por PIX ou cartão de crédito ou débito.",
+    metaTitle: getPageMetadata("/local/cult-med-vila-olimpia").title,
+    metaDescription: getPageMetadata("/local/cult-med-vila-olimpia").description,
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
     accentColor: "#8D7B6B",
-  },
-  "clinovi-pinheiros": {
-    name: "Clinovi Pinheiros",
-    fullName: "Clinovi — Pinheiros",
-    address: "Av. Rebouças, 2636",
-    postalCode: "05402-400",
-    city: "São Paulo, SP",
-    type: "particular",
-    typeLabel: "Particular",
-    phone: "(11) 98112-4455",
-    mapUrl: "https://maps.google.com/?q=Av.+Rebou%C3%A7as+2636+Pinheiros+S%C3%A3o+Paulo",
-    mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3657.0!2d-46.678!3d-23.562!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjPCsDMzJzQzLjAiUyA0NsKwNDAnNDAuMCJX!5e0!3m2!1spt-BR!2sbr!4v1",
-    hours: ["Segunda e quarta: 13h às 22h"],
-    services: ["Consultas", "Teleconsulta", "Procedimentos ambulatoriais", "Acompanhamento pós-operatório"],
-    parking: "Estacionamento no próprio edifício ComVem Rebouças",
-    description: "A Clinovi Pinheiros está localizada dentro do ComVem Rebouças, um espaço moderno e estratégico no bairro de Pinheiros, São Paulo. Oferece atendimento particular em infraestrutura de alto padrão, com fácil acesso por transporte público e estacionamento no local. Pagamento via PIX, cartão de crédito ou débito.",
-    metaTitle: getPageMetadata("/local/clinovi-pinheiros").title,
-    metaDescription: getPageMetadata("/local/clinovi-pinheiros").description,
-    payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
-    accentColor: "#D97706",
   },
   "cemed-sao-luiz-campinas": {
     name: "CEMED - Rede D'Or - São Luiz Campinas",
@@ -426,12 +406,8 @@ export function CampinasDayHospital() {
   return <LocationPage slug="campinas-day-hospital" />;
 }
 
-export function ClinoviPaulista() {
-  return <LocationPage slug="clinovi-paulista" />;
-}
-
-export function ClinoviPinheiros() {
-  return <LocationPage slug="clinovi-pinheiros" />;
+export function CultMedVilaOlimpia() {
+  return <LocationPage slug="cult-med-vila-olimpia" />;
 }
 
 export function CemedSaoLuizCampinas() {

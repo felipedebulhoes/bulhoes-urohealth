@@ -43,8 +43,7 @@ const Varicocele = lazy(() => import("./pages/Varicocele"));
 const HiperplasiaProstática = lazy(() => import("./pages/HiperplasiaProstática"));
 const SobreDrFelipe = lazy(() => import("./pages/SobreDrFelipe"));
 const CampinasDayHospital = lazy(() => import("./pages/LocationPages").then((m) => ({ default: m.CampinasDayHospital })));
-const ClinoviPaulista = lazy(() => import("./pages/LocationPages").then((m) => ({ default: m.ClinoviPaulista })));
-const ClinoviPinheiros = lazy(() => import("./pages/LocationPages").then((m) => ({ default: m.ClinoviPinheiros })));
+const CultMedVilaOlimpia = lazy(() => import("./pages/LocationPages").then((m) => ({ default: m.CultMedVilaOlimpia })));
 const CemedSaoLuizCampinas = lazy(() => import("./pages/LocationPages").then((m) => ({ default: m.CemedSaoLuizCampinas })));
 const BrandPalettePreview = lazy(() => import("./pages/BrandPalettePreview"));
 const QuietLuxuryPreview = lazy(() => import("./pages/QuietLuxuryPreview"));
@@ -61,6 +60,7 @@ const EsteticaIntimaMasculina = lazy(() => import("./pages/EsteticaIntimaMasculi
 const PreenchimentoPeniano = lazy(() => import("./pages/PreenchimentoPeniano"));
 const UrologistaSaoPaulo = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.UrologistaSaoPaulo })));
 const PreenchimentoPenianoSaoPaulo = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.PreenchimentoPenianoSaoPaulo })));
+const DisfuncaoEretilCampinas = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.DisfuncaoEretilCampinas })));
 const SaudeProstata = lazy(() => import("./pages/SaudeProstata"));
 const LitotripsiaCalculoRenal = lazy(() => import("./pages/LitotripsiaCalculoRenal"));
 const CirurgiaRoboticaUrologia = lazy(() => import("./pages/CirurgiaRoboticaUrologia"));
@@ -157,8 +157,7 @@ function Router() {
         <Route path={"/consulta"} component={Consulta} />
         <Route path={"/sobre"} component={SobreDrFelipe} />
         <Route path={"/local/campinas-day-hospital"} component={CampinasDayHospital} />
-        <Route path={"/local/clinovi-paulista"} component={ClinoviPaulista} />
-        <Route path={"/local/clinovi-pinheiros"} component={ClinoviPinheiros} />
+        <Route path={"/local/cult-med-vila-olimpia"} component={CultMedVilaOlimpia} />
         <Route path={"/local/cemed-sao-luiz-campinas"} component={CemedSaoLuizCampinas} />
         <Route path={"/primeira-consulta"} component={PrimeiraConsulta} />
         <Route path={"/guia-google-business"} component={GuiaGoogleBusiness} />
@@ -171,6 +170,7 @@ function Router() {
         <Route path={"/preenchimento-peniano"} component={PreenchimentoPeniano} />
         <Route path={"/preenchimento-peniano-sao-paulo"} component={PreenchimentoPenianoSaoPaulo} />
         <Route path={"/urologista-sao-paulo"} component={UrologistaSaoPaulo} />
+        <Route path={"/disfuncao-eretil-campinas"} component={DisfuncaoEretilCampinas} />
         <Route path={"/saude-da-prostata"} component={SaudeProstata} />
         <Route path={"/litotripsia-calculo-renal"} component={LitotripsiaCalculoRenal} />
         <Route path={"/cirurgia-robotica-urologia"} component={CirurgiaRoboticaUrologia} />

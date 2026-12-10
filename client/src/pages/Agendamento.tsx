@@ -185,16 +185,10 @@ export default function Agendamento() {
               <p className="text-xs text-[#64748B]">Cambuí, Campinas - SP</p>
               <span className="text-[10px] uppercase tracking-wider font-semibold text-[#6B5A4C]">Particular</span>
             </Link>
-            <Link href="/local/clinovi-paulista" className="bg-[#F8FAFB] rounded-xl p-5 border border-[#1C3D5A]/6 hover:shadow-md transition-all block">
+            <Link href="/local/cult-med-vila-olimpia" className="bg-[#F8FAFB] rounded-xl p-5 border border-[#1C3D5A]/6 hover:shadow-md transition-all block">
               <MapPin className="w-5 h-5 text-[#B87333] mb-2" />
-              <h3 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm mb-1">Clinovi Paulista</h3>
-              <p className="text-xs text-[#64748B]">Bela Vista, São Paulo - SP</p>
-              <span className="text-[10px] uppercase tracking-wider font-semibold text-[#6B5A4C]">Particular</span>
-            </Link>
-            <Link href="/local/clinovi-pinheiros" className="bg-[#F8FAFB] rounded-xl p-5 border border-[#1C3D5A]/6 hover:shadow-md transition-all block">
-              <MapPin className="w-5 h-5 text-[#B87333] mb-2" />
-              <h3 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm mb-1">Clinovi Pinheiros</h3>
-              <p className="text-xs text-[#64748B]">Pinheiros, São Paulo - SP</p>
+              <h3 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm mb-1">CULT Méd Vila Olímpia</h3>
+              <p className="text-xs text-[#64748B]">Vila Olímpia, São Paulo - SP</p>
               <span className="text-[10px] uppercase tracking-wider font-semibold text-[#6B5A4C]">Particular</span>
             </Link>
             <Link href="/local/cemed-sao-luiz-campinas" className="bg-[#F8FAFB] rounded-xl p-5 border border-[#1C3D5A]/6 hover:shadow-md transition-all block">

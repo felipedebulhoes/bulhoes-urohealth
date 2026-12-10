@@ -181,7 +181,7 @@ export default function ProtesePeniana() {
       subtitle="Tipos, Indicação, Cirurgia e Recuperação"
       description="Guia sobre a prótese peniana para disfunção erétil: quando é indicada, diferenças entre prótese inflável e maleável, como é a cirurgia, recuperação e riscos. Baseado nas diretrizes EAU 2026 e AUA."
       accentColor="#7C3AED"
-      answerSummary="A prótese peniana é um implante colocado por cirurgia nos corpos cavernosos para tratar a disfunção erétil quando os remédios e outras opções não funcionam ou não são bem tolerados. Existem modelos infláveis e maleáveis; a escolha é feita em consulta, depois de explicar riscos como infecção e falha mecânica. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) faz a avaliação em São Paulo (Av. Paulista e Pinheiros) e em Campinas."
+      answerSummary="A prótese peniana é um implante colocado por cirurgia nos corpos cavernosos para tratar a disfunção erétil quando os remédios e outras opções não funcionam ou não são bem tolerados. Existem modelos infláveis e maleáveis; a escolha é feita em consulta, depois de explicar riscos como infecção e falha mecânica. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) faz a avaliação em São Paulo (Vila Olímpia) e em Campinas."
       answerQuestion="Como funciona a prótese peniana inflável?"
         answerLead="Dois cilindros ficam dentro do pênis e uma pequena bomba, na bolsa escrotal. Apertar a bomba enche os cilindros; um botão esvazia depois."
         metaTitle={getPageMetadata("/educativo/protese-peniana").title}
@@ -210,8 +210,8 @@ export default function ProtesePeniana() {
               </p>
               <p>
                 A avaliação é feita em consulta particular com o urologista Dr. Felipe de Bulhões (CRM-SP 202291,
-                RQE 146538) em São Paulo, na Av. Paulista, 1048, 18º andar (Clinovi Paulista), e na Av. Rebouças,
-                2636, em Pinheiros (Clinovi Pinheiros), e em Campinas, no Campinas Day Hospital (Av. Benjamin
+                RQE 146538) em São Paulo, na CULT Méd (Rua do Rocio, 199, 8º andar,
+                Vila Olímpia), e em Campinas, no Campinas Day Hospital (Av. Benjamin
                 Constant, 1991, Cambuí). Também há teleconsulta para a primeira conversa.
               </p>
             </div>
@@ -433,7 +433,7 @@ export default function ProtesePeniana() {
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground mb-3">Avaliação com Urologista</h2>
           <p className="text-gray-700 dark:text-foreground mb-6">
             A consulta define se a prótese é indicada no seu caso e qual modelo combina com a sua anatomia e o seu dia a
-            dia. Atendimento particular em São Paulo (Av. Paulista e Pinheiros), Campinas e por teleconsulta.
+            dia. Atendimento particular em São Paulo (Vila Olímpia), Campinas e por teleconsulta.
           </p>
           <Link
             href="/agendamento"

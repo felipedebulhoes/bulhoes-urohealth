@@ -147,10 +147,10 @@ describe("SEO URL consolidation", () => {
       { name: "Blog", url: "/blog" },
       { name: "10 sinais de que você deve procurar um urologista", url: "/blog/quando-procurar-urologista" },
     ]);
-    expect(getBreadcrumbItems("/local/clinovi-paulista")).toEqual([
+    expect(getBreadcrumbItems("/local/cult-med-vila-olimpia")).toEqual([
       { name: "Início", url: "/" },
       { name: "Consultórios", url: "/consultorios" },
-      { name: "Clinovi Paulista", url: "/local/clinovi-paulista" },
+      { name: "CULT Méd Vila Olímpia", url: "/local/cult-med-vila-olimpia" },
     ]);
     expect(getBreadcrumbItems("/educativo/vasectomia")).toEqual([
       { name: "Início", url: "/" },

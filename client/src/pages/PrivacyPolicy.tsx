@@ -362,7 +362,7 @@ export default function PrivacyPolicy() {
                 </a>
               </p>
               <p className="mt-1">
-                <strong>Endereço:</strong> Av. Paulista, 1048, 18° andar — Bela Vista, São Paulo/SP
+                <strong>Endereço:</strong> Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia, São Paulo/SP
               </p>
             </div>
           </section>

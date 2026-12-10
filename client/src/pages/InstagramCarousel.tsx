@@ -109,8 +109,7 @@ export default function InstagramCarousel() {
           <div className="grid grid-cols-2 gap-3 flex-1 overflow-y-auto">
             {[
               { name: "Campinas Day Hospital", city: "Campinas" },
-              { name: "Clinovi Paulista", city: "São Paulo" },
-              { name: "Clinovi Pinheiros", city: "São Paulo" },
+              { name: "CULT Méd Vila Olímpia", city: "São Paulo" },
               { name: "CEMED - Rede D'Or", city: "Campinas" },
             ].map((local, i) => (
               <div key={i} className="bg-white/10 rounded-lg p-3 text-center">

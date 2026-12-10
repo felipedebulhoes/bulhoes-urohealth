@@ -1,7 +1,8 @@
 /*
- * Páginas locais de São Paulo, escritas para quem busca dentro da capital:
+ * Páginas locais, escritas para quem busca dentro da cidade:
  *  - /urologista-sao-paulo
  *  - /preenchimento-peniano-sao-paulo
+ *  - /disfuncao-eretil-campinas
  *
  * As páginas gerais (/preenchimento-peniano, /local/...) explicam o assunto e
  * cada consultório; estas respondem "onde, como agendar e quanto custa a
@@ -21,7 +22,6 @@ import {
   MessageCircle,
   ShieldCheck,
   Stethoscope,
-  Train,
   Video,
 } from "lucide-react";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
@@ -39,18 +39,11 @@ const fadeUp = {
 
 const SP_PLACES = [
   {
-    name: "Clinovi Paulista",
-    address: "Av. Paulista, 1048, 18º andar · Bela Vista",
-    access: "Na Avenida Paulista, com acesso por metrô. Estacionamentos conveniados na região.",
-    href: "/local/clinovi-paulista",
-    map: "https://maps.google.com/?q=Av.+Paulista,+1048,+S%C3%A3o+Paulo",
-  },
-  {
-    name: "Clinovi Pinheiros",
-    address: "Av. Rebouças, 2636 · Pinheiros (ComVem Rebouças)",
-    access: "Dentro do ComVem Rebouças, com estacionamento no próprio edifício.",
-    href: "/local/clinovi-pinheiros",
-    map: "https://maps.google.com/?q=Av.+Rebou%C3%A7as,+2636,+S%C3%A3o+Paulo",
+    name: "CULT Méd Vila Olímpia",
+    address: "Rua do Rocio, 199, conjunto 81, 8º andar · Vila Olímpia, São Paulo - SP",
+    access: "Consultas às segundas e quartas, das 14h às 21h.",
+    href: "/local/cult-med-vila-olimpia",
+    map: "https://maps.google.com/?q=Rua+do+Rocio,+199,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo",
   },
 ];
 
@@ -82,10 +75,10 @@ function IconBadge({ children }: { children: ReactNode }) {
   );
 }
 
-function PlacesGrid() {
+function PlacesGrid({ places = SP_PLACES }: { places?: typeof SP_PLACES }) {
   return (
     <div className="grid sm:grid-cols-2 gap-4">
-      {SP_PLACES.map((place) => (
+      {places.map((place) => (
         <div key={place.name} className="rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5">
           <div className="flex items-center gap-2 mb-2">
             <IconBadge>
@@ -93,10 +86,10 @@ function PlacesGrid() {
             </IconBadge>
             <h3 className="font-semibold text-[#2E2520] dark:text-foreground">{place.name}</h3>
           </div>
-          <p className="text-sm text-[#4A3A30] dark:text-foreground/80">{place.address}, São Paulo - SP</p>
+          <p className="text-sm text-[#4A3A30] dark:text-foreground/80">{place.address}</p>
           <div className="mt-2 flex items-center gap-2 text-sm text-[#64748B]">
             <IconBadge>
-              <Train className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} />
+              <Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} />
             </IconBadge>
             {place.access}
           </div>
@@ -235,7 +228,7 @@ const UROLOGY_FAQ: Faq[] = [
   {
     question: "Onde o Dr. Felipe de Bulhões atende em São Paulo?",
     answer:
-      "Em dois consultórios particulares: Clinovi Paulista (Av. Paulista, 1048, 18º andar, Bela Vista) e Clinovi Pinheiros (Av. Rebouças, 2636, Pinheiros). Também há teleconsulta por vídeo e atendimento em Campinas.",
+      "No consultório particular da CULT Méd, na Rua do Rocio, 199, 8º andar, Vila Olímpia, às segundas e quartas. Também há teleconsulta por vídeo e atendimento em Campinas.",
   },
   {
     question: "Quanto custa a consulta com urologista particular?",
@@ -279,7 +272,7 @@ export function UrologistaSaoPaulo() {
       <Hero
         eyebrow="Atendimento particular · São Paulo"
         title="Urologista em São Paulo"
-        lead="O Dr. Felipe de Bulhões atende em dois consultórios na capital: na Avenida Paulista e em Pinheiros. A consulta é particular, dura cerca de 1 hora e inclui o retorno para ver os exames."
+        lead="O Dr. Felipe de Bulhões atende na capital na CULT Méd, na Vila Olímpia. A consulta é particular, dura cerca de 1 hora e inclui o retorno para ver os exames."
         whatsappUrl={whatsappUrl}
         whatsappLabel="Agendar pelo WhatsApp"
         trackId="urologista_sp"
@@ -385,11 +378,11 @@ const FILLER_STEPS = [
   },
   {
     title: "Consulta com exame",
-    text: "Na Clinovi Paulista ou na Clinovi Pinheiros. O exame define a quantidade de produto e se há alguma contraindicação, como infecção ativa.",
+    text: "Na CULT Méd, na Vila Olímpia. O exame define a quantidade de produto e se há alguma contraindicação, como infecção ativa.",
   },
   {
     title: "Procedimento",
-    text: "No próprio consultório da Clinovi, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
+    text: "No próprio consultório da CULT Méd, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
   },
   {
     title: "Acompanhamento",
@@ -406,7 +399,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Onde é feito o preenchimento peniano em São Paulo?",
     answer:
-      "A avaliação e o procedimento são feitos na Clinovi Paulista (Av. Paulista, 1048, 18º andar) ou na Clinovi Pinheiros (Av. Rebouças, 2636), com o urologista Dr. Felipe de Bulhões.",
+      "A avaliação e o procedimento são feitos na CULT Méd (Rua do Rocio, 199, 8º andar, Vila Olímpia), com o urologista Dr. Felipe de Bulhões.",
   },
   {
     question: "Quanto tempo dura o resultado?",
@@ -459,7 +452,7 @@ export function PreenchimentoPenianoSaoPaulo() {
       <Hero
         eyebrow="Estética íntima masculina · Sigilo médico"
         title="Preenchimento peniano em São Paulo"
-        lead="Preenchimento com ácido hialurônico para aumentar a espessura do pênis, feito pelo urologista Dr. Felipe de Bulhões, com avaliação na Avenida Paulista e em Pinheiros."
+        lead="Preenchimento com ácido hialurônico para aumentar a espessura do pênis, feito pelo urologista Dr. Felipe de Bulhões, com avaliação e procedimento na Vila Olímpia."
         whatsappUrl={whatsappUrl}
         whatsappLabel="Pedir pré-avaliação sem custo"
         trackId="preenchimento_sp"
@@ -531,6 +524,162 @@ export function PreenchimentoPenianoSaoPaulo() {
 
       <div className="h-16 md:hidden" aria-hidden="true" />
       <MobileBottomBar source="preenchimento-peniano-sao-paulo" />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// /disfuncao-eretil-campinas
+// ---------------------------------------------------------------------------
+
+const CAMPINAS_PLACES = [
+  {
+    name: "Campinas Day Hospital",
+    address: "Av. Benjamin Constant, 1991 · Cambuí, Campinas - SP",
+    access: "Consultas particulares às sextas-feiras, das 18h às 20h.",
+    href: "/local/campinas-day-hospital",
+    map: "https://maps.google.com/?q=Av.+Benjamin+Constant,+1991,+Campinas",
+  },
+  {
+    name: "CEMED Rede D'Or São Luiz Campinas",
+    address: "Av. Andrade Neves, 863, 4º andar · Centro, Campinas - SP",
+    access: "Centro médico do Hospital São Luiz Campinas, da Rede D'Or.",
+    href: "/local/cemed-sao-luiz-campinas",
+    map: "https://maps.google.com/?q=Av.+Andrade+Neves,+863,+Campinas",
+  },
+];
+
+const ED_STEPS = [
+  {
+    title: "Conversa e exame",
+    text: "Como e quando a ereção falha, remédios em uso, sono, álcool, cigarro e pressão. O exame físico procura sinais de causa hormonal ou de alteração no pênis.",
+  },
+  {
+    title: "Exames de sangue",
+    text: "Glicose, colesterol e testosterona, entre outros. A falha de ereção pode ser o primeiro sinal de diabetes ou de problema nos vasos, e vale investigar.",
+  },
+  {
+    title: "Tratamento por etapas",
+    text: "Ajuste de hábitos e de remédios que atrapalham, comprimidos com receita médica e, quando eles não bastam, injeção no pênis. A prótese peniana fica para quem não teve resposta às outras opções.",
+  },
+  {
+    title: "Retorno",
+    text: "O retorno serve para ver os exames e ajustar a dose ou trocar de tratamento. O retorno em até 30 dias está incluso na consulta.",
+  },
+];
+
+const ED_FAQ: Faq[] = [
+  {
+    question: "Onde tratar disfunção erétil em Campinas?",
+    answer:
+      "Com o urologista Dr. Felipe de Bulhões, no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí), às sextas-feiras, em consulta particular. Quando há indicação de cirurgia, ela pode ser feita no Hospital São Luiz, da Rede D'Or, ou em outro hospital, conforme o caso.",
+  },
+  {
+    question: "Brochar de vez em quando é disfunção erétil?",
+    answer:
+      "Uma falha isolada, com cansaço, álcool ou ansiedade, é comum. Passa a ser disfunção erétil quando a dificuldade de ter ou manter a ereção se repete e atrapalha a relação. Nesse caso, vale consultar.",
+  },
+  {
+    question: "Disfunção erétil tem cura?",
+    answer:
+      "Tem tratamento. Quando a causa é corrigível, como um remédio, a testosterona baixa ou a ansiedade, a ereção pode voltar ao normal. Nos outros casos, os tratamentos permitem ter relações, e a escolha é feita com o médico.",
+  },
+  {
+    question: "Posso tomar o comprimido para ereção sem consulta?",
+    answer:
+      "Não é o indicado. O comprimido não combina com alguns remédios do coração, como os nitratos, e a falha de ereção pode esconder diabetes ou problema nos vasos, que precisam de exame.",
+  },
+  {
+    question: "A consulta é sigilosa?",
+    answer:
+      "Sim. Todo o atendimento segue o sigilo médico, e a mensagem do WhatsApp chega com um código neutro, sem o assunto escrito.",
+  },
+  {
+    question: "Atende convênio?",
+    answer:
+      "O atendimento é particular, com recibo para pedir reembolso ao plano. O valor e a forma de reservar estão na página da consulta.",
+  },
+];
+
+export function DisfuncaoEretilCampinas() {
+  const meta = getPageMetadata("/disfuncao-eretil-campinas");
+  usePageMeta({ title: meta.title, description: meta.description });
+  const whatsappUrl = getWhatsAppUrl({
+    page: "disfuncao-eretil-campinas",
+    customMessage: "Olá! Vi a página do site e gostaria de agendar uma consulta em Campinas com o Dr. Felipe de Bulhões.",
+  });
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-background">
+      <MedicalPageSchema title={meta.title} description={meta.description} path="/disfuncao-eretil-campinas" />
+      <FAQSchema questions={ED_FAQ} />
+      <Hero
+        eyebrow="Saúde sexual masculina · Campinas"
+        title="Disfunção erétil em Campinas"
+        lead="Dificuldade de ter ou manter a ereção tem tratamento e merece investigação. O urologista Dr. Felipe de Bulhões atende em Campinas, no Cambuí, em consulta particular e com sigilo médico."
+        whatsappUrl={whatsappUrl}
+        whatsappLabel="Agendar pelo WhatsApp"
+        trackId="disfuncao_eretil_campinas"
+      />
+
+      <Section title="Como é o tratamento da disfunção erétil?">
+        <ol className="space-y-4">
+          {ED_STEPS.map((step, index) => (
+            <li key={step.title} className="flex items-start gap-4 rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5">
+              <span className="w-8 h-8 rounded-full bg-[#B87333]/15 text-[#4A3A30] dark:text-foreground flex items-center justify-center text-sm font-semibold shrink-0">
+                {index + 1}
+              </span>
+              <div>
+                <h3 className="font-semibold text-[#2E2520] dark:text-foreground">{step.title}</h3>
+                <p className="mt-1 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{step.text}</p>
+              </div>
+            </li>
+          ))}
+        </ol>
+        <p className="mt-6 text-sm text-[#4A3A30] dark:text-foreground/80">
+          Causas, exames e cada opção estão explicados no{" "}
+          <Link href="/educativo/disfuncao-eretil" className="underline underline-offset-4">
+            guia completo da disfunção erétil
+          </Link>{" "}
+          e na página da{" "}
+          <Link href="/educativo/protese-peniana" className="underline underline-offset-4">
+            prótese peniana
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <Section title="Onde fica" muted>
+        <PlacesGrid places={CAMPINAS_PLACES} />
+        <div className="mt-4 flex items-center gap-2 text-sm text-[#64748B]">
+          <IconBadge>
+            <Video className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} />
+          </IconBadge>
+          Prefere começar de casa? A consulta também pode ser feita por vídeo.
+        </div>
+      </Section>
+
+      <Section title="Quem atende">
+        <DoctorCard text="Urologista e cirurgião geral, Membro Titular do Colégio Brasileiro de Cirurgiões e membro da Sociedade Brasileira de Urologia. Formação no Instituto D'Or de Ensino e Pesquisa." />
+        <div className="mt-5 flex flex-wrap gap-x-6 text-sm font-medium">
+          <Link href="/consulta" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">
+            Valor e reserva da consulta
+          </Link>
+          <Link href="/andrologia-performance-masculina" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">
+            Ereção, ejaculação e testosterona
+          </Link>
+        </div>
+      </Section>
+
+      <Section title="Perguntas frequentes" muted>
+        <FaqList items={ED_FAQ} />
+        <p className="mt-6 text-xs text-[#64748B]">
+          Conteúdo informativo, com base nas diretrizes da EAU e da AUA. O tratamento é definido na consulta, caso a caso.
+        </p>
+      </Section>
+
+      <div className="h-16 md:hidden" aria-hidden="true" />
+      <MobileBottomBar source="disfuncao-eretil-campinas" />
     </div>
   );
 }

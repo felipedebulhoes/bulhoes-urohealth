@@ -39,8 +39,7 @@ const included = [
 ];
 
 const places = [
-  { name: "Clinovi Paulista", detail: "Av. Paulista, 1048, 18º andar · Bela Vista, São Paulo", href: "/local/clinovi-paulista" },
-  { name: "Clinovi Pinheiros", detail: "Av. Rebouças, 2636 · Pinheiros, São Paulo", href: "/local/clinovi-pinheiros" },
+  { name: "CULT Méd Vila Olímpia", detail: "Rua do Rocio, 199, 8º andar · Vila Olímpia, São Paulo", href: "/local/cult-med-vila-olimpia" },
   { name: "Campinas Day Hospital", detail: "Av. Benjamin Constant, 1991 · Cambuí, Campinas", href: "/local/campinas-day-hospital" },
 ];
 

@@ -45,9 +45,9 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* Clinovi Paulista */}
+          {/* CULT Méd Vila Olímpia */}
           <div>
-            <h3 className="text-sm font-semibold text-white font-sans mb-3">Clinovi Paulista</h3>
+            <h3 className="text-sm font-semibold text-white font-sans mb-3">CULT Méd Vila Olímpia</h3>
             <span className="inline-block text-[10px] uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded mb-3">
               Particular
             </span>
@@ -57,27 +57,8 @@ export default function Footer() {
                   <MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} />
                 </div>
                 <span className="text-xs font-sans text-white/70 leading-relaxed">
-                  Av. Paulista, 1048, 18° andar<br />
-                  Bela Vista, São Paulo - SP
-                </span>
-              </div>
-            </div>
-          </div>
-
-          {/* Clinovi Pinheiros */}
-          <div>
-            <h3 className="text-sm font-semibold text-white font-sans mb-3">Clinovi Pinheiros</h3>
-            <span className="inline-block text-[10px] uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded mb-3">
-              Particular
-            </span>
-            <div className="space-y-3">
-              <div className="flex items-start gap-2.5">
-                <div className="w-7 h-7 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0 mt-0.5">
-                  <MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} />
-                </div>
-                <span className="text-xs font-sans text-white/70 leading-relaxed">
-                  Av. Rebouças, 2636<br />
-                  Pinheiros, São Paulo - SP
+                  Rua do Rocio, 199, 8º andar<br />
+                  Vila Olímpia, São Paulo - SP
                 </span>
               </div>
             </div>
@@ -164,6 +145,9 @@ export default function Footer() {
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-sans text-white/65">
             <Link href="/urologista-sao-paulo" className="hover:text-white transition-colors">
               Urologista em São Paulo
+            </Link>
+            <Link href="/disfuncao-eretil-campinas" className="hover:text-white transition-colors">
+              Disfunção Erétil em Campinas
             </Link>
             <Link href="/preenchimento-peniano" className="hover:text-white transition-colors">
               Preenchimento Peniano com Ácido Hialurônico

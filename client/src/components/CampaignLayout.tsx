@@ -257,7 +257,7 @@ export default function CampaignLayout({
             </CTAButtonWithAnimation>
           </div>
           <p className="text-white/30 text-xs mt-6">
-            Atendimento particular · Campinas Day Hospital · Clinovi SP (Paulista e Pinheiros) · Teleconsulta
+            Atendimento particular · Campinas Day Hospital · CULT Méd (Vila Olímpia, SP) · Teleconsulta
           </p>
         </div>
       </section>

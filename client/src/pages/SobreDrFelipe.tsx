@@ -252,8 +252,7 @@ export default function SobreDrFelipe() {
             <div className="grid sm:grid-cols-3 gap-4">
               {[
                 { name: "Campinas Day Hospital", address: "Av. Benjamin Constant, 1991 — Cambuí, Campinas/SP", type: "Particular", color: "bg-amber-50 border-amber-100" },
-                { name: "Clinovi Paulista", address: "Av. Paulista, 1048, 18° andar — Bela Vista, São Paulo/SP", type: "Particular", color: "bg-amber-50 border-amber-100" },
-                { name: "Clinovi Pinheiros", address: "Av. Rebouças, 2636 — Pinheiros, São Paulo/SP", type: "Particular", color: "bg-amber-50 border-amber-100" },
+                { name: "CULT Méd Vila Olímpia", address: "Rua do Rocio, 199, 8º andar — Vila Olímpia, São Paulo/SP", type: "Particular", color: "bg-amber-50 border-amber-100" },
               ].map((loc, i) => (
                 <div key={i} className={`rounded-xl p-5 border ${loc.color}`}>
                   <MapPin className="w-5 h-5 text-[#B87333] mb-3" />

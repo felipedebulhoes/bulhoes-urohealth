@@ -66,8 +66,9 @@ describe("links curtos de saída", () => {
 
   it.each([
     ["/avaliar/campinas", "ChIJm5WrOkDPyJQR0-eiwlzpcoM"],
-    ["/avaliar/paulista", "ChIJe7OX8KZZzpQRFd2o_S6x7oM"],
-    ["/avaliar/pinheiros", "ChIJ0Qew-nZXzpQRHtNRJkjD4jg"],
+    ["/avaliar/vila-olimpia", "ChIJ-e79la5bzpQRxTxwmmf9AxQ"],
+    ["/avaliar/paulista", "ChIJ-e79la5bzpQRxTxwmmf9AxQ"],
+    ["/avaliar/pinheiros", "ChIJ-e79la5bzpQRxTxwmmf9AxQ"],
   ])("redireciona %s à janela de avaliação do perfil da unidade", async (path, placeId) => {
     const response = await fetch(`${baseUrl}${path}?utm_source=feegow&utm_medium=sms`, { redirect: "manual" });
 

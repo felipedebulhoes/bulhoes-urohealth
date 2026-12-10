@@ -12,7 +12,7 @@ const config: AreaLandingPageConfig = {
   path: "/andrologia-performance-masculina",
   pageTitle: "Andrologia em São Paulo e Campinas | Dr. Felipe de Bulhões",
   pageDescription:
-    "Procura andrologista em São Paulo? Urologista com atendimento em andrologia na Av. Paulista, em Pinheiros e em Campinas: testosterona, fertilidade, varicocele e disfunção erétil.",
+    "Procura andrologista em São Paulo? Urologista com atendimento em andrologia na Vila Olímpia (SP) e em Campinas: testosterona, fertilidade, varicocele e disfunção erétil.",
   medicalCondition: "Hipogonadismo Masculino, Varicocele, Fertilidade e Disfunção Erétil",
   heroBadge: "Andrologia, Microcirurgia e Medicina Sexual · Abordagem Baseada em Evidências",
   heroTitle: "Saúde do Homem, Andrologia e Performance Masculina",
@@ -25,7 +25,7 @@ const config: AreaLandingPageConfig = {
       <strong className="text-white font-semibold">terapia de reposição de testosterona (TRT)</strong>,{" "}
       <strong className="text-white font-semibold">varicocelectomia com microscópio (microcirúrgica)</strong>,
       fertilidade e tratamento da <strong className="text-white font-semibold">disfunção erétil</strong> em{" "}
-      <strong className="text-white font-semibold">São Paulo (Av. Paulista e Pinheiros)</strong> e{" "}
+      <strong className="text-white font-semibold">São Paulo (Vila Olímpia)</strong> e{" "}
       <strong className="text-white font-semibold">Campinas</strong>.
     </>
   ),
@@ -313,7 +313,7 @@ const config: AreaLandingPageConfig = {
       category: "indicacoes",
       question: "Procuro um andrologista em São Paulo. O urologista faz esse atendimento?",
       answer:
-        "Sim. A andrologia é a área da Urologia dedicada à saúde sexual, hormonal e reprodutiva masculina. O Dr. Felipe de Bulhões, urologista (CRM-SP 202291, RQE 146538), atende essas queixas em São Paulo, na Clinovi Paulista e na Clinovi Pinheiros, além de Campinas e por teleconsulta.",
+        "Sim. A andrologia é a área da Urologia dedicada à saúde sexual, hormonal e reprodutiva masculina. O Dr. Felipe de Bulhões, urologista (CRM-SP 202291, RQE 146538), atende essas queixas em São Paulo, na CULT Méd, na Vila Olímpia, além de Campinas e por teleconsulta.",
     },
     {
       id: "faq-varicocelectomia-microscopio",

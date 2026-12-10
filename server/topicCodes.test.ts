@@ -32,7 +32,7 @@ describe("códigos de assunto do WhatsApp (Ref: AR-xx)", () => {
     ["/educativo/orientacoes-pos-operatorias", "AR-13"],
     ["/", "AR-00"],
     ["/consulta", "AR-00"],
-    ["/blog/urologista-pinheiros-zona-oeste-sp", "AR-00"],
+    ["/local/cult-med-vila-olimpia", "AR-00"],
   ])("%s recebe %s", (path, code) => {
     expect(topicForPath(path).code).toBe(code);
   });

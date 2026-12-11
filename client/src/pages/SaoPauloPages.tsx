@@ -373,8 +373,8 @@ const FILLER_FACTS = [
 
 const FILLER_STEPS = [
   {
-    title: "Pré-avaliação por vídeo",
-    text: "Uma primeira conversa por vídeo, sem custo, para entender o que você procura e explicar se o procedimento faz sentido. Peça pelo WhatsApp.",
+    title: "Conversa inicial por vídeo",
+    text: "Antes de marcar qualquer coisa, o Dr. Felipe de Bulhões conversa com você por vídeo para entender o que você procura e dizer se pode ajudar. Essa conversa não substitui a consulta: não tem exame, diagnóstico nem indicação de tratamento. Se fizer sentido seguir, o próximo passo é a consulta presencial.",
   },
   {
     title: "Consulta com exame",
@@ -394,7 +394,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Quanto custa o preenchimento peniano em São Paulo?",
     answer:
-      "O valor depende da quantidade de produto, que só é definida depois do exame. Por isso ele é informado na avaliação, conforme as regras do Conselho Federal de Medicina. A pré-avaliação por vídeo não tem custo; a consulta presencial custa R$ 1.000.",
+      "O valor do tratamento depende do exame e é informado por escrito na consulta. A consulta presencial custa R$ 1.000. A conversa inicial por vídeo não substitui a consulta.",
   },
   {
     question: "Onde é feito o preenchimento peniano em São Paulo?",
@@ -429,7 +429,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Moro fora de São Paulo. Como faço?",
     answer:
-      "A pré-avaliação é por vídeo. Depois, a consulta e o procedimento podem ser combinados numa mesma visita, em São Paulo ou em Campinas.",
+      "A conversa inicial é por vídeo. Depois, a consulta e o procedimento podem ser combinados numa mesma visita, em São Paulo ou em Campinas.",
   },
 ];
 
@@ -438,7 +438,7 @@ export function PreenchimentoPenianoSaoPaulo() {
   usePageMeta({ title: meta.title, description: meta.description });
   const whatsappUrl = getWhatsAppUrl({
     page: "preenchimento-peniano-sao-paulo",
-    customMessage: "Olá! Vi a página do site e gostaria de uma pré-avaliação em São Paulo com o Dr. Felipe de Bulhões.",
+    customMessage: "Olá! Vi a página do site e gostaria de uma conversa inicial com o Dr. Felipe de Bulhões em São Paulo.",
   });
 
   return (
@@ -454,7 +454,7 @@ export function PreenchimentoPenianoSaoPaulo() {
         title="Preenchimento peniano em São Paulo"
         lead="Preenchimento com ácido hialurônico para aumentar a espessura do pênis, feito pelo urologista Dr. Felipe de Bulhões, com avaliação e procedimento na Vila Olímpia."
         whatsappUrl={whatsappUrl}
-        whatsappLabel="Pedir pré-avaliação sem custo"
+        whatsappLabel="Falar com a equipe pelo WhatsApp"
         trackId="preenchimento_sp"
       />
 

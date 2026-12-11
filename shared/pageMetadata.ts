@@ -188,7 +188,7 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
   "/preenchimento-peniano-sao-paulo": {
     title: "Preenchimento peniano em São Paulo: Vila Olímpia",
     description:
-      "Preenchimento peniano com ácido hialurônico feito por urologista em São Paulo, na Vila Olímpia. Pré-avaliação por vídeo sem custo.",
+      "Preenchimento com ácido hialurônico feito por urologista em São Paulo, na Vila Olímpia. Avaliação presencial com exame antes de qualquer indicação.",
     image: OG_IMAGE_ESTETICA_INTIMA,
     imageAlt: "Preenchimento peniano em São Paulo com o Dr. Felipe de Bulhões",
     type: "website",

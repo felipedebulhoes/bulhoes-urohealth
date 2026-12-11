@@ -58,7 +58,7 @@ const faqs = [
   },
   {
     q: "E se o meu assunto for estética íntima?",
-    a: "Para estética íntima, a primeira conversa é uma pré-avaliação por vídeo, sem custo. Peça pelo WhatsApp.",
+    a: "Para estética íntima, antes de marcar qualquer coisa, o Dr. Felipe de Bulhões conversa com você por vídeo para entender o que você procura e dizer se pode ajudar. Essa conversa não substitui a consulta. Peça pelo WhatsApp.",
   },
 ];
 
@@ -81,7 +81,7 @@ export default function Consulta() {
   const preEvalUrl = getWhatsAppUrl({
     // O assunto é sempre estética íntima (AR-02), venha a pessoa de onde vier.
     page: "estetica-intima-masculina",
-    customMessage: "Olá! Gostaria de marcar a pré-avaliação online de estética íntima.",
+    customMessage: "Olá! Gostaria de uma conversa inicial com o Dr. Felipe de Bulhões sobre estética íntima.",
   });
 
   return (
@@ -271,7 +271,7 @@ export default function Consulta() {
               className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-[#2E2520] dark:text-foreground underline underline-offset-4"
             >
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-              Pedir a pré-avaliação de estética íntima
+              Falar com a equipe pelo WhatsApp
             </a>
           </div>
         </div>

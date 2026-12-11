@@ -861,7 +861,7 @@ export default function PreenchimentoPeniano() {
                         São Paulo (Capital)
                       </div>
                       <p className="text-xs text-[#64748B]">
-                        CULT Méd (Rua do Rocio, 199, 8º andar, Vila Olímpia)
+                        CULT Clinic (Rua do Rocio, 199, 8º andar, Vila Olímpia)
                       </p>
                       <Link
                         href="/preenchimento-peniano-sao-paulo"

@@ -785,7 +785,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                         São Paulo (Capital)
                       </div>
                       <p className="text-xs text-[#64748B]">
-                        CULT Méd (Rua do Rocio, 199, 8º andar, Vila Olímpia)
+                        CULT Clinic (Rua do Rocio, 199, 8º andar, Vila Olímpia)
                       </p>
                     </div>
                     <div className="rounded-xl bg-[#FCFAF7] p-4 border border-[#2E2520]/10">
@@ -1512,7 +1512,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                           <p className="text-xs text-[#64748B] leading-relaxed mt-0.5">
                             Exames complementares ou procedimentos ambulatoriais/cirúrgicos
                             coordenados com antecedência em centros de excelência (Rede D&apos;Or,
-                            Campinas Day Hospital e CULT Méd).
+                            Campinas Day Hospital e CULT Clinic).
                           </p>
                         </div>
                       </div>

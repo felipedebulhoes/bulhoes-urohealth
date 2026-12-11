@@ -51,7 +51,7 @@ const locations = [
     payment: null,
   },
   {
-    name: "CULT Méd Vila Olímpia",
+    name: "CULT Clinic Vila Olímpia",
     slug: "cult-med-vila-olimpia",
     type: "Particular",
     typeColor: BADGE_CLASS,

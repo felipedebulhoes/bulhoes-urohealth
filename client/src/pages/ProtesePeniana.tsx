@@ -210,7 +210,7 @@ export default function ProtesePeniana() {
               </p>
               <p>
                 A avaliação é feita em consulta particular com o urologista Dr. Felipe de Bulhões (CRM-SP 202291,
-                RQE 146538) em São Paulo, na CULT Méd (Rua do Rocio, 199, 8º andar,
+                RQE 146538) em São Paulo, na CULT Clinic (Rua do Rocio, 199, 8º andar,
                 Vila Olímpia), e em Campinas, no Campinas Day Hospital (Av. Benjamin
                 Constant, 1991, Cambuí). Também há teleconsulta para a primeira conversa.
               </p>

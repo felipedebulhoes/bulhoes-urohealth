@@ -150,7 +150,7 @@ describe("SEO URL consolidation", () => {
     expect(getBreadcrumbItems("/local/cult-med-vila-olimpia")).toEqual([
       { name: "Início", url: "/" },
       { name: "Consultórios", url: "/consultorios" },
-      { name: "CULT Méd Vila Olímpia", url: "/local/cult-med-vila-olimpia" },
+      { name: "CULT Clinic Vila Olímpia", url: "/local/cult-med-vila-olimpia" },
     ]);
     expect(getBreadcrumbItems("/educativo/vasectomia")).toEqual([
       { name: "Início", url: "/" },

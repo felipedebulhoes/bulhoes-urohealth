@@ -28,7 +28,7 @@ const locations = [
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
   },
   {
-    name: "CULT Méd Vila Olímpia",
+    name: "CULT Clinic Vila Olímpia",
     type: "Particular",
     typeColor: "text-amber-400 bg-amber-400/10",
     image: CULT_MED_IMG,

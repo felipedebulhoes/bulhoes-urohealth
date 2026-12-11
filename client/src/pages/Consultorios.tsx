@@ -29,7 +29,7 @@ import { getWhatsAppUrl } from "@/lib/tracking";
 
 const LOGO_URL = "/brand/logo-site-fundo-escuro.png";
 const CAMPINAS_IMG = "/manus-storage/campinas-day-hospital_47df2b14_d5a9cb24.webp";
-const CULT_MED_IMG = "/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp";
+const CULT_MED_IMG = "/manus-storage/cult-med-vila-olimpia-recepcao_11-12.webp";
 const CEMED_IMG = "/manus-storage/sao-luiz-campinas-fachada_a326a12f.webp";
 const BADGE_CLASS = "text-[#6B5A4C] bg-[#C9B6A3]/25";
 

@@ -61,6 +61,7 @@ interface LocationData {
   accentColor: string;
   bookingUrl?: string;
   bookingLabel?: string;
+  photos?: { src: string; alt: string }[];
 }
 
 const locations: Record<string, LocationData> = {
@@ -103,6 +104,16 @@ const locations: Record<string, LocationData> = {
     metaDescription: getPageMetadata("/local/cult-med-vila-olimpia").description,
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
     accentColor: "#8D7B6B",
+    photos: [
+      {
+        src: "/manus-storage/cult-med-vila-olimpia-recepcao_11-12.webp",
+        alt: "Recepção da CULT Méd, na Vila Olímpia, com arcos e plantas",
+      },
+      {
+        src: "/manus-storage/cult-med-vila-olimpia-sala-procedimento_11-12.webp",
+        alt: "Sala de procedimento da CULT Méd, com maca e janela para a Vila Olímpia",
+      },
+    ],
   },
   "cemed-sao-luiz-campinas": {
     name: "CEMED - Rede D'Or - São Luiz Campinas",
@@ -226,6 +237,21 @@ function LocationPage({ slug }: { slug: string }) {
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
                 <h2 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4">Sobre o Local</h2>
                 <p className="text-[#334155] leading-relaxed">{loc.description}</p>
+                {loc.photos && loc.photos.length > 0 && (
+                  <div className="mt-6 grid gap-3 sm:grid-cols-2">
+                    {loc.photos.map((photo) => (
+                      <img
+                        key={photo.src}
+                        src={photo.src}
+                        alt={photo.alt}
+                        width={1080}
+                        height={840}
+                        loading="lazy"
+                        className="aspect-[4/3] w-full rounded-xl border border-[#2E2520]/10 object-cover"
+                      />
+                    ))}
+                  </div>
+                )}
               </motion.div>
 
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>

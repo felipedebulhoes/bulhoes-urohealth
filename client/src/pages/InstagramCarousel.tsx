@@ -70,16 +70,16 @@ export default function InstagramCarousel() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="bg-[#B87333]/20 rounded-lg p-3">
-                <p className="text-[#B87333] font-bold text-lg">0,63 cm</p>
-                <p className="text-gray-300 text-xs">aumento por sessão</p>
+                <p className="text-[#B87333] font-bold text-lg">1,5 a 2,3 cm</p>
+                <p className="text-gray-300 text-xs">média nos estudos</p>
               </div>
               <div className="bg-[#B87333]/20 rounded-lg p-3">
                 <p className="text-[#B87333] font-bold text-lg">12-18 meses</p>
                 <p className="text-gray-300 text-xs">durabilidade</p>
               </div>
               <div className="bg-[#B87333]/20 rounded-lg p-3">
-                <p className="text-[#B87333] font-bold text-lg">0%</p>
-                <p className="text-gray-300 text-xs">disfunção erétil</p>
+                <p className="text-[#B87333] font-bold text-lg">Sem eventos graves</p>
+                <p className="text-gray-300 text-xs">nos estudos citados</p>
               </div>
               <div className="bg-[#B87333]/20 rounded-lg p-3">
                 <p className="text-[#B87333] font-bold text-lg">Reversível</p>

@@ -324,7 +324,7 @@ export default function PreenchimentoPeniano() {
   const quizCityLabel: Record<string, string> = {
     sp: "São Paulo (Vila Olímpia)",
     campinas: "Campinas (Cambuí)",
-    outra_cidade: "pré-avaliação por Teleconsulta (sou de outra cidade)",
+    outra_cidade: "conversa inicial por vídeo (sou de outra cidade)",
   };
 
   const quizWhatsappUrl = getWhatsAppUrl({
@@ -500,7 +500,7 @@ export default function PreenchimentoPeniano() {
 
                 <AnswerSummary
                   className="mb-7"
-                  text="O preenchimento peniano com ácido hialurônico aumenta a circunferência do pênis com injeções feitas em consultório, com anestesia local, sem cortes, em cerca de 30 a 45 minutos. O efeito é temporário, porque o corpo reabsorve o gel aos poucos, e pode ser desfeito com hialuronidase; a pausa sexual depois do procedimento é de 4 semanas. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) avalia cada caso em consulta em São Paulo (Av. Paulista e Pinheiros) e em Campinas."
+                  text="O preenchimento peniano com ácido hialurônico aumenta a circunferência do pênis com injeções feitas em consultório, com anestesia local, sem cortes, em cerca de 30 a 45 minutos. O efeito é temporário, porque o corpo reabsorve o gel aos poucos, e pode ser desfeito com hialuronidase; a pausa sexual depois do procedimento é de 4 semanas. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) avalia cada caso em consulta em São Paulo (Vila Olímpia) e em Campinas."
                 />
 
                 {/* Destaques rápidos */}

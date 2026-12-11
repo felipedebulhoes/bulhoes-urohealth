@@ -293,7 +293,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
   const quizCityLabel: Record<string, string> = {
     sp: "São Paulo (Vila Olímpia)",
     campinas: "Campinas (Cambuí / Rede D'Or)",
-    outra_cidade: "pré-avaliação por Teleconsulta (sou de outra cidade)",
+    outra_cidade: "conversa inicial por vídeo (sou de outra cidade)",
   };
 
   const quizWhatsappUrl = getWhatsAppUrl({

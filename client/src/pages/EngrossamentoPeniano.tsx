@@ -1,15 +1,18 @@
 import { getPageMetadata } from "@shared/pageMetadata";
 import EducationalLayout from "@/components/EducationalLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertCircle, ArrowRight, CheckCircle, Clock, Shield, Sparkles, Users } from "lucide-react";
+import { AlertCircle, ArrowRight, CheckCircle, Clock, MessageCircle, Shield, Sparkles, Users } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FaviconInjector } from "@/components/FaviconInjector";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
 import { Link } from "wouter";
 import { Button } from "@/components/ui/button";
 import { FAQSchema } from "@/components/SchemaMarkup";
+import { trackWhatsAppClick } from "@/lib/analytics";
+import { getWhatsAppUrl } from "@/lib/tracking";
 
 export default function EngrossamentoPeniano() {
+  const whatsappUrl = getWhatsAppUrl({ page: "engrossamento-peniano" });
   const faqItems = [
     {
       question: "Qual é a diferença entre ácido hialurônico e outros preenchimentos?",
@@ -86,7 +89,7 @@ export default function EngrossamentoPeniano() {
       medicalCondition="Engrossamento Peniano"
       answerQuestion="Como é feito o engrossamento peniano?"
       answerLead="Com ácido hialurônico aplicado por cânula, sob anestesia local, em 30 a 45 minutos no consultório. Aumenta a espessura, não o comprimento."
-      answerSummary="O engrossamento peniano com ácido hialurônico aumenta a circunferência (a espessura) do pênis, não o comprimento. É feito em consultório, com anestesia local e cânula, em cerca de 30 a 45 minutos; o efeito dura em média 12 a 18 meses e pode ser revertido com hialuronidase. A indicação depende de consulta com o urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538), que atende em São Paulo (Av. Paulista e Pinheiros) e em Campinas."
+      answerSummary="O engrossamento peniano com ácido hialurônico aumenta a circunferência (a espessura) do pênis, não o comprimento. É feito em consultório, com anestesia local e cânula, em cerca de 30 a 45 minutos; o efeito dura em média 12 a 18 meses e pode ser revertido com hialuronidase. A indicação depende de consulta com o urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538), que atende em São Paulo (Vila Olímpia) e em Campinas."
     >
       <FAQSchema questions={faqItems} />
       {/* Aviso Importante */}
@@ -111,12 +114,24 @@ export default function EngrossamentoPeniano() {
             Acesse nossa página completa sobre Preenchimento Peniano com Ácido Hialurônico com diagramas das camadas anatômicas, comparativo AH vs. PMMA e agendamento discreto.
           </p>
         </div>
-        <Link href="/preenchimento-peniano" className="shrink-0">
-          <Button className="bg-[#B87333] hover:bg-[#D4884A] text-white font-semibold text-xs sm:text-sm h-10 px-4">
-            Ver Página do Procedimento
-            <ArrowRight className="w-4 h-4 ml-1.5" />
-          </Button>
-        </Link>
+        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+          <a
+            href={whatsappUrl}
+            target="_blank"
+            rel="noopener noreferrer"
+            onClick={() => trackWhatsAppClick("guia_engrossamento_banner")}
+            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-[#B87333] px-4 text-xs font-semibold text-white hover:bg-[#D4884A] sm:text-sm"
+          >
+            <MessageCircle className="w-4 h-4" />
+            Falar com a equipe pelo WhatsApp
+          </a>
+          <Link href="/preenchimento-peniano">
+            <Button variant="outline" className="h-10 w-full border-white/40 bg-transparent px-4 text-xs font-semibold text-white hover:bg-white/10 hover:text-white sm:text-sm">
+              Ver Página do Procedimento
+              <ArrowRight className="w-4 h-4 ml-1.5" />
+            </Button>
+          </Link>
+        </div>
       </div>
 
       {/* Introdução */}

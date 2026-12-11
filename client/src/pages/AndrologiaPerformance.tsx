@@ -313,7 +313,7 @@ const config: AreaLandingPageConfig = {
       category: "indicacoes",
       question: "Procuro um andrologista em São Paulo. O urologista faz esse atendimento?",
       answer:
-        "Sim. A andrologia é a área da Urologia dedicada à saúde sexual, hormonal e reprodutiva masculina. O Dr. Felipe de Bulhões, urologista (CRM-SP 202291, RQE 146538), atende essas queixas em São Paulo, na CULT Méd, na Vila Olímpia, além de Campinas e por teleconsulta.",
+        "Sim. A andrologia é a área da Urologia dedicada à saúde sexual, hormonal e reprodutiva masculina. O Dr. Felipe de Bulhões, urologista (CRM-SP 202291, RQE 146538), atende essas queixas em São Paulo, na CULT Clinic, na Vila Olímpia, além de Campinas e por teleconsulta.",
     },
     {
       id: "faq-varicocelectomia-microscopio",

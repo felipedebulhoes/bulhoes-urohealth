@@ -39,7 +39,7 @@ const fadeUp = {
 
 const SP_PLACES = [
   {
-    name: "CULT Méd Vila Olímpia",
+    name: "CULT Clinic Vila Olímpia",
     address: "Rua do Rocio, 199, conjunto 81, 8º andar · Vila Olímpia, São Paulo - SP",
     access: "Consultas às segundas e quartas, das 14h às 21h.",
     href: "/local/cult-med-vila-olimpia",
@@ -228,7 +228,7 @@ const UROLOGY_FAQ: Faq[] = [
   {
     question: "Onde o Dr. Felipe de Bulhões atende em São Paulo?",
     answer:
-      "No consultório particular da CULT Méd, na Rua do Rocio, 199, 8º andar, Vila Olímpia, às segundas e quartas. Também há teleconsulta por vídeo e atendimento em Campinas.",
+      "No consultório particular da CULT Clinic, na Rua do Rocio, 199, 8º andar, Vila Olímpia, às segundas e quartas. Também há teleconsulta por vídeo e atendimento em Campinas.",
   },
   {
     question: "Quanto custa a consulta com urologista particular?",
@@ -272,7 +272,7 @@ export function UrologistaSaoPaulo() {
       <Hero
         eyebrow="Atendimento particular · São Paulo"
         title="Urologista em São Paulo"
-        lead="O Dr. Felipe de Bulhões atende na capital na CULT Méd, na Vila Olímpia. A consulta é particular, dura cerca de 1 hora e inclui o retorno para ver os exames."
+        lead="O Dr. Felipe de Bulhões atende na capital na CULT Clinic, na Vila Olímpia. A consulta é particular, dura cerca de 1 hora e inclui o retorno para ver os exames."
         whatsappUrl={whatsappUrl}
         whatsappLabel="Agendar pelo WhatsApp"
         trackId="urologista_sp"
@@ -378,11 +378,11 @@ const FILLER_STEPS = [
   },
   {
     title: "Consulta com exame",
-    text: "Na CULT Méd, na Vila Olímpia. O exame define a quantidade de produto e se há alguma contraindicação, como infecção ativa.",
+    text: "Na CULT Clinic, na Vila Olímpia. O exame define a quantidade de produto e se há alguma contraindicação, como infecção ativa.",
   },
   {
     title: "Procedimento",
-    text: "No próprio consultório da CULT Méd, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
+    text: "No próprio consultório da CULT Clinic, com anestesia local. Você sai caminhando e volta ao trabalho de escritório no mesmo dia ou no dia seguinte.",
   },
   {
     title: "Acompanhamento",
@@ -399,7 +399,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Onde é feito o preenchimento peniano em São Paulo?",
     answer:
-      "A avaliação e o procedimento são feitos na CULT Méd (Rua do Rocio, 199, 8º andar, Vila Olímpia), com o urologista Dr. Felipe de Bulhões.",
+      "A avaliação e o procedimento são feitos na CULT Clinic (Rua do Rocio, 199, 8º andar, Vila Olímpia), com o urologista Dr. Felipe de Bulhões.",
   },
   {
     question: "Quanto tempo dura o resultado?",

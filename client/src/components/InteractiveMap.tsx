@@ -28,7 +28,7 @@ const clinics: ClinicLocation[] = [
   },
   {
     id: "vila-olimpia",
-    name: "CULT Méd Vila Olímpia",
+    name: "CULT Clinic Vila Olímpia",
     shortName: "Vila Olímpia",
     address: "Rua do Rocio, 199, 8º andar",
     neighborhood: "Vila Olímpia, São Paulo - SP",

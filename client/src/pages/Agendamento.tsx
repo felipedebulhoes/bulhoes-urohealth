@@ -187,7 +187,7 @@ export default function Agendamento() {
             </Link>
             <Link href="/local/cult-med-vila-olimpia" className="bg-[#F8FAFB] rounded-xl p-5 border border-[#1C3D5A]/6 hover:shadow-md transition-all block">
               <MapPin className="w-5 h-5 text-[#B87333] mb-2" />
-              <h3 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm mb-1">CULT Méd Vila Olímpia</h3>
+              <h3 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm mb-1">CULT Clinic Vila Olímpia</h3>
               <p className="text-xs text-[#64748B]">Vila Olímpia, São Paulo - SP</p>
               <span className="text-[10px] uppercase tracking-wider font-semibold text-[#6B5A4C]">Particular</span>
             </Link>

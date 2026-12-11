@@ -58,7 +58,7 @@ const offices = [
     link: "/local/campinas-day-hospital",
   },
   {
-    name: "CULT Méd Vila Olímpia",
+    name: "CULT Clinic Vila Olímpia",
     address: "Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia, São Paulo - SP",
     type: "Particular",
     link: "/local/cult-med-vila-olimpia",
@@ -261,7 +261,7 @@ export default function Contato() {
                   <div>
                     <p className="font-semibold text-[#1C3D5A] dark:text-foreground">Horário de atendimento</p>
                     <p>Campinas Day Hospital: Sextas, 18h às 20h</p>
-                    <p>CULT Méd Vila Olímpia: Segundas e quartas, 14h às 21h</p>
+                    <p>CULT Clinic Vila Olímpia: Segundas e quartas, 14h às 21h</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

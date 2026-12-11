@@ -45,9 +45,9 @@ export default function Footer() {
             </div>
           </div>
 
-          {/* CULT Méd Vila Olímpia */}
+          {/* CULT Clinic Vila Olímpia */}
           <div>
-            <h3 className="text-sm font-semibold text-white font-sans mb-3">CULT Méd Vila Olímpia</h3>
+            <h3 className="text-sm font-semibold text-white font-sans mb-3">CULT Clinic Vila Olímpia</h3>
             <span className="inline-block text-[10px] uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded mb-3">
               Particular
             </span>

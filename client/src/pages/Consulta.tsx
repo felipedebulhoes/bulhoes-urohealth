@@ -39,7 +39,7 @@ const included = [
 ];
 
 const places = [
-  { name: "CULT Méd Vila Olímpia", detail: "Rua do Rocio, 199, 8º andar · Vila Olímpia, São Paulo", href: "/local/cult-med-vila-olimpia" },
+  { name: "CULT Clinic Vila Olímpia", detail: "Rua do Rocio, 199, 8º andar · Vila Olímpia, São Paulo", href: "/local/cult-med-vila-olimpia" },
   { name: "Campinas Day Hospital", detail: "Av. Benjamin Constant, 1991 · Cambuí, Campinas", href: "/local/campinas-day-hospital" },
 ];
 

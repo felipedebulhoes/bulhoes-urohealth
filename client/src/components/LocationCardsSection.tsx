@@ -32,7 +32,7 @@ const DOCTORALIA_PROFILE =
 
 const locations: LocationData[] = [
   {
-    name: "CULT Méd Vila Olímpia",
+    name: "CULT Clinic Vila Olímpia",
     region: "sao-paulo",
     regionLabel: "São Paulo",
     typeLabel: "Particular",

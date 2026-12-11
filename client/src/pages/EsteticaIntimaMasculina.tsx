@@ -370,7 +370,7 @@ const config: AreaLandingPageConfig = {
       category: "indicacoes",
       question: "Onde fazer harmonização peniana em Campinas e São Paulo?",
       answer:
-        "O Dr. Felipe de Bulhões atende de forma particular no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí, Campinas), e na CULT Méd (Rua do Rocio, 199, Vila Olímpia), em São Paulo. A primeira etapa é a consulta, com exame; o valor e a reserva estão em felipebulhoes.com/consulta.",
+        "O Dr. Felipe de Bulhões atende de forma particular no Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí, Campinas), e na CULT Clinic (Rua do Rocio, 199, Vila Olímpia), em São Paulo. A primeira etapa é a consulta, com exame; o valor e a reserva estão em felipebulhoes.com/consulta.",
     },
     {
       id: "faq-valor-procedimento",

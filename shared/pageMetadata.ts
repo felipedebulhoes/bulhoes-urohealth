@@ -272,7 +272,7 @@ const EDUCATIONAL_LABELS: Record<string, string> = {
 
 const LOCATION_LABELS: Record<string, string> = {
   "/local/campinas-day-hospital": "Campinas Day Hospital",
-  "/local/cult-med-vila-olimpia": "CULT Méd Vila Olímpia",
+  "/local/cult-med-vila-olimpia": "CULT Clinic Vila Olímpia",
   "/local/cemed-sao-luiz-campinas": "CEMED Rede D'Or São Luiz Campinas",
 };
 
@@ -417,9 +417,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "O que é a hiperplasia prostática benigna, sintomas, diagnóstico, medicamentos e cirurgias. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/local/cult-med-vila-olimpia": {
-    title: "Urologista na Vila Olímpia: CULT Méd | Particular",
+    title: "Urologista na Vila Olímpia: CULT Clinic | Particular",
     description:
-      "Dr. Felipe de Bulhões atende na CULT Méd: Rua do Rocio, 199, 8º andar, Vila Olímpia, São Paulo. Consulta particular às segundas e quartas.",
+      "Dr. Felipe de Bulhões atende na CULT Clinic: Rua do Rocio, 199, 8º andar, Vila Olímpia, São Paulo. Consulta particular às segundas e quartas.",
   },
   "/local/cemed-sao-luiz-campinas": {
     title: "Urologista em Campinas: CEMED Rede D'Or São Luiz",

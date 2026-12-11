@@ -86,8 +86,8 @@ const locations: Record<string, LocationData> = {
     accentColor: "#2563EB",
   },
   "cult-med-vila-olimpia": {
-    name: "CULT Méd Vila Olímpia",
-    fullName: "CULT Méd — Vila Olímpia",
+    name: "CULT Clinic Vila Olímpia",
+    fullName: "CULT Clinic (CULT Méd) — Vila Olímpia",
     address: "Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia",
     postalCode: "04552-000",
     city: "São Paulo, SP",
@@ -99,7 +99,7 @@ const locations: Record<string, LocationData> = {
     hours: ["Segunda e quarta: 14h às 21h"],
     services: ["Consultas", "Teleconsulta", "Preenchimento peniano", "Acompanhamento pós-operatório"],
     parking: "Pergunte pelo WhatsApp as opções de estacionamento perto do consultório",
-    description: "A CULT Méd fica na Rua do Rocio, 199, na Vila Olímpia, em São Paulo. É onde o Dr. Felipe de Bulhões faz as consultas particulares na capital e procedimentos de consultório, como o preenchimento peniano. Pagamento no local por PIX ou cartão de crédito ou débito.",
+    description: "A CULT Clinic (área médica, a CULT Méd) fica na Rua do Rocio, 199, na Vila Olímpia, em São Paulo. É onde o Dr. Felipe de Bulhões faz as consultas particulares na capital e procedimentos de consultório, como o preenchimento peniano. Pagamento no local por PIX ou cartão de crédito ou débito.",
     metaTitle: getPageMetadata("/local/cult-med-vila-olimpia").title,
     metaDescription: getPageMetadata("/local/cult-med-vila-olimpia").description,
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
@@ -107,11 +107,11 @@ const locations: Record<string, LocationData> = {
     photos: [
       {
         src: "/manus-storage/cult-med-vila-olimpia-recepcao_11-12.webp",
-        alt: "Recepção da CULT Méd, na Vila Olímpia, com arcos e plantas",
+        alt: "Recepção da CULT Clinic, na Vila Olímpia, com arcos e plantas",
       },
       {
         src: "/manus-storage/cult-med-vila-olimpia-sala-procedimento_11-12.webp",
-        alt: "Sala de procedimento da CULT Méd, com maca e janela para a Vila Olímpia",
+        alt: "Sala de procedimento da CULT Clinic, com maca e janela para a Vila Olímpia",
       },
     ],
   },

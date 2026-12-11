@@ -11,6 +11,18 @@ import { FAQSchema } from "@/components/SchemaMarkup";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/tracking";
 
+// Fontes conferidas no PubMed em 11/12/2026. Número sem fonte não entra no guia.
+const EVIDENCE_REFERENCES = [
+  { authors: "Boiko, et al.", title: "The Efficacy of Injection Penile Girth Enhancement as an Option for Small Penis Syndrome Management.", journal: "Aesthetic Surgery Journal, 2023", doi: "10.1093/asj/sjad152" },
+  { authors: "Ahn, et al.", title: "Efficacy and Safety of Penile Girth Enhancement Using Hyaluronic Acid Filler and the Clinical Impact on Ejaculation.", journal: "World Journal of Men's Health, 2021", doi: "10.5534/wjmh.210007" },
+  { authors: "Kwak, et al.", title: "The effects of penile girth enhancement using injectable hyaluronic acid gel, a filler.", journal: "Journal of Sexual Medicine, 2011", doi: "10.1111/j.1743-6109.2010.01748.x" },
+  { authors: "Kim, et al.", title: "Which Dermal Filler is Better for Penile Augmentation for Aesthetic Purposes? A Prospective, Single-Surgeon Study Based on Real-World Experience.", journal: "World Journal of Men's Health, 2025", doi: "10.5534/wjmh.240105" },
+  { authors: "Fonseca e Querobino.", title: "Penile augmentation procedures: a systematic review and meta-analysis of techniques, materials, and safety outcomes.", journal: "Sexual Health, 2026", doi: "10.1071/SH26112" },
+  { authors: "Demirleğen, et al.", title: "Changes in intravaginal ejaculatory latency time and ejaculatory function after hyaluronic acid penile shaft augmentation: a retrospective observational study.", journal: "Basic and Clinical Andrology, 2026", doi: "10.1186/s12610-026-00337-x" },
+  { authors: "Pignanelli, et al.", title: "Complications and management of penile enhancement procedures.", journal: "Translational Andrology and Urology, 2025", doi: "10.21037/tau-23-519" },
+  { authors: "Moon, et al.", title: "Penile Volume Augmentation With Hyaluronic Acid Fillers: Ultrasound Observation.", journal: "Plastic and Reconstructive Surgery Global Open, 2025", doi: "10.1097/GOX.0000000000007317" },
+];
+
 export default function EngrossamentoPeniano() {
   const whatsappUrl = getWhatsAppUrl({ page: "engrossamento-peniano" });
   const faqItems = [
@@ -27,12 +39,12 @@ export default function EngrossamentoPeniano() {
     {
       question: "Qual é o aumento de circunferência esperado?",
       answer:
-        "Em média, cada sessão de injeção de AH resulta em aumento de 0,63 cm de circunferência peniana. Com múltiplas sessões (geralmente 3), é possível atingir aumento total de 1,8-2,0 cm. O aumento é mensurável e consistente entre os estudos publicados.",
+        "Nos estudos publicados, o aumento médio de circunferência ficou entre 1,5 e 2,3 cm, com bastante variação de uma pessoa para outra (Boiko 2023; Ahn 2021). Não existe número fixo de sessões: o volume e as etapas são definidos a cada avaliação, conforme a evolução e o limite seguro do tecido. Na consulta, o Dr. Felipe de Bulhões explica o que é realista no seu caso.",
     },
     {
       question: "Existem complicações sérias?",
       answer:
-        "Em estudo retrospectivo de quase 500 homens, todas as complicações foram menores (grau Clavien-Dindo 1-2): infecções (0,42%), granulomas (0,63%) e hematomas leves. Nenhum paciente relatou disfunção erétil ou perda de sensibilidade. Complicações graves são extremamente raras.",
+        "Nos estudos com ácido hialurônico, as complicações foram em sua maioria locais e leves, como inchaço, dor, nódulos e deslocamento do produto. Num estudo com 125 homens tratados com ácido hialurônico, 7,2% tiveram algum efeito local e nenhum teve evento grave (Kim 2025). Uma revisão de 23 estudos encontrou taxa de complicações de cerca de 9% com ácido hialurônico, menor que a dos materiais permanentes (Fonseca 2026). Se for preciso, o produto pode ser dissolvido com hialuronidase.",
     },
     {
       question: "O procedimento é reversível?",
@@ -42,7 +54,7 @@ export default function EngrossamentoPeniano() {
     {
       question: "Qual é o nível de satisfação dos pacientes?",
       answer:
-        "Estudos mostram satisfação média de 3,71 ± 0,46 (em escala 0-4) em 1 mês e 3,34 ± 0,53 em 18 meses. A satisfação dos parceiros também é alta (3,65 ± 0,48 em 1 mês). Melhora significativa em confiança sexual, autoestima e satisfação no relacionamento.",
+        "Num estudo que acompanhou 41 homens por 18 meses, a satisfação média foi de 3,71 (numa escala de 0 a 4) em 1 mês e de 3,34 em 18 meses; a dos parceiros foi de 3,65 em 1 mês e 3,38 em 18 meses (Kwak 2011). Num estudo com 125 homens tratados com ácido hialurônico, a satisfação com a aparência e com a vida sexual aumentou em 24 semanas (Kim 2025).",
     },
     {
       question: "Quem é candidato ideal para o procedimento?",
@@ -147,7 +159,7 @@ export default function EngrossamentoPeniano() {
             O engrossamento peniano com ácido hialurônico (AH) é um procedimento minimamente invasivo que surgiu como alternativa segura e reversível para homens que desejam aumentar a circunferência peniana. Diferentemente de técnicas cirúrgicas tradicionais, que envolvem enxertos de pele ou transferência de gordura com riscos significativos, o <Link href="/preenchimento-peniano" className="underline hover:text-[#B87333]">preenchimento peniano com AH</Link> oferece recuperação rápida, resultados previsíveis e possibilidade de reversão.
           </p>
           <p>
-            A demanda por procedimentos de aumento peniano tem crescido, impulsionada por pressões sociais, padrões estéticos em evolução e maior conscientização sobre tratamentos disponíveis. Estudos mostram que 14-20% dos homens relatam insatisfação com o tamanho peniano, o que pode impactar autoconfiança, satisfação sexual e qualidade de vida.
+            A demanda por procedimentos de aumento peniano tem crescido, impulsionada por pressões sociais, padrões estéticos em evolução e maior conscientização sobre tratamentos disponíveis. A insatisfação com o tamanho do pênis pode afetar a autoconfiança, a vida sexual e a qualidade de vida, mesmo quando as medidas estão dentro do normal.
           </p>
           <p>
             Sociedades científicas como a Sexual Medicine Society of North America (SMSNA) e a European Association of Urology (EAU) reconhecem o ácido hialurônico como opção segura e eficaz quando aplicado por profissionais qualificados com protocolos adequados.
@@ -206,28 +218,35 @@ export default function EngrossamentoPeniano() {
             <h4 className="font-semibold mb-3">Resultados de Estudos Clínicos:</h4>
             <ul className="space-y-2 text-sm">
               <li>
-                <strong>Aumento de Circunferência:</strong> 0,63 cm por sessão em média; aumento total de 1,8 cm com múltiplas sessões
+                <strong>Aumento de Circunferência:</strong> 1,5 a 2,3 cm em média nos estudos (Boiko 2023, com 132 homens; Ahn 2021, ensaio randomizado). É média de estudo, não previsão para cada caso.
               </li>
               <li>
-                <strong>Durabilidade:</strong> 12-18 meses, com possibilidade de manutenção com sessões de toque
+                <strong>Durabilidade:</strong> 12-18 meses; num estudo de 18 meses, a circunferência medida em 1 mês se manteve até o fim do acompanhamento (Kwak 2011)
               </li>
               <li>
-                <strong>Satisfação do Paciente:</strong> 3,71 ± 0,46 (escala 0-4) em 1 mês; 3,34 ± 0,53 em 18 meses
+                <strong>Satisfação do Paciente:</strong> 3,71 ± 0,46 (escala 0-4) em 1 mês; 3,34 ± 0,53 em 18 meses (Kwak 2011)
               </li>
               <li>
-                <strong>Satisfação do Parceiro:</strong> 3,65 ± 0,48 em 1 mês; 3,38 ± 0,49 em 18 meses
-              </li>
-              <li>
-                <strong>Melhora Psicológica:</strong> Aumento significativo em confiança sexual, autoestima e satisfação no relacionamento
+                <strong>Satisfação do Parceiro:</strong> 3,65 ± 0,48 em 1 mês; 3,38 ± 0,49 em 18 meses (Kwak 2011)
               </li>
             </ul>
           </div>
           <p>
-            Estudo retrospectivo publicado em 2024 avaliou quase 500 homens submetidos a engrossamento peniano com AH. Os resultados demonstraram aumento consistente de circunferência sem complicações graves. Escores de imagem genital masculina (Male Genital Self-Image Scale) melhoraram significativamente, indicando redução de insegurança e vergonha relacionadas ao tamanho peniano.
+            Um estudo prospectivo com 301 homens comparou três tipos de preenchedor. Nos 125 que receberam ácido hialurônico, 7,2% tiveram algum efeito local, nenhum teve evento grave e a satisfação aumentou em 24 semanas (Kim 2025).
           </p>
           <p>
-            Pesquisa recente utilizando ultrassom de alta resolução confirmou colocação precisa do preenchimento entre as fáscias corretas, com distribuição uniforme e sem migração significativa ao longo de 18 meses.
+            Um relato de caso com ultrassom mostrou o produto no plano entre a fáscia de Dartos e a fáscia de Buck, que é onde ele deve ficar (Moon 2025).
           </p>
+          <ul className="space-y-1 text-xs text-gray-600 dark:text-gray-400">
+            {EVIDENCE_REFERENCES.map((ref) => (
+              <li key={ref.doi}>
+                • <strong>{ref.authors}</strong> {ref.title} {ref.journal}.{" "}
+                <a href={`https://doi.org/${ref.doi}`} target="_blank" rel="noopener noreferrer" className="underline">
+                  DOI
+                </a>
+              </li>
+            ))}
+          </ul>
         </CardContent>
       </Card>
 
@@ -241,30 +260,24 @@ export default function EngrossamentoPeniano() {
         </CardHeader>
         <CardContent className="space-y-4 text-justify">
           <div className="bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-900 p-4 rounded-lg">
-            <h4 className="font-semibold text-green-900 dark:text-green-100 mb-3">Complicações Relatadas (Estudo de 500 Pacientes):</h4>
+            <h4 className="font-semibold text-green-900 dark:text-green-100 mb-3">Complicações Relatadas nos Estudos:</h4>
             <ul className="space-y-2 text-sm text-green-800 dark:text-green-200">
               <li>
-                <strong>Infecções:</strong> 0,42% (2 pacientes) - resolvidas com antibiótico oral
+                <strong>Efeitos locais:</strong> 7,2% dos 125 homens tratados com ácido hialurônico, sem evento grave ou sistêmico (Kim 2025)
               </li>
               <li>
-                <strong>Granulomas:</strong> 0,63% (3 pacientes) - resolvidos com hialuronidase
+                <strong>Revisão de 23 estudos:</strong> cerca de 9% de complicações com ácido hialurônico, numericamente a menor entre os materiais comparados, em comparação indireta (Fonseca 2026)
               </li>
               <li>
-                <strong>Hematomas Subcutâneos:</strong> Leves, sem sequelas graves
+                <strong>Estudo com 40 homens:</strong> 22,5% tiveram algum efeito (inchaço, dor, nódulo ou deslocamento do produto); um caso precisou de pequena correção cirúrgica (Demirleğen 2026)
               </li>
               <li>
-                <strong>Edema Transitório:</strong> Resolvido em 1-2 semanas
-              </li>
-              <li>
-                <strong>Disfunção Erétil:</strong> 0% - nenhum paciente relatou
-              </li>
-              <li>
-                <strong>Perda de Sensibilidade:</strong> 0% - sensibilidade preservada
+                <strong>Acompanhamento de 18 meses:</strong> nenhum sinal inflamatório nem reação adversa grave em 41 homens (Kwak 2011)
               </li>
             </ul>
           </div>
           <p>
-            <strong>Importante:</strong> Todas as complicações foram classificadas como grau Clavien-Dindo 1-2 (leves a moderadas). Nenhuma complicação grave foi relatada. A reversibilidade do ácido hialurônico oferece segurança adicional: se necessário, a enzima hialuronidase pode degradar o preenchimento.
+            <strong>Importante:</strong> as taxas variam bastante de um estudo para outro, conforme a técnica, o volume e o tempo de acompanhamento. Os problemas mais descritos com o ácido hialurônico são deslocamento do produto, nódulos e infecção, e o tratamento inclui massagem, compressas, antibiótico quando há infecção e hialuronidase, a enzima que dissolve o preenchimento (Pignanelli 2025).
           </p>
           <p>
             Diferentemente de preenchimentos permanentes como PMMA, que foram banidos em vários países, o AH oferece biocompatibilidade superior, risco mínimo de reações inflamatórias crônicas e possibilidade de ajuste ou remoção.

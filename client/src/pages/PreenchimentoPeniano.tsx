@@ -1622,9 +1622,9 @@ export default function PreenchimentoPeniano() {
               >
                 {[
                   {
-                    metric: "1,5 a 2,5 cm",
+                    metric: "1,5 a 2,3 cm",
                     label: "Aumento médio de circunferência nos estudos",
-                    detail: "Médias em estudos publicados (Boiko 2023; Ahn 2021); varia conforme protocolo e elasticidade tecidual",
+                    detail: "Boiko 2023 (132 homens) e Ahn 2021 (ensaio randomizado). É média de estudo, não previsão para cada caso: varia com o tecido, o produto e a evolução de cada um",
                   },
                   {
                     metric: "12 a 18 meses",
@@ -1637,9 +1637,9 @@ export default function PreenchimentoPeniano() {
                     detail: "Sem eventos adversos graves nos estudos com ácido hialurônico (Ahn 2021; Park 2026)",
                   },
                   {
-                    metric: "Autoimagem",
-                    label: "Desfecho avaliado nos estudos",
-                    detail: "Melhora documentada na autoimagem genital (Male Genital Self-Image Scale)",
+                    metric: "Reversível",
+                    label: "Pode ser dissolvido",
+                    detail: "O ácido hialurônico pode ser desfeito com hialuronidase quando necessário (Pignanelli 2025)",
                   },
                 ].map((stat, i) => (
                   <div
@@ -2432,6 +2432,12 @@ export default function PreenchimentoPeniano() {
                     <em>The effects of penile girth enhancement using injectable hyaluronic acid gel, a filler.</em>{" "}
                     Journal of Sexual Medicine, 2010.{" "}
                     <a href="https://doi.org/10.1111/j.1743-6109.2010.01748.x" target="_blank" rel="noopener noreferrer" className="underline">DOI</a>
+                  </li>
+                  <li>
+                    • <strong>Pignanelli, et al.</strong>{" "}
+                    <em>Complications and management of penile enhancement procedures.</em>{" "}
+                    Translational Andrology and Urology, 2025.{" "}
+                    <a href="https://doi.org/10.21037/tau-23-519" target="_blank" rel="noopener noreferrer" className="underline">DOI</a>
                   </li>
                   <li>
                     • <strong>Pearlman AM, et al.</strong>{" "}

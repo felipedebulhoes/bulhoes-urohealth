@@ -36,7 +36,7 @@ const locations: LocationData[] = [
     region: "sao-paulo",
     regionLabel: "São Paulo",
     typeLabel: "Particular",
-    image: "/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp",
+    image: "/manus-storage/cult-med-vila-olimpia-recepcao_11-12.webp",
     address: "Rua do Rocio, 199, conjunto 81, 8º andar",
     neighborhood: "Vila Olímpia, São Paulo - SP",
     phone: "(11) 98112-4455",

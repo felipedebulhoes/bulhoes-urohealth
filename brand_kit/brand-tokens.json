@@ -15,12 +15,7 @@
     "locations": {
       "sao_paulo": [
         {
-          "name": "Clinovi Paulista",
-          "type": "Consultório & Procedimentos",
-          "city": "São Paulo - SP"
-        },
-        {
-          "name": "Clinovi Pinheiros",
+          "name": "CULT Clinic Vila Olímpia",
           "type": "Consultório & Procedimentos",
           "city": "São Paulo - SP"
         }

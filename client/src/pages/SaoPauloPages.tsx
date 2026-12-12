@@ -373,8 +373,8 @@ const FILLER_FACTS = [
 
 const FILLER_STEPS = [
   {
-    title: "Conversa inicial por vídeo",
-    text: "Antes de marcar qualquer coisa, o Dr. Felipe de Bulhões conversa com você por vídeo para entender o que você procura e dizer se pode ajudar. Essa conversa não substitui a consulta: não tem exame, diagnóstico nem indicação de tratamento. Se fizer sentido seguir, o próximo passo é a consulta presencial.",
+    title: "Contato pelo WhatsApp",
+    text: "A equipe responde às dúvidas práticas, como local, horários e preparo, e marca a consulta presencial com exame.",
   },
   {
     title: "Consulta com exame",
@@ -394,7 +394,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Quanto custa o preenchimento peniano em São Paulo?",
     answer:
-      "O valor do tratamento depende do exame e é informado por escrito na consulta. A consulta presencial custa R$ 1.000. A conversa inicial por vídeo não substitui a consulta.",
+      "O valor do tratamento depende do exame e é informado por escrito na consulta. A consulta presencial custa R$ 1.000.",
   },
   {
     question: "Onde é feito o preenchimento peniano em São Paulo?",
@@ -429,7 +429,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Moro fora de São Paulo. Como faço?",
     answer:
-      "A conversa inicial é por vídeo. Depois, a consulta e o procedimento podem ser combinados numa mesma visita, em São Paulo ou em Campinas.",
+      "A consulta e o procedimento podem ser combinados numa mesma visita, em São Paulo ou em Campinas.",
   },
 ];
 
@@ -438,7 +438,7 @@ export function PreenchimentoPenianoSaoPaulo() {
   usePageMeta({ title: meta.title, description: meta.description });
   const whatsappUrl = getWhatsAppUrl({
     page: "preenchimento-peniano-sao-paulo",
-    customMessage: "Olá! Vi a página do site e gostaria de uma conversa inicial com o Dr. Felipe de Bulhões em São Paulo.",
+    customMessage: "Olá! Vi a página do site e gostaria de agendar uma avaliação com o Dr. Felipe de Bulhões em São Paulo.",
   });
 
   return (
@@ -504,14 +504,6 @@ export function PreenchimentoPenianoSaoPaulo() {
 
       <Section title="Quem faz" muted>
         <DoctorCard text="Urologista e cirurgião geral. Avalia a saúde sexual e urinária antes de indicar qualquer procedimento estético e acompanha cada caso depois dele." />
-        <p className="mt-5 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">
-          Procura reduzir a retração do pênis no frio ou no estresse? Isso é outro procedimento, a toxina botulínica (botox
-          peniano), explicado na página de{" "}
-          <Link href="/estetica-intima-masculina" className="underline underline-offset-4">
-            estética íntima masculina
-          </Link>
-          .
-        </p>
       </Section>
 
       <Section title="Perguntas frequentes">

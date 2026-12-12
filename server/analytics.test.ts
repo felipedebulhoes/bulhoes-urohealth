@@ -133,3 +133,14 @@ describe("Google Analytics 4 — Event Tracking", () => {
     });
   });
 });
+
+describe("Google Ads: um clique conta uma vez só", () => {
+  it("bloqueia a segunda conversão da mesma etiqueta dentro de 2 segundos", async () => {
+    const { shouldSendAdsConversion } = await import("../client/src/lib/analytics");
+    const sendTo = "AW-teste/rotulo-dedupe";
+    expect(shouldSendAdsConversion(sendTo, 10_000)).toBe(true);
+    expect(shouldSendAdsConversion(sendTo, 10_500)).toBe(false);
+    expect(shouldSendAdsConversion(sendTo, 12_100)).toBe(true);
+    expect(shouldSendAdsConversion("AW-teste/outro-rotulo", 12_200)).toBe(true);
+  });
+});

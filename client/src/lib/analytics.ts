@@ -39,7 +39,7 @@ const GOOGLE_ADS_SEND_TO = `${GOOGLE_ADS_CONVERSION_ID}/${GOOGLE_ADS_CONVERSION_
  * Retorna uma Promise que resolve após o delay técnico (800ms).
  */
 export function fireFormConversionEvents(): void {
-  if (typeof window !== "undefined" && window.gtag && hasMarketingConsent()) {
+  if (typeof window !== "undefined" && window.gtag && hasMarketingConsent() && shouldSendAdsConversion(GOOGLE_ADS_SEND_TO)) {
     window.gtag("event", "conversion", {
       send_to: GOOGLE_ADS_SEND_TO,
       value: 100,
@@ -76,11 +76,28 @@ export function trackEvent(
 }
 
 /**
+ * Um clique num botão de contato passa por dois caminhos: o onClick do botão
+ * (trackWhatsAppClick e afins) e o ouvinte global de cliques (tracking.ts).
+ * Os dois mandavam a conversão ao Google Ads, e o mesmo clique contava duas vezes.
+ * Esta trava deixa passar só a primeira conversão de cada etiqueta numa janela curta.
+ */
+const ADS_DEDUPE_WINDOW_MS = 2000;
+const lastAdsConversionAt = new Map<string, number>();
+
+export function shouldSendAdsConversion(sendTo: string, now: number = Date.now()): boolean {
+  const last = lastAdsConversionAt.get(sendTo);
+  if (last !== undefined && now - last < ADS_DEDUPE_WINDOW_MS) return false;
+  lastAdsConversionAt.set(sendTo, now);
+  return true;
+}
+
+/**
  * Dispara conversão no Google Ads
  * Chamado automaticamente nos eventos de conversão principais
  */
 export function trackGoogleAdsConversion(value: number = 100.0) {
   if (typeof window !== "undefined" && window.gtag && hasMarketingConsent()) {
+    if (!shouldSendAdsConversion(GOOGLE_ADS_SEND_TO)) return;
     window.gtag("event", "conversion", {
       send_to: GOOGLE_ADS_SEND_TO,
       value: value,

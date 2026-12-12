@@ -25,6 +25,7 @@ import {
 
 
 import { hasAnalyticsConsent, hasMarketingConsent } from "./consent";
+import { shouldSendAdsConversion } from "./analytics";
 
 // ===== CONFIGURAÇÃO =====
 const GOOGLE_ADS_ID = "AW-18050357375";
@@ -460,9 +461,12 @@ function fireGoogleAdsConversion(eventType: string, value: number) {
   if (!label) return;
   // Não disparar se label for placeholder
   if (label.includes("AQUI")) return;
+  const sendTo = `${GOOGLE_ADS_ID}/${label}`;
+  // O mesmo clique também passa pelo onClick do botão: conta uma vez só.
+  if (!shouldSendAdsConversion(sendTo)) return;
 
   window.gtag("event", "conversion", {
-    send_to: `${GOOGLE_ADS_ID}/${label}`,
+    send_to: sendTo,
     value,
     currency: "BRL",
   });

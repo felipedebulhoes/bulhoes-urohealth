@@ -133,3 +133,18 @@ describe("Google Analytics 4 — Event Tracking", () => {
     });
   });
 });
+
+describe("Google Ads: um clique conta uma vez só", () => {
+  it("o mesmo clique manda uma conversão só; cliques diferentes contam cada um", async () => {
+    const { shouldSendAdsConversion } = await import("../client/src/lib/analytics");
+    const sendTo = "AW-teste/rotulo-dedupe";
+    const primeiroClique = { type: "click" } as Event;
+    const segundoClique = { type: "click" } as Event;
+    expect(shouldSendAdsConversion(sendTo, primeiroClique)).toBe(true);
+    expect(shouldSendAdsConversion(sendTo, primeiroClique)).toBe(false);
+    expect(shouldSendAdsConversion(sendTo, segundoClique)).toBe(true);
+    // Sem clique em andamento (ex.: lead do chat), nada é bloqueado.
+    expect(shouldSendAdsConversion(sendTo, undefined)).toBe(true);
+    expect(shouldSendAdsConversion(sendTo, undefined)).toBe(true);
+  });
+});

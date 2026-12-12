@@ -2,7 +2,8 @@
  * Google Analytics 4 + Google Ads — Event Tracking Utilities
  * GA4 ID: G-PJHFGVQPS6
  * Google Ads ID: AW-18050357375
- * Conversion Label: 1tRMCJ6z3ZscEP-wip9D
+ * Conversão única "Clique no WhatsApp" (desde 12/12/2026): uoGoCJq7iMsdEP-wip9D.
+ * Só o contato pelo WhatsApp vai ao Google Ads; o valor (R$ 1, fixo) fica na conta.
  *
  * Eventos de conversão rastreados:
  * - generate_lead: quando um lead é captado pelo chat
@@ -27,7 +28,7 @@ declare global {
 
 // Google Ads Conversion IDs
 const GOOGLE_ADS_CONVERSION_ID = "AW-18050357375";
-const GOOGLE_ADS_CONVERSION_LABEL = "1tRMCJ6z3ZscEP-wip9D";
+const GOOGLE_ADS_CONVERSION_LABEL = "uoGoCJq7iMsdEP-wip9D"; // "Clique no WhatsApp"
 const GOOGLE_ADS_SEND_TO = `${GOOGLE_ADS_CONVERSION_ID}/${GOOGLE_ADS_CONVERSION_LABEL}`;
 
 /**
@@ -39,13 +40,8 @@ const GOOGLE_ADS_SEND_TO = `${GOOGLE_ADS_CONVERSION_ID}/${GOOGLE_ADS_CONVERSION_
  * Retorna uma Promise que resolve após o delay técnico (800ms).
  */
 export function fireFormConversionEvents(): void {
-  if (typeof window !== "undefined" && window.gtag && hasMarketingConsent() && shouldSendAdsConversion(GOOGLE_ADS_SEND_TO)) {
-    window.gtag("event", "conversion", {
-      send_to: GOOGLE_ADS_SEND_TO,
-      value: 100,
-      currency: "BRL",
-    });
-  }
+  // O formulário termina abrindo o WhatsApp: conta como "Clique no WhatsApp".
+  trackGoogleAdsWhatsAppConversion();
 
   if (typeof window !== "undefined" && window.gtag && hasAnalyticsConsent()) {
     window.gtag("event", "lead_form_submit", {
@@ -99,23 +95,20 @@ function currentClickEvent(): Event | undefined {
 }
 
 /**
- * Dispara conversão no Google Ads
- * Chamado automaticamente nos eventos de conversão principais
+ * Conversão "Clique no WhatsApp" no Google Ads. É a única conversão do site:
+ * chat, Doctoralia, telefone e botões de agendamento não mandam nada ao Google Ads.
+ * Sem valor no envio: o valor fixo fica configurado na conta.
  */
-export function trackGoogleAdsConversion(value: number = 100.0) {
+export function trackGoogleAdsWhatsAppConversion() {
   if (typeof window !== "undefined" && window.gtag && hasMarketingConsent()) {
     if (!shouldSendAdsConversion(GOOGLE_ADS_SEND_TO)) return;
-    window.gtag("event", "conversion", {
-      send_to: GOOGLE_ADS_SEND_TO,
-      value: value,
-      currency: "BRL",
-    });
+    window.gtag("event", "conversion", { send_to: GOOGLE_ADS_SEND_TO });
   }
 }
 
 /**
  * Rastreia a captação de um lead pelo chat
- * Dispara conversão no GA4 e no Google Ads. A origem clínica não é enviada ao Meta.
+ * Evento no GA4; não vai ao Google Ads. A origem clínica não é enviada ao Meta.
  *
  * LGPD (art. 11, dado de saúde): o rótulo é fixo. Nunca envie o motivo da
  * consulta, sintomas, texto digitado, nome, telefone ou e-mail do visitante.
@@ -128,8 +121,6 @@ export function trackLeadGenerated(data: { location?: string } = {}) {
     lead_source: "ai_chat",
     preferred_location: data.location || "not_specified",
   });
-  // Dispara conversão no Google Ads (lead = conversão principal)
-  trackGoogleAdsConversion(100.0);
 }
 
 /**
@@ -147,12 +138,12 @@ export function trackWhatsAppClick(source: string) {
     event_label: source,
     contact_method: "whatsapp",
   });
-  trackGoogleAdsConversion(50.0);
+  trackGoogleAdsWhatsAppConversion();
 }
 
 /**
  * Rastreia clique na Doctoralia
- * Dispara conversão no GA4 (contact_doctoralia + lead_doctoralia) e no Google Ads.
+ * Eventos no GA4 (contact_doctoralia + lead_doctoralia); não vai ao Google Ads.
  */
 export function trackDoctoraliaClick(source: string) {
   trackEvent("contact_doctoralia", {
@@ -165,12 +156,11 @@ export function trackDoctoraliaClick(source: string) {
     event_label: source,
     contact_method: "doctoralia",
   });
-  trackGoogleAdsConversion(80.0);
 }
 
 /**
  * Rastreia clique no telefone
- * Dispara conversão no GA4 (lead_phone) + Google Ads
+ * Eventos no GA4 (lead_phone); não vai ao Google Ads
  */
 export function trackPhoneClick(source: string) {
   // Evento legado (manter para compatibilidade)
@@ -179,13 +169,12 @@ export function trackPhoneClick(source: string) {
     event_label: source,
     contact_method: "phone",
   });
-  // Evento GA4 específico para Google Ads
+  // Evento GA4 de conversão
   trackEvent("lead_phone", {
     event_category: "conversion",
     event_label: source,
     contact_method: "phone",
   });
-  trackGoogleAdsConversion(50.0);
 }
 
 /**
@@ -223,7 +212,7 @@ export function trackEducationalPageView(pageTitle: string, pagePath: string) {
 
 /**
  * Rastreia clique em CTA de agendamento
- * Dispara conversão no Google Ads (CTA = intenção de conversão)
+ * Evento no GA4; não vai ao Google Ads
  */
 export function trackCtaClick(ctaType: string, source: string) {
   trackEvent("cta_click", {
@@ -231,7 +220,6 @@ export function trackCtaClick(ctaType: string, source: string) {
     event_label: ctaType,
     cta_source: source,
   });
-  trackGoogleAdsConversion(30.0);
 }
 
 /**

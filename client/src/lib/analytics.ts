@@ -79,16 +79,23 @@ export function trackEvent(
  * Um clique num botão de contato passa por dois caminhos: o onClick do botão
  * (trackWhatsAppClick e afins) e o ouvinte global de cliques (tracking.ts).
  * Os dois mandavam a conversão ao Google Ads, e o mesmo clique contava duas vezes.
- * Esta trava deixa passar só a primeira conversão de cada etiqueta numa janela curta.
+ * Esta trava é presa ao próprio clique (o evento do navegador em andamento):
+ * o mesmo clique manda uma conversão só; cliques diferentes contam cada um,
+ * mesmo se forem seguidos.
  */
-const ADS_DEDUPE_WINDOW_MS = 2000;
-const lastAdsConversionAt = new Map<string, number>();
+const adsSentForClick = new WeakSet<Event>();
 
-export function shouldSendAdsConversion(sendTo: string, now: number = Date.now()): boolean {
-  const last = lastAdsConversionAt.get(sendTo);
-  if (last !== undefined && now - last < ADS_DEDUPE_WINDOW_MS) return false;
-  lastAdsConversionAt.set(sendTo, now);
+export function shouldSendAdsConversion(_sendTo: string, currentEvent: Event | undefined = currentClickEvent()): boolean {
+  if (!currentEvent) return true;
+  if (adsSentForClick.has(currentEvent)) return false;
+  adsSentForClick.add(currentEvent);
   return true;
+}
+
+function currentClickEvent(): Event | undefined {
+  if (typeof window === "undefined") return undefined;
+  const ev = (window as unknown as { event?: Event }).event;
+  return ev && ev.type === "click" ? ev : undefined;
 }
 
 /**

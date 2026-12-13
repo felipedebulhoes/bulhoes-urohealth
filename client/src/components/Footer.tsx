@@ -27,7 +27,7 @@ export default function Footer() {
         <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-8 mb-10">
           {/* Campinas Day Hospital */}
           <div>
-            <h3 className="text-sm font-semibold text-white font-sans mb-3">Campinas Day Hospital</h3>
+            <h3 className="text-sm font-semibold text-white font-sans mb-3"><Link href="/local/campinas-day-hospital" className="hover:text-[#C9B6A3] transition-colors">Campinas Day Hospital</Link></h3>
             <span className="inline-block text-[10px] uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded mb-3">
               Particular
             </span>
@@ -47,7 +47,7 @@ export default function Footer() {
 
           {/* CULT Clinic Vila Olímpia */}
           <div>
-            <h3 className="text-sm font-semibold text-white font-sans mb-3">CULT Clinic Vila Olímpia</h3>
+            <h3 className="text-sm font-semibold text-white font-sans mb-3"><Link href="/local/cult-med-vila-olimpia" className="hover:text-[#C9B6A3] transition-colors">CULT Clinic Vila Olímpia</Link></h3>
             <span className="inline-block text-[10px] uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded mb-3">
               Particular
             </span>
@@ -66,7 +66,7 @@ export default function Footer() {
 
           {/* CEMED - Rede D'Or - São Luiz Campinas */}
           <div>
-            <h3 className="text-sm font-semibold text-white font-sans mb-3">São Luiz Campinas</h3>
+            <h3 className="text-sm font-semibold text-white font-sans mb-3"><Link href="/local/cemed-sao-luiz-campinas" className="hover:text-[#C9B6A3] transition-colors">São Luiz Campinas</Link></h3>
 
             <div className="space-y-3">
               <div className="flex items-start gap-2.5">

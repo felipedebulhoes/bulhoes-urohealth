@@ -117,8 +117,8 @@ const locations: Record<string, LocationData> = {
   },
   "cemed-sao-luiz-campinas": {
     name: "CEMED - Rede D'Or - São Luiz Campinas",
-    fullName: "Centro Médico São Luiz Campinas — Rede D'Or",
-    address: "Av. Andrade Neves, 863, 4° andar — Centro",
+    fullName: "CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas",
+    address: "Av. Andrade Neves, 863, 4º andar — Centro",
     postalCode: "13013-161",
     city: "Campinas, SP",
     type: "particular",
@@ -237,6 +237,14 @@ function LocationPage({ slug }: { slug: string }) {
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
                 <h2 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4">Sobre o Local</h2>
                 <p className="text-[#334155] leading-relaxed">{loc.description}</p>
+                {slug === "cult-med-vila-olimpia" && (
+                  <p className="mt-4 text-[#334155] leading-relaxed">
+                    Veja também como é a{" "}
+                    <Link href="/urologista-sao-paulo" className="text-[#8D7B6B] underline underline-offset-4">consulta com urologista em São Paulo</Link>{" "}
+                    e como funciona o{" "}
+                    <Link href="/preenchimento-peniano-sao-paulo" className="text-[#8D7B6B] underline underline-offset-4">preenchimento peniano em São Paulo</Link>.
+                  </p>
+                )}
                 {loc.photos && loc.photos.length > 0 && (
                   <div className="mt-6 grid gap-3 sm:grid-cols-2">
                     {loc.photos.map((photo) => (

@@ -24,7 +24,7 @@ const INTENT_WORDS: Record<Exclude<SearchIntent, "informacao">, string[]> = {
   ],
   local: [
     "onde", "endereco", "local", "consultorio", "clinica", "hospital", "campinas", "paulista", "pinheiros",
-    "cambui", "sao", "paulo", "sp", "teleconsulta", "online", "distancia", "video", "estacionamento",
+    "cambui", "vila", "olimpia", "itaim", "rocio", "cult", "sao", "paulo", "sp", "teleconsulta", "online", "distancia", "video", "estacionamento",
   ],
   procedimento: [
     "cirurgia", "procedimento", "operar", "operacao", "tratamento", "recuperacao", "anestesia",

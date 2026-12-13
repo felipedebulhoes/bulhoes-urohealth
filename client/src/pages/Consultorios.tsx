@@ -130,7 +130,7 @@ export default function Consultorios() {
               Consultórios e Locais de Atendimento
             </h1>
             <p className="text-white/75 text-lg leading-relaxed">
-              Atendimento presencial em quatro locais ativos — dois em Campinas e dois em São Paulo — além de teleconsulta por vídeo para todo o Brasil. Escolha o local mais conveniente para você.
+              Atendimento presencial em três locais, dois em Campinas e um na Vila Olímpia, em São Paulo, além de teleconsulta por vídeo para todo o Brasil. Para a consulta na capital, veja a página do <Link href="/urologista-sao-paulo" className="underline decoration-[#C9B6A3]/60 underline-offset-4 hover:text-white">urologista em São Paulo na Vila Olímpia</Link>.
             </p>
             <div className="mt-7 flex items-center gap-3 border-t border-white/12 pt-5">
               <img

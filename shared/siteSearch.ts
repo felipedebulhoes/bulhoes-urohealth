@@ -70,8 +70,12 @@ export const SYNONYMS: Record<string, string[]> = {
   endereco: ["consultorios", "local"],
   onde: ["consultorios", "local"],
   campinas: ["campinas"],
-  paulista: ["paulista"],
-  pinheiros: ["pinheiros"],
+  paulista: ["olimpia", "paulo"],
+  pinheiros: ["olimpia", "paulo"],
+  moema: ["olimpia", "paulo"],
+  itaim: ["olimpia"],
+  rocio: ["olimpia"],
+  cult: ["olimpia"],
 };
 
 /** Sinônimos só das chaves próprias ("constructor" não pode virar função herdada). */

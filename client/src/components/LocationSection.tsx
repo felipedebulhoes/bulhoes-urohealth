@@ -80,7 +80,7 @@ export default function LocationSection() {
             Consultórios e Atendimento
           </h2>
           <p className="text-[#1C3D5A] dark:text-foreground/50 font-sans mt-3 max-w-2xl text-base">
-            Atendimento presencial em quatro locais — Campinas e São Paulo — além de teleconsulta por vídeo.
+            Atendimento presencial em três locais, em Campinas e na Vila Olímpia (São Paulo), além de teleconsulta por vídeo.
           </p>
         </motion.div>
 

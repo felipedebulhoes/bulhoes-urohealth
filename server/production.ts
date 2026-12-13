@@ -23,7 +23,7 @@ const removedPageRedirects: Record<string, string> = {
   "/local/clinovi-pinheiros": "/local/cult-med-vila-olimpia",
   "/blog/urologista-pinheiros-zona-oeste-sp": "/urologista-sao-paulo",
   "/local/clinovi-sbc": "/consultorios",
-  "/blog/urologista-sao-paulo-paulista-moema": "/consultorios",
+  "/blog/urologista-sao-paulo-paulista-moema": "/urologista-sao-paulo",
   "/blog/urologista-abc-sao-bernardo-santo-andre": "/consultorios",
 };
 

@@ -1,6 +1,6 @@
 # Dr. Felipe de Bulhões — Urologista
 
-> Conteúdo educativo em urologia. Dr. Felipe de Bulhões Ojeda, CRM-SP 202291, RQE 146538 (Urologia), RQE 114019 (Cirurgia Geral). Atendimento em São Paulo, Campinas e por teleconsulta. As informações não substituem a consulta médica.
+> Conteúdo educativo em urologia. Dr. Felipe de Bulhões Ojeda, CRM-SP 202291, RQE 146538 (Urologia), RQE 114019 (Cirurgia Geral). Atendimento em São Paulo (CULT Clinic Vila Olímpia), em Campinas (Campinas Day Hospital e CEMED Rede D'Or São Luiz) e por teleconsulta. As informações não substituem a consulta médica.
 
 Texto completo de todas as páginas, em um só arquivo: [llms-full.txt](https://felipebulhoes.com/llms-full.txt)
 
@@ -12,9 +12,11 @@ Texto completo de todas as páginas, em um só arquivo: [llms-full.txt](https://
 - [Consulta e teleconsulta](https://felipebulhoes.com/consulta): valores e forma de pagamento
 - [Primeira consulta](https://felipebulhoes.com/primeira-consulta): como funciona
 - [Agendamento](https://felipebulhoes.com/agendamento): como marcar consulta
-- [Campinas Day Hospital](https://felipebulhoes.com/local/campinas-day-hospital): Av. Benjamin Constant, 1991, Cambuí, Campinas
-- [CULT Clinic (CULT Méd) Vila Olímpia](https://felipebulhoes.com/local/cult-med-vila-olimpia): Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia, São Paulo
-- [Centro Médico São Luiz Campinas](https://felipebulhoes.com/local/cemed-sao-luiz-campinas): Av. Andrade Neves, 863, Centro, Campinas
+- [Campinas Day Hospital](https://felipebulhoes.com/local/campinas-day-hospital): Av. Benjamin Constant, 1991, Cambuí, Campinas. Consulta particular.
+- [CULT Clinic Vila Olímpia](https://felipebulhoes.com/local/cult-med-vila-olimpia): Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia, São Paulo. Segundas e quartas, 14h às 21h. Consulta particular.
+- [CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas](https://felipebulhoes.com/local/cemed-sao-luiz-campinas): Av. Andrade Neves, 863, Centro, Campinas
+- [Teleconsulta](https://felipebulhoes.com/consulta): consulta por vídeo para todo o Brasil
+- Agendamento: WhatsApp (11) 98112-4455
 
 ## Áreas de atuação
 

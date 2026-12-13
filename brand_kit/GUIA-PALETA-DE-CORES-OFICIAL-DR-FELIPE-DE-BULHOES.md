@@ -3,7 +3,7 @@
 **Titular do Colégio Brasileiro de Cirurgiões (TCBC) • Residência no IDOR-SP**  
 **CRM-SP 202.291 | RQE 146538 (Urologia) | RQE 114019 (Cirurgia Geral)**  
 **Posicionamento:** *Estética Íntima e Saúde do Homem*  
-**Locais de Atendimento:** São Paulo (Clinovi Paulista e Pinheiros) • Campinas (Campinas Day Hospital e Hospital São Luiz)
+**Locais de Atendimento:** São Paulo (CULT Clinic Vila Olímpia) • Campinas (Campinas Day Hospital e Hospital São Luiz)
 
 ---
 

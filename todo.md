@@ -95,7 +95,7 @@
 - [x] Verificar funcionamento, testes e salvar checkpoint (42 testes passando, página de Peyronie OK, sem erros TS)
 - [x] Verificar status de indexação do site felipebulhoes.com no Google — 25+ páginas indexadas, domínio legado com 2 residuais (01/06/2026)
 - [x] Verificar propagação DNS do Resend - todos os registros propagados (DKIM, SPF, MX)
-- [x] Pesquisar e redigir artigo de blog SEO local "urologista São Paulo" (Clinovi Paulista e Moema) — DUPLICADO: concluído nas linhas 113-115
+- [x] Pesquisar e redigir artigo de blog SEO local "urologista São Paulo" (unidades antigas de SP) — DUPLICADO: concluído nas linhas 113-115
 - [x] Integrar artigo de blog ao site — DUPLICADO: artigo já publicado (slug: urologista-sao-paulo-paulista-moema)
 - [x] Pesquisar informações sobre Varicocele nas guidelines EAU/AUA
 - [x] Criar página educativa completa sobre Varicocele
@@ -110,7 +110,7 @@
 - [x] Integrar novos artigos ao site
 - [x] Atualizar sitemap.xml com novos artigos (39 URLs total)
 - [x] Verificar funcionamento, testes e salvar checkpoint (42 testes passando, artigos PSA e HPB OK)
-- [x] Pesquisar informações para artigo SEO local "Urologista São Paulo" (Clinovi Paulista e Moema)
+- [x] Pesquisar informações para artigo SEO local "Urologista São Paulo" (unidades antigas de SP)
 - [x] Redigir artigo de blog SEO local "Urologista São Paulo"
 - [x] Integrar artigo ao site
 - [x] Pesquisar informações sobre Varicocele nas guidelines EAU/AUA
@@ -136,7 +136,7 @@
 - [x] Corrigir legislação vasectomia: ProcedimentosAndrologicos.tsx (>25 anos → ≥21 anos, Lei 14.443/2022, sem consentimento cônjuge)
 - [x] Corrigir legislação vasectomia: blogData.ts (25 anos → 21 anos, Lei 9.263 → Lei 14.443/2022, sem consentimento cônjuge)
 - [x] Verificar Vasectomia.tsx (já estava correto: 21 anos, Lei 14.443/2022, sem consentimento cônjuge)
-- [x] Adicionar informação de pagamento via PIX e cartão de crédito/débito nos atendimentos presenciais nas unidades Clinovi
+- [x] Adicionar informação de pagamento via PIX e cartão de crédito/débito nos atendimentos presenciais nas unidades da época
 - [x] Esclarecer que WhatsApp (11) 98112-4455 é apenas para mensagens; agendamentos por telefone devem usar os números dos consultórios
 - [x] Pesquisar guidelines de orientações pré-operatórias em urologia (EAU, AUA, ERAS)
 - [x] Criar página educativa completa de Orientações Pré-Operatórias
@@ -166,15 +166,15 @@
 - [x] Atualizar links do Header para apontar para rotas reais (/consultorios, /contato e /agendamento)
 - [x] Resolicitar indexação no GSC para /consultorios, /contato e /agendamento
 - [x] Reenviar sitemap atualizado no Google Search Console (12/abr/2026)
-- [x] Redigir artigo de blog SEO local sobre "urologista São Paulo" focando Clinovi Paulista e Moema — DUPLICADO: já concluído (linhas 113-115, slug existente)
+- [x] Redigir artigo de blog SEO local sobre "urologista São Paulo" focando as unidades antigas de SP — DUPLICADO: já concluído (linhas 113-115, slug existente)
 - [x] Adicionar schema JSON-LD de Physician/MedicalBusiness na homepage e página /sobre (já existia no index.html)
 - [x] Adicionar schema JSON-LD de MedicalClinic + BreadcrumbList nas páginas de localização (/local/*)
 - [x] Adicionar schema JSON-LD de Article/MedicalWebPage nos artigos do blog (ArticleSchema + BreadcrumbSchema em BlogPost.tsx)
 - [x] Adicionar schema JSON-LD de FAQPage em 11 páginas educativas com perguntas frequentes
 - [x] Adicionar schema JSON-LD de WebSite com SearchAction no index.html
-- [x] Adicionar Clinovi Pinheiros como local de atendimento no site (Av. Rebouças, 2636 — Pinheiros, SP)
-- [x] Adicionar Clinovi SBC como local de atendimento no site (Av. Pereira Barreto, 1479 — São Bernardo do Campo, SP)
-- [x] Atualizar sitemap.xml com URLs /local/clinovi-pinheiros e /local/clinovi-sbc (45 URLs total)
+- [x] Adicionar unidade antiga de Pinheiros como local de atendimento (encerrada; SP é a CULT Clinic Vila Olímpia desde 10/12/2026)
+- [x] Adicionar unidade antiga de SBC como local de atendimento (encerrada)
+- [x] Atualizar sitemap.xml com as URLs das unidades antigas (hoje com 301)
 - [x] Publicar site com novas unidades (deploy automático realizado)
 - [x] Criar anúncios específicos para Pinheiros e SBC no Google Ads (guia detalhado preparado)
 - [x] Configurar palavras-chave negativas no Google Ads (lista de 45+ negativas preparada)
@@ -329,7 +329,7 @@
 - [x] Hospedar as saídas em armazenamento permanente e impedir alteração automática dos metadados públicos sem revisão
 - [x] Validar integração com arquivos reais, TypeScript, 142 testes, build e revisão desktop/mobile
 
-- [x] Remover Clinovi Moema e Clinovi SBC do conteúdo público, rotas indexáveis, schemas, sitemap e assistente de contato; preservar 301 para `/consultorios`.
+- [x] Remover as unidades antigas de Moema e SBC do conteúdo público, rotas indexáveis, schemas, sitemap e assistente de contato; preservar 301 para `/consultorios`.
 - [x] Corrigir a cópia residual para declarar quatro locais ativos: dois em Campinas e dois em São Paulo.
 - [x] Recuperar o mapa de consultórios com inicialização por callback da API e fallback incorporado do Google Maps por local selecionado.
 - [x] Validar a recuperação do mapa, a troca de local, TypeScript, 146 testes e build de produção.

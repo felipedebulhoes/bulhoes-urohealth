@@ -55,8 +55,7 @@ A prática clínica e cirúrgica do Dr. Felipe de Bulhões concentra-se em centr
 
 | Cidade | Unidade de Atendimento | Perfil de Atendimento |
 |---|---|---|
-| **São Paulo - SP** | **Clinovi Paulista** | Consultas, avaliações urológicas, estética íntima e acompanhamento clínico. |
-| **São Paulo - SP** | **Clinovi Pinheiros** | Consultas, avaliações urológicas, estética íntima e acompanhamento clínico. |
+| **São Paulo - SP** | **CULT Clinic Vila Olímpia** | Consultas, avaliações urológicas, estética íntima e acompanhamento clínico. |
 | **Campinas - SP** | **Campinas Day Hospital** | Procedimentos ambulatoriais, estética genital e cirurgias em hospital-dia. |
 | **Campinas - SP** | **Hospital São Luiz Campinas** | Cirurgias de alta complexidade, procedimentos urológicos hospitalares e internações. |
 
@@ -224,7 +223,7 @@ As capas dos Destaques utilizam fundo uniforme **Marrom Profundo `#2E2520`**, li
 4. **Saúde:** Silhueta masculina em escudo de proteção — Longevidade, prevenção, testosterona e vitalidade.
 5. **Íntima:** Mandala geométrica concêntrica refinada — Estética íntima masculina, discrição e indicação médica ética.
 6. **Cirurgias:** Foco cirúrgico moderno — Bastidores de centro cirúrgico, tecnologia operatória e preparo do paciente.
-7. **Onde:** Fachada clínica com pino de localização — Locais oficiais: Clinovi Paulista e Clinovi Pinheiros (São Paulo); Campinas Day Hospital e Hospital São Luiz Campinas (Campinas).
+7. **Onde:** Fachada clínica com pino de localização — Locais oficiais: CULT Clinic Vila Olímpia (São Paulo); Campinas Day Hospital e Hospital São Luiz Campinas (Campinas).
 8. **Agende:** Calendário com check de confirmação — Como agendar via WhatsApp ou Doctoralia e horários de atendimento.
 9. **Dúvidas:** Balões de diálogo com interrogação — Respostas frequentes a perguntas gerais dos seguidores.
 *Opção Adicional:* Capa de Destaque com o Monograma Oficial FB vetorizado em acabamento Bege Champagne ou Bicolor.

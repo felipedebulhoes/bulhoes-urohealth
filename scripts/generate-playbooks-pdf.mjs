@@ -731,12 +731,8 @@ function buildHtml(guide) {
       <h2 class="section-title">Locais Oficiais de Atendimento &amp; Teleconsulta</h2>
       <div class="locations-grid">
         <div class="loc-item">
-          <h5>São Paulo — Clinovi Paulista</h5>
-          <p>Av. Paulista, 1048, 18º andar — Bela Vista, São Paulo - SP</p>
-        </div>
-        <div class="loc-item">
-          <h5>São Paulo — Clinovi Pinheiros</h5>
-          <p>Av. Rebouças, 2636 — Pinheiros, São Paulo - SP</p>
+          <h5>São Paulo — CULT Clinic Vila Olímpia</h5>
+          <p>Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia, São Paulo - SP</p>
         </div>
         <div class="loc-item">
           <h5>Campinas — Campinas Day Hospital</h5>

@@ -37,7 +37,7 @@ export const outboundRedirects: Record<string, string> = {
   "/avaliar/campinas":
     "https://search.google.com/local/writereview?placeid=ChIJm5WrOkDPyJQR0-eiwlzpcoM",
   // Desde 10/12/2026 São Paulo é a CULT Méd Vila Olímpia; os links antigos
-  // da Clinovi (já enviados por SMS) levam ao mesmo perfil.
+  // de São Paulo (já enviados por SMS) levam ao mesmo perfil.
   "/avaliar/vila-olimpia":
     "https://search.google.com/local/writereview?placeid=ChIJ-e79la5bzpQRxTxwmmf9AxQ",
   "/avaliar/paulista":

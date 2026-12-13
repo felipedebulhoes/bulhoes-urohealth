@@ -29,7 +29,7 @@ As pranchas e capas de destaque foram convertidas para **WebP**, redimensionadas
 
 ## Locais Oficiais de Atendimento
 
-* **São Paulo - SP:** Clinovi Paulista e Clinovi Pinheiros.
+* **São Paulo - SP:** CULT Clinic Vila Olímpia.
 * **Campinas - SP:** Campinas Day Hospital e Hospital São Luiz Campinas.
 
 ---

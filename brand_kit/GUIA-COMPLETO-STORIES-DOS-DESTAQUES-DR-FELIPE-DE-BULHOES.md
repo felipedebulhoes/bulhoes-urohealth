@@ -3,7 +3,7 @@
 **MÉDICO • Titular do Colégio Brasileiro de Cirurgiões (TCBC) | IDOR-SP**  
 **CRM-SP 202.291 | RQE 146538 (Urologia) | RQE 114019 (Cirurgia Geral)**  
 **Posicionamento Oficial:** *Estética Íntima e Saúde do Homem*  
-**Locais de Atendimento:** São Paulo (Clinovi Paulista e Pinheiros) • Campinas (Campinas Day Hospital e Hospital São Luiz)
+**Locais de Atendimento:** São Paulo (CULT Clinic Vila Olímpia) • Campinas (Campinas Day Hospital e Hospital São Luiz)
 
 ---
 
@@ -199,11 +199,10 @@ Os Destaques do Instagram funcionam como as **páginas estáticas de um site ins
     * **LOCAIS DE ATENDIMENTO**
     * Estrutura privativa e hospitais de ponta em **São Paulo** e **Campinas**.
 * **Story 2 (Foto/Card — Unidades em São Paulo):**
-  * **Visual:** Imagens discretas da recepção ou consultório da Clinovi.
+  * **Visual:** Imagens discretas da recepção ou consultório da CULT Clinic.
   * **Texto na tela:**
-    * 📍 **São Paulo (Consultórios Privativos):**
-    * • **Clinovi Paulista:** Próximo à Av. Paulista, com fácil acesso e estacionamento
-    * • **Clinovi Pinheiros:** Ambiente privativo, acolhedor e com total discrição
+    * 📍 **São Paulo (Consultório Privativo):**
+    * • **CULT Clinic Vila Olímpia:** Ambiente privativo, acolhedor e com total discrição
     * • Consultas, estética genital e acompanhamento clínico
 * **Story 3 (Foto/Card — Unidades em Campinas):**
   * **Visual:** Fotos dos hospitais em Campinas.

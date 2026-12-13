@@ -94,4 +94,4 @@ Antes de concluir qualquer atualização no site:
 - [ ] Testar clique no botão flutuante de agendamento (`ScheduleBanner.tsx`).
 - [ ] Testar envio de lead de teste pelo `AIChatWidget.tsx` e confirmar status de sucesso.
 - [ ] Verificar no console do navegador se nenhum erro de rede (como 400 ou 500) é retornado nas chamadas tRPC.
-- [ ] Conferir se os links da Doctoralia direcionam para os consultórios corretos (Campinas Day Hospital, Clinovi Paulista e Clinovi Pinheiros).
+- [ ] Conferir se os links da Doctoralia direcionam para os consultórios corretos (Campinas Day Hospital e CULT Clinic Vila Olímpia).

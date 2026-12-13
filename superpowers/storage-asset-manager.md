@@ -41,8 +41,6 @@ Os seguintes arquivos devem estar sempre presentes e acessíveis no diretório l
 | `felipe-portrait_0e0693e4_be070ac1.webp` | Imagem WebP | Retrato médico oficial de estúdio do Dr. Felipe de Bulhões com estetoscópio. |
 | `Callingstone_0c7058f7.ttf` | Fonte TrueType | Tipografia de luxo display para títulos e cabeçalhos. |
 | `campinas-day-hospital_d2fdf211.webp` | Imagem WebP | Fachada/interior do Campinas Day Hospital (Cambuí, Campinas). |
-| `clinovi-paulista_448e833f.webp` | Imagem WebP | Consultório Clinovi Paulista (Av. Paulista, São Paulo). |
-| `clinovi-pinheiros_2e2cb6b3.webp` | Imagem WebP | Consultório Clinovi Pinheiros (Pinheiros, São Paulo). |
 | `cemed-campinas_3e98bbd4.webp` | Imagem WebP | Hospital São Luiz / CEMED Rede D'Or (Campinas). |
 | `og-home.jpg` / `og-image.jpg` | Imagem 1200x630 | Imagens de visualização social Open Graph para compartilhamento no WhatsApp e LinkedIn. |
 

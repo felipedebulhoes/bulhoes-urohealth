@@ -54,16 +54,6 @@
       ]
     },
     {
-      "key": "clinovi-paulista_42fff2fa_cecba450.webp",
-      "kind": "image",
-      "plannedCloudStorageObject": "site-assets/clinovi-paulista_42fff2fa_cecba450.webp",
-      "sources": [
-        "client/src/components/LocationCardsSection.tsx",
-        "client/src/components/LocationSection.tsx",
-        "client/src/pages/Consultorios.tsx"
-      ]
-    },
-    {
       "key": "double-j-stent_063cc894_8ea27222.webp",
       "kind": "image",
       "plannedCloudStorageObject": "site-assets/double-j-stent_063cc894_8ea27222.webp",

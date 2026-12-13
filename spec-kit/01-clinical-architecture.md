@@ -29,15 +29,11 @@
 - **WhatsApp Oficial:** (19) 99855-9890
 - **Serviços:** Consultas urológicas particulares, biópsias guiadas, procedimentos ambulatoriais e cirurgias de hospital-dia.
 
-### 2.2. Clinovi Paulista (São Paulo - SP)
-- **Endereço:** Av. Paulista, 1048, 18° andar — Bela Vista, São Paulo - SP, CEP 01310-100
-- **Telefone:** (11) 3382-1529
-- **Serviços:** Avaliação urológica de alta complexidade, cirurgia robótica e andrologia.
-
-### 2.3. Clinovi Pinheiros (São Paulo - SP)
-- **Endereço:** Av. Rebouças, 2636 — Pinheiros, São Paulo - SP, CEP 05402-400
-- **Telefone:** (11) 3382-1529
-- **Serviços:** Consultas urológicas e procedimentos minimamente invasivos.
+### 2.2. CULT Clinic Vila Olímpia (São Paulo - SP)
+- **Endereço:** Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia, São Paulo - SP, CEP 04552-000
+- **Telefone:** (11) 98112-4455
+- **Horário:** segundas e quartas, 14h às 21h
+- **Serviços:** Consulta e preenchimento peniano.
 
 ### 2.4. CEMED - Rede D'Or - Hospital São Luiz Campinas
 - **Endereço:** Av. Andrade Neves, 863 — Centro, Campinas - SP

@@ -17,7 +17,7 @@ As páginas institucionais, educativas, locais de atendimento, campanhas e artig
 
 Foi criado um componente único para breadcrumbs que combina navegação visível, links internos reais, foco por teclado, `aria-current="page"` e JSON-LD `BreadcrumbList`. A mesma regra de rotas gera os itens visuais e estruturados, evitando divergência entre a interface e os dados para mecanismos de busca.
 
-A trilha foi aplicada às páginas prioritárias institucionais — Blog, Sobre, Consultórios, Contato, Agendamento e Política de Privacidade —, às páginas de locais, aos artigos, às 27 páginas educativas e às três landing pages. Exemplos: `Início › Vasectomia sem bisturi`; `Início › Blog › 10 sinais de que você deve procurar um urologista`; `Início › Consultórios › Clinovi Paulista`.
+A trilha foi aplicada às páginas prioritárias institucionais — Blog, Sobre, Consultórios, Contato, Agendamento e Política de Privacidade —, às páginas de locais, aos artigos, às 27 páginas educativas e às três landing pages. Exemplos: `Início › Vasectomia sem bisturi`; `Início › Blog › 10 sinais de que você deve procurar um urologista`; `Início › Consultórios › CULT Clinic Vila Olímpia`.
 
 ## Página 404 personalizada
 

@@ -71,7 +71,7 @@ const faqs = [
     questions: [
       {
         q: "As cirurgias são realizadas em quais hospitais?",
-        a: "As cirurgias são realizadas no Campinas Day Hospital (Campinas), Centro Médico São Luiz Campinas e nos hospitais parceiros em São Paulo. A escolha do local depende do procedimento e preferência do paciente.",
+        a: "As cirurgias são feitas em Campinas, no Campinas Day Hospital, no CEMED Rede D'Or São Luiz Campinas e no Hospital Vera Cruz, e em hospitais parceiros em São Paulo. O local depende do procedimento e da preferência do paciente.",
       },
       {
         q: "Quanto tempo dura a recuperação das cirurgias?",

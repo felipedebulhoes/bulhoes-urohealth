@@ -157,7 +157,7 @@ function ReviewSchema() {
       },
       {
         "@type": "PostalAddress",
-        streetAddress: "Av. Andrade Neves, 863, 4° andar",
+        streetAddress: "Av. Andrade Neves, 863, 4º andar",
         addressLocality: "Campinas",
         addressRegion: "SP",
         postalCode: "13013-161",

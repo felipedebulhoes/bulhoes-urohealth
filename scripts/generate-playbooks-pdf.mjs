@@ -901,7 +901,7 @@ const GUIDES = [
       <div class="section-block">
         <h2 class="section-title">5. Como Funciona Nossa Consulta de Investigação Integral</h2>
         <p class="section-p">
-          Em nossos consultórios em São Paulo (Av. Paulista e Pinheiros) e Campinas (Cambuí e Rede D'Or São Luiz), a primeira consulta é desenhada para ouvir sua história sem pressa e construir um mapa completo da sua saúde:
+          Em nossos consultórios na Vila Olímpia (São Paulo), no Cambuí e no CEMED Rede D'Or São Luiz (Campinas), e também por teleconsulta, a primeira consulta é desenhada para ouvir sua história sem pressa e construir um mapa completo da sua saúde:
         </p>
         <table class="clinical-table">
           <thead>

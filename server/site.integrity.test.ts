@@ -92,7 +92,7 @@ describe("Integridade das páginas públicas", () => {
     expect(page).toContain('aria-live="polite"');
   });
 
-  it("mostra o mapa incorporado do Google sem proxy externo e exibe os quatro locais ativos", () => {
+  it("mostra o mapa incorporado do Google sem proxy externo e exibe os três locais ativos", () => {
     const interactiveMap = readFileSync(resolve(projectRoot, "client/src/components/InteractiveMap.tsx"), "utf8");
     const consultorios = readFileSync(resolve(projectRoot, "client/src/pages/Consultorios.tsx"), "utf8");
 
@@ -107,7 +107,8 @@ describe("Integridade das páginas públicas", () => {
     const consentFrame = readFileSync(resolve(projectRoot, "client/src/components/ConsentMapFrame.tsx"), "utf8");
     expect(consentFrame).toContain("if (consented || activated)");
     expect(consentFrame).toContain('"cookie_consent_updated"');
-    expect(consultorios).toContain('Atendimento presencial em quatro locais ativos');
+    expect(consultorios).toContain('Atendimento presencial em três locais');
+    expect(consultorios).not.toContain('quatro locais');
     expect(consultorios).not.toContain('Atendimento presencial em 6 locais');
   });
 

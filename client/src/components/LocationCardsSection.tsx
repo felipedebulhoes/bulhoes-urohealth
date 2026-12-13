@@ -93,7 +93,7 @@ export default function LocationCardsSection() {
           <p className="editorial-kicker">Agende sua consulta</p>
           <h2 className="editorial-display editorial-title">Locais de atendimento</h2>
           <p className="editorial-intro">
-            Atendimento presencial em quatro locais — São Paulo e Campinas — além de teleconsulta
+            Atendimento presencial em três locais, na Vila Olímpia (São Paulo) e em Campinas, além de teleconsulta
             por vídeo. Escolha o mais conveniente e agende diretamente.
           </p>
         </div>

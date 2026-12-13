@@ -28,7 +28,7 @@ const usefulLinks = [
   },
   {
     title: "Consultórios",
-    description: "Encontre as opções de atendimento em São Paulo, Campinas e ABC.",
+    description: "Encontre as opções de atendimento na Vila Olímpia (São Paulo), em Campinas e por teleconsulta.",
     href: "/consultorios",
     icon: MapPin,
   },

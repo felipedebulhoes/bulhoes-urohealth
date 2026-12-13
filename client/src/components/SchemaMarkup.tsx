@@ -11,10 +11,14 @@ const DOCTOR_NAME = "Dr. Felipe de Bulhões Ojeda";
 const DOCTOR_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/og-image_318a8603.jpg";
 const LOGO_URL = `${SITE_URL}/brand/logo-site-fundo-claro.png`;
 
-function useJsonLd(id: string, data: Record<string, unknown>) {
-  collectJsonLd(id, data);
+// Locais que já têm MedicalClinic fixo no client/index.html (um só emissor por @id).
+export const CLINICS_IN_INDEX_HTML = new Set(["campinas-day-hospital", "cult-med-vila-olimpia"]);
+
+function useJsonLd(id: string, data: Record<string, unknown> | null) {
+  if (data) collectJsonLd(id, data);
 
   useEffect(() => {
+    if (!data) return;
     const existingScript = document.getElementById(id);
     if (existingScript) {
       existingScript.textContent = JSON.stringify(data);
@@ -248,7 +252,12 @@ export function MedicalClinicSchema({
   services,
   hours,
 }: MedicalClinicSchemaProps) {
-  const clinicData: Record<string, unknown> = {
+  // Os locais com bloco fixo no client/index.html já saem em todas as páginas
+  // com o mesmo @id. Emitir de novo aqui criaria dois nós com nome, endereço e
+  // telefone diferentes para o mesmo @id, e o Google e as IAs juntariam os dois.
+  const skip = CLINICS_IN_INDEX_HTML.has(slug);
+  void hours;
+  const clinicData: Record<string, unknown> | null = skip ? null : {
     "@context": "https://schema.org",
     "@type": "MedicalClinic",
     "@id": `${SITE_URL}/local/${slug}#clinica`,
@@ -269,10 +278,6 @@ export function MedicalClinicSchema({
     "availableService": services.map((s) => ({
       "@type": "MedicalProcedure",
       "name": s,
-    })),
-    "openingHoursSpecification": hours.map((h) => ({
-      "@type": "OpeningHoursSpecification",
-      "description": h,
     })),
     "isAcceptingNewPatients": true,
     "employee": {

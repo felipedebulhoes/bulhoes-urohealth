@@ -21,13 +21,11 @@ O **Bulhões UroHealth** é a plataforma digital oficial e aplicativo web do **D
 ### Locais Oficiais de Atendimento
 1. **Campinas Day Hospital** (Particular)  
    Av. Benjamin Constant, 1991 — Cambuí, Campinas - SP | Tel: (19) 2127-2900 | WhatsApp: (19) 99855-9890
-2. **Clinovi Paulista** (Particular)  
-   Av. Paulista, 1048, 18° andar — Bela Vista, São Paulo - SP | Tel: (11) 3382-1529
-3. **Clinovi Pinheiros** (Particular)  
-   Av. Rebouças, 2636 — Pinheiros, São Paulo - SP | Tel: (11) 3382-1529
-4. **CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas**  
+2. **CULT Clinic Vila Olímpia** (Particular)  
+   Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia, São Paulo - SP | WhatsApp: (11) 98112-4455 | Segundas e quartas, 14h às 21h
+3. **CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas**  
    Av. Andrade Neves, 863 — Centro, Campinas - SP | Tel: (19) 3014-3000
-5. **Teleconsulta** (Atendimento nacional e internacional por videoconferência segura)
+4. **Teleconsulta** (Atendimento nacional e internacional por videoconferência segura)
 
 ---
 

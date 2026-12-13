@@ -87,7 +87,7 @@ const locations: Record<string, LocationData> = {
   },
   "cult-med-vila-olimpia": {
     name: "CULT Clinic Vila Olímpia",
-    fullName: "CULT Clinic (CULT Méd) — Vila Olímpia",
+    fullName: "CULT Clinic Vila Olímpia",
     address: "Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia",
     postalCode: "04552-000",
     city: "São Paulo, SP",

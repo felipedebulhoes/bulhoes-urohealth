@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { readFileSync } from "node:fs";
+import { existsSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 
 const root = resolve(__dirname, "..");
@@ -53,5 +53,10 @@ describe("Locais depois da troca de 10/12/2026 (Clinovi sai, CULT Clinic Vila Ol
     const prod = read("server/production.ts");
     expect(prod).toContain('"/blog/urologista-sao-paulo-paulista-moema": "/urologista-sao-paulo"');
     expect(prod).toContain('"/local/clinovi-paulista": "/local/cult-med-vila-olimpia"');
+  });
+  it("os PDFs antigos de marca, que citavam a Clinovi, saíram do site público", () => {
+    for (const f of ["brand-card", "guia-paleta-de-cores", "guia-stories-destaques", "manual-identidade-visual"]) {
+      expect(existsSync(resolve(root, `client/public/brand/${f}.pdf`)), f).toBe(false);
+    }
   });
 });

@@ -53,8 +53,7 @@
 ## Locais Oficiais de Atendimento
 
 * **São Paulo - SP:**
-  * **Clinovi Paulista** (Consultório & Procedimentos)
-  * **Clinovi Pinheiros** (Consultório & Procedimentos)
+  * **CULT Clinic Vila Olímpia** (Consultório & Procedimentos)
 * **Campinas - SP:**
   * **Campinas Day Hospital** (Hospital-Dia & Procedimentos)
   * **Hospital São Luiz Campinas** (Centro Hospitalar de Alta Complexidade & Cirurgias)

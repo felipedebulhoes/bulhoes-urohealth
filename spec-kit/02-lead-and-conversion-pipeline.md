@@ -18,7 +18,7 @@ export const leads = mysqlTable("leads", {
   phone: varchar("phone", { length: 50 }).notNull(),
   email: varchar("email", { length: 255 }),
   message: text("message"),
-  clinicPreference: varchar("clinic_preference", { length: 100 }), // "Campinas Day Hospital", "Clinovi Paulista", etc.
+  clinicPreference: varchar("clinic_preference", { length: 100 }), // "Campinas Day Hospital", "CULT Clinic Vila Olímpia", etc.
   specialty: varchar("specialty", { length: 100 }),                // "Próstata", "Cálculo Renal", "Robótica", etc.
   utmSource: varchar("utm_source", { length: 100 }),
   utmMedium: varchar("utm_medium", { length: 100 }),

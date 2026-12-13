@@ -33,13 +33,14 @@ const STORAGE_KEY = "fb_ads_attribution";
 const COOKIE_PREFIX = "ads_";
 const EXPIRY_DAYS = 90;
 
-// Placeholders para labels de conversão Google Ads (configurar no painel do Google Ads)
+// Rótulos de conversão do Google Ads. Desde 12/12/2026 a conta tem uma conversão
+// só, "Clique no WhatsApp". Rótulo vazio = nada vai ao Google Ads.
 const GOOGLE_ADS_LABELS: Record<string, string> = {
-  lead_whatsapp: "1tRMCJ6z3ZscEP-wip9D",
-  lead_doctoralia: "1tRMCJ6z3ZscEP-wip9D",
-  lead_phone: "1tRMCJ6z3ZscEP-wip9D",
+  lead_whatsapp: "uoGoCJq7iMsdEP-wip9D",
+  lead_doctoralia: "",
+  lead_phone: "",
   lead_maps: "",
-  lead_chat: "1tRMCJ6z3ZscEP-wip9D",
+  lead_chat: "",
 };
 
 // ===== TIPOS =====
@@ -465,11 +466,9 @@ function fireGoogleAdsConversion(eventType: string, value: number) {
   // O mesmo clique também passa pelo onClick do botão: conta uma vez só.
   if (!shouldSendAdsConversion(sendTo)) return;
 
-  window.gtag("event", "conversion", {
-    send_to: sendTo,
-    value,
-    currency: "BRL",
-  });
+  // Sem valor no envio: o valor fixo fica configurado na conta do Google Ads.
+  void value;
+  window.gtag("event", "conversion", { send_to: sendTo });
 }
 
 /**

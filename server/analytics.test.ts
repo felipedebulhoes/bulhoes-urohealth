@@ -148,3 +148,17 @@ describe("Google Ads: um clique conta uma vez só", () => {
     expect(shouldSendAdsConversion(sendTo, undefined)).toBe(true);
   });
 });
+
+describe("Google Ads: só o clique no WhatsApp vira conversão", () => {
+  it("usa o rótulo novo e nenhum outro envio leva o rótulo removido", async () => {
+    const fs = await import("node:fs");
+    const analytics = fs.readFileSync("client/src/lib/analytics.ts", "utf8");
+    const tracking = fs.readFileSync("client/src/lib/tracking.ts", "utf8");
+    expect(analytics + tracking).not.toContain("1tRMCJ6z3ZscEP-wip9D");
+    expect(analytics).toContain('GOOGLE_ADS_CONVERSION_LABEL = "uoGoCJq7iMsdEP-wip9D"');
+    expect(tracking).toContain('lead_whatsapp: "uoGoCJq7iMsdEP-wip9D"');
+    expect(tracking).toMatch(/lead_doctoralia: ""/);
+    expect(tracking).toMatch(/lead_phone: ""/);
+    expect(tracking).toMatch(/lead_chat: ""/);
+  });
+});

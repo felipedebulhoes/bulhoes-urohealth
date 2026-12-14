@@ -249,21 +249,21 @@ html {
    Só deslocamento, sem opacidade: o conteúdo já é visível no HTML pré-renderizado
    e a animação começa no primeiro desenho, sem esperar o JavaScript. */
 @keyframes heroRise {
-  from { transform: translateY(16px); }
+  from { transform: translateY(8px); }
   to { transform: translateY(0); }
 }
 
 @keyframes heroSlideIn {
-  from { transform: translateX(24px); }
+  from { transform: translateX(8px); }
   to { transform: translateX(0); }
 }
 
 .hero-rise {
-  animation: heroRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroRise 0.24s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 .hero-slide-in {
-  animation: heroSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroSlideIn 0.24s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -318,12 +318,16 @@ html {
   }
 }
 
-/* Scroll reveal base class */
+/* Scroll reveal: o conteúdo vem visível no HTML. Só os blocos que estão abaixo
+   da tela quando o script roda recebem .reveal-armed e entram ao rolar. */
 .scroll-reveal {
+  transition: opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scroll-reveal.reveal-armed:not(.revealed) {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(8px);
 }
 
 .scroll-reveal.revealed {
@@ -333,21 +337,24 @@ html {
 
 /* Staggered reveal for children */
 .scroll-reveal-stagger > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.scroll-reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.05s; }
-.scroll-reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.1s; }
-.scroll-reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.15s; }
-.scroll-reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.2s; }
-.scroll-reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.25s; }
-.scroll-reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.3s; }
-.scroll-reveal-stagger.revealed > *:nth-child(7) { transition-delay: 0.35s; }
-.scroll-reveal-stagger.revealed > *:nth-child(8) { transition-delay: 0.4s; }
-.scroll-reveal-stagger.revealed > *:nth-child(9) { transition-delay: 0.45s; }
+.scroll-reveal-stagger.reveal-armed:not(.revealed) > * {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.scroll-reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.02s; }
+.scroll-reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.04s; }
+.scroll-reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.06s; }
+.scroll-reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.08s; }
+.scroll-reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.1s; }
+.scroll-reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.12s; }
+.scroll-reveal-stagger.revealed > *:nth-child(7) { transition-delay: 0.14s; }
+.scroll-reveal-stagger.revealed > *:nth-child(8) { transition-delay: 0.16s; }
+.scroll-reveal-stagger.revealed > *:nth-child(9) { transition-delay: 0.18s; }
 
 .scroll-reveal-stagger.revealed > * {
   opacity: 1;
@@ -411,7 +418,7 @@ html {
   backdrop-filter: blur(5px);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .page-transition-overlay.fadeIn {
@@ -420,7 +427,7 @@ html {
 
 .page-transition-overlay.fadeOut {
   opacity: 0;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.14s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .page-transition-logo {
@@ -433,7 +440,7 @@ html {
 .page-transition-icon {
   width: 74px;
   height: 74px;
-  animation: transitionLogoEnter 0.34s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  animation: transitionLogoEnter 0.1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
   filter: brightness(0) invert(1) sepia(0.18);
 }
 
@@ -443,7 +450,7 @@ html {
   height: 86px;
   border-radius: 50%;
   border: 2px solid rgb(201 182 163 / 0.72);
-  animation: transitionPulse 0.74s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  animation: transitionPulse 0.24s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
 @keyframes transitionLogoEnter {

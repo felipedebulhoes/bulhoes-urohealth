@@ -20,8 +20,8 @@ export default function PageTransition() {
     if (prevLocation.current === location) return;
 
     const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const visibleDuration = reduceMotion ? 0 : 360;
-    const transitionDuration = reduceMotion ? 1 : 760;
+    const visibleDuration = reduceMotion ? 0 : 100;
+    const transitionDuration = reduceMotion ? 1 : 240;
 
     prevLocation.current = location;
     setIsTransitioning(true);

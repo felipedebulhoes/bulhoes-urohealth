@@ -2,7 +2,8 @@ import { Toaster } from "@/components/ui/sonner";
 import SiteSearch from "@/components/SiteSearch";
 import { TooltipProvider } from "@/components/ui/tooltip";
 import NotFound from "@/pages/NotFound";
-import { lazy, Suspense, useEffect, useState } from "react";
+import { MotionConfig, PresenceContext } from "framer-motion";
+import { createContext, lazy, Suspense, useContext, useEffect, useId, useMemo, useState, type ReactNode } from "react";
 import { Route, Switch, useLocation } from "wouter";
 import ErrorBoundary from "./components/ErrorBoundary";
 import { ThemeProvider } from "./contexts/ThemeContext";
@@ -84,6 +85,7 @@ import CookieBanner from "./components/CookieBanner";
 import GoogleTagManager from "./components/GoogleTagManager";
 import MetaPixel from "./components/MetaPixel";
 import { readConsent } from "./lib/consent";
+import { getPrerenderSnapshot } from "./lib/prerenderSnapshot";
 
 // Feedback visual discreto enquanto uma rota carregada sob demanda é resolvida.
 // A composição repete os tons e o isotipo da identidade pública, evitando tela
@@ -103,7 +105,44 @@ function LoadingBrandMark() {
   );
 }
 
+// HTML da página que o servidor já entregou pronta, para a rota em que o visitante chegou.
+// Enquanto o código da página carrega, ele continua na tela em vez do anel de carregamento.
+const FirstRouteHtmlContext = createContext<string | null>(null);
+
+function readFirstRouteHtml(): string | null {
+  if (typeof document === "undefined") return null;
+  if (getPrerenderSnapshot() === null) return null;
+  // Lido do DOM ao vivo antes do primeiro commit do React: é exatamente o que o servidor pintou.
+  return document.getElementById("root")?.querySelector("[data-route-outlet]")?.innerHTML.trim() || null;
+}
+
+// Na primeira tela (servidor e chegada pelo Google) os blocos do framer-motion
+// começam no estado final: nada sai do HTML com opacity:0 nem pisca ao carregar.
+// Depois da primeira troca de página, as entradas voltam a animar normalmente.
+function FirstPaintMotion({ keepFirstPaint, children }: { keepFirstPaint: boolean; children: ReactNode }) {
+  const id = useId();
+  const presence = useMemo(
+    () => ({
+      id,
+      initial: keepFirstPaint ? (false as const) : undefined,
+      isPresent: true,
+      onExitComplete: () => {},
+      register: () => () => {},
+    }),
+    [id, keepFirstPaint]
+  );
+  return (
+    <MotionConfig reducedMotion="user" transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}>
+      <PresenceContext.Provider value={presence}>{children}</PresenceContext.Provider>
+    </MotionConfig>
+  );
+}
+
 function RouteFallback() {
+  const firstRouteHtml = useContext(FirstRouteHtmlContext);
+  if (firstRouteHtml) {
+    return <div style={{ display: "contents" }} dangerouslySetInnerHTML={{ __html: firstRouteHtml }} />;
+  }
   return (
     <div className="route-fallback" role="status" aria-live="polite" aria-label="Carregando a página">
       <div className="route-fallback__content">
@@ -205,6 +244,14 @@ function App() {
   const isPublicBrandedRoute = !isPrototypeRoute && !isInternalRoute;
   const [consent, setConsent] = useState(readConsent);
   const [searchTopicVersion, setSearchTopicVersion] = useState(0);
+  const [initialLocation] = useState(location);
+  const [firstPaintEligible] = useState(
+    () => typeof window === "undefined" || getPrerenderSnapshot() !== null
+  );
+  const [firstRouteHtml] = useState(readFirstRouteHtml);
+  const [leftFirstRoute, setLeftFirstRoute] = useState(false);
+  if (!leftFirstRoute && location !== initialLocation) setLeftFirstRoute(true);
+  const keepFirstPaint = firstPaintEligible && !leftFirstRoute && location === initialLocation;
 
   useEffect(() => {
     const bump = () => setSearchTopicVersion((v) => v + 1);
@@ -234,18 +281,24 @@ function App() {
         switchable={true}
       >
           <TooltipProvider>
+          <FirstPaintMotion keepFirstPaint={keepFirstPaint}>
+          <FirstRouteHtmlContext.Provider value={keepFirstPaint ? firstRouteHtml : null}>
             <Toaster />
             <CanonicalTag />
             {!isPrototypeRoute && !isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <SplashScreen />}
             {!isBrandPalettePreview && !isQuietLuxuryPreview && <PageTransition />}
             <div className={isPublicBrandedRoute ? "brand-site" : undefined}>
               {/* Remonta a página quando o assunto da busca muda: os botões de WhatsApp recalculam o código (Ref: AR-xx). */}
-              <Router key={searchTopicVersion} />
+              <div data-route-outlet="" style={{ display: "contents" }}>
+                <Router key={searchTopicVersion} />
+              </div>
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <SiteSearch />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <CookieBanner />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <GoogleTagManager />}
               {!isInternalRoute && !isBrandPalettePreview && !isQuietLuxuryPreview && <MetaPixel />}
           </div>
+          </FirstRouteHtmlContext.Provider>
+          </FirstPaintMotion>
         </TooltipProvider>
       </ThemeProvider>
     </ErrorBoundary>

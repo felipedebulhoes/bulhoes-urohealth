@@ -26,6 +26,14 @@ export function ScrollReveal({
       return;
     }
 
+    // O bloco já vem visível no HTML. Se estiver na tela agora, fica como está;
+    // só os blocos abaixo da dobra são escondidos para entrar ao rolar.
+    if (element.getBoundingClientRect().top < window.innerHeight) {
+      element.classList.add("revealed");
+      return;
+    }
+    element.classList.add("reveal-armed");
+
     const observer = new IntersectionObserver(
       (entries) => {
         entries.forEach((entry) => {

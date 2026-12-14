@@ -28,11 +28,11 @@ import { getWhatsAppUrl } from "@/lib/tracking";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 12 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.08, duration: 0.5 },
+    transition: { delay: i * 0.04, duration: 0.24 },
   }),
 };
 
@@ -180,7 +180,7 @@ function LocationPage({ slug }: { slug: string }) {
       <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-28 pb-16">
         <div className="container max-w-4xl">
           <PageBreadcrumbs className="mb-7" />
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
+          <motion.div initial={{ y: 8 }} animate={{ y: 0 }} transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}>
             <Link href="/" className="text-white/60 hover:text-white text-sm flex items-center gap-1 mb-6 transition-colors">
               <ChevronRight className="w-4 h-4 rotate-180" /> Voltar ao início
             </Link>

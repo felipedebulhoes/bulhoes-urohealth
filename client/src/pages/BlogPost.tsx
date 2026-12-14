@@ -112,9 +112,7 @@ export default function BlogPost() {
 
       {/* Cover image */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
+        initial={false}
         className="relative h-[40vh] lg:h-[50vh] overflow-hidden editorial-cover-frame"
       >
         <img
@@ -147,9 +145,9 @@ export default function BlogPost() {
           <div className="max-w-3xl mx-auto">
             {/* Meta bar */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+              initial={{ y: 8 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
               className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-[#1C3D5A]/8"
             >
               <div className="flex items-center gap-4">
@@ -180,9 +178,9 @@ export default function BlogPost() {
 
             {/* Article body */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
+              initial={{ y: 8 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
               className="prose prose-lg max-w-none
                 prose-headings:text-[#1C3D5A] dark:text-foreground prose-headings:font-serif
                 prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
@@ -224,9 +222,9 @@ export default function BlogPost() {
 
             {/* Share buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.45 }}
+              initial={{ y: 8 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
               className="mt-12 pt-8 border-t border-[#1C3D5A]/8"
             >
               <p className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-4">Compartilhe este artigo</p>
@@ -240,9 +238,9 @@ export default function BlogPost() {
 
             {/* CTA — Agendamento Doctoralia */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
+              initial={{ y: 8 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
               className="mt-14 relative overflow-hidden rounded-2xl"
             >
               {/* Background */}

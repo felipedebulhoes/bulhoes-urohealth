@@ -62,11 +62,11 @@ const PORTRAIT_URL = "/manus-storage/felipe-portrait_0e0693e4_be070ac1.webp";
 const LOGO_URL = "/brand/logo-site-fundo-claro.png";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 12 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.07, duration: 0.48 },
+    transition: { delay: i * 0.04, duration: 0.24 },
   }),
 };
 
@@ -459,9 +459,9 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Coluna Principal */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55 }}
+                initial={{ y: 8 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
                 className="lg:col-span-7"
               >
                 <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#C9B6A3]/35 bg-[#2E2520]/50 mb-5">
@@ -593,9 +593,9 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
 
               {/* Card Lateral de Síntese Clínica */}
               <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.12 }}
+                initial={{ y: 8 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
                 className="lg:col-span-5"
               >
                 <div className="brand-dark-surface-panel rounded-xl border border-white/20 bg-[#2E2520]/90 p-6 sm:p-7 shadow-2xl">

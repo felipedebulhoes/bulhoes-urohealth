@@ -78,20 +78,22 @@ export default function CookieBanner() {
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
-          className="fixed bottom-0 left-0 right-0 z-[9998] p-3 md:p-6"
+          // No celular fica logo acima da MobileBottomBar (a barra publica a própria altura em
+          // --mobile-bottom-bar-offset); sem barra, o valor é 0 e o aviso encosta no rodapé da tela.
+          className="fixed left-0 right-0 z-[9998] bottom-[var(--mobile-bottom-bar-offset,0px)] md:bottom-0 p-0 sm:p-3 md:p-6"
         >
-          <div className="max-w-4xl mx-auto max-h-[85vh] overflow-y-auto bg-white dark:bg-card rounded-2xl shadow-2xl border border-[#C4C4C4]/30 dark:border-border">
+          <div className="max-w-4xl mx-auto max-h-[85vh] overflow-y-auto bg-[#F7F5F2] dark:bg-card border-t sm:border border-[#E7E1DA] dark:border-border sm:rounded-2xl shadow-[0_-2px_8px_rgba(46,37,32,0.08)] sm:shadow-[0_4px_16px_rgba(46,37,32,0.08)]">
             {/* Header */}
-            <div className="p-4 md:p-6">
+            <div className="p-3 sm:p-4 md:p-6">
               <div className="flex items-start gap-4">
                 <div className="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full bg-[#B87333]/10 items-center justify-center">
                   <Shield className="w-5 h-5 text-[#B87333]" />
                 </div>
                 <div className="flex-1 min-w-0">
-                  <h3 className="text-base font-semibold text-[#1C3D5A] dark:text-foreground mb-1">
+                  <h3 className="sr-only sm:not-sr-only text-base font-semibold text-[#2E2520] dark:text-foreground sm:mb-1">
                     Sua privacidade é importante para nós
                   </h3>
-                  <p className="sm:hidden text-sm text-gray-600 dark:text-muted-foreground leading-snug">
+                  <p className="sm:hidden text-[13px] text-[#4A3A30] dark:text-muted-foreground leading-snug">
                     Usamos cookies para o site funcionar e, se você permitir, para medir o uso e os anúncios, conforme a LGPD.{" "}
                     <a href="/privacidade" className="text-[#B87333] underline font-medium">Política de Privacidade</a>.
                   </p>
@@ -114,7 +116,7 @@ export default function CookieBanner() {
                         exit={{ height: 0, opacity: 0 }}
                         className="overflow-hidden mt-4"
                       >
-                        <div className="space-y-3 p-4 bg-gray-50 dark:bg-muted rounded-lg">
+                        <div className="space-y-3 p-4 bg-[#FCFAF7] border border-[#E7E1DA] dark:bg-muted dark:border-border rounded-lg">
                           {/* Essenciais */}
                           <div className="flex items-center justify-between">
                             <div>
@@ -126,7 +128,7 @@ export default function CookieBanner() {
                                 Necessários para o funcionamento do site. Não podem ser desativados.
                               </p>
                             </div>
-                            <span className="text-xs font-medium text-green-600 bg-green-50 dark:bg-green-900/20 dark:text-green-400 px-2 py-1 rounded">
+                            <span className="text-xs font-medium text-[#4A3A30] bg-[#E7E1DA] dark:bg-muted dark:text-foreground px-2 py-1 rounded">
                               Sempre ativo
                             </span>
                           </div>
@@ -149,7 +151,7 @@ export default function CookieBanner() {
                                 className="sr-only peer"
                                 aria-label="Permitir cookies de análise"
                               />
-                              <div className="w-9 h-5 bg-gray-200 dark:bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#B87333]"></div>
+                              <div className="w-9 h-5 bg-[#E7E1DA] dark:bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#4A3A30]"></div>
                             </label>
                           </div>
 
@@ -171,7 +173,7 @@ export default function CookieBanner() {
                                 className="sr-only peer"
                                 aria-label="Permitir cookies de marketing"
                               />
-                              <div className="w-9 h-5 bg-gray-200 dark:bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#B87333]"></div>
+                              <div className="w-9 h-5 bg-[#E7E1DA] dark:bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#4A3A30]"></div>
                             </label>
                           </div>
                         </div>
@@ -183,7 +185,7 @@ export default function CookieBanner() {
                 {/* Close button */}
                 <button
                   onClick={rejectAll}
-                  className="flex-shrink-0 p-1.5 rounded-md hover:bg-gray-100 dark:hover:bg-muted transition-colors text-gray-400 hover:text-gray-600 dark:text-muted-foreground"
+                  className="hidden sm:inline-flex flex-shrink-0 p-1.5 rounded-md hover:bg-[#E7E1DA] dark:hover:bg-muted transition-colors text-[#8D7B6B] hover:text-[#4A3A30] dark:text-muted-foreground"
                   aria-label="Fechar"
                 >
                   <X className="w-4 h-4" />
@@ -191,36 +193,38 @@ export default function CookieBanner() {
               </div>
 
               {/* Actions */}
-              <div className="grid grid-cols-2 sm:flex sm:flex-row sm:items-center gap-2 mt-3 sm:mt-4 sm:ml-14">
+              {/* Aceitar e Rejeitar com o mesmo peso (LGPD); "Gerenciar" é um link de texto. */}
+              <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2 mt-2 sm:flex sm:flex-row sm:items-center sm:mt-4 sm:ml-14">
                 <Button
                   onClick={acceptAll}
-                  className="order-1 sm:order-none btn-copper text-white text-sm font-medium px-5 h-11 sm:h-9"
+                  className="text-sm font-medium px-3 sm:px-5 h-11 sm:h-9 bg-[#4A3A30] hover:bg-[#2E2520] text-[#F7F5F2] shadow-none"
                 >
                   Aceitar Todos
+                </Button>
+                <Button
+                  onClick={rejectAll}
+                  className="text-sm font-medium px-3 sm:px-5 h-11 sm:h-9 bg-[#4A3A30] hover:bg-[#2E2520] text-[#F7F5F2] shadow-none"
+                >
+                  Rejeitar
+                </Button>
+                <Button
+                  onClick={() => setShowDetails(!showDetails)}
+                  variant="link"
+                  aria-expanded={showDetails}
+                  className="text-sm font-medium px-1 sm:px-3 h-11 sm:h-9 text-[#4A3A30] underline underline-offset-4 decoration-[#8D7B6B] hover:text-[#2E2520] dark:text-foreground"
+                >
+                  <span className="sm:hidden">{showDetails ? "Ocultar" : "Gerenciar"}</span>
+                  <span className="hidden sm:inline">{showDetails ? "Ocultar Detalhes" : "Gerenciar Preferências"}</span>
                 </Button>
                 {showDetails && (
                   <Button
                     onClick={acceptSelected}
                     variant="outline"
-                    className="order-3 col-span-2 sm:order-none text-sm font-medium px-5 h-11 sm:h-9 border-[#1C3D5A]/20 text-[#1C3D5A] dark:text-foreground dark:border-border"
+                    className="col-span-3 text-sm font-medium px-5 h-11 sm:h-9 bg-transparent border-[#4A3A30]/35 text-[#2E2520] hover:bg-[#E7E1DA] dark:text-foreground dark:border-border"
                   >
                     Salvar Preferências
                   </Button>
                 )}
-                <Button
-                  onClick={() => setShowDetails(!showDetails)}
-                  variant="ghost"
-                  className="order-3 col-span-2 sm:order-none text-sm font-medium px-5 h-10 sm:h-9 text-[#1C3D5A] dark:text-foreground hover:text-[#B87333]"
-                >
-                  {showDetails ? "Ocultar Detalhes" : "Gerenciar Preferências"}
-                </Button>
-                <Button
-                  onClick={rejectAll}
-                  variant="outline"
-                  className="order-2 sm:order-none text-sm font-medium px-5 h-11 sm:h-9 text-[#1C3D5A] dark:text-foreground border-[#1C3D5A]/20 sm:border-transparent sm:bg-transparent sm:text-gray-500 hover:text-gray-700"
-                >
-                  Rejeitar
-                </Button>
               </div>
             </div>
           </div>

@@ -38,7 +38,8 @@ import {
   Quote,
   type LucideIcon,
 } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { Button, buttonVariants } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { FaviconInjector } from "@/components/FaviconInjector";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import SocialShareButtons from "@/components/SocialShareButtons";
@@ -421,18 +422,22 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
               </button>
             </nav>
 
-            <div className="flex items-center gap-2.5">
+            <div className="flex min-w-0 items-center gap-2.5">
               <SiteSearchButton className="text-[#2E2520]" />
+              {/* No celular fica só o ícone (alvo de 44 px); o rótulo completo volta de sm para cima. */}
               <a
                 href={whatsappSpUrl}
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => handleWhatsAppConversion("header_whatsapp")}
+                aria-label="Agendar via WhatsApp"
+                className={cn(
+                  buttonVariants(),
+                  "schedule-cta schedule-cta--primary bg-[#C9B6A3] hover:bg-[#E7E1DA] text-[#2E2520] font-semibold text-xs sm:text-sm h-11 w-11 px-0 has-[>svg]:px-0 sm:h-10 sm:w-auto sm:px-4 sm:has-[>svg]:px-3",
+                )}
               >
-                <Button className="schedule-cta schedule-cta--primary bg-[#C9B6A3] hover:bg-[#E7E1DA] text-[#2E2520] font-semibold text-xs sm:text-sm h-10 px-4">
-                  <MessageCircle className="w-4 h-4 mr-1.5" />
-                  <span>Agendar via WhatsApp</span>
-                </Button>
+                <MessageCircle className="w-4 h-4 sm:mr-1.5" aria-hidden="true" />
+                <span className="hidden sm:inline">Agendar via WhatsApp</span>
               </a>
               <button
                 type="button"

@@ -2574,3 +2574,59 @@ html {
 .dark .guide-article > :is(p, ul, ol) a { color: #F7F5F2; text-decoration-color: #C9B6A3; }
 .dark .guide-article > ul > li::marker,
 .dark .guide-article > ol > li::marker { color: #C9B6A3; }
+
+/* ==========================================================================
+   caminho 2 · landings
+   Landings de área (AreaLandingPageTemplate) e /preenchimento-peniano, marcadas
+   com .landing-editorial na raiz. Topo em Marrom chapado (sem degradê nem
+   listras), cartão de síntese com borda Café de 1 px e sem sombra, rótulo
+   editorial no lugar da pílula, resumo com filete e piso de 12 px.
+   O cabeçalho é o InternalHeader (regras em "caminho 2 · moldes internos").
+   Fora de @layer para vencer as utilidades e as regras globais com !important.
+   ========================================================================== */
+.brand-site .landing-editorial .landing-hero.brand-espresso-hero,
+.brand-site .landing-editorial .brand-dark-surface {
+  background: #2E2520 !important;
+  background-image: none !important;
+}
+.brand-site .landing-editorial .landing-hero.brand-espresso-hero::after { content: none; }
+.brand-site .landing-editorial .brand-dark-surface-panel {
+  background: #2E2520 !important;
+  border-color: #4A3A30 !important;
+  box-shadow: none !important;
+}
+.brand-site .landing-editorial .landing-synthesis {
+  border: 1px solid #4A3A30 !important;
+  box-shadow: none !important;
+}
+/* Container dos ícones: cobre 15% (AGENTS.md 3.4), como nos guias; a regra global
+   antiga troca qualquer bg-[#B87333]/ por Taupe 14%. */
+.brand-site .landing-editorial .rounded-md[class*="bg-[#B87333]/15"] {
+  background-color: rgb(184 115 51 / 0.15) !important;
+}
+/* Rótulo editorial (antes pílula com cadeado): 12 px, Bege sobre escuro. */
+.brand-site .landing-editorial .landing-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #C9B6A3;
+}
+/* Resumo do topo: filete champagne à esquerda, sem cartão. */
+.brand-site .landing-editorial .landing-hero [data-answer-summary] {
+  border: 0 !important;
+  border-left: 1px solid #C9B6A3 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+.brand-site .landing-editorial [data-answer-summary] .text-\[11px\] { font-size: 0.75rem; }
+/* CTAs da página: botões chapados, sem sombra e com movimento curto. */
+.brand-site .landing-editorial :is(.schedule-cta--primary, .schedule-cta--secondary, .schedule-cta--outline) {
+  box-shadow: none !important;
+}
+.brand-site .landing-editorial .schedule-cta--primary:hover { transform: none !important; }
+/* Índice da página (desktop) abaixo do cabeçalho. */
+.dark .brand-site .landing-editorial .landing-page-nav {
+  background: rgb(46 37 32 / 0.96);
+  border-bottom-color: rgb(247 243 237 / 0.14);
+}

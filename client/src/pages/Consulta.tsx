@@ -254,7 +254,7 @@ export default function Consulta() {
           <div className="space-y-3">
             {faqs.map((f) => (
               <details key={f.q} className="group rounded-xl bg-white dark:bg-card border border-[#2E2520]/10 p-5">
-                <summary className="flex cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#2E2520] dark:text-foreground">
+                <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#2E2520] dark:text-foreground">
                   {f.q}
                   <CheckCircle className="w-4 h-4 shrink-0 text-[#C9B6A3]" aria-hidden="true" />
                 </summary>

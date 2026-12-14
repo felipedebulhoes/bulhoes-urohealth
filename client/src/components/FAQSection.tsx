@@ -331,8 +331,10 @@ export default function FAQSection() {
           {faqs.map((cat) => (
             <button
               key={cat.category}
+              type="button"
+              aria-pressed={activeCategory === cat.category}
               onClick={() => setActiveCategory(cat.category)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              className={`min-h-11 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
                 activeCategory === cat.category
                   ? "bg-[#1C3D5A] text-white"
                   : "bg-[#F8FAFB] text-[#1C3D5A] dark:text-foreground/50 hover:text-[#1C3D5A] dark:text-foreground hover:bg-[#1C3D5A]/5"

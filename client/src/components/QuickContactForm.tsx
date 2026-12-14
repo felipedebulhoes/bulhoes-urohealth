@@ -6,7 +6,7 @@
 import { useState } from "react";
 import { getWhatsAppUrl, topicPath, withOriginRef } from "@/lib/tracking";
 import { motion } from "framer-motion";
-import { Send, CheckCircle, User, Phone, FileText } from "lucide-react";
+import { Send, CheckCircle, User, Phone, FileText, Clock, MessageCircle, Lock } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { fireFormConversionEvents } from "@/lib/analytics";
 
@@ -38,14 +38,8 @@ export default function QuickContactForm() {
   };
 
   return (
-    <section id="formulario" className="mobile-form-section brand-dark-surface py-16 lg:py-24 bg-gradient-to-br from-[#1C3D5A] to-[#0F3460] relative overflow-hidden">
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div className="absolute top-0 left-0 w-96 h-96 bg-[#B87333] rounded-full blur-3xl -translate-x-1/2 -translate-y-1/2" />
-        <div className="absolute bottom-0 right-0 w-96 h-96 bg-[#B87333] rounded-full blur-3xl translate-x-1/2 translate-y-1/2" />
-      </div>
-
-      <div className="container max-w-5xl relative z-10">
+    <section id="formulario" className="mobile-form-section brand-dark-surface py-16 lg:py-24 bg-[#2E2520]">
+      <div className="container max-w-5xl">
         <div className="grid lg:grid-cols-2 gap-12 items-center">
           {/* Left — Text */}
           <motion.div
@@ -68,12 +62,14 @@ export default function QuickContactForm() {
 
             <div className="space-y-4">
               {[
-                { icon: "🕐", text: "Resposta rápida — em até 2 horas" },
-                { icon: "📱", text: "WhatsApp apenas para mensagens" },
-                { icon: "🔒", text: "Seus dados são confidenciais" },
+                { icon: Clock, color: "#B7C0A1", text: "Resposta rápida — em até 2 horas" },
+                { icon: MessageCircle, color: "#D8A5A5", text: "WhatsApp apenas para mensagens" },
+                { icon: Lock, color: "#AFC1D0", text: "Seus dados são confidenciais" },
               ].map((item, i) => (
                 <div key={i} className="flex items-center gap-3">
-                  <span className="text-lg">{item.icon}</span>
+                  <div className="w-7 h-7 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                    <item.icon className="w-3.5 h-3.5" style={{ color: item.color }} aria-hidden="true" />
+                  </div>
                   <span className="text-white/60 text-sm">{item.text}</span>
                 </div>
               ))}
@@ -87,7 +83,7 @@ export default function QuickContactForm() {
             viewport={{ once: true }}
           >
             {submitted ? (
-              <div className="brand-dark-surface-panel mobile-compact-form backdrop-blur-sm rounded-2xl p-8 text-center border border-white/10">
+              <div className="brand-dark-surface-panel mobile-compact-form rounded-md p-8 text-center border border-[#C9B6A3]/35">
                 <CheckCircle className="w-12 h-12 text-[#B87333] mx-auto mb-4" />
                 <h3 className="text-xl text-white font-semibold mb-2">
                   Conclua o envio no WhatsApp
@@ -99,7 +95,7 @@ export default function QuickContactForm() {
             ) : (
               <form
                 onSubmit={handleSubmit}
-                className="brand-dark-surface-panel mobile-compact-form backdrop-blur-sm rounded-2xl p-6 lg:p-8 border border-white/10 space-y-4"
+                className="brand-dark-surface-panel mobile-compact-form rounded-md p-6 lg:p-8 border border-[#C9B6A3]/35 space-y-4"
               >
                 {/* Nome */}
                 <div>

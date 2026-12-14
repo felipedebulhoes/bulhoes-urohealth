@@ -3,20 +3,7 @@
  * O texto continua disponível para buscadores e para quem abrir a seção.
  */
 import { ChevronDown } from "lucide-react";
-import { type CSSProperties, type ReactNode, useEffect, useId, useRef, useState } from "react";
-
-/** O H2 do acordeão herda tudo do bloco, para o visual não mudar com as regras globais de h2. */
-const HEADING_RESET: CSSProperties = {
-  margin: 0,
-  fontFamily: "inherit",
-  fontSize: "inherit",
-  fontWeight: "inherit",
-  fontStyle: "inherit",
-  letterSpacing: "inherit",
-  lineHeight: "inherit",
-  textTransform: "inherit",
-  textWrap: "inherit",
-};
+import { type ReactNode, useEffect, useId, useRef, useState } from "react";
 
 interface SectionFoldProps {
   title: string;
@@ -62,22 +49,21 @@ export default function SectionFold({ title, children, variant = "row", label = 
     return (
       <div ref={rootRef} className="border-b border-[#2E2520]/12 dark:border-border">
         <div className={inset ? "" : "container max-w-4xl"}>
-          {/* Padrão de acordeão: o título continua como H2 para leitores de tela, com o mesmo visual. */}
-          <h2 style={HEADING_RESET}>
-            <button
-              type="button"
-              aria-expanded={open}
-              aria-controls={panelId}
-              onClick={() => setOpen(!open)}
-              className="flex min-h-20 w-full items-center justify-between gap-6 py-6 text-left"
-            >
-              <span className="font-serif text-xl leading-snug text-[#2E2520] dark:text-foreground lg:text-2xl">{title}</span>
-              <ChevronDown
-                className={`h-5 w-5 shrink-0 text-[#4A3A30] transition-transform duration-200 dark:text-foreground/70 ${open ? "rotate-180" : ""}`}
-                aria-hidden="true"
-              />
-            </button>
-          </h2>
+          {/* O botão não é H2: a seção recolhida já traz o próprio H2 com o mesmo título,
+              e o HTML fica com os mesmos títulos de antes, sem repetir. */}
+          <button
+            type="button"
+            aria-expanded={open}
+            aria-controls={panelId}
+            onClick={() => setOpen(!open)}
+            className="flex min-h-20 w-full items-center justify-between gap-6 py-6 text-left"
+          >
+            <span className="font-serif text-xl leading-snug text-[#2E2520] dark:text-foreground lg:text-2xl">{title}</span>
+            <ChevronDown
+              className={`h-5 w-5 shrink-0 text-[#4A3A30] transition-transform duration-200 dark:text-foreground/70 ${open ? "rotate-180" : ""}`}
+              aria-hidden="true"
+            />
+          </button>
         </div>
         {/* Recolhido continua no HTML: só fica oculto na tela. */}
         <div id={panelId} className={open ? "" : "hidden"}>{children}</div>

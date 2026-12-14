@@ -1,10 +1,9 @@
-/* StatsCounter.tsx — Contador Animado de Estatísticas
- * Design: Clinical Precision / Swiss Medical
- * Objetivo: Prova social numérica — aumenta confiança do paciente
+/* StatsCounter.tsx — Números da inicial
+ * Caminho 2: fundo Café chapado, números em Trajan 400 com filete champagne,
+ * lista com filetes no lugar de cartões e valor final direto, sem contagem animada.
+ * Os valores e o texto "1.500+" seguem a decisão do Dr. Felipe de 10/12.
  */
 
-import { useEffect, useRef, useState } from "react";
-import { motion } from "framer-motion";
 import { Users, Award, Stethoscope, Star, Clock, MapPin } from "lucide-react";
 
 interface Stat {
@@ -29,7 +28,7 @@ const stats: Stat[] = [
   },
   {
     icon: Stethoscope,
-    iconColor: "#D8B4A0",
+    iconColor: "#E1B58A",
     value: 1500,
     suffix: "+",
     label: "Procedimentos Cirúrgicos",
@@ -37,7 +36,7 @@ const stats: Stat[] = [
   },
   {
     icon: Award,
-    iconColor: "#E1C79F",
+    iconColor: "#D5B18D",
     value: 2,
     suffix: "",
     label: "Títulos de Especialista",
@@ -54,7 +53,7 @@ const stats: Stat[] = [
   },
   {
     icon: Clock,
-    iconColor: "#BFAE9A",
+    iconColor: "#B7C0A1",
     value: 8,
     suffix: "+",
     label: "Anos de Experiência",
@@ -62,7 +61,7 @@ const stats: Stat[] = [
   },
   {
     icon: MapPin,
-    iconColor: "#C89F9C",
+    iconColor: "#AFC1D0",
     value: 4,
     suffix: "",
     label: "Locais de Atendimento",
@@ -70,121 +69,51 @@ const stats: Stat[] = [
   },
 ];
 
-function useCountUp(target: number, duration: number = 2000, start: boolean = false) {
-  // Começa no valor final: o HTML pré-renderizado e quem não rola a página veem o número certo, não "0+".
-  const [count, setCount] = useState(target);
-
-  useEffect(() => {
-    if (!start) return;
-
-    let startTime: number | null = null;
-    const isDecimal = target % 1 !== 0;
-
-    const animate = (timestamp: number) => {
-      if (!startTime) startTime = timestamp;
-      const progress = Math.min((timestamp - startTime) / duration, 1);
-      const eased = 1 - Math.pow(1 - progress, 3); // easeOutCubic
-
-      if (isDecimal) {
-        setCount(parseFloat((eased * target).toFixed(1)));
-      } else {
-        setCount(Math.floor(eased * target));
-      }
-
-      if (progress < 1) {
-        requestAnimationFrame(animate);
-      }
-    };
-
-    requestAnimationFrame(animate);
-  }, [target, duration, start]);
-
-  return count;
-}
-
-function StatCard({ stat, index }: { stat: Stat; index: number }) {
-  const ref = useRef<HTMLDivElement>(null);
-  const [isVisible, setIsVisible] = useState(false);
-  const count = useCountUp(stat.value, 2000, isVisible);
-  const Icon = stat.icon;
-
-  useEffect(() => {
-    const observer = new IntersectionObserver(
-      ([entry]) => {
-        if (entry.isIntersecting) {
-          setIsVisible(true);
-          observer.disconnect();
-        }
-      },
-      { threshold: 0.3 }
-    );
-
-    if (ref.current) observer.observe(ref.current);
-    return () => observer.disconnect();
-  }, []);
-
+function formatValue(stat: Stat) {
   const decimals = stat.decimals ?? (stat.value % 1 !== 0 ? 1 : 0);
-  const displayValue = count.toLocaleString("pt-BR", {
+  return stat.value.toLocaleString("pt-BR", {
     minimumFractionDigits: decimals,
     maximumFractionDigits: decimals,
   });
+}
+
+function StatItem({ stat }: { stat: Stat }) {
+  const Icon = stat.icon;
 
   return (
-    <motion.div
-      ref={ref}
-      initial={{ opacity: 0, y: 30 }}
-      whileInView={{ opacity: 1, y: 0 }}
-      viewport={{ once: true }}
-      transition={{ delay: index * 0.1 }}
-      className="text-center group"
-    >
-      <div className="inline-flex items-center justify-center w-14 h-14 bg-white/10 rounded-xl mb-4 group-hover:bg-white/20 transition-colors">
-        <Icon className="w-7 h-7" style={{ color: stat.iconColor }} />
+    <li className="home-stat flex flex-col border-t border-[#C9B6A3]/45 pt-6">
+      <div className="mb-4 flex h-7 w-7 items-center justify-center rounded-md bg-[#B87333]/15 shrink-0">
+        <Icon className="h-3.5 w-3.5" style={{ color: stat.iconColor }} aria-hidden="true" />
       </div>
-      <div className="text-4xl md:text-5xl font-serif font-bold text-white mb-1">
-        {displayValue}
-        <span style={{ color: stat.iconColor }}>{stat.suffix}</span>
+      <div className="home-stat-value font-serif font-normal text-white">
+        {formatValue(stat)}
+        {stat.suffix}
       </div>
-      <div className="text-white font-semibold text-sm mb-1">{stat.label}</div>
-      <div className="text-white/60 text-xs">{stat.description}</div>
-    </motion.div>
+      <div className="mt-3 h-px w-8 bg-[#C9B6A3]" aria-hidden="true" />
+      <div className="mt-3 text-white text-sm font-medium">{stat.label}</div>
+      <div className="mt-1 text-white/70 text-xs leading-relaxed">{stat.description}</div>
+    </li>
   );
 }
 
 export default function StatsCounter() {
   return (
-    <section id="numeros-compromisso" className="brand-stats-section brand-dark-surface py-20 bg-[#4A3A30] relative overflow-hidden">
-      {/* Background pattern */}
-      <div className="absolute inset-0 opacity-5">
-        <div
-          className="absolute inset-0"
-          style={{
-            backgroundImage: `radial-gradient(circle at 1px 1px, white 1px, transparent 0)`,
-            backgroundSize: "40px 40px",
-          }}
-        />
-      </div>
-
-      <div className="container relative z-10">
-        <motion.div
-          initial={{ opacity: 0, y: 20 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true }}
-          className="text-center mb-14"
-        >
-          <h2 className="text-3xl md:text-4xl font-serif font-bold text-white mb-4">
+    <section id="numeros-compromisso" className="brand-stats-section brand-dark-surface py-20 lg:py-24 bg-[#4A3A30]">
+      <div className="container">
+        <div className="mb-12 max-w-2xl">
+          <h2 className="text-3xl md:text-4xl font-serif font-normal text-white mb-4">
             Números que refletem compromisso
           </h2>
-          <p className="text-white/60 max-w-xl mx-auto">
+          <p className="text-white/70 max-w-xl">
             Cada número representa a confiança depositada pelos nossos pacientes e o compromisso com a excelência em urologia.
           </p>
-        </motion.div>
-
-        <div className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-8 md:gap-6">
-          {stats.map((stat, index) => (
-            <StatCard key={stat.label} stat={stat} index={index} />
-          ))}
         </div>
+
+        <ul className="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-6 gap-x-6 gap-y-10">
+          {stats.map((stat) => (
+            <StatItem key={stat.label} stat={stat} />
+          ))}
+        </ul>
       </div>
     </section>
   );

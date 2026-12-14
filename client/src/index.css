@@ -2630,3 +2630,39 @@ html {
   background: rgb(46 37 32 / 0.96);
   border-bottom-color: rgb(247 243 237 / 0.14);
 }
+
+/* ==========================================================================
+   caminho 2 · inicial
+   Seções da inicial abaixo do topo (o HeroSection não muda): fundo chapado
+   Café ou Marrom, sem degradê, bolhas ou pontinhos. Números em Trajan 400 de
+   28 a 32 px com filete champagne, em lista com filetes no lugar de cartões.
+   Fica fora de @layer para vencer as regras gerais de .brand-dark-surface e
+   .brand-stats-section, que seguem valendo nas outras páginas.
+   ========================================================================== */
+.brand-site #numeros-compromisso.brand-dark-surface {
+  background: #4A3A30 !important;
+}
+.brand-site :is(#formulario, #contato).brand-dark-surface {
+  background: #2E2520 !important;
+}
+.brand-site #formulario .brand-dark-surface-panel {
+  background: rgb(247 245 242 / 0.04) !important;
+  border-color: rgb(201 182 163 / 0.35) !important;
+  box-shadow: none !important;
+}
+.brand-site #numeros-compromisso h2 {
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.brand-site #numeros-compromisso .home-stat-value {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--espresso-off-white);
+}
+@media (min-width: 1024px) {
+  .brand-site #numeros-compromisso .home-stat-value { font-size: 2rem; }
+}
+.brand-site .mobile-contact-action:hover { background: #E7E1DA; }

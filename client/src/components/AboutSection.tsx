@@ -45,7 +45,7 @@ export default function AboutSection() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.24 }}
           className="mb-16"
         >
           <div className="flex items-center gap-3 mb-4">
@@ -65,10 +65,10 @@ export default function AboutSection() {
           <motion.div
             initial={{ opacity: 0, x: -30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.2 }}
+            transition={{ duration: 0.24, delay: 0.06 }}
             className="relative"
           >
-            <div className="rounded-lg overflow-hidden shadow-2xl shadow-[#1C3D5A]/10">
+            <div className="rounded-md overflow-hidden">
               <img loading="lazy"
                 src={ABOUT_IMG}
                 alt="Dr. Felipe de Bulhões na I Jornada IDOR de Urologia"
@@ -76,7 +76,7 @@ export default function AboutSection() {
               />
             </div>
             {/* Floating badge */}
-            <div className="absolute -bottom-6 -right-4 lg:-right-8 bg-[#1C3D5A] text-white rounded-lg p-5 shadow-xl">
+            <div className="absolute -bottom-6 -right-4 lg:-right-8 bg-[#2E2520] text-white rounded-md p-5 border-t border-[#C9B6A3]">
               <p className="text-3xl font-bold font-sans">IDOR</p>
               <p className="text-xs text-white/70 font-sans mt-1">Instituto D'Or<br />São Paulo</p>
             </div>
@@ -86,7 +86,7 @@ export default function AboutSection() {
           <motion.div
             initial={{ opacity: 0, x: 30 }}
             animate={isInView ? { opacity: 1, x: 0 } : {}}
-            transition={{ duration: 0.6, delay: 0.3 }}
+            transition={{ duration: 0.24, delay: 0.1 }}
           >
             <p className="text-base lg:text-lg text-[#1C3D5A] dark:text-foreground/70 leading-relaxed mb-6">
               Sou o Dr. Felipe de Bulhões, médico especialista em Urologia e Cirurgia Geral.
@@ -117,7 +117,7 @@ export default function AboutSection() {
                   key={cred.title}
                   initial={{ opacity: 0, y: 15 }}
                   animate={isInView ? { opacity: 1, y: 0 } : {}}
-                  transition={{ duration: 0.4, delay: 0.4 + i * 0.1 }}
+                  transition={{ duration: 0.22, delay: 0.12 + i * 0.04 }}
                   className="flex gap-3"
                 >
                   <div className="w-9 h-9 rounded-md bg-[#B87333]/10 flex items-center justify-center shrink-0 mt-0.5">

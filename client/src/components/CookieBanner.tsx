@@ -87,7 +87,7 @@ export default function CookieBanner() {
             <div className="p-3 sm:p-4 md:p-6">
               <div className="flex items-start gap-4">
                 <div className="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full bg-[#B87333]/10 items-center justify-center">
-                  <Shield className="w-5 h-5 text-[#B87333]" />
+                  <Shield className="w-5 h-5 text-[#4A3A30] dark:text-foreground" />
                 </div>
                 <div className="flex-1 min-w-0">
                   <h3 className="sr-only sm:not-sr-only text-base font-semibold text-[#2E2520] dark:text-foreground sm:mb-1">
@@ -95,7 +95,7 @@ export default function CookieBanner() {
                   </h3>
                   <p className="sm:hidden text-[13px] text-[#4A3A30] dark:text-muted-foreground leading-snug">
                     Usamos cookies para o site funcionar e, se você permitir, para medir o uso e os anúncios, conforme a LGPD.{" "}
-                    <a href="/privacidade" className="text-[#B87333] underline font-medium">Política de Privacidade</a>.
+                    <a href="/privacidade" className="text-[#4A3A30] dark:text-foreground underline font-medium">Política de Privacidade</a>.
                   </p>
                   <p className="hidden sm:block text-sm text-gray-600 dark:text-muted-foreground leading-relaxed">
                     Utilizamos cookies e tecnologias semelhantes para melhorar sua experiência de navegação, 
@@ -104,7 +104,7 @@ export default function CookieBanner() {
                       Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018)
                     </span>
                     . Você pode gerenciar suas preferências a qualquer momento.{" "}
-                    <a href="/privacidade" className="text-[#B87333] hover:underline font-medium">Política de Privacidade completa</a>.
+                    <a href="/privacidade" className="text-[#4A3A30] dark:text-foreground underline hover:no-underline font-medium">Política de Privacidade completa</a>.
                   </p>
 
                   {/* Detalhes expandíveis */}

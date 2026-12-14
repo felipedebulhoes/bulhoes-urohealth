@@ -229,13 +229,13 @@ function SurgeryCard({ surgery, index }: { surgery: Surgery; index: number }) {
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: index * 0.05 }}
       id={surgery.id}
-      className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 overflow-hidden hover:shadow-lg transition-shadow scroll-mt-24"
+      className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 overflow-hidden transition-shadow scroll-mt-24"
     >
       {/* Header */}
       <div className="p-6 cursor-pointer" onClick={() => setExpanded(!expanded)}>
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-lg bg-red-50 flex items-center justify-center text-red-600 shrink-0">
+            <div className="w-12 h-12 rounded-lg bg-[#FCFAF7] guide-alert-bg-amber-open flex items-center justify-center text-[#4A3A30] shrink-0">
               {surgery.icon}
             </div>
             <div>
@@ -262,15 +262,15 @@ function SurgeryCard({ surgery, index }: { surgery: Surgery; index: number }) {
             {/* Expected symptoms */}
             <div>
               <h4 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                <Check className="w-4 h-4 text-amber-500" />
+                <Check className="w-4 h-4" style={{ color: "#B7C0A1" }} />
                 Sintomas Esperados (Normais)
               </h4>
               <div className="space-y-3">
                 {surgery.expectedSymptoms.map((s, i) => (
-                  <div key={i} className="bg-amber-50/50 rounded-lg p-4">
+                  <div key={i} className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
                     <div className="flex items-center justify-between mb-1">
                       <span className="text-sm font-medium text-[#1C3D5A] dark:text-foreground">{s.symptom}</span>
-                      <span className="text-[10px] uppercase tracking-wider font-semibold text-amber-600 bg-amber-100 px-2 py-0.5 rounded">
+                      <span className="text-[10px] uppercase tracking-wider font-semibold text-[#4A3A30] bg-[#FCFAF7] guide-alert-bg-amber-open px-2 py-0.5 rounded">
                         {s.duration}
                       </span>
                     </div>
@@ -281,16 +281,16 @@ function SurgeryCard({ surgery, index }: { surgery: Surgery; index: number }) {
             </div>
 
             {/* Warning signals */}
-            <div className="bg-red-50 rounded-xl p-5">
-              <h4 className="text-sm font-semibold text-red-700 mb-3 flex items-center gap-2">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-xl p-5">
+              <h4 className="text-sm font-semibold text-[#4A3A30] mb-3 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4" />
                 Sinais de Alerta — Procure Atendimento Médico
               </h4>
               <div className="space-y-2">
                 {surgery.warningSignals.map((signal, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <Thermometer className="w-3.5 h-3.5 mt-0.5 shrink-0 text-red-500" />
-                    <span className="text-xs text-red-800/80">{signal}</span>
+                    <Thermometer className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
+                    <span className="text-xs text-[#2E2520]">{signal}</span>
                   </div>
                 ))}
               </div>
@@ -298,12 +298,12 @@ function SurgeryCard({ surgery, index }: { surgery: Surgery; index: number }) {
 
             {/* Catheter info */}
             {surgery.catheterInfo && (
-              <div className="bg-blue-50 rounded-xl p-5">
-                <h4 className="text-sm font-semibold text-blue-700 mb-2 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] rounded-xl p-5">
+                <h4 className="text-sm font-semibold text-[#4A3A30] mb-2 flex items-center gap-2">
                   <BedDouble className="w-4 h-4" />
                   Sobre o Cateter
                 </h4>
-                <p className="text-xs text-blue-800/70 leading-relaxed">{surgery.catheterInfo}</p>
+                <p className="text-xs text-[#2E2520] leading-relaxed">{surgery.catheterInfo}</p>
               </div>
             )}
 
@@ -313,7 +313,7 @@ function SurgeryCard({ surgery, index }: { surgery: Surgery; index: number }) {
               <div className="grid sm:grid-cols-2 gap-2">
                 {surgery.generalCare.map((care, i) => (
                   <div key={i} className="flex items-start gap-2 bg-[#F8FAFB] rounded-lg p-3">
-                    <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-[#B87333]" />
+                    <Check className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-xs text-[#1C3D5A] dark:text-foreground/60">{care}</span>
                   </div>
                 ))}
@@ -323,7 +323,7 @@ function SurgeryCard({ surgery, index }: { surgery: Surgery; index: number }) {
             {/* Return to activities */}
             <div className="bg-[#1C3D5A]/3 rounded-lg p-4">
               <h4 className="text-xs font-semibold text-[#1C3D5A] dark:text-foreground/70 mb-1 flex items-center gap-2">
-                <Clock className="w-3.5 h-3.5 text-[#B87333]" />
+                <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
                 Retorno às Atividades
               </h4>
               <p className="text-xs text-[#1C3D5A] dark:text-foreground/55">{surgery.returnToActivities}</p>
@@ -345,12 +345,11 @@ export default function OrientacoesPosOperatorias() {
       title="Orientações Pós-Operatórias"
       subtitle="Cuidados e Sinais de Alerta"
       description="Saiba o que esperar após as cirurgias urológicas mais frequentes, quais sintomas são normais durante a recuperação e quando é necessário procurar atendimento médico."
-      accentColor="#DC2626"
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
-          <div className="prose prose-lg max-w-none prose-headings:text-[#1C3D5A] dark:text-foreground prose-p:text-[#1C3D5A] dark:text-foreground/65 prose-p:leading-relaxed prose-strong:text-[#1C3D5A] dark:text-foreground/80">
+          <div className="guide-article">
             <p>
               A recuperação após uma cirurgia urológica envolve sintomas que são <strong>esperados e normais</strong> — como sangue na urina, desconforto e urgência urinária — e outros que representam <strong>sinais de alerta</strong> e exigem avaliação médica imediata. Saber diferenciar esses dois cenários é fundamental para uma recuperação segura e tranquila.
             </p>
@@ -360,12 +359,12 @@ export default function OrientacoesPosOperatorias() {
           </div>
 
           {/* Emergency box */}
-          <div className="mt-8 bg-red-50 border-l-4 border-red-500 rounded-r-xl p-5">
-            <h3 className="text-sm font-bold text-red-700 mb-2 flex items-center gap-2">
+          <div className="mt-8 bg-[#FCFAF7] guide-alert-bg-amber-open border-l border-[#8D7B6B] rounded-r-xl p-5">
+            <h3 className="text-sm font-bold text-[#4A3A30] mb-2 flex items-center gap-2">
               <AlertTriangle className="w-4 h-4" />
               Em caso de emergência
             </h3>
-            <p className="text-xs text-red-700/70 leading-relaxed">
+            <p className="text-xs text-[#4A3A30] leading-relaxed">
               Se apresentar <strong>febre alta, sangramento intenso, dor incontrolável ou ausência de urina</strong>, procure o pronto-socorro mais próximo imediatamente e entre em contato com o Dr. Felipe pelo WhatsApp: <a href="https://wa.me/5511981124455" className="underline font-semibold">(11) 98112-4455</a>.
             </p>
           </div>

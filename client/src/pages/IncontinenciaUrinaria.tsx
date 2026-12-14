@@ -215,13 +215,13 @@ const references = [
 ];
 
 const colorMap: Record<string, { bg: string; text: string; border: string; light: string }> = {
-  teal: { bg: "bg-amber-500", text: "text-amber-700", border: "border-amber-200", light: "bg-amber-50" },
-  violet: { bg: "bg-violet-500", text: "text-violet-700", border: "border-violet-200", light: "bg-violet-50" },
-  amber: { bg: "bg-amber-500", text: "text-amber-700", border: "border-amber-200", light: "bg-amber-50" },
-  red: { bg: "bg-red-500", text: "text-red-700", border: "border-red-200", light: "bg-red-50" },
-  green: { bg: "bg-green-500", text: "text-green-700", border: "border-green-200", light: "bg-green-50" },
-  yellow: { bg: "bg-yellow-500", text: "text-yellow-700", border: "border-yellow-200", light: "bg-yellow-50" },
-  orange: { bg: "bg-orange-500", text: "text-orange-700", border: "border-orange-200", light: "bg-orange-50" },
+  teal: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  violet: { bg: "bg-[#4A3A30]", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
+  amber: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  red: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  green: { bg: "bg-[#4A3A30]", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
+  yellow: { bg: "bg-[#4A3A30]", text: "text-[#4A3A30]", border: "border-[#C9B6A3]", light: "bg-[#FCFAF7]" },
+  orange: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
 };
 
 export default function IncontinenciaUrinaria() {
@@ -268,7 +268,7 @@ export default function IncontinenciaUrinaria() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-6">O Que é Incontinência Urinária Masculina?</h2>
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground space-y-4">
+            <div className="guide-article">
               <p>
                 A <strong>incontinência urinária (IU)</strong> é definida como a perda involuntária de urina, uma condição que afeta
                 significativamente a qualidade de vida do homem. Embora seja mais discutida em mulheres, a IU masculina é uma condição
@@ -309,7 +309,7 @@ export default function IncontinenciaUrinaria() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className={`bg-white rounded-xl border ${colors.border} p-6 shadow-sm hover:shadow-md transition-shadow`}
+                  className={`bg-white rounded-xl border ${colors.border} p-6 shadow-sm  transition-shadow`}
                 >
                   <div className="flex items-center gap-3 mb-4">
                     <div className={`w-10 h-10 rounded-lg ${colors.bg} flex items-center justify-center`}>
@@ -341,7 +341,7 @@ export default function IncontinenciaUrinaria() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-amber-600 text-white">
+                <tr className="bg-[#4A3A30] guide-alert-bg-amber-open text-white">
                   <th className="px-4 py-3 text-left rounded-tl-lg">Gravidade</th>
                   <th className="px-4 py-3 text-left">Absorventes/Dia</th>
                   <th className="px-4 py-3 text-left rounded-tr-lg">Descrição</th>
@@ -389,13 +389,13 @@ export default function IncontinenciaUrinaria() {
                 className="flex gap-4 items-start"
               >
                 <div className="flex flex-col items-center">
-                  <div className="w-12 h-12 rounded-full bg-amber-600 flex items-center justify-center shadow-md">
+                  <div className="w-12 h-12 rounded-full bg-[#4A3A30] guide-alert-bg-amber-open flex items-center justify-center">
                     <step.icon className="w-5 h-5 text-white" />
                   </div>
-                  {i < timeline.length - 1 && <div className="w-0.5 h-16 bg-amber-200"></div>}
+                  {i < timeline.length - 1 && <div className="w-0.5 h-16 bg-[#E7E1DA] guide-alert-bg-amber-open"></div>}
                 </div>
                 <div className="pb-8">
-                  <span className="text-sm font-bold text-amber-600 uppercase tracking-wide">{step.period}</span>
+                  <span className="text-sm font-bold text-[#4A3A30] uppercase tracking-wide">{step.period}</span>
                   <p className="text-gray-700 dark:text-foreground mt-1">{step.action}</p>
                 </div>
               </motion.div>
@@ -423,18 +423,18 @@ export default function IncontinenciaUrinaria() {
                 transition={{ delay: i * 0.1 }}
                 className="bg-gray-50 dark:bg-card rounded-xl p-6 border border-gray-200 dark:border-border"
               >
-                <div className="w-12 h-12 rounded-xl bg-amber-600 flex items-center justify-center mb-4">
+                <div className="w-12 h-12 rounded-xl bg-[#4A3A30] guide-alert-bg-amber-open flex items-center justify-center mb-4">
                   <treatment.icon className="w-6 h-6 text-white" />
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-foreground mb-2">{treatment.name}</h3>
                 <p className="text-gray-700 dark:text-foreground text-sm mb-3">{treatment.description}</p>
-                <div className="bg-amber-50 rounded-lg p-3 mb-4">
-                  <p className="text-xs font-medium text-amber-700">{treatment.evidence}</p>
+                <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-3 mb-4">
+                  <p className="text-xs font-medium text-[#4A3A30]">{treatment.evidence}</p>
                 </div>
                 <ul className="space-y-2">
                   {treatment.details.map((detail, j) => (
                     <li key={j} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">
-                      <Check className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                      <Check className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       <span>{detail}</span>
                     </li>
                   ))}
@@ -469,12 +469,12 @@ export default function IncontinenciaUrinaria() {
                   className="w-full flex items-center justify-between p-6 text-left hover:bg-gray-50 dark:hover:bg-muted dark:bg-card transition-colors"
                 >
                   <div className="flex items-center gap-4">
-                    <div className="w-12 h-12 rounded-xl bg-amber-600 flex items-center justify-center">
+                    <div className="w-12 h-12 rounded-xl bg-[#4A3A30] guide-alert-bg-amber-open flex items-center justify-center">
                       <option.icon className="w-6 h-6 text-white" />
                     </div>
                     <div>
                       <h3 className="text-lg font-bold text-gray-900 dark:text-foreground">{option.name}</h3>
-                      <span className="text-sm text-amber-600 font-medium">Indicação: {option.indication}</span>
+                      <span className="text-sm text-[#4A3A30] font-medium">Indicação: {option.indication}</span>
                     </div>
                   </div>
                   {openSurgery === i ? <ChevronUp className="w-5 h-5 text-gray-400" /> : <ChevronDown className="w-5 h-5 text-gray-400" />}
@@ -491,20 +491,20 @@ export default function IncontinenciaUrinaria() {
                         <h4 className="font-semibold text-gray-900 dark:text-foreground mb-2">Como Funciona</h4>
                         <p className="text-gray-700 dark:text-foreground text-sm">{option.howItWorks}</p>
                       </div>
-                      <div className="bg-amber-50 rounded-lg p-4">
-                        <h4 className="font-semibold text-amber-800 mb-2">Resultados</h4>
-                        <p className="text-amber-700 text-sm">{option.results}</p>
+                      <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+                        <h4 className="font-semibold text-[#2E2520] mb-2">Resultados</h4>
+                        <p className="text-[#4A3A30] text-sm">{option.results}</p>
                       </div>
-                      <div className="bg-blue-50 rounded-lg p-4">
-                        <h4 className="font-semibold text-blue-800 mb-2">Nível de Evidência</h4>
-                        <p className="text-blue-700 text-sm">{option.recommendation}</p>
+                      <div className="bg-[#FCFAF7] rounded-lg p-4">
+                        <h4 className="font-semibold text-[#2E2520] mb-2">Nível de Evidência</h4>
+                        <p className="text-[#4A3A30] text-sm">{option.recommendation}</p>
                       </div>
                       <div>
                         <h4 className="font-semibold text-gray-900 dark:text-foreground mb-2">Considerações Importantes</h4>
                         <ul className="space-y-2">
                           {option.considerations.map((item, j) => (
                             <li key={j} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">
-                              <ArrowRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                              <ArrowRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#E1B58A" }} />
                               <span>{item}</span>
                             </li>
                           ))}
@@ -531,7 +531,7 @@ export default function IncontinenciaUrinaria() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-amber-600 text-white">
+                <tr className="bg-[#4A3A30] guide-alert-bg-amber-open text-white">
                   <th className="px-4 py-3 text-left rounded-tl-lg">Critério</th>
                   <th className="px-4 py-3 text-center">Sling Masculino</th>
                   <th className="px-4 py-3 text-center rounded-tr-lg">Esfíncter Artificial (AUS)</th>
@@ -562,20 +562,20 @@ export default function IncontinenciaUrinaria() {
       </section>
 
       {/* Destaque Campinas */}
-      <section className="py-16 bg-amber-600 text-white">
+      <section className="py-16 bg-[#4A3A30] guide-alert-bg-amber-open text-white">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <Stethoscope className="w-12 h-12 mx-auto mb-4 opacity-80" />
             <h2 className="text-3xl font-bold mb-4">Tratamento em Campinas e São Paulo</h2>
-            <p className="text-amber-100 text-lg mb-6 max-w-2xl mx-auto">
+            <p className="text-[#E7E1DA] text-lg mb-6 max-w-2xl mx-auto">
               O Dr. Felipe de Bulhões realiza avaliação completa da incontinência urinária masculina, incluindo estudo urodinâmico,
               e oferece todas as opções de tratamento — desde fisioterapia pélvica até implante de esfíncter artificial e sling masculino.
               Procedimentos cirúrgicos são realizados no <strong>Campinas Day Hospital</strong>.
             </p>
             <div className="bg-white/10 rounded-xl p-6 max-w-md mx-auto">
               <p className="font-semibold text-lg mb-1">Campinas Day Hospital</p>
-              <p className="text-amber-100">Av. Benjamin Constant, 1991</p>
-              <p className="text-amber-100">Cambuí, Campinas — SP</p>
+              <p className="text-[#E7E1DA]">Av. Benjamin Constant, 1991</p>
+              <p className="text-[#E7E1DA]">Cambuí, Campinas — SP</p>
             </div>
           </motion.div>
         </div>

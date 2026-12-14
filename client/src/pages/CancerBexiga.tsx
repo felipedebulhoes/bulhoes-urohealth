@@ -63,7 +63,6 @@ export default function CancerBexiga() {
       title="Câncer de Bexiga: Guia Completo"
       subtitle="Oncologia Urológica"
       description="Tudo o que você precisa saber sobre o câncer de bexiga: fatores de risco, sintomas, diagnóstico, estadiamento, tratamento e seguimento. Informações baseadas nas diretrizes da EAU 2026, AUA e SBU."
-      accentColor="#7C3AED"
       metaTitle="Câncer de Bexiga: Sintomas, Diagnóstico e Tratamento | Dr. Felipe de Bulhões"
       metaDescription="Guia completo sobre câncer de bexiga: hematúria, cistoscopia, RTU-B, BCG intravesical, cistectomia radical e imunoterapia. Urologista em Campinas e São Paulo."
     >
@@ -79,8 +78,8 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
-            <Target className="w-5 h-5 text-purple-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <Target className="w-5 h-5" style={{ color: "#C7A9C8" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">O que é o Câncer de Bexiga?</h2>
         </div>
@@ -92,16 +91,16 @@ export default function CancerBexiga() {
             Aproximadamente <strong>75% dos casos</strong> são diagnosticados como <strong>câncer de bexiga não-músculo invasivo (NMIBC)</strong>, confinado à mucosa (Ta, CIS) ou submucosa (T1). Os demais 25% apresentam invasão da camada muscular (MIBC — T2 ou mais), exigindo tratamentos mais agressivos.
           </p>
           <div className="grid md:grid-cols-2 gap-4 mt-6">
-            <div className="bg-purple-50 rounded-lg p-4 border border-purple-100">
-              <h3 className="font-semibold text-purple-800 mb-2">Incidência Mundial</h3>
+            <div className="bg-[#FCFAF7] rounded-lg p-4 border border-[#E7E1DA]">
+              <h3 className="font-semibold text-[#2E2520] mb-2">Incidência Mundial</h3>
               <p className="text-sm text-gray-700 dark:text-foreground">
                 <strong>Homens:</strong> 9,3 por 100.000/ano<br />
                 <strong>Mulheres:</strong> 2,4 por 100.000/ano<br />
                 <span className="text-xs text-gray-500 dark:text-muted-foreground">Fonte: EAU Guidelines 2026 [1]</span>
               </p>
             </div>
-            <div className="bg-purple-50 rounded-lg p-4 border border-purple-100">
-              <h3 className="font-semibold text-purple-800 mb-2">Mortalidade Mundial</h3>
+            <div className="bg-[#FCFAF7] rounded-lg p-4 border border-[#E7E1DA]">
+              <h3 className="font-semibold text-[#2E2520] mb-2">Mortalidade Mundial</h3>
               <p className="text-sm text-gray-700 dark:text-foreground">
                 <strong>Homens:</strong> 3,1 por 100.000/ano<br />
                 <strong>Mulheres:</strong> 0,80 por 100.000/ano<br />
@@ -122,8 +121,8 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
-            <AlertTriangle className="w-5 h-5 text-red-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <AlertTriangle className="w-5 h-5" style={{ color: "#D8A5A5" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Fatores de Risco</h2>
         </div>
@@ -134,25 +133,25 @@ export default function CancerBexiga() {
           <div className="space-y-4">
             {[
               {
-                icon: <Cigarette className="w-5 h-5 text-red-600" />,
+                icon: <Cigarette className="w-5 h-5" style={{ color: "#D8A5A5" }} />,
                 title: "Tabagismo (Principal Fator)",
                 desc: "Responsável por ~50% dos casos. Risco relativo de 2,52 para 10 cigarros/dia e 3,27 para 20 cigarros/dia. Cigarros com baixo teor de alcatrão NÃO reduzem o risco. O risco aumenta com duração e intensidade do hábito.",
                 level: "Nível de Evidência 1a",
               },
               {
-                icon: <Building2 className="w-5 h-5 text-orange-600" />,
+                icon: <Building2 className="w-5 h-5" style={{ color: "#AFC1D0" }} />,
                 title: "Exposição Ocupacional",
                 desc: "Segundo fator mais importante (~10% dos casos). Aminas aromáticas, hidrocarbonetos policíclicos e clorados em indústrias de tintas, corantes, metais e petróleo. Exposição a diesel: OR 1,61.",
                 level: "Nível de Evidência 2a",
               },
               {
-                icon: <Brain className="w-5 h-5 text-blue-600" />,
+                icon: <Brain className="w-5 h-5" style={{ color: "#AFC1D0" }} />,
                 title: "Predisposição Genética",
                 desc: "Portadores de Síndrome de Lynch têm risco aumentado. Familiares de 1º e 2º grau: HR 1,69. Gene GSTM1 (glutationa S-transferase) identificado como fator-chave.",
                 level: "Nível de Evidência 2b",
               },
               {
-                icon: <Droplets className="w-5 h-5 text-cyan-600" />,
+                icon: <Droplets className="w-5 h-5" style={{ color: "#AFC1D0" }} />,
                 title: "Fatores Ambientais",
                 desc: "Arsênico na água potável, cloração da água (trihalometanos). Efeito combinado arsênico + tabagismo. Uso de tinturas permanentes de cabelo em indivíduos com fenótipo NAT2 lento.",
                 level: "Nível de Evidência 2b",
@@ -170,7 +169,7 @@ export default function CancerBexiga() {
                 <div>
                   <h3 className="font-semibold text-gray-900 dark:text-foreground">{item.title}</h3>
                   <p className="text-sm text-gray-600 dark:text-muted-foreground mt-1">{item.desc}</p>
-                  <span className="inline-block mt-2 text-xs bg-purple-100 text-purple-700 px-2 py-0.5 rounded-full">
+                  <span className="inline-block mt-2 text-xs bg-[#FCFAF7] text-[#4A3A30] px-2 py-0.5 rounded-full">
                     {item.level}
                   </span>
                 </div>
@@ -190,18 +189,18 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
-            <ShieldAlert className="w-5 h-5 text-amber-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <ShieldAlert className="w-5 h-5" style={{ color: "#D8A5A5" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Sintomas e Sinais de Alerta</h2>
         </div>
         <div className="bg-white dark:bg-card rounded-xl border border-gray-100 p-6 shadow-sm">
-          <div className="bg-red-50 border border-red-200 rounded-lg p-4 mb-6">
-            <p className="text-red-800 font-semibold flex items-center gap-2">
+          <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4 mb-6">
+            <p className="text-[#2E2520] font-semibold flex items-center gap-2">
               <AlertTriangle className="w-5 h-5" />
               Sinal de Alerta Principal: Hematúria
             </p>
-            <p className="text-sm text-red-700 mt-2">
+            <p className="text-sm text-[#4A3A30] mt-2">
               A <strong>hematúria macroscópica indolor</strong> (sangue visível na urina sem dor) é o sintoma mais comum e deve ser investigada com urgência. Mesmo a hematúria microscópica (detectada em exame de urina) merece atenção, especialmente em pacientes com fatores de risco.
             </p>
           </div>
@@ -210,23 +209,23 @@ export default function CancerBexiga() {
               <h3 className="font-semibold text-gray-900 dark:text-foreground mb-3">Sintomas Urinários</h3>
               <ul className="space-y-2 text-sm text-gray-700 dark:text-foreground">
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-purple-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#C7A9C8" }} />
                   <span><strong>Hematúria macroscópica</strong> — sangue visível na urina (80% dos casos)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-purple-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#C7A9C8" }} />
                   <span><strong>Hematúria microscópica</strong> — detectada em exame de urina</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-purple-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#C7A9C8" }} />
                   <span><strong>Urgência miccional</strong> — vontade súbita e intensa de urinar</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-purple-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#C7A9C8" }} />
                   <span><strong>Polaciúria</strong> — aumento da frequência urinária</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-purple-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#C7A9C8" }} />
                   <span><strong>Disúria</strong> — dor ou ardência ao urinar</span>
                 </li>
               </ul>
@@ -235,23 +234,23 @@ export default function CancerBexiga() {
               <h3 className="font-semibold text-gray-900 dark:text-foreground mb-3">Sintomas de Doença Avançada</h3>
               <ul className="space-y-2 text-sm text-gray-700 dark:text-foreground">
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
                   <span>Dor pélvica ou lombar</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
                   <span>Edema de membros inferiores</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
                   <span>Perda de peso inexplicada</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
                   <span>Dor óssea (metástases)</span>
                 </li>
                 <li className="flex items-start gap-2">
-                  <ChevronRight className="w-4 h-4 text-red-600 mt-0.5 shrink-0" />
+                  <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
                   <span>Hidronefrose (obstrução ureteral)</span>
                 </li>
               </ul>
@@ -270,8 +269,8 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-blue-100 flex items-center justify-center">
-            <Microscope className="w-5 h-5 text-blue-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <Microscope className="w-5 h-5" style={{ color: "#AFC1D0" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Diagnóstico</h2>
         </div>
@@ -313,7 +312,7 @@ export default function CancerBexiga() {
                 custom={i + 4}
                 className="flex gap-4 p-4 bg-gray-50 dark:bg-card rounded-lg border border-gray-100"
               >
-                <div className="w-10 h-10 rounded-full bg-purple-600 flex items-center justify-center shrink-0 text-white font-bold text-sm">
+                <div className="w-10 h-10 rounded-full bg-[#4A3A30] flex items-center justify-center shrink-0 text-white font-bold text-sm">
                   {item.step}
                 </div>
                 <div>
@@ -336,8 +335,8 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-indigo-100 flex items-center justify-center">
-            <FileText className="w-5 h-5 text-indigo-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <FileText className="w-5 h-5" style={{ color: "#AFC1D0" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Estadiamento TNM</h2>
         </div>
@@ -348,10 +347,10 @@ export default function CancerBexiga() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="bg-purple-50">
-                  <th className="text-left p-3 font-semibold text-purple-900 border-b border-purple-200">Estágio</th>
-                  <th className="text-left p-3 font-semibold text-purple-900 border-b border-purple-200">Descrição</th>
-                  <th className="text-left p-3 font-semibold text-purple-900 border-b border-purple-200">Classificação</th>
+                <tr className="bg-[#FCFAF7]">
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#E7E1DA]">Estágio</th>
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#E7E1DA]">Descrição</th>
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#E7E1DA]">Classificação</th>
                 </tr>
               </thead>
               <tbody>
@@ -367,11 +366,11 @@ export default function CancerBexiga() {
                   { stage: "T4b", desc: "Invasão da parede pélvica ou abdominal", class: "MIBC" },
                 ].map((row, i) => (
                   <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50 dark:bg-card"}>
-                    <td className="p-3 font-semibold text-purple-700 border-b border-gray-100">{row.stage}</td>
+                    <td className="p-3 font-semibold text-[#4A3A30] border-b border-gray-100">{row.stage}</td>
                     <td className="p-3 text-gray-700 dark:text-foreground border-b border-gray-100">{row.desc}</td>
                     <td className="p-3 border-b border-gray-100">
                       <span className={`inline-block px-2 py-0.5 rounded-full text-xs font-medium ${
-                        row.class === "NMIBC" ? "bg-green-100 text-green-700" : "bg-red-100 text-red-700"
+                        row.class === "NMIBC" ? "bg-[#FCFAF7] text-[#4A3A30]" : "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]"
                       }`}>
                         {row.class}
                       </span>
@@ -397,8 +396,8 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-green-100 flex items-center justify-center">
-            <Syringe className="w-5 h-5 text-green-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <Syringe className="w-5 h-5" style={{ color: "#B7C0A1" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Tratamento do NMIBC (Não-Músculo Invasivo)</h2>
         </div>
@@ -407,8 +406,8 @@ export default function CancerBexiga() {
             O tratamento do câncer de bexiga não-músculo invasivo depende do grupo de risco (baixo, intermediário, alto e muito alto risco) e envolve a combinação de cirurgia endoscópica com terapia intravesical.
           </p>
           <div className="space-y-6">
-            <div className="p-4 bg-green-50 rounded-lg border border-green-100">
-              <h3 className="font-semibold text-green-800 mb-2 flex items-center gap-2">
+            <div className="p-4 bg-[#FCFAF7] rounded-lg border border-[#E7E1DA]">
+              <h3 className="font-semibold text-[#2E2520] mb-2 flex items-center gap-2">
                 <Stethoscope className="w-4 h-4" />
                 1. RTU-B (Ressecção Transuretral de Bexiga)
               </h3>
@@ -416,8 +415,8 @@ export default function CancerBexiga() {
                 Primeiro passo do tratamento — remove completamente o tumor visível por via endoscópica. Deve incluir músculo detrusor para estadiamento. Uma <strong>segunda RTU-B (re-RTU)</strong> em 2-6 semanas é recomendada para tumores T1 e de alto grau, pois detecta doença residual em até 50% dos casos.
               </p>
             </div>
-            <div className="p-4 bg-blue-50 rounded-lg border border-blue-100">
-              <h3 className="font-semibold text-blue-800 mb-2 flex items-center gap-2">
+            <div className="p-4 bg-[#FCFAF7] rounded-lg border border-[#E7E1DA]">
+              <h3 className="font-semibold text-[#2E2520] mb-2 flex items-center gap-2">
                 <Pill className="w-4 h-4" />
                 2. Quimioterapia Intravesical (Instilação Única)
               </h3>
@@ -425,8 +424,8 @@ export default function CancerBexiga() {
                 Uma dose única de <strong>mitomicina C</strong> ou <strong>gemcitabina</strong> instilada na bexiga nas primeiras 24 horas após a RTU-B. Reduz o risco de recorrência em tumores de baixo risco em até 35%.
               </p>
             </div>
-            <div className="p-4 bg-amber-50 rounded-lg border border-amber-100">
-              <h3 className="font-semibold text-amber-800 mb-2 flex items-center gap-2">
+            <div className="p-4 bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg border border-[#C9B6A3]">
+              <h3 className="font-semibold text-[#2E2520] mb-2 flex items-center gap-2">
                 <Shield className="w-4 h-4" />
                 3. BCG Intravesical (Bacillus Calmette-Guérin)
               </h3>
@@ -434,8 +433,8 @@ export default function CancerBexiga() {
                 Padrão-ouro para tumores de alto risco e CIS. Esquema de indução (6 semanas) seguido de manutenção (até 3 anos). O BCG estimula o sistema imunológico a atacar as células tumorais. Reduz recorrência e progressão. Novidade 2026: <strong>sasanlimab e durvalumab</strong> adicionados ao BCG em pacientes selecionados de alto e muito alto risco.
               </p>
             </div>
-            <div className="p-4 bg-red-50 rounded-lg border border-red-100">
-              <h3 className="font-semibold text-red-800 mb-2 flex items-center gap-2">
+            <div className="p-4 bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg border border-[#C9B6A3]">
+              <h3 className="font-semibold text-[#2E2520] mb-2 flex items-center gap-2">
                 <Zap className="w-4 h-4" />
                 4. Cistectomia Radical (Casos Refratários)
               </h3>
@@ -457,8 +456,8 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-red-100 flex items-center justify-center">
-            <HeartPulse className="w-5 h-5 text-red-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <HeartPulse className="w-5 h-5" style={{ color: "#D8A5A5" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Tratamento do MIBC (Músculo-Invasivo)</h2>
         </div>
@@ -469,10 +468,10 @@ export default function CancerBexiga() {
           <div className="overflow-x-auto mb-6">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="bg-red-50">
-                  <th className="text-left p-3 font-semibold text-red-900 border-b border-red-200">Modalidade</th>
-                  <th className="text-left p-3 font-semibold text-red-900 border-b border-red-200">Descrição</th>
-                  <th className="text-left p-3 font-semibold text-red-900 border-b border-red-200">Indicação</th>
+                <tr className="bg-[#FCFAF7] guide-alert-bg-amber-open">
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#C9B6A3] guide-alert-bg-amber-open">Modalidade</th>
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#C9B6A3] guide-alert-bg-amber-open">Descrição</th>
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#C9B6A3] guide-alert-bg-amber-open">Indicação</th>
                 </tr>
               </thead>
               <tbody>
@@ -504,7 +503,7 @@ export default function CancerBexiga() {
                   },
                 ].map((row, i) => (
                   <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50 dark:bg-card"}>
-                    <td className="p-3 font-semibold text-red-700 border-b border-gray-100">{row.mod}</td>
+                    <td className="p-3 font-semibold text-[#4A3A30] border-b border-gray-100">{row.mod}</td>
                     <td className="p-3 text-gray-700 dark:text-foreground border-b border-gray-100">{row.desc}</td>
                     <td className="p-3 text-gray-600 dark:text-muted-foreground border-b border-gray-100">{row.ind}</td>
                   </tr>
@@ -512,8 +511,8 @@ export default function CancerBexiga() {
               </tbody>
             </table>
           </div>
-          <div className="bg-purple-50 border border-purple-200 rounded-lg p-4">
-            <p className="text-sm text-purple-800">
+          <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-lg p-4">
+            <p className="text-sm text-[#2E2520]">
               <strong>Cirurgia Robótica (RARC):</strong> A cistectomia radical robótica oferece resultados oncológicos comparáveis à cirurgia aberta, com menor sangramento e recuperação mais rápida. Saiba mais na nossa{" "}
               <Link href="/educativo/cirurgia-robotica" className="underline font-semibold">
                 página sobre Cirurgia Robótica
@@ -533,8 +532,8 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
-            <CalendarCheck className="w-5 h-5 text-amber-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <CalendarCheck className="w-5 h-5" style={{ color: "#B7C0A1" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Seguimento e Acompanhamento</h2>
         </div>
@@ -545,11 +544,11 @@ export default function CancerBexiga() {
           <div className="overflow-x-auto">
             <table className="w-full text-sm border-collapse">
               <thead>
-                <tr className="bg-amber-50">
-                  <th className="text-left p-3 font-semibold text-amber-900 border-b border-amber-200">Grupo de Risco</th>
-                  <th className="text-left p-3 font-semibold text-amber-900 border-b border-amber-200">Cistoscopia</th>
-                  <th className="text-left p-3 font-semibold text-amber-900 border-b border-amber-200">Citologia</th>
-                  <th className="text-left p-3 font-semibold text-amber-900 border-b border-amber-200">Imagem (Uro-TC)</th>
+                <tr className="bg-[#FCFAF7] guide-alert-bg-amber-open">
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#C9B6A3] guide-alert-bg-amber-open">Grupo de Risco</th>
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#C9B6A3] guide-alert-bg-amber-open">Cistoscopia</th>
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#C9B6A3] guide-alert-bg-amber-open">Citologia</th>
+                  <th className="text-left p-3 font-semibold text-[#2E2520] border-b border-[#C9B6A3] guide-alert-bg-amber-open">Imagem (Uro-TC)</th>
                 </tr>
               </thead>
               <tbody>
@@ -590,33 +589,33 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-amber-100 flex items-center justify-center">
-            <Shield className="w-5 h-5 text-amber-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <Shield className="w-5 h-5" style={{ color: "#E1B58A" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Prevenção</h2>
         </div>
         <div className="bg-white dark:bg-card rounded-xl border border-gray-100 p-6 shadow-sm">
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="p-4 bg-amber-50 rounded-lg border border-amber-100">
-              <h3 className="font-semibold text-amber-800 mb-2">Cessação do Tabagismo</h3>
+            <div className="p-4 bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg border border-[#C9B6A3]">
+              <h3 className="font-semibold text-[#2E2520] mb-2">Cessação do Tabagismo</h3>
               <p className="text-sm text-gray-700 dark:text-foreground">
                 A medida preventiva mais importante. Parar de fumar reduz significativamente o risco de desenvolver câncer de bexiga e de recorrência após o tratamento. O risco diminui progressivamente com o tempo de cessação.
               </p>
             </div>
-            <div className="p-4 bg-amber-50 rounded-lg border border-amber-100">
-              <h3 className="font-semibold text-amber-800 mb-2">Proteção Ocupacional</h3>
+            <div className="p-4 bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg border border-[#C9B6A3]">
+              <h3 className="font-semibold text-[#2E2520] mb-2">Proteção Ocupacional</h3>
               <p className="text-sm text-gray-700 dark:text-foreground">
                 Uso adequado de EPIs em ambientes com exposição a substâncias químicas. Seguir rigorosamente as normas de segurança do trabalho em indústrias de risco.
               </p>
             </div>
-            <div className="p-4 bg-amber-50 rounded-lg border border-amber-100">
-              <h3 className="font-semibold text-amber-800 mb-2">Hidratação Adequada</h3>
+            <div className="p-4 bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg border border-[#C9B6A3]">
+              <h3 className="font-semibold text-[#2E2520] mb-2">Hidratação Adequada</h3>
               <p className="text-sm text-gray-700 dark:text-foreground">
                 Ingestão adequada de líquidos para diluir substâncias potencialmente carcinogênicas na urina e reduzir o tempo de contato com a mucosa vesical.
               </p>
             </div>
-            <div className="p-4 bg-amber-50 rounded-lg border border-amber-100">
-              <h3 className="font-semibold text-amber-800 mb-2">Dieta Mediterrânea</h3>
+            <div className="p-4 bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg border border-[#C9B6A3]">
+              <h3 className="font-semibold text-[#2E2520] mb-2">Dieta Mediterrânea</h3>
               <p className="text-sm text-gray-700 dark:text-foreground">
                 Rica em vegetais, frutas e gorduras não-saturadas (azeite). Associada a redução do risco de câncer de bexiga (HR 0,85). Evitar dieta ocidental rica em gorduras saturadas.
               </p>
@@ -635,19 +634,19 @@ export default function CancerBexiga() {
         className="mb-12"
       >
         <div className="flex items-center gap-3 mb-4">
-          <div className="w-10 h-10 rounded-lg bg-purple-100 flex items-center justify-center">
-            <MapPin className="w-5 h-5 text-purple-700" />
+          <div className="w-10 h-10 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+            <MapPin className="w-5 h-5" style={{ color: "#AFC1D0" }} />
           </div>
           <h2 className="text-2xl font-bold text-gray-900 dark:text-foreground">Onde Tratar em Campinas e São Paulo</h2>
         </div>
-        <div className="bg-gradient-to-br from-purple-50 to-indigo-50 rounded-xl border border-purple-100 p-6">
+        <div className="bg-[#FCFAF7] rounded-xl border border-[#E7E1DA] p-6">
           <p className="text-gray-700 dark:text-foreground leading-relaxed mb-4">
             O <strong>Dr. Felipe de Bulhões</strong> oferece atendimento especializado em oncologia urológica, incluindo diagnóstico e tratamento completo do câncer de bexiga, desde a RTU-B até o acompanhamento pós-tratamento.
           </p>
           <div className="grid md:grid-cols-2 gap-4 mb-6">
             <div className="bg-white dark:bg-card rounded-lg p-4 shadow-sm">
               <h3 className="font-semibold text-gray-900 dark:text-foreground mb-2 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-purple-600" />
+                <Building2 className="w-4 h-4" style={{ color: "#AFC1D0" }} />
                 Campinas Day Hospital
               </h3>
               <p className="text-sm text-gray-600 dark:text-muted-foreground">
@@ -658,7 +657,7 @@ export default function CancerBexiga() {
             </div>
             <div className="bg-white dark:bg-card rounded-lg p-4 shadow-sm">
               <h3 className="font-semibold text-gray-900 dark:text-foreground mb-2 flex items-center gap-2">
-                <Building2 className="w-4 h-4 text-purple-600" />
+                <Building2 className="w-4 h-4" style={{ color: "#AFC1D0" }} />
                 CULT Clinic Vila Olímpia
               </h3>
               <p className="text-sm text-gray-600 dark:text-muted-foreground">
@@ -674,13 +673,13 @@ export default function CancerBexiga() {
               target="_blank"
               rel="noopener noreferrer"
             >
-              <Button className="bg-purple-600 hover:bg-purple-700 text-white">
+              <Button className="bg-[#4A3A30] hover:bg-[#2E2520] text-white">
                 <CalendarCheck className="w-4 h-4 mr-2" />
                 Agendar Consulta
               </Button>
             </a>
             <a href={getWhatsAppUrl({ page: "cancer-bexiga" })} target="_blank" rel="noopener noreferrer">
-              <Button variant="outline" className="border-purple-300 text-purple-700 hover:bg-purple-50">
+              <Button variant="outline" className="border-[#E7E1DA] text-[#4A3A30] hover:bg-[#F7F5F2]">
                 <Phone className="w-4 h-4 mr-2" />
                 Contato apenas por WhatsApp (11) 98112-4455 ou agendamento pelo Doctoralia.
               </Button>
@@ -771,13 +770,13 @@ export default function CancerBexiga() {
           <ol className="space-y-2 text-sm text-gray-600 dark:text-muted-foreground list-decimal list-inside">
             <li>
               EAU Guidelines on Non-muscle-invasive Bladder Cancer. European Association of Urology, 2026.{" "}
-              <a href="https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer" className="text-purple-600 hover:underline" target="_blank" rel="noopener noreferrer">
+              <a href="https://uroweb.org/guidelines/non-muscle-invasive-bladder-cancer" className="text-[#4A3A30] hover:underline" target="_blank" rel="noopener noreferrer">
                 uroweb.org
               </a>
             </li>
             <li>
               EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer. European Association of Urology, 2026.{" "}
-              <a href="https://uroweb.org/guidelines/muscle-invasive-and-metastatic-bladder-cancer" className="text-purple-600 hover:underline" target="_blank" rel="noopener noreferrer">
+              <a href="https://uroweb.org/guidelines/muscle-invasive-and-metastatic-bladder-cancer" className="text-[#4A3A30] hover:underline" target="_blank" rel="noopener noreferrer">
                 uroweb.org
               </a>
             </li>

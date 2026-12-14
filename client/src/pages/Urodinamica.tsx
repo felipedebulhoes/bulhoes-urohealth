@@ -34,7 +34,6 @@ export default function Urodinamica() {
       title="Urodinâmica: O Que É, Como Funciona e Quando É Indicada"
       subtitle="Exame Especializado"
       description="Guia completo sobre o estudo urodinâmico: indicações, como é realizado, preparo, resultados e importância para o diagnóstico de disfunções do trato urinário inferior."
-      accentColor="#6366F1"
       answerQuestion="O que é o exame de urodinâmica?"
       answerLead="É um exame que mede como a bexiga enche e esvazia, com sondas finas e soro, para achar a causa de perda de urina, jato fraco ou urgência."
       metaTitle={getPageMetadata("/educativo/urodinamica").title}
@@ -44,7 +43,7 @@ export default function Urodinamica() {
       <section className="py-16 bg-white dark:bg-card">
         <div className="container max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-indigo-50 to-blue-50 border-l-4 border-indigo-500 p-6 rounded-r-lg mb-10">
+            <div className="bg-[#FCFAF7] border-l border-[#C9B6A3] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 O <strong>estudo urodinâmico</strong> é o exame padrão-ouro para avaliar o funcionamento do trato urinário inferior — bexiga e uretra. Ele mede como a bexiga armazena e esvazia a urina, identificando com precisão a causa de sintomas como incontinência, jato fraco, urgência miccional e retenção urinária. Segundo a <strong>EAU Guidelines 2026</strong>, a urodinâmica é indicada antes de procedimentos invasivos em situações específicas, e não de rotina para todos, ajudando a confirmar o diagnóstico e a planejar o tratamento.
               </p>
@@ -63,9 +62,9 @@ export default function Urodinamica() {
                 { icon: Droplets, title: "Fluxometria", desc: "Mede o fluxo urinário (velocidade e volume) durante a micção. É o exame mais simples e não invasivo da urodinâmica." },
                 { icon: Zap, title: "Estudo Pressão-Fluxo", desc: "Avalia simultaneamente a pressão da bexiga e o fluxo urinário durante a micção, diferenciando obstrução de hipocontratilidade." },
               ].map((item, i) => (
-                <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="w-10 h-10 bg-indigo-50 rounded-lg flex items-center justify-center mb-3">
-                    <item.icon className="w-5 h-5 text-indigo-500" />
+                <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm transition-shadow">
+                  <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-3">
+                    <item.icon className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                   </div>
                   <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-2">{item.title}</h3>
                   <p className="text-sm text-[#334155] leading-relaxed">{item.desc}</p>
@@ -109,7 +108,7 @@ export default function Urodinamica() {
                 { step: "5", title: "Análise e Laudo", desc: "O urologista analisa os traçados e emite o laudo com diagnóstico funcional: obstrução, hiperatividade, hipocontratilidade, incontinência de esforço, etc." },
               ].map((item, i) => (
                 <div key={i} className="flex gap-4 items-start">
-                  <div className="w-10 h-10 bg-indigo-500 rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
+                  <div className="w-10 h-10 bg-[#4A3A30] rounded-full flex items-center justify-center text-white font-bold text-sm shrink-0">
                     {item.step}
                   </div>
                   <div>
@@ -120,9 +119,9 @@ export default function Urodinamica() {
               ))}
             </div>
 
-            <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-6">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
               <div className="flex items-start gap-3">
-                <Clock className="w-5 h-5 text-indigo-500 mt-1 shrink-0" />
+                <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
                 <div>
                   <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-1">Duração e Conforto</h3>
                   <p className="text-sm text-[#334155] leading-relaxed">
@@ -147,7 +146,7 @@ export default function Urodinamica() {
                   "Não suspender medicamentos sem orientação médica",
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-[#334155]">
-                    <CheckCircle2 className="w-5 h-5 text-[#B87333] mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-sm leading-relaxed">{item}</span>
                   </li>
                 ))}
@@ -160,11 +159,11 @@ export default function Urodinamica() {
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">O que a Urodinâmica Pode Diagnosticar?</h2>
             <div className="space-y-4">
               {[
-                { title: "Obstrução Infravesical (BOO)", desc: "Confirma se há obstrução ao fluxo urinário, como na HPB. Essencial para indicação cirúrgica correta.", color: "bg-red-50 border-red-100" },
-                { title: "Hiperatividade Detrusora (DO)", desc: "Contrações involuntárias da bexiga durante o enchimento, causa comum de urgência e incontinência de urgência.", color: "bg-amber-50 border-amber-100" },
-                { title: "Hipocontratilidade Detrusora (DU)", desc: "Bexiga com contração fraca, que pode mimetizar obstrução. Diferenciação crucial antes de cirurgia para HPB.", color: "bg-blue-50 border-blue-100" },
-                { title: "Incontinência Urinária de Esforço (SUI)", desc: "Perda urinária associada a aumento de pressão abdominal (tosse, espirro). Confirmada pela demonstração de perda durante o enchimento.", color: "bg-purple-50 border-purple-100" },
-                { title: "Baixa Complacência Vesical", desc: "Bexiga com pouca elasticidade, que gera altas pressões durante o enchimento. Risco de dano renal se não tratada.", color: "bg-green-50 border-green-100" },
+                { title: "Obstrução Infravesical (BOO)", desc: "Confirma se há obstrução ao fluxo urinário, como na HPB. Essencial para indicação cirúrgica correta.", color: "bg-[#FCFAF7] guide-alert-bg-amber-open border-[#C9B6A3]" },
+                { title: "Hiperatividade Detrusora (DO)", desc: "Contrações involuntárias da bexiga durante o enchimento, causa comum de urgência e incontinência de urgência.", color: "bg-[#FCFAF7] guide-alert-bg-amber-open border-[#C9B6A3]" },
+                { title: "Hipocontratilidade Detrusora (DU)", desc: "Bexiga com contração fraca, que pode mimetizar obstrução. Diferenciação crucial antes de cirurgia para HPB.", color: "bg-[#FCFAF7] border-[#E7E1DA]" },
+                { title: "Incontinência Urinária de Esforço (SUI)", desc: "Perda urinária associada a aumento de pressão abdominal (tosse, espirro). Confirmada pela demonstração de perda durante o enchimento.", color: "bg-[#FCFAF7] border-[#E7E1DA]" },
+                { title: "Baixa Complacência Vesical", desc: "Bexiga com pouca elasticidade, que gera altas pressões durante o enchimento. Risco de dano renal se não tratada.", color: "bg-[#FCFAF7] border-[#E7E1DA]" },
               ].map((item, i) => (
                 <div key={i} className={`rounded-xl p-5 border ${item.color}`}>
                   <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-2">{item.title}</h3>
@@ -177,7 +176,7 @@ export default function Urodinamica() {
           {/* Importância clínica */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={6} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Por que a Urodinâmica É Importante?</h2>
-            <div className="bg-gradient-to-r from-indigo-50 to-blue-50 rounded-xl p-6 border border-indigo-100">
+            <div className="bg-[#FCFAF7] rounded-xl p-6 border border-[#E7E1DA]">
               <div className="space-y-4">
                 {[
                   { icon: ShieldCheck, text: "Evita cirurgias desnecessárias — pacientes com hipocontratilidade podem não se beneficiar de cirurgia desobstrutiva" },
@@ -186,7 +185,7 @@ export default function Urodinamica() {
                   { icon: AlertTriangle, text: "Protege os rins — identifica pacientes com altas pressões vesicais que necessitam de tratamento urgente (bexiga neurogênica)" },
                 ].map((item, i) => (
                   <div key={i} className="flex items-start gap-3">
-                    <item.icon className="w-5 h-5 text-indigo-500 mt-0.5 shrink-0" />
+                    <item.icon className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#AFC1D0" }} />
                     <p className="text-sm text-[#334155] leading-relaxed">{item.text}</p>
                   </div>
                 ))}

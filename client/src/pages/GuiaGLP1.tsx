@@ -240,9 +240,9 @@ export default function GuiaGLP1() {
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
             transition={{ duration: 0.5 }}
-            className="bg-amber-50 dark:bg-amber-950/20 border-l-4 border-[#B87333] rounded-r-lg p-7 flex items-start gap-4"
+            className="bg-[#FCFAF7] guide-alert-bg-amber-open dark:bg-white/5 border-l border-[#B87333] rounded-r-lg p-7 flex items-start gap-4"
           >
-            <AlertTriangle className="w-7 h-7 text-[#B87333] shrink-0 mt-0.5" />
+            <span className="w-10 h-10 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><AlertTriangle className="w-5 h-5" style={{ color: "#D8A5A5" }} /></span>
             <div>
               <h3 className="text-lg text-[#1C3D5A] dark:text-white mb-2 font-semibold">
                 Está tentando ter um filho? Leia com atenção
@@ -314,7 +314,7 @@ export default function GuiaGLP1() {
                     key={s}
                     className="flex items-start gap-2 text-sm text-gray-600 dark:text-gray-300"
                   >
-                    <CheckCircle2 className="w-4 h-4 text-[#B87333] shrink-0 mt-0.5" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0 mt-0.5" style={{ color: "#B7C0A1" }} />
                     {s}
                   </li>
                 ))}

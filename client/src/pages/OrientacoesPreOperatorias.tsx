@@ -5,7 +5,7 @@
  * Consistente com OrientacoesPosOperatorias.tsx
  */
 import { useState, useRef } from "react";
-import { motion, useInView } from "framer-motion";
+import { motion } from "framer-motion";
 import {
   Calendar, ClipboardCheck, Pill, Utensils, Droplets,
   ShieldCheck, AlertTriangle, ChevronDown, ChevronUp,
@@ -64,8 +64,8 @@ const generalSections: PreOpSection[] = [
     id: "jejum",
     title: "Jejum Pré-Operatório",
     icon: <Utensils className="w-5 h-5" />,
-    color: "text-amber-700",
-    bgColor: "bg-amber-50",
+    color: "text-[#4A3A30]",
+    bgColor: "bg-[#FCFAF7] guide-alert-bg-amber-open",
     items: [
       {
         title: "Alimentos sólidos e leite",
@@ -94,8 +94,8 @@ const generalSections: PreOpSection[] = [
     id: "medicamentos",
     title: "Medicamentos — O Que Manter e O Que Suspender",
     icon: <Pill className="w-5 h-5" />,
-    color: "text-blue-700",
-    bgColor: "bg-blue-50",
+    color: "text-[#4A3A30]",
+    bgColor: "bg-[#FCFAF7]",
     items: [
       {
         title: "Anti-hipertensivos",
@@ -130,8 +130,8 @@ const generalSections: PreOpSection[] = [
     id: "exames",
     title: "Exames e Avaliação Pré-Operatória",
     icon: <FileText className="w-5 h-5" />,
-    color: "text-amber-700",
-    bgColor: "bg-amber-50",
+    color: "text-[#4A3A30]",
+    bgColor: "bg-[#FCFAF7] guide-alert-bg-amber-open",
     items: [
       {
         title: "Exames laboratoriais",
@@ -165,8 +165,8 @@ const generalSections: PreOpSection[] = [
     id: "dia-anterior",
     title: "No Dia Anterior à Cirurgia",
     icon: <Calendar className="w-5 h-5" />,
-    color: "text-violet-700",
-    bgColor: "bg-violet-50",
+    color: "text-[#4A3A30]",
+    bgColor: "bg-[#FCFAF7]",
     items: [
       {
         title: "Alimentação leve",
@@ -198,8 +198,8 @@ const generalSections: PreOpSection[] = [
     id: "dia-cirurgia",
     title: "No Dia da Cirurgia",
     icon: <ClipboardCheck className="w-5 h-5" />,
-    color: "text-rose-700",
-    bgColor: "bg-rose-50",
+    color: "text-[#4A3A30]",
+    bgColor: "bg-[#FCFAF7]",
     items: [
       {
         title: "Chegada ao hospital",
@@ -230,8 +230,8 @@ const generalSections: PreOpSection[] = [
     id: "habitos",
     title: "Hábitos e Estilo de Vida",
     icon: <Heart className="w-5 h-5" />,
-    color: "text-amber-700",
-    bgColor: "bg-amber-50",
+    color: "text-[#4A3A30]",
+    bgColor: "bg-[#FCFAF7] guide-alert-bg-amber-open",
     items: [
       {
         title: "Tabagismo",
@@ -449,13 +449,12 @@ const checklistItems = [
 function GeneralSection({ section, index }: { section: PreOpSection; index: number }) {
   const [open, setOpen] = useState(index === 0);
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
+      initial={false}
+      animate="visible"
       variants={fadeUp}
       custom={index}
       className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/8 shadow-sm overflow-hidden"
@@ -484,15 +483,15 @@ function GeneralSection({ section, index }: { section: PreOpSection; index: numb
               key={i}
               className={`p-4 rounded-lg border ${
                 item.important
-                  ? "border-amber-200 bg-amber-50/50"
+                  ? "border-[#C9B6A3] guide-alert-bg-amber-open bg-[#FCFAF7]"
                   : "border-gray-100 bg-gray-50 dark:bg-card/50"
               }`}
             >
               <div className="flex items-start gap-3">
                 {item.important ? (
-                  <AlertTriangle className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
+                  <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><AlertTriangle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
                 ) : (
-                  <Info className="w-5 h-5 text-[#1C3D5A] dark:text-foreground/30 mt-0.5 shrink-0" />
+                  <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Info className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} /></span>
                 )}
                 <div className="flex-1">
                   <div className="flex items-center gap-2 flex-wrap">
@@ -517,19 +516,18 @@ function GeneralSection({ section, index }: { section: PreOpSection; index: numb
 function SurgeryCard({ surgery, index }: { surgery: SurgeryPrep; index: number }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
-  const inView = useInView(ref, { once: true, margin: "-40px" });
 
   return (
     <motion.div
       ref={ref}
-      initial="hidden"
-      animate={inView ? "visible" : "hidden"}
+      initial={false}
+      animate="visible"
       variants={fadeUp}
       custom={index}
     >
       <button
         onClick={() => setOpen(!open)}
-        className="w-full bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/8 shadow-sm p-5 hover:shadow-md transition-shadow"
+        className="w-full bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/8 shadow-sm p-5 transition-shadow"
       >
         <div className="flex items-center justify-between">
           <div className="flex items-center gap-3">
@@ -556,13 +554,13 @@ function SurgeryCard({ surgery, index }: { surgery: SurgeryPrep; index: number }
           {/* Instruções Específicas */}
           <div>
             <h5 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-              <ClipboardCheck className="w-4 h-4 text-amber-600" />
+              <ClipboardCheck className="w-4 h-4" style={{ color: "#E1B58A" }} />
               Instruções Específicas
             </h5>
             <ul className="space-y-2">
               {surgery.specificInstructions.map((inst, i) => (
                 <li key={i} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">
-                  <CheckCircle2 className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span>{inst}</span>
                 </li>
               ))}
@@ -571,8 +569,8 @@ function SurgeryCard({ surgery, index }: { surgery: SurgeryPrep; index: number }
 
           {/* Preparo Intestinal */}
           {surgery.prepIntestinal && (
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-3">
-              <p className="text-sm text-amber-800">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-3">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Preparo intestinal:</strong> {surgery.prepIntestinal}
               </p>
             </div>
@@ -581,14 +579,14 @@ function SurgeryCard({ surgery, index }: { surgery: SurgeryPrep; index: number }
           {/* Exames */}
           <div>
             <h5 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-              <FileText className="w-4 h-4 text-blue-600" />
+              <FileText className="w-4 h-4" style={{ color: "#AFC1D0" }} />
               Exames Pré-Operatórios
             </h5>
             <div className="flex flex-wrap gap-2">
               {surgery.examesPreOp.map((exam, i) => (
                 <span
                   key={i}
-                  className="text-xs px-3 py-1.5 rounded-full bg-blue-50 border border-blue-100 text-blue-700"
+                  className="text-xs px-3 py-1.5 rounded-full bg-[#FCFAF7] border border-[#E7E1DA] text-[#4A3A30]"
                 >
                   {exam}
                 </span>
@@ -636,7 +634,7 @@ export default function OrientacoesPreOperatorias() {
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-blue-50 to-emerald-50 border-l-4 border-[#1C3D5A] p-6 rounded-r-lg mb-8">
+            <div className="bg-[#FCFAF7] border-l border-[#1C3D5A] p-6 rounded-r-lg mb-8">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 O preparo pré-operatório adequado é fundamental para o sucesso da sua cirurgia e para uma recuperação mais rápida e segura. Este guia reúne as orientações baseadas nos protocolos <strong>ERAS (Enhanced Recovery After Surgery)</strong>, nas diretrizes da <strong>ASA (American Society of Anesthesiologists)</strong> e da <strong>EAU (European Association of Urology, 2026)</strong>. Leia com atenção e, em caso de dúvidas, entre em contato com a equipe do Dr. Felipe de Bulhões.
               </p>
@@ -644,22 +642,22 @@ export default function OrientacoesPreOperatorias() {
 
             <div className="grid sm:grid-cols-3 gap-4">
               <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm text-center">
-                <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Utensils className="w-6 h-6 text-amber-600" />
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mx-auto mb-3">
+                  <Utensils className="w-6 h-6" style={{ color: "#E1B58A" }} />
                 </div>
                 <h4 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Jejum Seguro</h4>
                 <p className="text-sm text-gray-600 dark:text-muted-foreground">8h sólidos, 2h líquidos claros (ASA 2023)</p>
               </div>
               <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm text-center">
-                <div className="w-12 h-12 bg-blue-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Pill className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mx-auto mb-3">
+                  <Pill className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                 </div>
                 <h4 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Medicamentos</h4>
                 <p className="text-sm text-gray-600 dark:text-muted-foreground">Saiba o que manter e o que suspender</p>
               </div>
               <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm text-center">
-                <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <ShieldCheck className="w-6 h-6 text-amber-600" />
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mx-auto mb-3">
+                  <ShieldCheck className="w-6 h-6" style={{ color: "#B7C0A1" }} />
                 </div>
                 <h4 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Checklist</h4>
                 <p className="text-sm text-gray-600 dark:text-muted-foreground">Confira tudo antes do dia da cirurgia</p>
@@ -710,8 +708,8 @@ export default function OrientacoesPreOperatorias() {
           {activeTab === "especifico" && (
             <div>
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-                <div className="bg-blue-50 border border-blue-100 rounded-xl p-5 mb-6">
-                  <p className="text-sm text-blue-800">
+                <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-5 mb-6">
+                  <p className="text-sm text-[#2E2520]">
                     <strong>Selecione seu procedimento</strong> para ver as orientações específicas de preparo. As orientações gerais (jejum, medicamentos, exames) se aplicam a todos os procedimentos — consulte a aba "Orientações Gerais" também.
                   </p>
                 </div>
@@ -728,8 +726,8 @@ export default function OrientacoesPreOperatorias() {
           {activeTab === "checklist" && (
             <div>
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-                <div className="bg-amber-50 border border-amber-100 rounded-xl p-5 mb-6">
-                  <p className="text-sm text-amber-800">
+                <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-5 mb-6">
+                  <p className="text-sm text-[#2E2520]">
                     <strong>Use este checklist</strong> para garantir que tudo está pronto antes da sua cirurgia. Marque cada item conforme for completando. Em caso de dúvida sobre qualquer item, entre em contato com a equipe do Dr. Felipe.
                   </p>
                 </div>
@@ -738,7 +736,7 @@ export default function OrientacoesPreOperatorias() {
               <div className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/8 shadow-sm overflow-hidden">
                 <div className="p-5 border-b border-gray-100">
                   <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground flex items-center gap-2">
-                    <ClipboardCheck className="w-5 h-5 text-amber-600" />
+                    <ClipboardCheck className="w-5 h-5" style={{ color: "#E1B58A" }} />
                     Checklist Pré-Operatório
                   </h3>
                   <p className="text-sm text-gray-500 dark:text-muted-foreground mt-1">Confirme cada item antes do dia da cirurgia</p>
@@ -756,7 +754,7 @@ export default function OrientacoesPreOperatorias() {
                     >
                       <input
                         type="checkbox"
-                        className="w-5 h-5 rounded border-gray-300 text-amber-600 focus:ring-emerald-500 shrink-0"
+                        className="w-5 h-5 rounded border-gray-300 text-[#4A3A30] focus:ring-[#C9B6A3] shrink-0"
                       />
                       <div className="flex items-center gap-2 text-[#1C3D5A] dark:text-foreground/60">
                         {item.icon}
@@ -797,7 +795,7 @@ export default function OrientacoesPreOperatorias() {
                     </div>
                   </a>
                   <div className="flex items-center gap-2 bg-white/10 rounded-lg p-3">
-                    <Phone className="w-4 h-4 text-blue-400" />
+                    <Phone className="w-4 h-4" style={{ color: "#D9C58A" }} />
                     <div>
                       <p className="text-sm font-medium">Telefone (agendamento)</p>
                       <p className="text-xs text-white/50">Contato apenas por WhatsApp (11) 98112-4455 ou agendamento pelo Doctoralia.</p>

@@ -69,7 +69,7 @@ export default function BiopsiaProstata() {
       <section className="py-16 bg-white dark:bg-card">
         <div className="container max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-amber-50 to-blue-50 border-l-4 border-[#B87333] p-6 rounded-r-lg mb-10">
+            <div className="bg-[#FCFAF7] border-l border-[#B87333] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 A biópsia de próstata é o <strong>exame definitivo para o diagnóstico do câncer de próstata</strong>. Consiste na coleta de pequenos fragmentos de tecido prostático para análise microscópica (histopatológica). Segundo as <strong>diretrizes da European Association of Urology (EAU 2026)</strong>, a biópsia deve ser precedida por ressonância magnética multiparamétrica (mpMRI) e realizada preferencialmente pela <strong>via transperineal</strong>, que apresenta menor risco de infecção.
               </p>
@@ -86,9 +86,9 @@ export default function BiopsiaProstata() {
               O procedimento é guiado por ultrassonografia transretal e, atualmente, pode ser combinado com a <strong>fusão de imagens de ressonância magnética (MRI-TRUS fusion)</strong>, que permite direcionar a agulha para áreas suspeitas identificadas previamente na RM, aumentando significativamente a acurácia diagnóstica.
             </p>
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 bg-[#B87333]/10 rounded-lg flex items-center justify-center mb-4">
-                  <Microscope className="w-6 h-6 text-[#B87333]" />
+              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                  <Microscope className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                 </div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3">Biópsia Sistemática</h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-3">
@@ -97,16 +97,16 @@ export default function BiopsiaProstata() {
                 <ul className="space-y-2">
                   {["Amostragem ampla da próstata", "Padrão mínimo: 12 fragmentos", "Bilateral: ápice, meio e base", "Pode detectar tumores não visíveis na RM"].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-[#B87333] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
                 </ul>
                 <p className="text-xs text-[#64748B] mt-3 italic">Fonte: EAU Guidelines 2026</p>
               </div>
-              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 bg-[#B87333]/10 rounded-lg flex items-center justify-center mb-4">
-                  <Target className="w-6 h-6 text-[#B87333]" />
+              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                  <Target className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                 </div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3">Biópsia Dirigida (MRI-Targeted)</h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-3">
@@ -115,7 +115,7 @@ export default function BiopsiaProstata() {
                 <ul className="space-y-2">
                   {["Maior detecção de câncer significativo", "Menor detecção de câncer insignificante", "Guiada por RM (PI-RADS ≥ 3)", "Complementa a biópsia sistemática"].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-[#B87333] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
@@ -123,8 +123,8 @@ export default function BiopsiaProstata() {
                 <p className="text-xs text-[#64748B] mt-3 italic">Fonte: EAU Guidelines 2026 — PRECISION Trial</p>
               </div>
             </div>
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-amber-800">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Recomendação atual (EAU 2026):</strong> com RM positiva (PI-RADS ≥ 4), biópsia dirigida com amostragem perilesional (ao redor da lesão). Omitir a biópsia sistemática em quem nunca fez biópsia deixaria de detectar cerca de 16% dos cânceres clinicamente significativos (ISUP GG ≥ 2).
               </p>
             </div>
@@ -165,8 +165,8 @@ export default function BiopsiaProstata() {
               ].map((item, i) => (
                 <div key={i} className="bg-gray-50 dark:bg-card rounded-xl p-6 border border-gray-100">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center shrink-0">
-                      <item.icon className="w-5 h-5 text-blue-600" />
+                    <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center shrink-0">
+                      <item.icon className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                     </div>
                     <div>
                       <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-1">{item.title}</h3>
@@ -176,8 +176,8 @@ export default function BiopsiaProstata() {
                 </div>
               ))}
             </div>
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-blue-800">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Fluxo diagnóstico recomendado (EAU 2026):</strong> PSA + Toque Retal → Ressonância Magnética Multiparamétrica → Biópsia (se PI-RADS ≥ 4, ou PI-RADS 3 quando a densidade do PSA for ≥ 0,10 ou houver história familiar, ou alta suspeita clínica). A RM antes da biópsia é o padrão atual e permite evitar cerca de 30% das biópsias.
               </p>
             </div>
@@ -191,7 +191,7 @@ export default function BiopsiaProstata() {
             </p>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <CalendarCheck className="w-5 h-5 text-[#B87333]" />
+              <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><CalendarCheck className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
               Antes do Procedimento
             </h3>
             <div className="space-y-4 mb-8">
@@ -235,7 +235,7 @@ export default function BiopsiaProstata() {
             </div>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <Ban className="w-5 h-5 text-red-500" />
+              <Ban className="w-5 h-5" style={{ color: "#D8A5A5" }} />
               O que Evitar Antes da Biópsia
             </h3>
             <div className="grid sm:grid-cols-2 gap-4">
@@ -245,8 +245,8 @@ export default function BiopsiaProstata() {
                 { item: "Relações sexuais nas 24-48h antes (para não alterar PSA se coleta simultânea)", icon: Ban },
                 { item: "Exercícios físicos intensos no dia do procedimento", icon: Activity },
               ].map((item, i) => (
-                <div key={i} className="bg-red-50/50 border border-red-100 rounded-xl p-4 flex items-start gap-3">
-                  <item.icon className="w-5 h-5 text-red-500 mt-0.5 shrink-0" />
+                <div key={i} className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-4 flex items-start gap-3">
+                  <item.icon className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
                   <p className="text-sm text-[#334155]">{item.item}</p>
                 </div>
               ))}
@@ -345,7 +345,7 @@ export default function BiopsiaProstata() {
             </p>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-green-600" />
+              <CheckCircle2 className="w-5 h-5" style={{ color: "#B7C0A1" }} />
               Sintomas Normais (Esperados)
             </h3>
             <div className="grid sm:grid-cols-2 gap-4 mb-8">
@@ -375,14 +375,14 @@ export default function BiopsiaProstata() {
                   duration: "3-5 dias",
                 },
               ].map((item, i) => (
-                <div key={i} className="bg-green-50/50 border border-green-100 rounded-xl p-5">
+                <div key={i} className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-5">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 bg-green-100 rounded-lg flex items-center justify-center">
-                      <item.icon className="w-5 h-5 text-green-600" />
+                    <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center">
+                      <item.icon className="w-5 h-5" style={{ color: "#B7C0A1" }} />
                     </div>
                     <div>
                       <h4 className="font-bold text-[#1C3D5A] dark:text-foreground">{item.title}</h4>
-                      <span className="text-xs text-green-700 bg-green-100 px-2 py-0.5 rounded-full">Duração: {item.duration}</span>
+                      <span className="text-xs text-[#4A3A30] bg-[#FCFAF7] px-2 py-0.5 rounded-full">Duração: {item.duration}</span>
                     </div>
                   </div>
                   <p className="text-sm text-[#334155] leading-relaxed">{item.desc}</p>
@@ -391,7 +391,7 @@ export default function BiopsiaProstata() {
             </div>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <ShieldAlert className="w-5 h-5 text-red-500" />
+              <ShieldAlert className="w-5 h-5" style={{ color: "#D8A5A5" }} />
               Cuidados no Pós-Procedimento
             </h3>
             <div className="space-y-3 mb-8">
@@ -453,23 +453,23 @@ export default function BiopsiaProstata() {
                 },
               ].map((item, i) => (
                 <div key={i} className={`rounded-xl p-5 border ${
-                  item.color === "red" ? "bg-red-50/50 border-red-100" :
-                  item.color === "orange" ? "bg-orange-50/50 border-orange-100" :
-                  "bg-yellow-50/50 border-yellow-100"
+                  item.color === "red" ? "bg-[#FCFAF7] guide-alert-bg-amber-open border-[#C9B6A3]" :
+                  item.color === "orange" ? "bg-[#FCFAF7] guide-alert-bg-amber-open border-[#C9B6A3]" :
+                  "bg-[#FCFAF7] border-[#C9B6A3]"
                 }`}>
                   <div className="flex items-start gap-3">
                     <AlertTriangle className={`w-5 h-5 mt-0.5 shrink-0 ${
-                      item.color === "red" ? "text-red-500" :
-                      item.color === "orange" ? "text-orange-500" :
-                      "text-yellow-600"
+                      item.color === "red" ? "text-[#4A3A30]" :
+                      item.color === "orange" ? "text-[#4A3A30]" :
+                      "text-[#4A3A30]"
                     }`} />
                     <div>
                       <div className="flex items-center gap-3 mb-1">
                         <h3 className="font-bold text-[#1C3D5A] dark:text-foreground">{item.title}</h3>
                         <span className={`text-xs font-medium px-2 py-0.5 rounded-full ${
-                          item.color === "red" ? "bg-red-100 text-red-700" :
-                          item.color === "orange" ? "bg-orange-100 text-orange-700" :
-                          "bg-yellow-100 text-yellow-700"
+                          item.color === "red" ? "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]" :
+                          item.color === "orange" ? "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]" :
+                          "bg-[#FCFAF7] text-[#4A3A30]"
                         }`}>
                           {item.severity}
                         </span>
@@ -481,8 +481,8 @@ export default function BiopsiaProstata() {
               ))}
             </div>
 
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-red-800">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Quando procurar atendimento de urgência:</strong> Febre acima de 38°C, calafrios, dificuldade para urinar (retenção), sangramento intenso que não para, ou dor intensa e progressiva. Esses sintomas podem indicar infecção ou complicação que requer tratamento imediato.
               </p>
             </div>
@@ -502,11 +502,11 @@ export default function BiopsiaProstata() {
                 <div className="p-4 text-center border-l border-white/10">Risco</div>
               </div>
               {[
-                { isup: "1", gleason: "3+3 = 6", class: "Baixo grau", risk: "Baixo", color: "bg-green-50" },
-                { isup: "2", gleason: "3+4 = 7", class: "Intermediário favorável", risk: "Intermediário", color: "bg-yellow-50" },
-                { isup: "3", gleason: "4+3 = 7", class: "Intermediário desfavorável", risk: "Intermediário", color: "bg-orange-50" },
-                { isup: "4", gleason: "4+4 / 3+5 / 5+3 = 8", class: "Alto grau", risk: "Alto", color: "bg-red-50" },
-                { isup: "5", gleason: "4+5 / 5+4 / 5+5 = 9-10", class: "Muito alto grau", risk: "Muito alto", color: "bg-red-100" },
+                { isup: "1", gleason: "3+3 = 6", class: "Baixo grau", risk: "Baixo", color: "bg-[#FCFAF7]" },
+                { isup: "2", gleason: "3+4 = 7", class: "Intermediário favorável", risk: "Intermediário", color: "bg-[#FCFAF7]" },
+                { isup: "3", gleason: "4+3 = 7", class: "Intermediário desfavorável", risk: "Intermediário", color: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+                { isup: "4", gleason: "4+4 / 3+5 / 5+3 = 8", class: "Alto grau", risk: "Alto", color: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+                { isup: "5", gleason: "4+5 / 5+4 / 5+5 = 9-10", class: "Muito alto grau", risk: "Muito alto", color: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
               ].map((row, i) => (
                 <div key={i} className={`grid grid-cols-4 text-sm ${row.color}`}>
                   <div className="p-4 font-bold text-[#1C3D5A] dark:text-foreground">Grupo {row.isup}</div>
@@ -529,11 +529,11 @@ export default function BiopsiaProstata() {
           {/* Onde realizamos — Campinas Day Hospital */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={8} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Onde Realizamos a Biópsia de Próstata</h2>
-            <div className="bg-gradient-to-br from-[#1C3D5A] to-[#0F3460] rounded-2xl overflow-hidden">
+            <div className="bg-[#2E2520] guide-dark rounded-2xl overflow-hidden">
               <div className="p-8 lg:p-10">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
-                    <Building2 className="w-6 h-6 text-[#D4884A]" />
+                    <Building2 className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white">Campinas Day Hospital</h3>
@@ -548,28 +548,28 @@ export default function BiopsiaProstata() {
                 <div className="grid sm:grid-cols-2 gap-4 mb-6">
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <MapPin className="w-4 h-4 text-[#D4884A]" />
+                      <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} /></span>
                       <span className="text-white text-sm font-medium">Endereço</span>
                     </div>
                     <p className="text-white/60 text-sm">Av. Benjamin Constant, 1991 — Cambuí, Campinas/SP</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Shield className="w-4 h-4 text-[#D4884A]" />
+                      <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Shield className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
                       <span className="text-white text-sm font-medium">São Luiz Campinas</span>
                     </div>
                     <p className="text-white/60 text-sm">Allianz, Amil, Bradesco, Cassi, Porto Seguro, SulAmérica, Unimed e outros. Também atendimento particular.</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Clock className="w-4 h-4 text-[#D4884A]" />
+                      <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
                       <span className="text-white text-sm font-medium">Atendimento</span>
                     </div>
                     <p className="text-white/60 text-sm">Sexta-feira: 18h às 20h</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Phone className="w-4 h-4 text-[#D4884A]" />
+                      <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Phone className="w-3.5 h-3.5" style={{ color: "#D9C58A" }} /></span>
                       <span className="text-white text-sm font-medium">Contato</span>
                     </div>
                     <p className="text-white/60 text-sm">WhatsApp (11) 98112-4455 — apenas mensagens</p>

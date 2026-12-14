@@ -107,8 +107,8 @@ export default function PrimeiraConsulta() {
             className="bg-[#B87333]/5 border border-[#B87333]/10 rounded-2xl p-6 lg:p-8"
           >
             <div className="flex items-start gap-4">
-              <div className="w-12 h-12 rounded-xl bg-[#B87333]/10 flex items-center justify-center shrink-0">
-                <Clock className="w-6 h-6 text-[#B87333]" />
+              <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                <Clock className="w-6 h-6" style={{ color: "#B7C0A1" }} />
               </div>
               <div>
                 <p className="font-serif text-lg font-semibold text-[#1C3D5A] dark:text-foreground mb-2">
@@ -138,7 +138,7 @@ export default function PrimeiraConsulta() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.1 }}
-                className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 p-6 hover:shadow-md transition-shadow"
+                className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 p-6 transition-shadow"
               >
                 <div className="flex items-start gap-4">
                   <div className="w-12 h-12 rounded-xl bg-[#1C3D5A]/5 flex items-center justify-center shrink-0 text-[#1C3D5A] dark:text-foreground">
@@ -161,7 +161,7 @@ export default function PrimeiraConsulta() {
                       <ul className="space-y-1.5">
                         {step.tips.map((tip, j) => (
                           <li key={j} className="flex items-start gap-2 text-xs text-[#1C3D5A] dark:text-foreground/50">
-                            <CheckCircle className="w-3.5 h-3.5 text-[#B87333] shrink-0 mt-0.5" />
+                            <CheckCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "#B7C0A1" }} />
                             {tip}
                           </li>
                         ))}
@@ -220,14 +220,14 @@ export default function PrimeiraConsulta() {
                 className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 p-5"
               >
                 <div className="flex items-start gap-3 mb-3">
-                  <span className="text-xs font-bold text-red-500 bg-red-50 px-2 py-0.5 rounded shrink-0">
+                  <span className="text-xs font-bold text-[#4A3A30] bg-[#FCFAF7] guide-alert-bg-amber-open px-2 py-0.5 rounded shrink-0">
                     MITO
                   </span>
                   <p className="text-sm font-medium text-[#1C3D5A] dark:text-foreground">
                     "{item.myth}"
                   </p>
                 </div>
-                <div className="flex items-start gap-3 ml-0 pl-0 border-l-2 border-[#B87333]/30">
+                <div className="flex items-start gap-3 ml-0 pl-0 border-l border-[#B87333]/30">
                   <div className="pl-4">
                     <span className="text-xs font-bold text-[#B87333] bg-[#B87333]/10 px-2 py-0.5 rounded inline-block mb-1">
                       VERDADE
@@ -283,8 +283,8 @@ export default function PrimeiraConsulta() {
       {/* Disclaimer */}
       <section className="py-8">
         <div className="container max-w-4xl">
-          <div className="bg-amber-50 border border-amber-200/50 rounded-xl p-4 text-center">
-            <p className="text-xs text-amber-700/70">
+          <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-4 text-center">
+            <p className="text-xs text-[#4A3A30]">
               Este conteúdo é informativo e não substitui a consulta médica presencial. Cada caso é único e requer avaliação individualizada pelo especialista.
             </p>
           </div>

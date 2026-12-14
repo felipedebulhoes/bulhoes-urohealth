@@ -1,7 +1,7 @@
 import { getPageMetadata } from "@shared/pageMetadata";
 import EducationalLayout from "@/components/EducationalLayout";
 import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
-import { AlertCircle, ArrowRight, CheckCircle, Clock, MessageCircle, Shield, Sparkles, Users } from "lucide-react";
+import { AlertCircle, ArrowRight, Check, CheckCircle, Clock, MapPin, MessageCircle, Shield, Users, X } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FaviconInjector } from "@/components/FaviconInjector";
 import { WhatsAppFloatingButton } from "@/components/WhatsAppFloatingButton";
@@ -10,6 +10,15 @@ import { Button } from "@/components/ui/button";
 import { FAQSchema } from "@/components/SchemaMarkup";
 import { trackWhatsAppClick } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/tracking";
+
+// Molde dos guias (caminho 2): blocos sem cartão, título em Trajan pequeno,
+// ícone no container padrão e notas com filete Taupe sobre papel.
+const GUIDE_CARD = "gap-4 rounded-none border-0 bg-transparent py-0 shadow-none";
+const GUIDE_TITLE = "flex items-center gap-3 font-serif text-xl font-normal leading-snug tracking-[0.03em] text-[#2E2520] dark:text-[#F7F5F2] sm:text-2xl";
+const ICON_BOX = "w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0";
+const NOTE_BOX = "border-l border-[#8D7B6B] bg-[#FCFAF7] py-3 pl-4 pr-4 dark:border-[#A08E7E] dark:bg-white/5";
+// O foldEducationalSections mantém aberto o bloco com "bg-amber-" na classe; o marcador preserva isso nos avisos.
+const ALERT_MARK = "guide-alert-bg-amber-open";
 
 // Fontes conferidas no PubMed em 11/12/2026. Número sem fonte não entra no guia.
 const EVIDENCE_REFERENCES = [
@@ -104,497 +113,549 @@ export default function EngrossamentoPeniano() {
       answerSummary="O engrossamento peniano com ácido hialurônico aumenta a circunferência (a espessura) do pênis, não o comprimento. É feito em consultório, com anestesia local e cânula, em cerca de 30 a 45 minutos; o efeito dura em média 12 a 18 meses e pode ser revertido com hialuronidase. A indicação depende de consulta com o urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538), que atende em São Paulo (Vila Olímpia) e em Campinas."
     >
       <FAQSchema questions={faqItems} />
-      {/* Aviso Importante */}
-      <Alert className="border-blue-200 bg-blue-50 dark:border-blue-900 dark:bg-blue-950 mb-6">
-        <AlertCircle className="h-4 w-4 text-blue-600 dark:text-blue-400" />
-        <AlertDescription className="text-blue-800 dark:text-blue-200">
-          <strong>Informação Importante:</strong> Este conteúdo é educativo. O engrossamento peniano com ácido hialurônico é um procedimento eletivo que deve ser realizado por urologista qualificado após avaliação clínica completa e consentimento informado.
-        </AlertDescription>
-      </Alert>
+      {/* Aviso Importante e acesso rápido à página do procedimento */}
+      <section className="py-12">
+        <div className="container max-w-3xl space-y-8">
+          <Alert className="rounded-none border-0 border-l border-[#8D7B6B] bg-[#FCFAF7] dark:border-[#A08E7E] dark:bg-white/5">
+            <AlertCircle className="h-4 w-4" style={{ color: "#D8A5A5" }} />
+            <AlertDescription className="text-left text-[#4A3A30] dark:text-[#E7E1DA]">
+              <strong>Informação Importante:</strong> Este conteúdo é educativo. O engrossamento peniano com ácido hialurônico é um procedimento eletivo que deve ser realizado por urologista qualificado após avaliação clínica completa e consentimento informado.
+            </AlertDescription>
+          </Alert>
 
-      {/* Banner de Acesso Rápido à Página Exclusiva com Atlas Anatômico */}
-      <div className="mb-8 rounded-xl border border-[#B87333]/30 bg-[#1C3D5A] text-white p-6 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 shadow-md">
-        <div>
-          <span className="inline-flex items-center gap-1.5 text-xs font-semibold uppercase tracking-wider text-[#D9C58A] mb-1">
-            <Sparkles className="w-3.5 h-3.5" />
-            Página Especial de Atendimento · SP e Campinas
-          </span>
-          <h3 className="text-lg font-serif text-white">
-            Deseja ver o Atlas Anatômico Didático e agendar avaliação sigilosa?
-          </h3>
-          <p className="text-xs sm:text-sm text-white/75 mt-1">
-            Acesse nossa página completa sobre Preenchimento Peniano com Ácido Hialurônico com diagramas das camadas anatômicas, comparativo AH vs. PMMA e agendamento discreto.
-          </p>
-        </div>
-        <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
-          <a
-            href={whatsappUrl}
-            target="_blank"
-            rel="noopener noreferrer"
-            onClick={() => trackWhatsAppClick("guia_engrossamento_banner")}
-            className="inline-flex h-10 items-center justify-center gap-1.5 rounded-md bg-[#B87333] px-4 text-xs font-semibold text-white hover:bg-[#D4884A] sm:text-sm"
-          >
-            <MessageCircle className="w-4 h-4" />
-            Falar com a equipe pelo WhatsApp
-          </a>
-          <Link href="/preenchimento-peniano">
-            <Button variant="outline" className="h-10 w-full border-white/40 bg-transparent px-4 text-xs font-semibold text-white hover:bg-white/10 hover:text-white sm:text-sm">
-              Ver Página do Procedimento
-              <ArrowRight className="w-4 h-4 ml-1.5" />
-            </Button>
-          </Link>
-        </div>
-      </div>
+          {/* Banner de Acesso Rápido à Página Exclusiva com Atlas Anatômico */}
+          <div className="rounded-md bg-[#2E2520] text-white p-6 flex flex-col items-start gap-6">
+            <div className="min-w-0 flex-1">
+              <span className="inline-flex items-center gap-2 text-xs font-semibold uppercase tracking-[0.12em] text-[#D9C58A] mb-2">
+                <MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} aria-hidden="true" />
+                Página Especial de Atendimento · SP e Campinas
+              </span>
+              <h3 className="text-lg font-serif font-normal tracking-[0.02em] text-white">
+                Deseja ver o Atlas Anatômico Didático e agendar avaliação sigilosa?
+              </h3>
+              <p className="text-sm text-white/75 mt-2">
+                Acesse nossa página completa sobre Preenchimento Peniano com Ácido Hialurônico com diagramas das camadas anatômicas, comparativo AH vs. PMMA e agendamento discreto.
+              </p>
+            </div>
+            <div className="flex shrink-0 flex-col gap-2 sm:flex-row">
+              <a
+                href={whatsappUrl}
+                target="_blank"
+                rel="noopener noreferrer"
+                onClick={() => trackWhatsAppClick("guia_engrossamento_banner")}
+                className="inline-flex h-11 items-center justify-center gap-1.5 rounded-md bg-[#C9B6A3] px-4 text-xs font-semibold text-[#2E2520] transition-colors duration-200 hover:bg-[#E7E1DA] sm:text-sm"
+              >
+                <MessageCircle className="w-4 h-4" />
+                Falar com a equipe pelo WhatsApp
+              </a>
+              <Link href="/preenchimento-peniano">
+                <Button variant="outline" className="h-11 w-full border-white/40 bg-transparent px-4 text-xs font-semibold text-white hover:bg-white/10 hover:text-white sm:text-sm">
+                  Ver Página do Procedimento
+                  <ArrowRight className="w-4 h-4 ml-1.5" />
+                </Button>
+              </Link>
+            </div>
+          </div>
 
-      {/* Introdução */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-[#1C3D5A]" />
-            Introdução
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-justify">
-          <p>
-            O engrossamento peniano com ácido hialurônico (AH) é um procedimento minimamente invasivo que surgiu como alternativa segura e reversível para homens que desejam aumentar a circunferência peniana. Diferentemente de técnicas cirúrgicas tradicionais, que envolvem enxertos de pele ou transferência de gordura com riscos significativos, o <Link href="/preenchimento-peniano" className="underline hover:text-[#B87333]">preenchimento peniano com AH</Link> oferece recuperação rápida, resultados previsíveis e possibilidade de reversão.
-          </p>
-          <p>
-            A demanda por procedimentos de aumento peniano tem crescido, impulsionada por pressões sociais, padrões estéticos em evolução e maior conscientização sobre tratamentos disponíveis. A insatisfação com o tamanho do pênis pode afetar a autoconfiança, a vida sexual e a qualidade de vida, mesmo quando as medidas estão dentro do normal.
-          </p>
-          <p>
-            Sociedades científicas como a Sexual Medicine Society of North America (SMSNA) e a European Association of Urology (EAU) reconhecem o ácido hialurônico como opção segura e eficaz quando aplicado por profissionais qualificados com protocolos adequados.
-          </p>
-        </CardContent>
-      </Card>
+          {/* Introdução */}
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>
+                <span className={ICON_BOX} aria-hidden="true"><Users className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                Introdução
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="px-0 space-y-4 text-left">
+              <p>
+                O engrossamento peniano com ácido hialurônico (AH) é um procedimento minimamente invasivo que surgiu como alternativa segura e reversível para homens que desejam aumentar a circunferência peniana. Diferentemente de técnicas cirúrgicas tradicionais, que envolvem enxertos de pele ou transferência de gordura com riscos significativos, o <Link href="/preenchimento-peniano" className="underline hover:text-[#B87333]">preenchimento peniano com AH</Link> oferece recuperação rápida, resultados previsíveis e possibilidade de reversão.
+              </p>
+              <p>
+                A demanda por procedimentos de aumento peniano tem crescido, impulsionada por pressões sociais, padrões estéticos em evolução e maior conscientização sobre tratamentos disponíveis. A insatisfação com o tamanho do pênis pode afetar a autoconfiança, a vida sexual e a qualidade de vida, mesmo quando as medidas estão dentro do normal.
+              </p>
+              <p>
+                Sociedades científicas como a Sexual Medicine Society of North America (SMSNA) e a European Association of Urology (EAU) reconhecem o ácido hialurônico como opção segura e eficaz quando aplicado por profissionais qualificados com protocolos adequados.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
       {/* Anatomia e Técnica */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Shield className="h-5 w-5 text-[#1C3D5A]" />
-            Anatomia e Técnica de Injeção
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-justify">
-          <p>
-            O sucesso e a segurança do procedimento dependem de conhecimento profundo da anatomia peniana. O pênis é composto por várias camadas:
-          </p>
-          <ul className="list-disc list-inside space-y-2 ml-4">
-            <li>
-              <strong>Pele:</strong> camada externa sensível
-            </li>
-            <li>
-              <strong>Fáscia de Dartos:</strong> camada muscular superficial
-            </li>
-            <li>
-              <strong>Fáscia de Buck:</strong> membrana fibrosa que envolve os corpos cavernosos
-            </li>
-            <li>
-              <strong>Túnica Albugínea:</strong> membrana que envolve os corpos cavernosos
-            </li>
-            <li>
-              <strong>Estruturas Neurovasculares:</strong> veias dorsais, artérias e nervo dorsal (críticas para evitar)
-            </li>
-          </ul>
-          <p>
-            O ácido hialurônico é injetado no plano entre a fáscia de Dartos e a fáscia de Buck, evitando estruturas críticas. A técnica utiliza cânula de 22G com guia ultrassonográfica para garantir colocação precisa. Duas pontas de entrada são criadas na base do pênis (posições 10h e 2h), permitindo distribuição uniforme do preenchimento através de técnica de leque.
-          </p>
-          <p>
-            Após a injeção, moldagem manual é realizada para otimizar contorno e distribuição. Protocolos pós-procedimento padronizados (como o PhalloFILL) incluem uso de roupa de compressão especial para minimizar edema e garantir resultados naturais.
-          </p>
-        </CardContent>
-      </Card>
+      <section className="py-12 bg-gray-50">
+        <div className="container max-w-3xl">
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>
+                <span className={ICON_BOX} aria-hidden="true"><Shield className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                Anatomia e Técnica de Injeção
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="px-0 space-y-4 text-left">
+              <p>
+                O sucesso e a segurança do procedimento dependem de conhecimento profundo da anatomia peniana. O pênis é composto por várias camadas:
+              </p>
+              <ul className="list-disc list-inside space-y-2 ml-4">
+                <li>
+                  <strong>Pele:</strong> camada externa sensível
+                </li>
+                <li>
+                  <strong>Fáscia de Dartos:</strong> camada muscular superficial
+                </li>
+                <li>
+                  <strong>Fáscia de Buck:</strong> membrana fibrosa que envolve os corpos cavernosos
+                </li>
+                <li>
+                  <strong>Túnica Albugínea:</strong> membrana que envolve os corpos cavernosos
+                </li>
+                <li>
+                  <strong>Estruturas Neurovasculares:</strong> veias dorsais, artérias e nervo dorsal (críticas para evitar)
+                </li>
+              </ul>
+              <p>
+                O ácido hialurônico é injetado no plano entre a fáscia de Dartos e a fáscia de Buck, evitando estruturas críticas. A técnica utiliza cânula de 22G com guia ultrassonográfica para garantir colocação precisa. Duas pontas de entrada são criadas na base do pênis (posições 10h e 2h), permitindo distribuição uniforme do preenchimento através de técnica de leque.
+              </p>
+              <p>
+                Após a injeção, moldagem manual é realizada para otimizar contorno e distribuição. Protocolos pós-procedimento padronizados (como o PhalloFILL) incluem uso de roupa de compressão especial para minimizar edema e garantir resultados naturais.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
       {/* Eficácia Clínica */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <CheckCircle className="h-5 w-5 text-[#1C3D5A]" />
-            Eficácia Clínica Baseada em Evidências
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-justify">
-          <div className="bg-gray-50 dark:bg-gray-900 p-4 rounded-lg">
-            <h4 className="font-semibold mb-3">Resultados de Estudos Clínicos:</h4>
-            <ul className="space-y-2 text-sm">
-              <li>
-                <strong>Aumento de Circunferência:</strong> 1,5 a 2,3 cm em média nos estudos (Boiko 2023, com 132 homens; Ahn 2021, ensaio randomizado). É média de estudo, não previsão para cada caso.
-              </li>
-              <li>
-                <strong>Durabilidade:</strong> 12-18 meses; num estudo de 18 meses, a circunferência medida em 1 mês se manteve até o fim do acompanhamento (Kwak 2011)
-              </li>
-              <li>
-                <strong>Satisfação do Paciente:</strong> 3,71 ± 0,46 (escala 0-4) em 1 mês; 3,34 ± 0,53 em 18 meses (Kwak 2011)
-              </li>
-              <li>
-                <strong>Satisfação do Parceiro:</strong> 3,65 ± 0,48 em 1 mês; 3,38 ± 0,49 em 18 meses (Kwak 2011)
-              </li>
-            </ul>
-          </div>
-          <p>
-            Um estudo prospectivo com 301 homens comparou três tipos de preenchedor. Nos 125 que receberam ácido hialurônico, 7,2% tiveram algum efeito local, nenhum teve evento grave e a satisfação aumentou em 24 semanas (Kim 2025).
-          </p>
-          <p>
-            Um relato de caso com ultrassom mostrou o produto no plano entre a fáscia de Dartos e a fáscia de Buck, que é onde ele deve ficar (Moon 2025).
-          </p>
-          <ul className="space-y-1 text-xs text-gray-600 dark:text-gray-400">
-            {EVIDENCE_REFERENCES.map((ref) => (
-              <li key={ref.doi}>
-                • <strong>{ref.authors}</strong> {ref.title} {ref.journal}.{" "}
-                <a href={`https://doi.org/${ref.doi}`} target="_blank" rel="noopener noreferrer" className="underline">
-                  DOI
-                </a>
-              </li>
-            ))}
-          </ul>
-        </CardContent>
-      </Card>
+      <section className="py-12 bg-white">
+        <div className="container max-w-3xl">
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>
+                <span className={ICON_BOX} aria-hidden="true"><CheckCircle className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                Eficácia Clínica Baseada em Evidências
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="px-0 space-y-4 text-left">
+              <div className={NOTE_BOX}>
+                <h4 className="font-semibold text-[#2E2520] dark:text-[#F7F5F2] mb-3">Resultados de Estudos Clínicos:</h4>
+                <ul className="space-y-2 text-sm">
+                  <li>
+                    <strong>Aumento de Circunferência:</strong> 1,5 a 2,3 cm em média nos estudos (Boiko 2023, com 132 homens; Ahn 2021, ensaio randomizado). É média de estudo, não previsão para cada caso.
+                  </li>
+                  <li>
+                    <strong>Durabilidade:</strong> 12-18 meses; num estudo de 18 meses, a circunferência medida em 1 mês se manteve até o fim do acompanhamento (Kwak 2011)
+                  </li>
+                  <li>
+                    <strong>Satisfação do Paciente:</strong> 3,71 ± 0,46 (escala 0-4) em 1 mês; 3,34 ± 0,53 em 18 meses (Kwak 2011)
+                  </li>
+                  <li>
+                    <strong>Satisfação do Parceiro:</strong> 3,65 ± 0,48 em 1 mês; 3,38 ± 0,49 em 18 meses (Kwak 2011)
+                  </li>
+                </ul>
+              </div>
+              <p>
+                Um estudo prospectivo com 301 homens comparou três tipos de preenchedor. Nos 125 que receberam ácido hialurônico, 7,2% tiveram algum efeito local, nenhum teve evento grave e a satisfação aumentou em 24 semanas (Kim 2025).
+              </p>
+              <p>
+                Um relato de caso com ultrassom mostrou o produto no plano entre a fáscia de Dartos e a fáscia de Buck, que é onde ele deve ficar (Moon 2025).
+              </p>
+              <ul className="space-y-1 text-xs text-gray-600 dark:text-gray-400">
+                {EVIDENCE_REFERENCES.map((ref) => (
+                  <li key={ref.doi}>
+                    • <strong>{ref.authors}</strong> {ref.title} {ref.journal}.{" "}
+                    <a href={`https://doi.org/${ref.doi}`} target="_blank" rel="noopener noreferrer" className="underline">
+                      DOI
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
       {/* Segurança */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Shield className="h-5 w-5 text-[#1C3D5A]" />
-            Perfil de Segurança
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-justify">
-          <div className="bg-green-50 dark:bg-green-950 border border-green-200 dark:border-green-900 p-4 rounded-lg">
-            <h4 className="font-semibold text-green-900 dark:text-green-100 mb-3">Complicações Relatadas nos Estudos:</h4>
-            <ul className="space-y-2 text-sm text-green-800 dark:text-green-200">
-              <li>
-                <strong>Efeitos locais:</strong> 7,2% dos 125 homens tratados com ácido hialurônico, sem evento grave ou sistêmico (Kim 2025)
-              </li>
-              <li>
-                <strong>Revisão de 23 estudos:</strong> cerca de 9% de complicações com ácido hialurônico, numericamente a menor entre os materiais comparados, em comparação indireta (Fonseca 2026)
-              </li>
-              <li>
-                <strong>Estudo com 40 homens:</strong> 22,5% tiveram algum efeito (inchaço, dor, nódulo ou deslocamento do produto); um caso precisou de pequena correção cirúrgica (Demirleğen 2026)
-              </li>
-              <li>
-                <strong>Acompanhamento de 18 meses:</strong> nenhum sinal inflamatório nem reação adversa grave em 41 homens (Kwak 2011)
-              </li>
-            </ul>
-          </div>
-          <p>
-            <strong>Importante:</strong> as taxas variam bastante de um estudo para outro, conforme a técnica, o volume e o tempo de acompanhamento. Os problemas mais descritos com o ácido hialurônico são deslocamento do produto, nódulos e infecção, e o tratamento inclui massagem, compressas, antibiótico quando há infecção e hialuronidase, a enzima que dissolve o preenchimento (Pignanelli 2025).
-          </p>
-          <p>
-            Diferentemente de preenchimentos permanentes como PMMA, que foram banidos em vários países, o AH oferece biocompatibilidade superior, risco mínimo de reações inflamatórias crônicas e possibilidade de ajuste ou remoção.
-          </p>
-        </CardContent>
-      </Card>
+      <section className="py-12 bg-gray-50">
+        <div className="container max-w-3xl">
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>
+                <span className={ICON_BOX} aria-hidden="true"><Shield className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                Perfil de Segurança
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="px-0 space-y-4 text-left">
+              <div className={`${NOTE_BOX} ${ALERT_MARK}`}>
+                <h4 className="font-semibold text-[#2E2520] dark:text-[#F7F5F2] mb-3">Complicações Relatadas nos Estudos:</h4>
+                <ul className="space-y-2 text-sm text-[#4A3A30] dark:text-[#E7E1DA]">
+                  <li>
+                    <strong>Efeitos locais:</strong> 7,2% dos 125 homens tratados com ácido hialurônico, sem evento grave ou sistêmico (Kim 2025)
+                  </li>
+                  <li>
+                    <strong>Revisão de 23 estudos:</strong> cerca de 9% de complicações com ácido hialurônico, numericamente a menor entre os materiais comparados, em comparação indireta (Fonseca 2026)
+                  </li>
+                  <li>
+                    <strong>Estudo com 40 homens:</strong> 22,5% tiveram algum efeito (inchaço, dor, nódulo ou deslocamento do produto); um caso precisou de pequena correção cirúrgica (Demirleğen 2026)
+                  </li>
+                  <li>
+                    <strong>Acompanhamento de 18 meses:</strong> nenhum sinal inflamatório nem reação adversa grave em 41 homens (Kwak 2011)
+                  </li>
+                </ul>
+              </div>
+              <p>
+                <strong>Importante:</strong> as taxas variam bastante de um estudo para outro, conforme a técnica, o volume e o tempo de acompanhamento. Os problemas mais descritos com o ácido hialurônico são deslocamento do produto, nódulos e infecção, e o tratamento inclui massagem, compressas, antibiótico quando há infecção e hialuronidase, a enzima que dissolve o preenchimento (Pignanelli 2025).
+              </p>
+              <p>
+                Diferentemente de preenchimentos permanentes como PMMA, que foram banidos em vários países, o AH oferece biocompatibilidade superior, risco mínimo de reações inflamatórias crônicas e possibilidade de ajuste ou remoção.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
       {/* Vantagens e Desvantagens */}
-      <div className="grid md:grid-cols-2 gap-8 mb-8">
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-green-700 dark:text-green-400">Vantagens</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex gap-3">
-              <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Reversível</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Pode ser degradado com hialuronidase se necessário</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Seguro</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Perfil de complicações muito baixo</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Minimamente Invasivo</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Sem cicatrizes, recuperação rápida</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Resultados Naturais</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Aparência e sensação naturais</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <CheckCircle className="h-5 w-5 text-green-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Ajustável</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Múltiplas sessões para resultado gradual</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
+      <section className="py-12 bg-white">
+        <div className="container max-w-3xl">
+          <div className="grid md:grid-cols-2 gap-x-10 gap-y-12">
+            <Card className={GUIDE_CARD}>
+              <CardHeader className="px-0">
+                <CardTitle className={GUIDE_TITLE}>Vantagens</CardTitle>
+              </CardHeader>
+              <CardContent className="px-0 space-y-4">
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                  <div>
+                    <p className="font-semibold">Reversível</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Pode ser degradado com hialuronidase se necessário</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                  <div>
+                    <p className="font-semibold">Seguro</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Perfil de complicações muito baixo</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                  <div>
+                    <p className="font-semibold">Minimamente Invasivo</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Sem cicatrizes, recuperação rápida</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                  <div>
+                    <p className="font-semibold">Resultados Naturais</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Aparência e sensação naturais</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                  <div>
+                    <p className="font-semibold">Ajustável</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Múltiplas sessões para resultado gradual</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
 
-        <Card>
-          <CardHeader>
-            <CardTitle className="text-orange-700 dark:text-orange-400">Limitações</CardTitle>
-          </CardHeader>
-          <CardContent className="space-y-3">
-            <div className="flex gap-3">
-              <AlertCircle className="h-5 w-5 text-orange-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Temporário</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Dura 12-18 meses; requer manutenção</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <AlertCircle className="h-5 w-5 text-orange-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Custo</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Procedimento eletivo; múltiplas sessões necessárias</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <AlertCircle className="h-5 w-5 text-orange-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Pesquisa Limitada</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Dados de longo prazo ainda em desenvolvimento</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <AlertCircle className="h-5 w-5 text-orange-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Requer Especialista</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Deve ser realizado por urologista qualificado</p>
-              </div>
-            </div>
-            <div className="flex gap-3">
-              <AlertCircle className="h-5 w-5 text-orange-600 flex-shrink-0 mt-0.5" />
-              <div>
-                <p className="font-semibold">Não Aumenta Comprimento</p>
-                <p className="text-sm text-gray-600 dark:text-gray-400">Apenas circunferência é aumentada</p>
-              </div>
-            </div>
-          </CardContent>
-        </Card>
-      </div>
+            <Card className={GUIDE_CARD}>
+              <CardHeader className="px-0">
+                <CardTitle className={GUIDE_TITLE}>Limitações</CardTitle>
+              </CardHeader>
+              <CardContent className="px-0 space-y-4">
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><AlertCircle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                  <div>
+                    <p className="font-semibold">Temporário</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Dura 12-18 meses; requer manutenção</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><AlertCircle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                  <div>
+                    <p className="font-semibold">Custo</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Procedimento eletivo; múltiplas sessões necessárias</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><AlertCircle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                  <div>
+                    <p className="font-semibold">Pesquisa Limitada</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Dados de longo prazo ainda em desenvolvimento</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><AlertCircle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                  <div>
+                    <p className="font-semibold">Requer Especialista</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Deve ser realizado por urologista qualificado</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><AlertCircle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                  <div>
+                    <p className="font-semibold">Não Aumenta Comprimento</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Apenas circunferência é aumentada</p>
+                  </div>
+                </div>
+              </CardContent>
+            </Card>
+          </div>
+        </div>
+      </section>
 
       {/* Candidatos Ideais */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Users className="h-5 w-5 text-[#1C3D5A]" />
-            Candidatos Ideais
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-justify">
-          <p>
-            Nem todos os homens são candidatos ideais para engrossamento peniano com ácido hialurônico. Avaliação cuidadosa é essencial:
-          </p>
-          <div className="bg-blue-50 dark:bg-blue-950 p-4 rounded-lg space-y-3">
-            <div>
-              <h4 className="font-semibold text-blue-900 dark:text-blue-100 mb-2">✓ Candidatos Apropriados:</h4>
-              <ul className="list-disc list-inside space-y-1 text-sm text-blue-800 dark:text-blue-200">
-                <li>Homens com pênis de tamanho normal que desejam aumento cosmético</li>
-                <li>Preocupação estética genuína com circunferência peniana</li>
-                <li>Expectativas realistas sobre resultados</li>
-                <li>Sem transtorno dismórfico corporal</li>
-                <li>Sem contraindicações médicas</li>
-                <li>Capacidade de seguir protocolos pós-procedimento</li>
-              </ul>
-            </div>
-          </div>
-          <div className="bg-red-50 dark:bg-red-950 p-4 rounded-lg space-y-3">
-            <div>
-              <h4 className="font-semibold text-red-900 dark:text-red-100 mb-2">✗ Contraindicações:</h4>
-              <ul className="list-disc list-inside space-y-1 text-sm text-red-800 dark:text-red-200">
-                <li>Transtorno dismórfico corporal ou body dysmorphic disorder (BDD)</li>
-                <li>Síndrome do pênis pequeno percebido (sem base objetiva)</li>
-                <li>Micropênis verdadeiro (requer avaliação endócrina)</li>
-                <li>Infecção ativa ou inflamação peniana</li>
-                <li>Histórico de complicações com preenchimentos</li>
-                <li>Expectativas irrealistas ou motivação inadequada</li>
-              </ul>
-            </div>
-          </div>
-          <p>
-            <strong>Avaliação Psicológica:</strong> Recomenda-se avaliação psicológica para descartar transtorno dismórfico corporal, que afeta 1-2% da população e não se beneficia de procedimentos estéticos.
-          </p>
-        </CardContent>
-      </Card>
+      <section className="py-12 bg-gray-50">
+        <div className="container max-w-3xl">
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>
+                <span className={ICON_BOX} aria-hidden="true"><Users className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                Candidatos Ideais
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="px-0 space-y-4 text-left">
+              <p>
+                Nem todos os homens são candidatos ideais para engrossamento peniano com ácido hialurônico. Avaliação cuidadosa é essencial:
+              </p>
+              <div className={`${NOTE_BOX} space-y-3`}>
+                <div>
+                  <h4 className="flex items-center gap-2 font-semibold text-[#2E2520] dark:text-[#F7F5F2] mb-2">
+                    <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                    Candidatos Apropriados:
+                  </h4>
+                  <ul className="list-disc list-inside space-y-1 text-sm text-[#4A3A30] dark:text-[#E7E1DA]">
+                    <li>Homens com pênis de tamanho normal que desejam aumento cosmético</li>
+                    <li>Preocupação estética genuína com circunferência peniana</li>
+                    <li>Expectativas realistas sobre resultados</li>
+                    <li>Sem transtorno dismórfico corporal</li>
+                    <li>Sem contraindicações médicas</li>
+                    <li>Capacidade de seguir protocolos pós-procedimento</li>
+                  </ul>
+                </div>
+              </div>
+              <div className={`${NOTE_BOX} ${ALERT_MARK} space-y-3`}>
+                <div>
+                  <h4 className="flex items-center gap-2 font-semibold text-[#2E2520] dark:text-[#F7F5F2] mb-2">
+                    <span className={ICON_BOX} aria-hidden="true"><X className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                    Contraindicações:
+                  </h4>
+                  <ul className="list-disc list-inside space-y-1 text-sm text-[#4A3A30] dark:text-[#E7E1DA]">
+                    <li>Transtorno dismórfico corporal ou body dysmorphic disorder (BDD)</li>
+                    <li>Síndrome do pênis pequeno percebido (sem base objetiva)</li>
+                    <li>Micropênis verdadeiro (requer avaliação endócrina)</li>
+                    <li>Infecção ativa ou inflamação peniana</li>
+                    <li>Histórico de complicações com preenchimentos</li>
+                    <li>Expectativas irrealistas ou motivação inadequada</li>
+                  </ul>
+                </div>
+              </div>
+              <p>
+                <strong>Avaliação Psicológica:</strong> Recomenda-se avaliação psicológica para descartar transtorno dismórfico corporal, que afeta 1-2% da população e não se beneficia de procedimentos estéticos.
+              </p>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
       {/* Procedimento */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle className="flex items-center gap-2">
-            <Clock className="h-5 w-5 text-[#1C3D5A]" />
-            O Procedimento Passo a Passo
-          </CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-justify">
-          <div className="space-y-4">
-            <div className="border-l-4 border-[#1C3D5A] pl-4">
-              <h4 className="font-semibold mb-2">1. Avaliação Inicial</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Consulta com urologista para história clínica, exame físico e avaliação psicológica. Discussão de expectativas, resultados realistas e possíveis complicações.
+      <section className="py-12 bg-white">
+        <div className="container max-w-3xl">
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>
+                <span className={ICON_BOX} aria-hidden="true"><Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                O Procedimento Passo a Passo
+              </CardTitle>
+            </CardHeader>
+            <CardContent className="px-0 space-y-4 text-left">
+              <div className="space-y-6">
+                <div className="border-l border-[#C9B6A3] pl-4">
+                  <h4 className="font-semibold mb-2">1. Avaliação Inicial</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Consulta com urologista para história clínica, exame físico e avaliação psicológica. Discussão de expectativas, resultados realistas e possíveis complicações.
+                  </p>
+                </div>
+                <div className="border-l border-[#C9B6A3] pl-4">
+                  <h4 className="font-semibold mb-2">2. Consentimento Informado</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Assinatura de termo de consentimento detalhando procedimento, riscos, benefícios e alternativas.
+                  </p>
+                </div>
+                <div className="border-l border-[#C9B6A3] pl-4">
+                  <h4 className="font-semibold mb-2">3. Anestesia</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Anestesia local com lidocaína (geralmente sem sedação). O procedimento é realizado em consultório.
+                  </p>
+                </div>
+                <div className="border-l border-[#C9B6A3] pl-4">
+                  <h4 className="font-semibold mb-2">4. Injeção de Ácido Hialurônico</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Injeção de 4-5 mL de AH através de cânula de 22G em dois pontos de entrada (10h e 2h). Técnica de leque para distribuição uniforme. Guia ultrassonográfica para colocação precisa entre fáscias.
+                  </p>
+                </div>
+                <div className="border-l border-[#C9B6A3] pl-4">
+                  <h4 className="font-semibold mb-2">5. Moldagem e Contorno</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Moldagem manual pós-injeção para otimizar distribuição e contorno natural.
+                  </p>
+                </div>
+                <div className="border-l border-[#C9B6A3] pl-4">
+                  <h4 className="font-semibold mb-2">6. Protocolo Pós-Procedimento</h4>
+                  <p className="text-sm text-gray-600 dark:text-gray-400">
+                    Uso de roupa de compressão especial por 7 dias. Monitoramento de edema e complicações. Seguimento em 2 semanas e 1 mês.
+                  </p>
+                </div>
+              </div>
+              <p className={`mt-4 text-sm ${NOTE_BOX}`}>
+                <strong>Duração:</strong> Procedimento típico dura 30-45 minutos. Paciente pode retornar às atividades normais imediatamente, com restrição de atividade sexual por 4 semanas.
               </p>
-            </div>
-            <div className="border-l-4 border-[#1C3D5A] pl-4">
-              <h4 className="font-semibold mb-2">2. Consentimento Informado</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Assinatura de termo de consentimento detalhando procedimento, riscos, benefícios e alternativas.
-              </p>
-            </div>
-            <div className="border-l-4 border-[#1C3D5A] pl-4">
-              <h4 className="font-semibold mb-2">3. Anestesia</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Anestesia local com lidocaína (geralmente sem sedação). O procedimento é realizado em consultório.
-              </p>
-            </div>
-            <div className="border-l-4 border-[#1C3D5A] pl-4">
-              <h4 className="font-semibold mb-2">4. Injeção de Ácido Hialurônico</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Injeção de 4-5 mL de AH através de cânula de 22G em dois pontos de entrada (10h e 2h). Técnica de leque para distribuição uniforme. Guia ultrassonográfica para colocação precisa entre fáscias.
-              </p>
-            </div>
-            <div className="border-l-4 border-[#1C3D5A] pl-4">
-              <h4 className="font-semibold mb-2">5. Moldagem e Contorno</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Moldagem manual pós-injeção para otimizar distribuição e contorno natural.
-              </p>
-            </div>
-            <div className="border-l-4 border-[#1C3D5A] pl-4">
-              <h4 className="font-semibold mb-2">6. Protocolo Pós-Procedimento</h4>
-              <p className="text-sm text-gray-600 dark:text-gray-400">
-                Uso de roupa de compressão especial por 7 dias. Monitoramento de edema e complicações. Seguimento em 2 semanas e 1 mês.
-              </p>
-            </div>
-          </div>
-          <p className="mt-4 text-sm bg-yellow-50 dark:bg-yellow-950 p-3 rounded">
-            <strong>Duração:</strong> Procedimento típico dura 30-45 minutos. Paciente pode retornar às atividades normais imediatamente, com restrição de atividade sexual por 4 semanas.
-          </p>
-        </CardContent>
-      </Card>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
       {/* Cuidados Pós-Procedimento */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle>Cuidados Pós-Procedimento</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4 text-justify">
-          <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-green-50 dark:bg-green-950 p-4 rounded-lg">
-              <h4 className="font-semibold text-green-900 dark:text-green-100 mb-3">✓ Recomendações</h4>
-              <ul className="space-y-2 text-sm">
-                <li>• Usar roupa de compressão por 7 dias</li>
-                <li>• Aplicar gelo nos primeiros 2-3 dias</li>
-                <li>• Manter higiene adequada</li>
-                <li>• Monitorar sinais de infecção</li>
-                <li>• Seguimento em 2 semanas e 1 mês</li>
-                <li>• Relatar qualquer complicação</li>
-              </ul>
-            </div>
-            <div className="bg-red-50 dark:bg-red-950 p-4 rounded-lg">
-              <h4 className="font-semibold text-red-900 dark:text-red-100 mb-3">✗ Evitar</h4>
-              <ul className="space-y-2 text-sm">
-                <li>• Atividade sexual por 4 semanas</li>
-                <li>• Atividade física intensa por 7 dias</li>
-                <li>• Banhos quentes nos primeiros 3 dias</li>
-                <li>• Uso de sauna ou piscina por 1 semana</li>
-                <li>• Manipulação excessiva da área</li>
-                <li>• Dispositivos de vácuo por 2 semanas</li>
-              </ul>
-            </div>
-          </div>
-        </CardContent>
-      </Card>
+      <section className="py-12 bg-gray-50">
+        <div className="container max-w-3xl">
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>Cuidados Pós-Procedimento</CardTitle>
+            </CardHeader>
+            <CardContent className="px-0 space-y-4 text-left">
+              <div className="grid md:grid-cols-2 gap-4">
+                <div className={NOTE_BOX}>
+                  <h4 className="flex items-center gap-2 font-semibold text-[#2E2520] dark:text-[#F7F5F2] mb-3">
+                    <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
+                    Recomendações
+                  </h4>
+                  <ul className="space-y-2 text-sm">
+                    <li>• Usar roupa de compressão por 7 dias</li>
+                    <li>• Aplicar gelo nos primeiros 2-3 dias</li>
+                    <li>• Manter higiene adequada</li>
+                    <li>• Monitorar sinais de infecção</li>
+                    <li>• Seguimento em 2 semanas e 1 mês</li>
+                    <li>• Relatar qualquer complicação</li>
+                  </ul>
+                </div>
+                <div className={`${NOTE_BOX} ${ALERT_MARK}`}>
+                  <h4 className="flex items-center gap-2 font-semibold text-[#2E2520] dark:text-[#F7F5F2] mb-3">
+                    <span className={ICON_BOX} aria-hidden="true"><X className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                    Evitar
+                  </h4>
+                  <ul className="space-y-2 text-sm">
+                    <li>• Atividade sexual por 4 semanas</li>
+                    <li>• Atividade física intensa por 7 dias</li>
+                    <li>• Banhos quentes nos primeiros 3 dias</li>
+                    <li>• Uso de sauna ou piscina por 1 semana</li>
+                    <li>• Manipulação excessiva da área</li>
+                    <li>• Dispositivos de vácuo por 2 semanas</li>
+                  </ul>
+                </div>
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
       {/* FAQ */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle>Perguntas Frequentes</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-4">
-          <div className="space-y-4">
-            {faqItems.map((item, index) => (
-              <details key={index} className="border rounded-lg p-4 cursor-pointer hover:bg-gray-50 dark:hover:bg-gray-900">
-                <summary className="font-semibold text-[#1C3D5A] dark:text-blue-400 flex items-center justify-between">
-                  {item.question}
-                  <span className="ml-2">▼</span>
-                </summary>
-                <p className="mt-3 text-sm text-gray-700 dark:text-gray-300 text-justify">{item.answer}</p>
-              </details>
-            ))}
-          </div>
-        </CardContent>
-      </Card>
+      <section className="py-12 bg-white">
+        <div className="container max-w-3xl">
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>Perguntas Frequentes</CardTitle>
+            </CardHeader>
+            <CardContent className="px-0">
+              <div className="border-b border-[#E7E1DA] dark:border-white/15">
+                {faqItems.map((item, index) => (
+                  <details key={index} className="group border-t border-[#E7E1DA] py-4 dark:border-white/15">
+                    <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold text-[#2E2520] dark:text-[#F7F5F2]">
+                      {item.question}
+                      <span className="ml-2 shrink-0 text-xs text-[#8D7B6B] transition-transform duration-200 group-open:rotate-180" aria-hidden="true">▼</span>
+                    </summary>
+                    <p className="mt-3 text-sm text-gray-700 dark:text-gray-300 text-left">{item.answer}</p>
+                  </details>
+                ))}
+              </div>
+            </CardContent>
+          </Card>
+        </div>
+      </section>
 
-      {/* Veja também */}
-      <nav aria-label="Veja também" className="mb-8 flex flex-wrap gap-x-6 gap-y-2 text-sm">
-        <Link href="/estetica-intima-masculina" className="underline text-[#1C3D5A] hover:text-[#B87333]">
-          Botox peniano e estética íntima masculina
-        </Link>
-        <Link href="/preenchimento-peniano" className="underline text-[#1C3D5A] hover:text-[#B87333]">
-          Preenchimento peniano em São Paulo e Campinas
-        </Link>
-        <Link href="/consulta" className="underline text-[#1C3D5A] hover:text-[#B87333]">
-          Valor e reserva da consulta
-        </Link>
-      </nav>
-
-      {/* Referências */}
-      <Card className="mb-8">
-        <CardHeader>
-          <CardTitle>Referências Científicas</CardTitle>
-        </CardHeader>
-        <CardContent className="space-y-3 text-sm">
-          <div className="border-l-4 border-[#1C3D5A] pl-4">
-            <p className="font-semibold">1. Pearlman AM, et al.</p>
-            <p className="text-gray-600 dark:text-gray-400">
-              "OFFICE & SURGICAL TECHNOLOGIES The Evolving Landscape of Penile Girth Enhancement." AUANews, August 2024.
-            </p>
-          </div>
-          <div className="border-l-4 border-[#1C3D5A] pl-4">
-            <p className="font-semibold">2. Moon KY, et al.</p>
-            <p className="text-gray-600 dark:text-gray-400">
-              "Penile Volume Augmentation With Hyaluronic Acid Fillers: Ultrasound Observation." Plastic and Reconstructive Surgery Global Open, 2025;13(12):e7317.
-            </p>
-          </div>
-          <div className="border-l-4 border-[#1C3D5A] pl-4">
-            <p className="font-semibold">3. Tardelli F.</p>
-            <p className="text-gray-600 dark:text-gray-400">
-              "Penile Filling with Hyaluronic Acid – Where Are We?" Ralph E. Hopkins Urology Seminar, February 2025.
-            </p>
-          </div>
-          <div className="border-l-4 border-[#1C3D5A] pl-4">
-            <p className="font-semibold">4. Sexual Medicine Society of North America (SMSNA)</p>
-            <p className="text-gray-600 dark:text-gray-400">
-              Diretrizes sobre procedimentos de aumento peniano e recomendações de segurança.
-            </p>
-          </div>
-          <div className="border-l-4 border-[#1C3D5A] pl-4">
-            <p className="font-semibold">5. European Association of Urology (EAU)</p>
-            <p className="text-gray-600 dark:text-gray-400">
-              Posicionamento sobre procedimentos de aumento peniano e preenchimentos.
-            </p>
-          </div>
-        </CardContent>
-      </Card>
-
-      {/* CTA */}
-      <Alert className="border-[#1C3D5A] bg-[#1C3D5A]/5 dark:bg-[#1C3D5A]/10">
-        <AlertCircle className="h-4 w-4 text-[#1C3D5A]" />
-        <AlertDescription className="text-[#1C3D5A] dark:text-blue-300 flex flex-col sm:flex-row sm:items-center justify-between gap-4">
-          <span>
-            <strong>Tem dúvidas?</strong> Agende uma consulta com o Dr. Felipe de Bulhões para discussão personalizada sobre{" "}
-            <Link href="/preenchimento-peniano" className="underline font-semibold hover:text-[#B87333]">
-              preenchimento peniano com ácido hialurônico
+      {/* Veja também e referências */}
+      <section className="py-12 bg-gray-50">
+        <div className="container max-w-3xl space-y-12">
+          <nav aria-label="Veja também" className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
+            <Link href="/estetica-intima-masculina" className="underline text-[#1C3D5A] hover:text-[#B87333]">
+              Botox peniano e estética íntima masculina
             </Link>
-            . Avaliação completa e consentimento informado são essenciais.
-          </span>
-          <Link href="/preenchimento-peniano" className="shrink-0">
-            <Button className="bg-[#1C3D5A] hover:bg-[#1C3D5A]/90 text-white text-xs h-9 px-4">
-              Acessar Página de Agendamento
-              <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
-            </Button>
-          </Link>
-        </AlertDescription>
-      </Alert>
+            <Link href="/preenchimento-peniano" className="underline text-[#1C3D5A] hover:text-[#B87333]">
+              Preenchimento peniano em São Paulo e Campinas
+            </Link>
+            <Link href="/consulta" className="underline text-[#1C3D5A] hover:text-[#B87333]">
+              Valor e reserva da consulta
+            </Link>
+          </nav>
+
+          {/* Referências */}
+          <Card className={GUIDE_CARD}>
+            <CardHeader className="px-0">
+              <CardTitle className={GUIDE_TITLE}>Referências Científicas</CardTitle>
+            </CardHeader>
+            <CardContent className="px-0 space-y-4 text-sm">
+              <div className="border-l border-[#C9B6A3] pl-4">
+                <p className="font-semibold">1. Pearlman AM, et al.</p>
+                <p className="text-gray-600 dark:text-gray-400">
+                  "OFFICE & SURGICAL TECHNOLOGIES The Evolving Landscape of Penile Girth Enhancement." AUANews, August 2024.
+                </p>
+              </div>
+              <div className="border-l border-[#C9B6A3] pl-4">
+                <p className="font-semibold">2. Moon KY, et al.</p>
+                <p className="text-gray-600 dark:text-gray-400">
+                  "Penile Volume Augmentation With Hyaluronic Acid Fillers: Ultrasound Observation." Plastic and Reconstructive Surgery Global Open, 2025;13(12):e7317.
+                </p>
+              </div>
+              <div className="border-l border-[#C9B6A3] pl-4">
+                <p className="font-semibold">3. Tardelli F.</p>
+                <p className="text-gray-600 dark:text-gray-400">
+                  "Penile Filling with Hyaluronic Acid – Where Are We?" Ralph E. Hopkins Urology Seminar, February 2025.
+                </p>
+              </div>
+              <div className="border-l border-[#C9B6A3] pl-4">
+                <p className="font-semibold">4. Sexual Medicine Society of North America (SMSNA)</p>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Diretrizes sobre procedimentos de aumento peniano e recomendações de segurança.
+                </p>
+              </div>
+              <div className="border-l border-[#C9B6A3] pl-4">
+                <p className="font-semibold">5. European Association of Urology (EAU)</p>
+                <p className="text-gray-600 dark:text-gray-400">
+                  Posicionamento sobre procedimentos de aumento peniano e preenchimentos.
+                </p>
+              </div>
+            </CardContent>
+          </Card>
+
+          {/* CTA */}
+          <Alert className="rounded-none border-0 border-l border-[#8D7B6B] bg-[#FCFAF7] dark:border-[#A08E7E] dark:bg-white/5">
+            <AlertCircle className="h-4 w-4" style={{ color: "#AFC1D0" }} />
+            <AlertDescription className="text-[#4A3A30] dark:text-[#E7E1DA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+              <span>
+                <strong>Tem dúvidas?</strong> Agende uma consulta com o Dr. Felipe de Bulhões para discussão personalizada sobre{" "}
+                <Link href="/preenchimento-peniano" className="underline font-semibold hover:text-[#B87333]">
+                  preenchimento peniano com ácido hialurônico
+                </Link>
+                . Avaliação completa e consentimento informado são essenciais.
+              </span>
+              <Link href="/preenchimento-peniano" className="shrink-0">
+                <Button className="bg-[#4A3A30] hover:bg-[#2E2520] text-white text-xs h-11 px-4">
+                  Acessar Página de Agendamento
+                  <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
+                </Button>
+              </Link>
+            </AlertDescription>
+          </Alert>
+        </div>
+      </section>
     </EducationalLayout>
     </>
   );

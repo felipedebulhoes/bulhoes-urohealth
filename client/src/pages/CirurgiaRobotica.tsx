@@ -65,7 +65,6 @@ export default function CirurgiaRobotica() {
       title="Cirurgia Robótica em Urologia"
       subtitle="Tecnologia de Ponta"
       description="Guia completo sobre cirurgia robótica aplicada à urologia: como funciona, indicações, vantagens, principais procedimentos, recuperação e resultados baseados em evidências das diretrizes da EAU 2026 e AUA."
-      accentColor="#6366F1"
       metaTitle="Cirurgia Robótica em Urologia: Guia Completo | Dr. Felipe de Bulhões"
       metaDescription="Saiba tudo sobre cirurgia robótica em urologia: prostatectomia, nefrectomia parcial, cistectomia. Vantagens, recuperação e resultados. Baseado nas guidelines EAU 2026."
     >
@@ -75,7 +74,7 @@ export default function CirurgiaRobotica() {
       <section className="py-16 bg-white dark:bg-card">
         <div className="container max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-indigo-50 to-violet-50 border-l-4 border-[#6366F1] p-6 rounded-r-lg mb-10">
+            <div className="bg-[#FCFAF7] border-l border-[#C9B6A3] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 A <strong>cirurgia robótica</strong> representa uma das maiores revoluções da cirurgia moderna. Na urologia, o sistema robótico permite ao cirurgião operar com <strong>precisão milimétrica, visão tridimensional ampliada em até 10 vezes</strong> e movimentos articulados que superam a capacidade da mão humana. Segundo as <strong>diretrizes da European Association of Urology (EAU 2026)</strong>, a abordagem robótica é uma opção estabelecida para os principais procedimentos urológicos, com resultados funcionais e oncológicos comparáveis ou superiores às técnicas convencionais.
               </p>
@@ -126,9 +125,9 @@ export default function CirurgiaRobotica() {
                   desc: "Sistema de processamento de imagem que gera a visão 3D em alta definição, além de integrar tecnologias como fluorescência (Firefly/ICG) para identificação de estruturas vasculares.",
                 },
               ].map((item, i) => (
-                <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="w-12 h-12 bg-[#6366F1]/10 rounded-lg flex items-center justify-center mb-4">
-                    <item.icon className="w-6 h-6 text-[#6366F1]" />
+                <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
+                  <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                    <item.icon className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                   </div>
                   <h4 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-2">{item.title}</h4>
                   <p className="text-[#334155] text-sm leading-relaxed">{item.desc}</p>
@@ -182,13 +181,13 @@ export default function CirurgiaRobotica() {
                   evidence: "Continência 3 meses: 80% robótica vs 65% aberta (p=0.002)",
                 },
               ].map((item, i) => (
-                <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                  <div className="w-10 h-10 bg-[#6366F1]/10 rounded-lg flex items-center justify-center mb-3">
-                    <item.icon className="w-5 h-5 text-[#6366F1]" />
+                <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
+                  <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-3">
+                    <item.icon className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                   </div>
                   <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-2">{item.title}</h3>
                   <p className="text-[#334155] text-sm leading-relaxed mb-2">{item.desc}</p>
-                  <p className="text-xs text-[#6366F1] font-medium">{item.evidence}</p>
+                  <p className="text-xs text-[#4A3A30] font-medium">{item.evidence}</p>
                 </div>
               ))}
             </div>
@@ -224,9 +223,9 @@ export default function CirurgiaRobotica() {
                   ].map((row, i) => (
                     <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-gray-50 dark:bg-card"}>
                       <td className="p-3 font-medium text-[#1C3D5A] dark:text-foreground">{row.outcome}</td>
-                      <td className="p-3 text-center text-green-700 font-semibold">{row.rarp}</td>
-                      <td className="p-3 text-center text-amber-700">{row.lrp}</td>
-                      <td className="p-3 text-center text-red-700">{row.rrp}</td>
+                      <td className="p-3 text-center text-[#4A3A30] font-semibold">{row.rarp}</td>
+                      <td className="p-3 text-center text-[#4A3A30]">{row.lrp}</td>
+                      <td className="p-3 text-center text-[#4A3A30]">{row.rrp}</td>
                     </tr>
                   ))}
                 </tbody>
@@ -246,9 +245,9 @@ export default function CirurgiaRobotica() {
               Os resultados funcionais — especialmente a <strong>continência urinária</strong> e a <strong>função erétil</strong> — são prioridades na prostatectomia radical. Ensaios clínicos randomizados (RCTs) demonstram vantagens significativas para a abordagem robótica:
             </p>
             <div className="space-y-5">
-              <div className="bg-gradient-to-r from-indigo-50 to-white border border-indigo-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Activity className="w-5 h-5 text-[#6366F1]" />
+                  <Activity className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                   Continência Urinária
                 </h3>
                 <div className="space-y-3">
@@ -267,9 +266,9 @@ export default function CirurgiaRobotica() {
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-violet-50 to-white border border-violet-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <HeartPulse className="w-5 h-5 text-violet-600" />
+                  <HeartPulse className="w-5 h-5" style={{ color: "#C7A9C8" }} />
                   Função Erétil
                 </h3>
                 <div className="bg-white dark:bg-card rounded-lg p-4 border border-gray-100">
@@ -280,9 +279,9 @@ export default function CirurgiaRobotica() {
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-emerald-50 to-white border border-amber-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#C9B6A3] guide-alert-bg-amber-open rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Award className="w-5 h-5 text-amber-600" />
+                  <Award className="w-5 h-5" style={{ color: "#E1B58A" }} />
                   Técnicas Avançadas de Preservação
                 </h3>
                 <div className="space-y-3">
@@ -317,7 +316,7 @@ export default function CirurgiaRobotica() {
                   desc: "Remoção completa da próstata e vesículas seminais para tratamento do câncer de próstata localizado e localmente avançado. É o procedimento robótico mais realizado no mundo. A abordagem robótica permite preservação neurovascular com maior precisão, resultando em melhor recuperação da continência e função erétil.",
                   evidence: "Indicação: câncer de próstata localizado (T1-T2) e localmente avançado selecionado (T3). EAU 2026: resultados oncológicos equivalentes, com vantagens funcionais.",
                   icon: Target,
-                  color: "#6366F1",
+                  color: "#D9C58A",
                 },
                 {
                   title: "Nefrectomia Parcial Robótica (RAPN)",
@@ -325,7 +324,7 @@ export default function CirurgiaRobotica() {
                   desc: "Remoção apenas do tumor renal, preservando o máximo de tecido renal saudável. A plataforma robótica facilita a reconstrução do parênquima e o controle vascular, especialmente em tumores complexos (RENAL score alto). Indicada para tumores T1 (até 7cm) e selecionados T2.",
                   evidence: "EAU 2026 (Nível 2b): RAPN associada a menor perda sanguínea e menor internação vs aberta. Resultados oncológicos equivalentes em 5 anos.",
                   icon: Shield,
-                  color: "#059669",
+                  color: "#AFC1D0",
                 },
                 {
                   title: "Cistectomia Radical Robótica (RARC)",
@@ -333,7 +332,7 @@ export default function CirurgiaRobotica() {
                   desc: "Remoção da bexiga e reconstrução do trato urinário (derivação urinária) para tratamento do câncer de bexiga músculo-invasivo. A abordagem robótica permite menor sangramento, menos transfusões e internação mais curta, com resultados oncológicos comparáveis à cirurgia aberta.",
                   evidence: "Meta-análise (Scuderi 2026): perioperative outcomes melhores com RARC. Menor perda sanguínea, menor internação e menos transfusões.",
                   icon: Activity,
-                  color: "#DC2626",
+                  color: "#AFC1D0",
                 },
                 {
                   title: "Pieloplastia Robótica",
@@ -341,7 +340,7 @@ export default function CirurgiaRobotica() {
                   desc: "Reconstrução da junção entre o rim e o ureter para corrigir obstruções que causam hidronefrose. A precisão da sutura robótica é especialmente vantajosa neste procedimento, com taxas de sucesso superiores a 95%.",
                   evidence: "Taxas de sucesso >95%. Menor internação e recuperação mais rápida vs aberta. Campbell-Walsh-Wein 13th Ed.",
                   icon: Zap,
-                  color: "#D97706",
+                  color: "#E1B58A",
                 },
                 {
                   title: "Reimplante Ureteral Robótico",
@@ -349,7 +348,7 @@ export default function CirurgiaRobotica() {
                   desc: "Reconstrução da conexão entre o ureter e a bexiga em casos de estenose, lesão iatrogênica ou refluxo vesicoureteral. A plataforma robótica facilita a dissecção e a anastomose em espaço pélvico profundo.",
                   evidence: "Indicado para estenoses distais, lesões iatrogênicas e refluxo vesicoureteral complexo.",
                   icon: Stethoscope,
-                  color: "#7C3AED",
+                  color: "#C9B6A3",
                 },
                 {
                   title: "Nefrectomia Radical Robótica",
@@ -357,20 +356,20 @@ export default function CirurgiaRobotica() {
                   desc: "Remoção completa do rim para tumores renais grandes (>7cm) ou quando a nefrectomia parcial não é viável. A abordagem robótica oferece menor sangramento e recuperação mais rápida que a cirurgia aberta.",
                   evidence: "EAU 2026: não associada a aumento de complicações vs laparoscópica. Menor sangramento vs aberta.",
                   icon: Scissors,
-                  color: "#0891B2",
+                  color: "#AFC1D0",
                 },
               ].map((item, i) => (
-                <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+                <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl overflow-hidden shadow-sm transition-shadow">
                   <div className="p-6">
                     <div className="flex items-start gap-4">
-                      <div className="w-12 h-12 rounded-xl flex items-center justify-center shrink-0" style={{ backgroundColor: `${item.color}15` }}>
+                      <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
                         <item.icon className="w-6 h-6" style={{ color: item.color }} />
                       </div>
                       <div className="flex-1">
                         <div className="flex items-center gap-2 mb-1">
                           <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground">{item.title}</h3>
                         </div>
-                        <p className="text-sm font-medium mb-3" style={{ color: item.color }}>{item.subtitle}</p>
+                        <p className="text-sm font-medium mb-3 text-[#4A3A30]">{item.subtitle}</p>
                         <p className="text-[#334155] text-sm leading-relaxed mb-3">{item.desc}</p>
                         <div className="bg-gray-50 dark:bg-card rounded-lg p-3 border border-gray-100">
                           <p className="text-xs text-[#64748B] leading-relaxed">{item.evidence}</p>
@@ -423,7 +422,7 @@ export default function CirurgiaRobotica() {
                 },
               ].map((item, i) => (
                 <div key={i} className="flex gap-4 items-start">
-                  <div className="w-10 h-10 bg-[#6366F1] rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm">
+                  <div className="w-10 h-10 bg-[#4A3A30] rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm">
                     {item.step}
                   </div>
                   <div className="flex-1 bg-gray-50 dark:bg-card rounded-xl p-5 border border-gray-100">
@@ -466,15 +465,15 @@ export default function CirurgiaRobotica() {
               ].map((item, i) => (
                 <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm">
                   <div className="flex items-center gap-3 mb-4">
-                    <div className="w-10 h-10 bg-[#6366F1]/10 rounded-lg flex items-center justify-center">
-                      <item.icon className="w-5 h-5 text-[#6366F1]" />
+                    <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center">
+                      <item.icon className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                     </div>
                     <h3 className="font-bold text-[#1C3D5A] dark:text-foreground">{item.title}</h3>
                   </div>
                   <ul className="space-y-2">
                     {item.items.map((text, j) => (
                       <li key={j} className="flex items-start gap-2 text-sm text-[#334155]">
-                        <CheckCircle2 className="w-4 h-4 text-[#6366F1] mt-0.5 shrink-0" />
+                        <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                         {text}
                       </li>
                     ))}
@@ -491,9 +490,9 @@ export default function CirurgiaRobotica() {
               A recuperação após cirurgia robótica é significativamente mais rápida que após cirurgia aberta. O protocolo de recuperação acelerada (ERAS — Enhanced Recovery After Surgery) é aplicado para otimizar os resultados:
             </p>
             <div className="space-y-4">
-              <div className="bg-indigo-50 border border-indigo-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-[#6366F1]" />
+                  <Clock className="w-5 h-5" style={{ color: "#B7C0A1" }} />
                   Primeiras 24-48 horas
                 </h3>
                 <ul className="space-y-2">
@@ -505,16 +504,16 @@ export default function CirurgiaRobotica() {
                     "Remoção do dreno (quando presente) em 24-48h",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <ChevronRight className="w-4 h-4 text-[#6366F1] mt-0.5 shrink-0" />
+                      <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#AFC1D0" }} />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="bg-violet-50 border border-violet-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <CalendarCheck className="w-5 h-5 text-violet-600" />
+                  <CalendarCheck className="w-5 h-5" style={{ color: "#B7C0A1" }} />
                   Primeiras semanas
                 </h3>
                 <ul className="space-y-2">
@@ -527,16 +526,16 @@ export default function CirurgiaRobotica() {
                     "Exercícios de Kegel para fortalecimento do assoalho pélvico",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <ChevronRight className="w-4 h-4 text-violet-600 mt-0.5 shrink-0" />
+                      <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#C7A9C8" }} />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
 
-              <div className="bg-amber-50 border border-amber-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <TrendingUp className="w-5 h-5 text-amber-600" />
+                  <TrendingUp className="w-5 h-5" style={{ color: "#E1B58A" }} />
                   Recuperação completa
                 </h3>
                 <ul className="space-y-2">
@@ -548,7 +547,7 @@ export default function CirurgiaRobotica() {
                     "Seguimento oncológico conforme protocolo (PSA trimestral no primeiro ano)",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <ChevronRight className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
+                      <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#E1B58A" }} />
                       {item}
                     </li>
                   ))}
@@ -564,8 +563,8 @@ export default function CirurgiaRobotica() {
               Como em qualquer procedimento cirúrgico, a cirurgia robótica pode apresentar complicações, embora as taxas sejam significativamente menores que na cirurgia aberta. As principais complicações, com base nas diretrizes da EAU 2026 e na literatura, incluem:
             </p>
             <div className="space-y-4">
-              <div className="bg-green-50 border border-green-200 rounded-xl p-6">
-                <h3 className="font-bold text-green-800 mb-3 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
+                <h3 className="font-bold text-[#2E2520] mb-3 flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5" />
                   Complicações Menores (Clavien I-II) — Mais comuns
                 </h3>
@@ -578,7 +577,7 @@ export default function CirurgiaRobotica() {
                     { name: "Retenção urinária transitória", freq: "Após retirada de sonda" },
                     { name: "Incontinência urinária temporária", freq: "Melhora progressiva" },
                   ].map((item, i) => (
-                    <div key={i} className="bg-white dark:bg-card rounded-lg p-3 border border-green-100">
+                    <div key={i} className="bg-white dark:bg-card rounded-lg p-3 border border-[#E7E1DA]">
                       <p className="text-sm font-medium text-[#1C3D5A] dark:text-foreground">{item.name}</p>
                       <p className="text-xs text-[#64748B]">{item.freq}</p>
                     </div>
@@ -586,8 +585,8 @@ export default function CirurgiaRobotica() {
                 </div>
               </div>
 
-              <div className="bg-amber-50 border border-amber-200 rounded-xl p-6">
-                <h3 className="font-bold text-amber-800 mb-3 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6">
+                <h3 className="font-bold text-[#2E2520] mb-3 flex items-center gap-2">
                   <AlertTriangle className="w-5 h-5" />
                   Complicações Moderadas (Clavien IIIa) — Incomuns
                 </h3>
@@ -598,7 +597,7 @@ export default function CirurgiaRobotica() {
                     { name: "Linfocele", freq: "~1-10% (após linfadenectomia)" },
                     { name: "Sangramento requerendo transfusão", freq: "~1-2% (RARP)" },
                   ].map((item, i) => (
-                    <div key={i} className="bg-white dark:bg-card rounded-lg p-3 border border-amber-100">
+                    <div key={i} className="bg-white dark:bg-card rounded-lg p-3 border border-[#C9B6A3] guide-alert-bg-amber-open">
                       <p className="text-sm font-medium text-[#1C3D5A] dark:text-foreground">{item.name}</p>
                       <p className="text-xs text-[#64748B]">{item.freq}</p>
                     </div>
@@ -606,8 +605,8 @@ export default function CirurgiaRobotica() {
                 </div>
               </div>
 
-              <div className="bg-red-50 border border-red-200 rounded-xl p-6">
-                <h3 className="font-bold text-red-800 mb-3 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6">
+                <h3 className="font-bold text-[#2E2520] mb-3 flex items-center gap-2">
                   <ShieldAlert className="w-5 h-5" />
                   Complicações Graves (Clavien IV-V) — Raras
                 </h3>
@@ -618,7 +617,7 @@ export default function CirurgiaRobotica() {
                     { name: "Conversão para cirurgia aberta", freq: "~1-2%" },
                     { name: "Mortalidade perioperatória", freq: "<0,1% (RARP)" },
                   ].map((item, i) => (
-                    <div key={i} className="bg-white dark:bg-card rounded-lg p-3 border border-red-100">
+                    <div key={i} className="bg-white dark:bg-card rounded-lg p-3 border border-[#C9B6A3] guide-alert-bg-amber-open">
                       <p className="text-sm font-medium text-[#1C3D5A] dark:text-foreground">{item.name}</p>
                       <p className="text-xs text-[#64748B]">{item.freq}</p>
                     </div>
@@ -626,8 +625,8 @@ export default function CirurgiaRobotica() {
                 </div>
               </div>
             </div>
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-blue-800">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Nota importante:</strong> Na prostatectomia radical, as taxas estimadas de complicações graves (Clavien ≥ III) são menores na robótica do que na cirurgia aberta (IIIa 0,5% vs 1,8%; IIIb 0,9% vs 2,5%) (EAU 2026, Tabela 6.2.4).
               </p>
             </div>
@@ -636,11 +635,11 @@ export default function CirurgiaRobotica() {
           {/* Onde realizamos */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={10} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Cirurgia Robótica em Campinas e São Paulo</h2>
-            <div className="bg-gradient-to-br from-[#1C3D5A] to-[#0F3460] rounded-2xl overflow-hidden">
+            <div className="bg-[#2E2520] guide-dark rounded-2xl overflow-hidden">
               <div className="p-8 lg:p-10">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
-                    <Building2 className="w-6 h-6 text-[#818CF8]" />
+                    <Building2 className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white">Hospitais com Plataforma Robótica</h3>
@@ -655,28 +654,28 @@ export default function CirurgiaRobotica() {
                 <div className="grid sm:grid-cols-2 gap-4 mb-6">
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Cpu className="w-4 h-4 text-[#818CF8]" />
+                      <Cpu className="w-4 h-4" style={{ color: "#AFC1D0" }} />
                       <span className="text-white text-sm font-medium">Tecnologia</span>
                     </div>
                     <p className="text-white/60 text-sm">Plataforma Da Vinci Xi — última geração, com visão 3D, fluorescência (Firefly) e instrumentos articulados.</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Users className="w-4 h-4 text-[#818CF8]" />
+                      <Users className="w-4 h-4" style={{ color: "#AFC1D0" }} />
                       <span className="text-white text-sm font-medium">Equipe</span>
                     </div>
                     <p className="text-white/60 text-sm">Equipe multidisciplinar com urologista, anestesista, enfermagem especializada e instrumentador treinado em robótica.</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Shield className="w-4 h-4 text-[#818CF8]" />
+                      <Shield className="w-4 h-4" style={{ color: "#AFC1D0" }} />
                       <span className="text-white text-sm font-medium">São Luiz Campinas</span>
                     </div>
                     <p className="text-white/60 text-sm">Cirurgias realizadas no Centro Médico São Luiz Campinas (Rede D'Or) e Campinas Day Hospital. Entre em contato para mais informações.</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Phone className="w-4 h-4 text-[#818CF8]" />
+                      <Phone className="w-4 h-4" style={{ color: "#D9C58A" }} />
                       <span className="text-white text-sm font-medium">Contato</span>
                     </div>
                     <p className="text-white/60 text-sm">WhatsApp (11) 98112-4455 — apenas mensagens</p>
@@ -690,7 +689,7 @@ export default function CirurgiaRobotica() {
                     target="_blank"
                     rel="noopener noreferrer"
                   >
-                    <Button className="bg-[#6366F1] hover:bg-[#5558E6] text-white">
+                    <Button className="bg-[#C9B6A3] hover:bg-[#E7E1DA] text-[#2E2520]">
                       <CalendarCheck className="w-4 h-4 mr-2" />
                       Agendar Consulta
                     </Button>

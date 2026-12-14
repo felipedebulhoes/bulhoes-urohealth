@@ -270,12 +270,12 @@ const references = [
 ];
 
 const colorMap: Record<string, { bg: string; text: string; border: string; light: string }> = {
-  teal: { bg: "bg-amber-500", text: "text-amber-700", border: "border-amber-200", light: "bg-amber-50" },
-  violet: { bg: "bg-violet-500", text: "text-violet-700", border: "border-violet-200", light: "bg-violet-50" },
-  amber: { bg: "bg-amber-500", text: "text-amber-700", border: "border-amber-200", light: "bg-amber-50" },
-  red: { bg: "bg-red-500", text: "text-red-700", border: "border-red-200", light: "bg-red-50" },
+  teal: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  violet: { bg: "bg-[#4A3A30]", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
+  amber: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  red: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
   gray: { bg: "bg-gray-50 dark:bg-card0", text: "text-gray-700 dark:text-foreground", border: "border-gray-200 dark:border-border", light: "bg-gray-50 dark:bg-card" },
-  green: { bg: "bg-green-500", text: "text-green-700", border: "border-green-200", light: "bg-green-50" },
+  green: { bg: "bg-[#4A3A30]", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
 };
 
 /* ─── COMPONENT ─── */
@@ -325,7 +325,7 @@ export default function InfertilidadeMasculina() {
             viewport={{ once: true }}
           >
             <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-6">O Que é Infertilidade Masculina?</h2>
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground space-y-4">
+            <div className="guide-article">
               <p>
                 A <strong>infertilidade</strong> é definida como a incapacidade de um casal conceber após 12 meses de relações sexuais
                 regulares sem contracepção. O <strong>fator masculino</strong> está presente, isoladamente ou em combinação com o fator
@@ -351,13 +351,13 @@ export default function InfertilidadeMasculina() {
             initial={{ opacity: 0, y: 20 }}
             whileInView={{ opacity: 1, y: 0 }}
             viewport={{ once: true }}
-            className="mt-8 bg-red-50 border border-red-200 rounded-xl p-6"
+            className="mt-8 bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6"
           >
             <div className="flex items-start gap-3">
-              <AlertTriangle className="w-6 h-6 text-red-600 flex-shrink-0 mt-1" />
+              <AlertTriangle className="w-6 h-6 flex-shrink-0 mt-1" style={{ color: "#D8A5A5" }} />
               <div>
-                <h3 className="text-lg font-bold text-red-800 mb-2">Alerta: Testosterona e Fertilidade</h3>
-                <p className="text-red-700">
+                <h3 className="text-lg font-bold text-[#2E2520] mb-2">Alerta: Testosterona e Fertilidade</h3>
+                <p className="text-[#4A3A30]">
                   O uso de <strong>testosterona exógena</strong> (injeções, gel, adesivos) é uma das causas mais comuns de infertilidade
                   masculina iatrogênica. A testosterona suprime a produção de FSH e LH, levando a <strong>azoospermia em 40-60% dos
                   homens</strong> em poucos meses. Se você deseja ter filhos, <strong>não use testosterona</strong> sem orientação
@@ -473,16 +473,16 @@ export default function InfertilidadeMasculina() {
                 transition={{ delay: i * 0.08 }}
                 className="flex items-start gap-4 bg-white dark:bg-card rounded-xl p-5 shadow-sm border border-gray-100"
               >
-                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-amber-100 flex items-center justify-center">
-                  <span className="text-amber-700 font-bold text-lg">{item.step}</span>
+                <div className="flex-shrink-0 w-12 h-12 rounded-full bg-[#FCFAF7] guide-alert-bg-amber-open flex items-center justify-center">
+                  <span className="text-[#4A3A30] font-bold text-lg">{item.step}</span>
                 </div>
                 <div className="flex-1">
                   <div className="flex items-center gap-2 mb-1">
-                    <item.icon className="w-4 h-4 text-amber-600" />
+                    <item.icon className="w-4 h-4" style={{ color: "#E1B58A" }} />
                     <h3 className="font-bold text-gray-900 dark:text-foreground">{item.title}</h3>
                   </div>
                   <p className="text-gray-700 dark:text-foreground text-sm mb-2">{item.description}</p>
-                  <span className="inline-block text-xs font-medium text-amber-700 bg-amber-50 px-2 py-1 rounded-full">
+                  <span className="inline-block text-xs font-medium text-[#4A3A30] bg-[#FCFAF7] guide-alert-bg-amber-open px-2 py-1 rounded-full">
                     {item.evidence}
                   </span>
                 </div>
@@ -504,7 +504,7 @@ export default function InfertilidadeMasculina() {
           <div className="overflow-x-auto">
             <table className="w-full border-collapse">
               <thead>
-                <tr className="bg-amber-600 text-white">
+                <tr className="bg-[#4A3A30] guide-alert-bg-amber-open text-white">
                   <th className="px-4 py-3 text-left rounded-tl-lg">Parâmetro</th>
                   <th className="px-4 py-3 text-left">Valor Normal (P5)</th>
                   <th className="px-4 py-3 text-left">Alterado</th>
@@ -515,8 +515,8 @@ export default function InfertilidadeMasculina() {
                 {semenParameters.map((item, i) => (
                   <tr key={i} className={`border-b ${i % 2 === 0 ? "bg-gray-50 dark:bg-card" : "bg-white"}`}>
                     <td className="px-4 py-3 font-semibold text-gray-900 dark:text-foreground">{item.parameter}</td>
-                    <td className="px-4 py-3 text-green-700 font-medium">{item.normal}</td>
-                    <td className="px-4 py-3 text-red-600">{item.altered}</td>
+                    <td className="px-4 py-3 text-[#4A3A30] font-medium">{item.normal}</td>
+                    <td className="px-4 py-3 text-[#4A3A30]">{item.altered}</td>
                     <td className="px-4 py-3 text-gray-600 dark:text-muted-foreground text-sm">{item.significance}</td>
                   </tr>
                 ))}
@@ -527,9 +527,9 @@ export default function InfertilidadeMasculina() {
             initial={{ opacity: 0 }}
             whileInView={{ opacity: 1 }}
             viewport={{ once: true }}
-            className="mt-6 bg-amber-50 border border-amber-200 rounded-lg p-4"
+            className="mt-6 bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4"
           >
-            <p className="text-amber-800 text-sm">
+            <p className="text-[#2E2520] text-sm">
               <strong>Importante:</strong> Um espermograma alterado isolado não define infertilidade. Deve ser repetido em 4-6 semanas
               para confirmação. Fatores como febre recente, medicações e estresse podem alterar temporariamente os resultados.
               A interpretação deve ser feita pelo urologista no contexto clínico do casal.
@@ -599,13 +599,13 @@ export default function InfertilidadeMasculina() {
                   className="w-full flex items-center justify-between p-5 hover:bg-gray-50 dark:hover:bg-muted dark:bg-card transition-colors"
                 >
                   <div className="flex items-center gap-3">
-                    <div className="w-10 h-10 rounded-lg bg-amber-500 flex items-center justify-center">
+                    <div className="w-10 h-10 rounded-lg bg-[#4A3A30] guide-alert-bg-amber-open flex items-center justify-center">
                       <tx.icon className="w-5 h-5 text-white" />
                     </div>
                     <div className="text-left">
                       <div className="flex items-center gap-2">
                         <h3 className="text-lg font-bold text-gray-900 dark:text-foreground">{tx.name}</h3>
-                        <span className="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">{tx.category}</span>
+                        <span className="text-xs font-medium text-[#4A3A30] bg-[#FCFAF7] guide-alert-bg-amber-open px-2 py-0.5 rounded-full">{tx.category}</span>
                       </div>
                       <p className="text-sm text-gray-500 dark:text-muted-foreground">{tx.indication}</p>
                     </div>
@@ -615,13 +615,13 @@ export default function InfertilidadeMasculina() {
                 {openTreatment === i && (
                   <div className="px-5 pb-5">
                     <p className="text-gray-700 dark:text-foreground mb-3">{tx.description}</p>
-                    <div className="bg-amber-50 rounded-lg p-3 mb-3">
-                      <p className="text-sm font-medium text-amber-800">{tx.evidence}</p>
+                    <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-3 mb-3">
+                      <p className="text-sm font-medium text-[#2E2520]">{tx.evidence}</p>
                     </div>
                     <ul className="space-y-2">
                       {tx.details.map((detail, di) => (
                         <li key={di} className="flex items-start gap-2">
-                          <Check className="w-4 h-4 text-amber-600 flex-shrink-0 mt-0.5" />
+                          <Check className="w-4 h-4 flex-shrink-0 mt-0.5" style={{ color: "#B7C0A1" }} />
                           <span className="text-gray-700 dark:text-foreground text-sm">{detail}</span>
                         </li>
                       ))}
@@ -659,7 +659,7 @@ export default function InfertilidadeMasculina() {
                 transition={{ delay: i * 0.05 }}
                 className="flex items-start gap-3 bg-white dark:bg-card rounded-lg p-4 shadow-sm border border-gray-100"
               >
-                <ArrowRight className="w-4 h-4 text-amber-600 flex-shrink-0 mt-1" />
+                <ArrowRight className="w-4 h-4 flex-shrink-0 mt-1" style={{ color: "#E1B58A" }} />
                 <p className="text-gray-700 dark:text-foreground text-sm">{item}</p>
               </motion.div>
             ))}
@@ -705,11 +705,11 @@ export default function InfertilidadeMasculina() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-amber-600 to-amber-700">
+      <section className="py-16 bg-[#2E2520] guide-dark">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="text-3xl font-bold text-white mb-4">Avaliação Especializada em Fertilidade Masculina</h2>
-            <p className="text-amber-100 text-lg mb-8 max-w-2xl mx-auto">
+            <p className="text-[#E7E1DA] text-lg mb-8 max-w-2xl mx-auto">
               O diagnóstico precoce e o tratamento adequado podem restaurar a fertilidade natural em muitos casos.
               Agende uma consulta para avaliação individualizada.
             </p>
@@ -718,7 +718,7 @@ export default function InfertilidadeMasculina() {
                 href={getWhatsAppUrl({ page: "infertilidade" })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-white dark:bg-card text-amber-700 px-8 py-3 rounded-lg font-semibold hover:bg-amber-50 transition-colors shadow-lg"
+                className="inline-flex items-center justify-center gap-2 bg-white dark:bg-card text-[#4A3A30] px-8 py-3 rounded-lg font-semibold hover:bg-[#F7F5F2] guide-alert-bg-amber-open transition-colors"
               >
                 Agendar pelo WhatsApp
                 <ArrowRight className="w-4 h-4" />
@@ -727,7 +727,7 @@ export default function InfertilidadeMasculina() {
                 href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=infertilidade-masculina" onClick={() => trackDoctoraliaClick("infertilidade_masculina")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-amber-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-amber-400 transition-colors border border-amber-400"
+                className="inline-flex items-center justify-center gap-2 bg-[#4A3A30] guide-alert-bg-amber-open text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#2E2520] transition-colors border border-[#8D7B6B]"
               >
                 Agendar pela Doctoralia
                 <ArrowRight className="w-4 h-4" />
@@ -744,7 +744,7 @@ export default function InfertilidadeMasculina() {
           <ol className="space-y-2">
             {references.map((ref) => (
               <li key={ref.num} className="text-sm text-gray-600 dark:text-muted-foreground flex gap-2">
-                <span className="font-semibold text-amber-700 flex-shrink-0">[{ref.num}]</span>
+                <span className="font-semibold text-[#4A3A30] flex-shrink-0">[{ref.num}]</span>
                 <span>{ref.text}</span>
               </li>
             ))}

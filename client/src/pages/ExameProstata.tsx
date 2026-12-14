@@ -42,7 +42,7 @@ export default function ExameProstata() {
       <section className="py-16 bg-white dark:bg-card">
         <div className="container max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-amber-50 to-blue-50 border-l-4 border-[#B87333] p-6 rounded-r-lg mb-10">
+            <div className="bg-[#FCFAF7] border-l border-[#B87333] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 O exame de próstata é um dos procedimentos mais importantes para a saúde do homem, mas também um dos mais cercados de mitos e tabus. Segundo a <strong>Sociedade Brasileira de Urologia (SBU)</strong>, o rastreamento deve começar aos <strong>50 anos</strong> para a população geral e aos <strong>45 anos</strong> para homens com fatores de risco (histórico familiar, raça negra). A <strong>European Association of Urology (EAU 2026)</strong> recomenda uma abordagem baseada em risco, iniciando com PSA a partir dos 50 anos (45 com história familiar ou ascendência africana; 40 em portadores de mutação BRCA2).
               </p>
@@ -56,9 +56,9 @@ export default function ExameProstata() {
               O "exame de próstata" na verdade engloba dois procedimentos complementares que, juntos, oferecem a melhor avaliação da saúde prostática:
             </p>
             <div className="grid md:grid-cols-2 gap-6 mt-8">
-              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 bg-[#B87333]/10 rounded-lg flex items-center justify-center mb-4">
-                  <Stethoscope className="w-6 h-6 text-[#B87333]" />
+              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                  <Stethoscope className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                 </div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3">Toque Retal (TR)</h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-3">
@@ -67,15 +67,15 @@ export default function ExameProstata() {
                 <ul className="space-y-2">
                   {["Avalia tamanho e consistência", "Detecta nódulos e assimetrias", "Complementa o PSA", "Indolor na maioria dos casos"].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-[#B87333] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 bg-[#B87333]/10 rounded-lg flex items-center justify-center mb-4">
-                  <Activity className="w-6 h-6 text-[#B87333]" />
+              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                  <Activity className="w-6 h-6" style={{ color: "#B7C0A1" }} />
                 </div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3">PSA (Antígeno Prostático Específico)</h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-3">
@@ -84,7 +84,7 @@ export default function ExameProstata() {
                 <ul className="space-y-2">
                   {["Exame de sangue simples", "Valores normais: até 4,0 ng/mL*", "Avalia risco de câncer", "Monitora tratamentos"].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-[#B87333] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
@@ -122,7 +122,7 @@ export default function ExameProstata() {
               ].map((item, i) => (
                 <div key={i} className="bg-gray-50 dark:bg-card rounded-xl p-6 border border-gray-100">
                   <div className="flex items-start gap-3">
-                    <Shield className="w-5 h-5 text-[#B87333] mt-1 shrink-0" />
+                    <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Shield className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
                     <div>
                       <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-1">{item.org}</h3>
                       <p className="text-[#334155] text-sm leading-relaxed">{item.rec}</p>
@@ -146,8 +146,8 @@ export default function ExameProstata() {
               ].map((item, i) => (
                 <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center">
-                      <item.icon className="w-5 h-5 text-red-500" />
+                    <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center">
+                      <item.icon className="w-5 h-5" style={{ color: "#D8A5A5" }} />
                     </div>
                     <h3 className="font-bold text-[#1C3D5A] dark:text-foreground">{item.title}</h3>
                   </div>
@@ -199,8 +199,8 @@ export default function ExameProstata() {
                   </li>
                 ))}
               </ul>
-              <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-                <p className="text-sm text-amber-800">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4">
+                <p className="text-sm text-[#2E2520]">
                   <strong>Importante:</strong> O PSA elevado NÃO significa necessariamente câncer. Diversas condições benignas podem elevar o PSA, como hiperplasia prostática benigna (HPB), prostatite e infecção urinária. A interpretação deve ser feita pelo urologista considerando o contexto clínico completo.
                 </p>
               </div>
@@ -218,9 +218,9 @@ export default function ExameProstata() {
                 { myth: "O toque retal pode ser substituído apenas pelo PSA", truth: "Ambos os exames são complementares. Cerca de 18% dos cânceres de próstata são detectados apenas pelo toque retal alterado, independentemente do PSA (EAU 2026). O toque retal pode detectar tumores que o PSA não identifica.", isMyth: true },
                 { myth: "O diagnóstico precoce salva vidas", truth: "Quando detectado em estágio inicial, o câncer de próstata tem taxa de sobrevida em 5 anos superior a 99% (AUA 2024). O rastreamento adequado é a chave para o diagnóstico precoce.", isMyth: false },
               ].map((item, i) => (
-                <div key={i} className={`rounded-xl p-5 border ${item.isMyth ? "bg-red-50/50 border-red-100" : "bg-green-50/50 border-green-100"}`}>
+                <div key={i} className={`rounded-xl p-5 border ${item.isMyth ? "bg-[#FCFAF7] guide-alert-bg-amber-open border-[#C9B6A3]" : "bg-[#FCFAF7] border-[#E7E1DA]"}`}>
                   <div className="flex items-start gap-3">
-                    <span className={`text-xs font-bold px-2 py-1 rounded ${item.isMyth ? "bg-red-100 text-red-700" : "bg-green-100 text-green-700"}`}>
+                    <span className={`text-xs font-bold px-2 py-1 rounded ${item.isMyth ? "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]" : "bg-[#FCFAF7] text-[#4A3A30]"}`}>
                       {item.isMyth ? "MITO" : "VERDADE"}
                     </span>
                     <div>
@@ -248,7 +248,7 @@ export default function ExameProstata() {
               ].map((item, i) => (
                 <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm">
                   <div className="flex items-center gap-3 mb-3">
-                    <FileText className="w-5 h-5 text-[#B87333]" />
+                    <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><FileText className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} /></span>
                     <h3 className="font-bold text-[#1C3D5A] dark:text-foreground">{item.title}</h3>
                   </div>
                   <p className="text-sm text-[#334155] leading-relaxed mb-2">{item.desc}</p>

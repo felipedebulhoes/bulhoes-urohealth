@@ -85,12 +85,11 @@ export default function SindromeMetabolica() {
       title="Síndrome Metabólica e Saúde Masculina"
       subtitle="Peso, Testosterona e Envelhecimento Saudável"
       description="Entenda a relação entre síndrome metabólica, testosterona e qualidade de vida, e como exercícios aeróbicos e de resistência são fundamentais para um bom envelhecimento."
-      accentColor="#059669"
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
-          <div className="prose prose-lg max-w-none prose-headings:text-[#1C3D5A] dark:text-foreground prose-p:text-[#1C3D5A] dark:text-foreground/65 prose-p:leading-relaxed prose-strong:text-[#1C3D5A] dark:text-foreground/80">
+          <div className="guide-article">
             <p>
               A <strong>síndrome metabólica</strong> é um conjunto de fatores de risco cardiovascular — obesidade abdominal, hipertensão, dislipidemia e resistência insulínica — que afeta cerca de <strong>30-40% dos homens acima de 50 anos</strong>. Sua relação com a <strong>testosterona</strong> é bidirecional: a obesidade reduz os níveis de testosterona, e a deficiência de testosterona favorece o acúmulo de gordura visceral, criando um <strong>ciclo vicioso</strong> que acelera o envelhecimento e aumenta o risco de diabetes, doenças cardiovasculares e disfunção sexual.
             </p>
@@ -111,8 +110,8 @@ export default function SindromeMetabolica() {
             <div className="grid md:grid-cols-2 gap-6">
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center shrink-0">
-                    <TrendingDown className="w-4 h-4 text-red-600" />
+                  <div className="w-8 h-8 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                    <TrendingDown className="w-4 h-4" style={{ color: "#D8A5A5" }} />
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Obesidade → ↓ Testosterona</h3>
@@ -122,8 +121,8 @@ export default function SindromeMetabolica() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-red-100 flex items-center justify-center shrink-0">
-                    <TrendingDown className="w-4 h-4 text-red-600" />
+                  <div className="w-8 h-8 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                    <TrendingDown className="w-4 h-4" style={{ color: "#D8A5A5" }} />
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-1">↓ Testosterona → Mais Obesidade</h3>
@@ -135,8 +134,8 @@ export default function SindromeMetabolica() {
               </div>
               <div className="space-y-4">
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
-                    <TrendingUp className="w-4 h-4 text-amber-600" />
+                  <div className="w-8 h-8 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                    <TrendingUp className="w-4 h-4" style={{ color: "#E1B58A" }} />
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Perda de Peso → ↑ Testosterona</h3>
@@ -146,8 +145,8 @@ export default function SindromeMetabolica() {
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <div className="w-8 h-8 rounded-full bg-amber-100 flex items-center justify-center shrink-0">
-                    <TrendingUp className="w-4 h-4 text-amber-600" />
+                  <div className="w-8 h-8 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                    <TrendingUp className="w-4 h-4" style={{ color: "#E1B58A" }} />
                   </div>
                   <div>
                     <h3 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Exercício → Quebra o Ciclo</h3>
@@ -181,11 +180,11 @@ export default function SindromeMetabolica() {
                 transition={{ delay: i * 0.08 }}
                 className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 p-4 text-center"
               >
-                <div className="w-8 h-8 rounded-full bg-red-50 flex items-center justify-center text-red-500 mx-auto mb-2">
+                <div className="w-8 h-8 rounded-full bg-[#FCFAF7] guide-alert-bg-amber-open flex items-center justify-center text-[#4A3A30] mx-auto mb-2">
                   {c.icon}
                 </div>
                 <h3 className="text-xs font-semibold text-[#1C3D5A] dark:text-foreground mb-1">{c.name}</h3>
-                <p className="text-xs text-red-600 font-medium">{c.value}</p>
+                <p className="text-xs text-[#4A3A30] font-medium">{c.value}</p>
               </motion.div>
             ))}
           </div>
@@ -231,17 +230,17 @@ export default function SindromeMetabolica() {
                   <div className="grid sm:grid-cols-2 gap-2 mb-4">
                     {ex.benefits.map((b, j) => (
                       <div key={j} className="flex items-start gap-2 bg-[#F8FAFB] rounded-lg p-2.5">
-                        <Check className="w-3 h-3 mt-0.5 shrink-0 text-amber-500" />
+                        <Check className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                         <span className="text-xs text-[#1C3D5A] dark:text-foreground/55">{b}</span>
                       </div>
                     ))}
                   </div>
-                  <div className="bg-violet-50 rounded-lg p-3">
-                    <h4 className="text-xs font-semibold text-violet-700 mb-1 flex items-center gap-1">
+                  <div className="bg-[#FCFAF7] rounded-lg p-3">
+                    <h4 className="text-xs font-semibold text-[#4A3A30] mb-1 flex items-center gap-1">
                       <Brain className="w-3 h-3" /> Efeito na Testosterona
                     </h4>
-                    <p className="text-xs text-violet-800/70 leading-relaxed">{ex.testosteroneEffect}</p>
-                    <p className="text-[10px] text-violet-600 mt-1">{ex.source}</p>
+                    <p className="text-xs text-[#2E2520] leading-relaxed">{ex.testosteroneEffect}</p>
+                    <p className="text-[10px] text-[#4A3A30] mt-1">{ex.source}</p>
                   </div>
                 </div>
               </motion.div>
@@ -273,7 +272,7 @@ export default function SindromeMetabolica() {
                 transition={{ delay: i * 0.06 }}
                 className="flex items-start gap-4 bg-white dark:bg-card rounded-xl p-5 border border-[#1C3D5A]/6"
               >
-                <div className="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
+                <div className="w-10 h-10 rounded-lg bg-[#FCFAF7] guide-alert-bg-amber-open flex items-center justify-center text-[#4A3A30] shrink-0">
                   {rec.icon}
                 </div>
                 <div>
@@ -289,7 +288,7 @@ export default function SindromeMetabolica() {
       {/* Key message */}
       <section className="py-12 lg:py-16 bg-[#F8FAFB]">
         <div className="container max-w-3xl">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 lg:p-8">
+          <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6 lg:p-8">
             <h3 className="text-lg font-semibold text-[#1C3D5A] dark:text-foreground mb-3">Mensagem Principal</h3>
             <p className="text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">
               O envelhecimento saudável do homem depende de um tripé: <strong>controle do peso</strong>, <strong>exercício físico regular</strong> (aeróbico + resistência) e <strong>equilíbrio hormonal</strong>. A síndrome metabólica e o hipogonadismo são condições tratáveis que, quando abordadas de forma integrada, permitem uma melhora significativa da qualidade de vida, da função sexual, da composição corporal e da saúde cardiovascular. Agende uma consulta para avaliarmos seu perfil metabólico e hormonal de forma personalizada.

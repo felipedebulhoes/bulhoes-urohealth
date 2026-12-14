@@ -74,7 +74,7 @@ export default function TratamentoCancerProstata() {
       <section className="py-16 bg-white dark:bg-card">
         <div className="container max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-amber-50 to-blue-50 border-l-4 border-[#B87333] p-6 rounded-r-lg mb-10">
+            <div className="bg-[#FCFAF7] border-l border-[#B87333] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 O câncer de próstata é o <strong>tumor sólido mais comum no homem</strong> e a segunda causa de morte por câncer no sexo masculino. Felizmente, quando diagnosticado em estágio localizado, as taxas de cura são elevadas. A escolha do tratamento depende do <strong>grupo de risco</strong> (baseado em PSA, Gleason/ISUP e estadiamento), da <strong>expectativa de vida</strong> do paciente e de suas <strong>preferências pessoais</strong>. As diretrizes da <strong>European Association of Urology (EAU 2026)</strong> recomendam uma abordagem individualizada, com decisão compartilhada entre médico e paciente.
               </p>
@@ -82,29 +82,29 @@ export default function TratamentoCancerProstata() {
 
             <div className="grid md:grid-cols-3 gap-6 mb-10">
               <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm text-center">
-                <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Eye className="w-6 h-6 text-[#B87333]" />
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mx-auto mb-3">
+                  <Eye className="w-6 h-6 text-[#B87333]" style={{ color: "#C9B6A3" }} />
                 </div>
                 <h3 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Vigilância Ativa</h3>
                 <p className="text-sm text-gray-600 dark:text-muted-foreground">Monitoramento rigoroso sem tratamento imediato para tumores de baixo risco</p>
               </div>
               <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm text-center">
-                <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Cpu className="w-6 h-6 text-[#B87333]" />
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mx-auto mb-3">
+                  <Cpu className="w-6 h-6 text-[#B87333]" style={{ color: "#C9B6A3" }} />
                 </div>
                 <h3 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Cirurgia Robótica</h3>
                 <p className="text-sm text-gray-600 dark:text-muted-foreground">Prostatectomia radical assistida por robô (RARP) — padrão-ouro cirúrgico</p>
               </div>
               <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm text-center">
-                <div className="w-12 h-12 bg-amber-50 rounded-full flex items-center justify-center mx-auto mb-3">
-                  <Radiation className="w-6 h-6 text-[#B87333]" />
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mx-auto mb-3">
+                  <Radiation className="w-6 h-6 text-[#B87333]" style={{ color: "#C9B6A3" }} />
                 </div>
                 <h3 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Radioterapia</h3>
                 <p className="text-sm text-gray-600 dark:text-muted-foreground">IMRT/VMAT, braquiterapia e SBRT com ou sem hormonioterapia</p>
               </div>
             </div>
 
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground">
+            <div className="guide-article">
               <p>
                 Este guia apresenta as principais modalidades de tratamento do câncer de próstata localizado e localmente avançado, com dados de ensaios clínicos randomizados e recomendações das principais sociedades urológicas internacionais.
               </p>
@@ -139,26 +139,26 @@ export default function TratamentoCancerProstata() {
                   </tr>
                 </thead>
                 <tbody className="divide-y divide-gray-100">
-                  <tr className="bg-green-50">
-                    <td className="px-4 py-3 font-medium text-green-800">Baixo Risco</td>
+                  <tr className="bg-[#FCFAF7]">
+                    <td className="px-4 py-3 font-medium text-[#2E2520]">Baixo Risco</td>
                     <td className="px-4 py-3 text-sm">&lt; 10 ng/mL</td>
                     <td className="px-4 py-3 text-sm">ISUP 1 (Gleason 3+3=6)</td>
                     <td className="px-4 py-3 text-sm">cT1–cT2</td>
                   </tr>
-                  <tr className="bg-yellow-50">
-                    <td className="px-4 py-3 font-medium text-yellow-800">Risco Intermediário</td>
+                  <tr className="bg-[#FCFAF7]">
+                    <td className="px-4 py-3 font-medium text-[#2E2520]">Risco Intermediário</td>
                     <td className="px-4 py-3 text-sm">10–20 ng/mL</td>
                     <td className="px-4 py-3 text-sm">ISUP 2–3 (Gleason 3+4 ou 4+3)</td>
                     <td className="px-4 py-3 text-sm">cT1–cT2</td>
                   </tr>
-                  <tr className="bg-orange-50">
-                    <td className="px-4 py-3 font-medium text-orange-800">Alto Risco</td>
+                  <tr className="bg-[#FCFAF7] guide-alert-bg-amber-open">
+                    <td className="px-4 py-3 font-medium text-[#2E2520]">Alto Risco</td>
                     <td className="px-4 py-3 text-sm">&gt; 20 ng/mL</td>
                     <td className="px-4 py-3 text-sm">ISUP 4–5 (Gleason ≥ 4+4=8)</td>
                     <td className="px-4 py-3 text-sm">cT1–cT2</td>
                   </tr>
-                  <tr className="bg-red-50">
-                    <td className="px-4 py-3 font-medium text-red-800">Localmente Avançado</td>
+                  <tr className="bg-[#FCFAF7] guide-alert-bg-amber-open">
+                    <td className="px-4 py-3 font-medium text-[#2E2520]">Localmente Avançado</td>
                     <td className="px-4 py-3 text-sm">Qualquer</td>
                     <td className="px-4 py-3 text-sm">Qualquer</td>
                     <td className="px-4 py-3 text-sm">cT3–cT4 ou N+</td>
@@ -167,8 +167,8 @@ export default function TratamentoCancerProstata() {
               </table>
             </div>
 
-            <div className="bg-blue-50 border border-blue-100 rounded-xl p-5">
-              <p className="text-sm text-blue-800">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-5">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Nota:</strong> A classificação de risco intermediário é subdividida em <strong>favorável</strong> (ISUP 2 com PSA &lt; 10, ou ISUP 1 com PSA 10–20) e <strong>desfavorável</strong> (ISUP 2 com PSA 10–20, ou ISUP 3). Essa distinção influencia diretamente a escolha terapêutica (EAU 2026, Tabela 4.3).
               </p>
             </div>
@@ -187,7 +187,7 @@ export default function TratamentoCancerProstata() {
               <h2 className="text-2xl font-bold text-[#1C3D5A] dark:text-foreground">Vigilância Ativa (Active Surveillance)</h2>
             </div>
 
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground mb-8">
+            <div className="guide-article mb-8">
               <p>
                 A vigilância ativa (VA) é a <strong>estratégia padrão para câncer de próstata de baixo risco</strong> em pacientes com expectativa de vida superior a 10 anos (EAU 2026, recomendação <strong>Strong</strong>). O objetivo é evitar o sobretratamento — e seus efeitos colaterais — sem comprometer a sobrevida, monitorando rigorosamente o paciente para intervir caso haja progressão da doença.
               </p>
@@ -205,7 +205,7 @@ export default function TratamentoCancerProstata() {
                   { label: "Exclusão", value: "ISUP GG ≥ 3, cribriform, ductal, invasão perineural" },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-3 items-start">
-                    <CheckCircle2 className="w-5 h-5 text-[#B87333] mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                     <div>
                       <span className="font-medium text-[#1C3D5A] dark:text-foreground">{item.label}:</span>{" "}
                       <span className="text-gray-600 dark:text-muted-foreground text-sm">{item.value}</span>
@@ -226,14 +226,14 @@ export default function TratamentoCancerProstata() {
                   { icon: FileText, text: "Rebiópsias periódicas guiadas por MRI (a cada 2–3 anos)" },
                 ].map((item, i) => (
                   <div key={i} className="flex gap-3 items-center">
-                    <item.icon className="w-5 h-5 text-[#B87333] shrink-0" />
+                    <item.icon className="w-5 h-5 shrink-0" style={{ color: "#C9B6A3" }} />
                     <span className="text-gray-700 dark:text-foreground text-sm">{item.text}</span>
                   </div>
                 ))}
               </div>
             </div>
 
-            <div className="bg-amber-50 border border-amber-100 rounded-xl p-6 mb-8">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6 mb-8">
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4">Evidências: Estudo ProtecT (15 anos)</h3>
               <p className="text-gray-700 dark:text-foreground text-sm mb-4">
                 O estudo ProtecT (Hamdy et al., NEJM 2023) randomizou 1.643 pacientes em três braços: monitoramento ativo, prostatectomia radical e radioterapia. Após 15 anos de seguimento:
@@ -257,9 +257,9 @@ export default function TratamentoCancerProstata() {
                     </tr>
                     <tr className="bg-gray-50 dark:bg-card">
                       <td className="px-3 py-2 font-medium">Progressão metastática</td>
-                      <td className="px-3 py-2 text-center text-orange-600 font-medium">9,4%</td>
-                      <td className="px-3 py-2 text-center text-green-600 font-medium">4,7%</td>
-                      <td className="px-3 py-2 text-center text-green-600 font-medium">5,0%</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">9,4%</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">4,7%</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">5,0%</td>
                     </tr>
                     <tr>
                       <td className="px-3 py-2 font-medium">Progressão clínica</td>
@@ -281,11 +281,11 @@ export default function TratamentoCancerProstata() {
               </p>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-5">
               <div className="flex gap-3">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><AlertTriangle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
                 <div>
-                  <p className="text-sm text-amber-800">
+                  <p className="text-sm text-[#2E2520]">
                     <strong>Importante:</strong> Embora a sobrevida câncer-específica seja semelhante entre as três estratégias, a vigilância ativa apresenta maior risco de progressão metastática (9,4% vs ~5%). Por isso, o acompanhamento rigoroso com MRI e rebiópsias é fundamental para identificar precocemente a necessidade de tratamento curativo.
                   </p>
                 </div>
@@ -306,7 +306,7 @@ export default function TratamentoCancerProstata() {
               <h2 className="text-2xl font-bold text-[#1C3D5A] dark:text-foreground">Prostatectomia Radical Robótica (RARP)</h2>
             </div>
 
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground mb-8">
+            <div className="guide-article mb-8">
               <p>
                 A prostatectomia radical é o <strong>tratamento cirúrgico padrão</strong> para o câncer de próstata localizado em pacientes com expectativa de vida superior a 10 anos. A técnica <strong>robótica (RARP — Robot-Assisted Radical Prostatectomy)</strong> é atualmente a abordagem mais utilizada mundialmente, oferecendo vantagens em termos de recuperação funcional precoce quando comparada à cirurgia aberta (RRP).
               </p>
@@ -328,31 +328,31 @@ export default function TratamentoCancerProstata() {
                   <tbody className="divide-y divide-gray-100 text-sm">
                     <tr>
                       <td className="px-3 py-2 font-medium">Continência 3 meses</td>
-                      <td className="px-3 py-2 text-center text-green-600 font-medium">80%</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">80%</td>
                       <td className="px-3 py-2 text-center">65%</td>
                       <td className="px-3 py-2 text-center">p = 0,002</td>
                     </tr>
                     <tr className="bg-gray-50 dark:bg-card">
                       <td className="px-3 py-2 font-medium">Continência 6 meses</td>
-                      <td className="px-3 py-2 text-center text-green-600 font-medium">90%</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">90%</td>
                       <td className="px-3 py-2 text-center">82%</td>
                       <td className="px-3 py-2 text-center">p = 0,04</td>
                     </tr>
                     <tr>
                       <td className="px-3 py-2 font-medium">Continência 18 meses</td>
-                      <td className="px-3 py-2 text-center text-green-600 font-medium">95%</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">95%</td>
                       <td className="px-3 py-2 text-center">79%</td>
                       <td className="px-3 py-2 text-center">p &lt; 0,001</td>
                     </tr>
                     <tr className="bg-gray-50 dark:bg-card">
                       <td className="px-3 py-2 font-medium">Recuperação erétil</td>
-                      <td className="px-3 py-2 text-center text-green-600 font-medium">OR 4,05</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">OR 4,05</td>
                       <td className="px-3 py-2 text-center">Referência</td>
                       <td className="px-3 py-2 text-center">p = 0,003</td>
                     </tr>
                     <tr>
                       <td className="px-3 py-2 font-medium">Complicações pós-op</td>
-                      <td className="px-3 py-2 text-center text-green-600 font-medium">4%</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">4%</td>
                       <td className="px-3 py-2 text-center">9%</td>
                       <td className="px-3 py-2 text-center">—</td>
                     </tr>
@@ -373,7 +373,7 @@ export default function TratamentoCancerProstata() {
             <div className="grid md:grid-cols-2 gap-6 mb-8">
               <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm">
                 <h4 className="font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Shield className="w-5 h-5 text-[#B87333]" />
+                  <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Shield className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
                   Preservação Neurovascular
                 </h4>
                 <p className="text-sm text-gray-600 dark:text-muted-foreground">
@@ -382,7 +382,7 @@ export default function TratamentoCancerProstata() {
               </div>
               <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm">
                 <h4 className="font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Target className="w-5 h-5 text-[#B87333]" />
+                  <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Target className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} /></span>
                   Linfadenectomia (ePLND)
                 </h4>
                 <p className="text-sm text-gray-600 dark:text-muted-foreground">
@@ -395,21 +395,21 @@ export default function TratamentoCancerProstata() {
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4">Indicações por Grupo de Risco</h3>
               <div className="space-y-4">
                 <div className="flex gap-3">
-                  <div className="w-3 h-3 bg-green-500 rounded-full mt-1.5 shrink-0"></div>
+                  <div className="w-3 h-3 bg-[#4A3A30] rounded-full mt-1.5 shrink-0"></div>
                   <div>
                     <span className="font-medium text-[#1C3D5A] dark:text-foreground">Baixo Risco:</span>{" "}
                     <span className="text-gray-600 dark:text-muted-foreground text-sm">Vigilância ativa é o padrão. RP não é recomendada de rotina (sobretratamento).</span>
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <div className="w-3 h-3 bg-yellow-500 rounded-full mt-1.5 shrink-0"></div>
+                  <div className="w-3 h-3 bg-[#4A3A30] rounded-full mt-1.5 shrink-0"></div>
                   <div>
                     <span className="font-medium text-[#1C3D5A] dark:text-foreground">Risco Intermediário:</span>{" "}
                     <span className="text-gray-600 dark:text-muted-foreground text-sm">RP é opção padrão para expectativa de vida &gt; 10 anos (Strong). Nerve-sparing quando possível.</span>
                   </div>
                 </div>
                 <div className="flex gap-3">
-                  <div className="w-3 h-3 bg-red-500 rounded-full mt-1.5 shrink-0"></div>
+                  <div className="w-3 h-3 bg-[#4A3A30] guide-alert-bg-amber-open rounded-full mt-1.5 shrink-0"></div>
                   <div>
                     <span className="font-medium text-[#1C3D5A] dark:text-foreground">Alto Risco:</span>{" "}
                     <span className="text-gray-600 dark:text-muted-foreground text-sm">RP é opção em pacientes selecionados com baixo volume tumoral. Pode ser parte de tratamento multimodal (RP + RT adjuvante/salvamento). ePLND obrigatória.</span>
@@ -419,7 +419,7 @@ export default function TratamentoCancerProstata() {
             </div>
 
             <Link href="/educativo/cirurgia-robotica">
-              <div className="bg-gradient-to-r from-amber-50 to-blue-50 border border-amber-200 rounded-xl p-5 cursor-pointer hover:shadow-md transition-shadow">
+              <div className="bg-[#FCFAF7] border border-[#C9B6A3] guide-alert-bg-amber-open rounded-xl p-5 cursor-pointer transition-shadow">
                 <div className="flex items-center justify-between">
                   <div>
                     <p className="font-semibold text-[#1C3D5A] dark:text-foreground">Saiba mais sobre Cirurgia Robótica em Urologia</p>
@@ -444,7 +444,7 @@ export default function TratamentoCancerProstata() {
               <h2 className="text-2xl font-bold text-[#1C3D5A] dark:text-foreground">Radioterapia</h2>
             </div>
 
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground mb-8">
+            <div className="guide-article mb-8">
               <p>
                 A radioterapia é uma <strong>alternativa curativa à cirurgia</strong> para o câncer de próstata localizado e localmente avançado. As técnicas modernas — IMRT (Intensity-Modulated Radiation Therapy), VMAT (Volumetric Modulated Arc Therapy) e IGRT (Image-Guided Radiation Therapy) — permitem doses elevadas ao tumor com menor toxicidade aos tecidos adjacentes.
               </p>
@@ -453,7 +453,7 @@ export default function TratamentoCancerProstata() {
             {/* EBRT */}
             <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm mb-8">
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-                <Zap className="w-5 h-5 text-[#B87333]" />
+                <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Zap className="w-3.5 h-3.5" style={{ color: "#C9B6A3" }} /></span>
                 Radioterapia Externa (EBRT)
               </h3>
               <div className="space-y-4 text-sm text-gray-700 dark:text-foreground">
@@ -501,11 +501,11 @@ export default function TratamentoCancerProstata() {
             {/* Braquiterapia */}
             <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm mb-8">
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-                <CircleDot className="w-5 h-5 text-[#B87333]" />
+                <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><CircleDot className="w-3.5 h-3.5" style={{ color: "#C9B6A3" }} /></span>
                 Braquiterapia
               </h3>
               <div className="grid md:grid-cols-2 gap-6">
-                <div className="bg-blue-50 rounded-lg p-4">
+                <div className="bg-[#FCFAF7] rounded-lg p-4">
                   <h4 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-2">LDR (Baixa Taxa de Dose)</h4>
                   <ul className="text-sm text-gray-700 dark:text-foreground space-y-1">
                     <li>• Sementes radioativas permanentes (I-125 ou Pd-103)</li>
@@ -515,7 +515,7 @@ export default function TratamentoCancerProstata() {
                     <li>• Requer boa função urinária (IPSS baixo)</li>
                   </ul>
                 </div>
-                <div className="bg-purple-50 rounded-lg p-4">
+                <div className="bg-[#FCFAF7] rounded-lg p-4">
                   <h4 className="font-semibold text-[#1C3D5A] dark:text-foreground mb-2">HDR (Alta Taxa de Dose)</h4>
                   <ul className="text-sm text-gray-700 dark:text-foreground space-y-1">
                     <li>• Fonte temporária (Ir-192), fracionada</li>
@@ -531,7 +531,7 @@ export default function TratamentoCancerProstata() {
             {/* ADT + RT */}
             <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm mb-8">
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-                <Swords className="w-5 h-5 text-[#B87333]" />
+                <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Swords className="w-3.5 h-3.5" style={{ color: "#C9B6A3" }} /></span>
                 Hormonioterapia (ADT) Combinada com Radioterapia
               </h3>
               <div className="text-sm text-gray-700 dark:text-foreground space-y-3">
@@ -539,23 +539,23 @@ export default function TratamentoCancerProstata() {
                   A combinação de radioterapia com terapia de deprivação androgênica (ADT) é superior à radioterapia isolada, conforme demonstrado por múltiplos ensaios clínicos randomizados (EAU 2026, Section 6.2.3.a.4):
                 </p>
                 <div className="grid md:grid-cols-2 gap-4">
-                  <div className="bg-yellow-50 rounded-lg p-4 border border-yellow-100">
-                    <h5 className="font-semibold text-yellow-800 mb-2">Risco Intermediário</h5>
-                    <p className="text-yellow-700">ADT de <strong>curta duração (4–6 meses)</strong> combinada com EBRT. O estudo RTOG 0815 demonstrou melhora na sobrevida livre de recorrência bioquímica, metástases e CSS.</p>
+                  <div className="bg-[#FCFAF7] rounded-lg p-4 border border-[#C9B6A3]">
+                    <h5 className="font-semibold text-[#2E2520] mb-2">Risco Intermediário</h5>
+                    <p className="text-[#4A3A30]">ADT de <strong>curta duração (4–6 meses)</strong> combinada com EBRT. O estudo RTOG 0815 demonstrou melhora na sobrevida livre de recorrência bioquímica, metástases e CSS.</p>
                   </div>
-                  <div className="bg-red-50 rounded-lg p-4 border border-red-100">
-                    <h5 className="font-semibold text-red-800 mb-2">Alto Risco</h5>
-                    <p className="text-red-700">ADT de <strong>longa duração (2–3 anos)</strong> combinada com EBRT. Múltiplos RCTs confirmam benefício em sobrevida global. ADT curta é insuficiente para alto risco.</p>
+                  <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4 border border-[#C9B6A3]">
+                    <h5 className="font-semibold text-[#2E2520] mb-2">Alto Risco</h5>
+                    <p className="text-[#4A3A30]">ADT de <strong>longa duração (2–3 anos)</strong> combinada com EBRT. Múltiplos RCTs confirmam benefício em sobrevida global. ADT curta é insuficiente para alto risco.</p>
                   </div>
                 </div>
               </div>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-5">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-5">
               <div className="flex gap-3">
-                <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0 mt-0.5" />
+                <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><AlertTriangle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
                 <div>
-                  <p className="text-sm text-amber-800">
+                  <p className="text-sm text-[#2E2520]">
                     <strong>Efeitos colaterais da radioterapia:</strong> Toxicidade geniturinária (urgência, frequência, disúria) e gastrointestinal (diarreia, retite) podem ocorrer durante e após o tratamento. A ultra-hipofracionação pode causar maior toxicidade GU aguda (28% vs 23% grau ≥ 2). Espaçadores retais (SpaceOAR) podem reduzir a toxicidade retal.
                   </p>
                 </div>
@@ -577,88 +577,88 @@ export default function TratamentoCancerProstata() {
             </div>
 
             {/* Baixo Risco */}
-            <div className="bg-white dark:bg-card border-l-4 border-green-500 rounded-r-xl p-6 shadow-sm mb-6">
-              <h3 className="text-lg font-bold text-green-800 mb-3">Baixo Risco</h3>
+            <div className="bg-white dark:bg-card border-l border-[#C9B6A3] rounded-r-xl p-6 shadow-sm mb-6">
+              <h3 className="text-lg font-bold text-[#2E2520] mb-3">Baixo Risco</h3>
               <div className="space-y-2 text-sm text-gray-700 dark:text-foreground">
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>Vigilância ativa:</strong> padrão para expectativa de vida &gt; 10 anos (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>Watchful waiting:</strong> padrão para expectativa de vida &lt; 10 anos (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <ShieldAlert className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                  <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><ShieldAlert className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
                   <span>RP, RT ou terapia focal: consideradas sobretratamento neste grupo</span>
                 </div>
               </div>
             </div>
 
             {/* Risco Intermediário */}
-            <div className="bg-white dark:bg-card border-l-4 border-yellow-500 rounded-r-xl p-6 shadow-sm mb-6">
-              <h3 className="text-lg font-bold text-yellow-800 mb-3">Risco Intermediário</h3>
+            <div className="bg-white dark:bg-card border-l border-[#8D7B6B] rounded-r-xl p-6 shadow-sm mb-6">
+              <h3 className="text-lg font-bold text-[#2E2520] mb-3">Risco Intermediário</h3>
               <div className="space-y-2 text-sm text-gray-700 dark:text-foreground">
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>RP (RARP):</strong> oferecer para expectativa de vida &gt; 10 anos, nerve-sparing quando possível (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>EBRT + ADT curta (4–6 meses):</strong> IMRT/VMAT 76–78 Gy ou hipofracionamento moderado (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>Braquiterapia LDR:</strong> monoterapia para risco intermediário favorável (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>SBRT:</strong> 36,25 Gy em 5 fx para risco intermediário favorável (<strong>Weak</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-blue-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>VA:</strong> ISUP GG2 selecionados com baixa extensão (<strong>Weak</strong>)</span>
                 </div>
               </div>
             </div>
 
             {/* Alto Risco */}
-            <div className="bg-white dark:bg-card border-l-4 border-red-500 rounded-r-xl p-6 shadow-sm mb-6">
-              <h3 className="text-lg font-bold text-red-800 mb-3">Alto Risco Localizado</h3>
+            <div className="bg-white dark:bg-card border-l border-[#8D7B6B] guide-alert-bg-amber-open rounded-r-xl p-6 shadow-sm mb-6">
+              <h3 className="text-lg font-bold text-[#2E2520] mb-3">Alto Risco Localizado</h3>
               <div className="space-y-2 text-sm text-gray-700 dark:text-foreground">
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>EBRT + ADT longa (2–3 anos):</strong> padrão de tratamento (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>RP (RARP):</strong> pacientes selecionados, baixo volume, como parte de tratamento multimodal (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>ePLND:</strong> se a linfadenectomia for feita, deve ser estendida (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>Boost com braquiterapia:</strong> LDR ou HDR boost + EBRT para intensificação de dose</span>
                 </div>
               </div>
             </div>
 
             {/* Localmente Avançado */}
-            <div className="bg-white dark:bg-card border-l-4 border-purple-500 rounded-r-xl p-6 shadow-sm">
-              <h3 className="text-lg font-bold text-purple-800 mb-3">Localmente Avançado (cT3–T4 / N+)</h3>
+            <div className="bg-white dark:bg-card border-l border-[#C9B6A3] rounded-r-xl p-6 shadow-sm">
+              <h3 className="text-lg font-bold text-[#2E2520] mb-3">Localmente Avançado (cT3–T4 / N+)</h3>
               <div className="space-y-2 text-sm text-gray-700 dark:text-foreground">
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>EBRT + ADT longa (2–3 anos):</strong> tratamento padrão (<strong>Strong</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>RP multimodal:</strong> pacientes selecionados cN0, como parte de tratamento multimodal (<strong>Weak</strong>)</span>
                 </div>
                 <div className="flex gap-2 items-start">
-                  <CheckCircle2 className="w-4 h-4 text-green-600 mt-0.5 shrink-0" />
+                  <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span><strong>Irradiação pélvica:</strong> considerar em pacientes com alto risco de envolvimento linfonodal</span>
                 </div>
               </div>
@@ -678,7 +678,7 @@ export default function TratamentoCancerProstata() {
               <h2 className="text-2xl font-bold text-[#1C3D5A] dark:text-foreground">Terapias Focais e Investigacionais</h2>
             </div>
 
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground mb-8">
+            <div className="guide-article mb-8">
               <p>
                 As terapias focais tratam apenas a área do tumor dentro da próstata, preservando o tecido saudável. Embora promissoras em termos de redução de efeitos colaterais, a EAU 2026 recomenda que sejam utilizadas <strong>apenas dentro de ensaios clínicos ou registros</strong> (recomendação <strong>Strong</strong>), devido à falta de dados comparativos de longo prazo.
               </p>
@@ -710,7 +710,7 @@ export default function TratamentoCancerProstata() {
                 <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm">
                   <div className="flex items-center justify-between mb-2">
                     <h3 className="font-bold text-[#1C3D5A] dark:text-foreground">{item.title}</h3>
-                    <span className="text-xs bg-amber-100 text-amber-700 px-2 py-1 rounded-full">{item.status}</span>
+                    <span className="text-xs bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30] px-2 py-1 rounded-full">{item.status}</span>
                   </div>
                   <p className="text-sm text-gray-600 dark:text-muted-foreground">{item.desc}</p>
                 </div>
@@ -736,18 +736,18 @@ export default function TratamentoCancerProstata() {
                 A EAU 2026 enfatiza que a escolha do tratamento deve ser uma <strong>decisão compartilhada</strong> entre médico e paciente, considerando não apenas as características do tumor, mas também os valores, preferências e expectativas do paciente em relação à qualidade de vida.
               </p>
               <div className="grid md:grid-cols-3 gap-4">
-                <div className="bg-amber-50 rounded-lg p-4 text-center">
-                  <HeartPulse className="w-8 h-8 text-[#B87333] mx-auto mb-2" />
+                <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4 text-center">
+                  <HeartPulse className="w-8 h-8 mx-auto mb-2" style={{ color: "#D8A5A5" }} />
                   <h5 className="font-semibold text-[#1C3D5A] dark:text-foreground text-sm mb-1">Função Sexual</h5>
                   <p className="text-xs text-gray-600 dark:text-muted-foreground">Preservação da ereção é prioridade? RARP nerve-sparing ou RT podem ser mais adequadas.</p>
                 </div>
-                <div className="bg-amber-50 rounded-lg p-4 text-center">
-                  <Shield className="w-8 h-8 text-[#B87333] mx-auto mb-2" />
+                <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4 text-center">
+                  <Shield className="w-8 h-8 mx-auto mb-2" style={{ color: "#B7C0A1" }} />
                   <h5 className="font-semibold text-[#1C3D5A] dark:text-foreground text-sm mb-1">Continência</h5>
                   <p className="text-xs text-gray-600 dark:text-muted-foreground">Incontinência urinária é mais comum após RP, mas geralmente transitória com RARP.</p>
                 </div>
-                <div className="bg-amber-50 rounded-lg p-4 text-center">
-                  <Clock className="w-8 h-8 text-[#B87333] mx-auto mb-2" />
+                <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4 text-center">
+                  <Clock className="w-8 h-8 mx-auto mb-2" style={{ color: "#B7C0A1" }} />
                   <h5 className="font-semibold text-[#1C3D5A] dark:text-foreground text-sm mb-1">Tempo de Tratamento</h5>
                   <p className="text-xs text-gray-600 dark:text-muted-foreground">RP: recuperação em semanas. RT: sessões por semanas/meses. VA: monitoramento contínuo.</p>
                 </div>
@@ -768,21 +768,21 @@ export default function TratamentoCancerProstata() {
               <h2 className="text-2xl font-bold text-[#1C3D5A] dark:text-foreground">Tratamento em Campinas e São Paulo</h2>
             </div>
 
-            <div className="bg-gradient-to-r from-[#1C3D5A] to-[#0D3B66] rounded-xl p-8 text-white mb-8">
+            <div className="bg-[#2E2520] guide-dark rounded-xl p-8 text-white mb-8">
               <h3 className="text-xl font-bold mb-4">Dr. Felipe de Bulhões — Especialista em Cirurgia Robótica</h3>
               <p className="text-gray-300 mb-6 leading-relaxed">
                 Urologista formado pelo Instituto D'Or de Ensino e Pesquisa, com experiência em cirurgia minimamente invasiva e robótica. Membro da AUA, EAU e SBU. Atendimento em Campinas e São Paulo para avaliação individualizada e discussão das opções de tratamento do câncer de próstata.
               </p>
               <div className="grid md:grid-cols-2 gap-4 mb-6">
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#B87333] shrink-0 mt-0.5" />
+                  <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} /></span>
                   <div>
                     <p className="font-semibold">Campinas Day Hospital</p>
                     <p className="text-sm text-gray-400">R. Antônio Lapa, 1032 — Cambuí, Campinas/SP</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
-                  <MapPin className="w-5 h-5 text-[#B87333] shrink-0 mt-0.5" />
+                  <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} /></span>
                   <div>
                     <p className="font-semibold">São Paulo</p>
                     <p className="text-sm text-gray-400">Atendimento em centros de referência</p>

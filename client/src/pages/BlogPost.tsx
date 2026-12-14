@@ -4,12 +4,12 @@ import { trackDoctoraliaClick, trackWhatsAppClick } from "@/lib/analytics";
  * Blog post detail page with rich typography and reading experience
  */
 import { useParams, Link } from "wouter";
-import { SiteSearchButton } from "@/components/SiteSearch";
+import InternalHeader from "@/components/InternalHeader";
 import { useEffect } from "react";
 import { motion } from "framer-motion";
 import { getPostBySlug } from "@/lib/blogData";
 import { Calendar, Clock, ArrowLeft, CalendarCheck, MessageCircle, Star } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import { buttonVariants } from "@/components/ui/button";
 import LightMarkdown from "@/components/LightMarkdown";
 import { ArticleSchema } from "@/components/SchemaMarkup";
 import { getWhatsAppUrl } from "@/lib/tracking";
@@ -34,11 +34,9 @@ export default function BlogPost() {
     return (
       <div className="min-h-screen bg-white dark:bg-card flex flex-col items-center justify-center">
         <h1 className="text-2xl text-[#1C3D5A] dark:text-foreground mb-4">Artigo não encontrado</h1>
-        <Link href="/blog">
-          <Button variant="outline">
-            <ArrowLeft className="w-4 h-4 mr-2" />
-            Voltar ao Blog
-          </Button>
+        <Link href="/blog" className={buttonVariants({ variant: "outline", className: "min-h-11" })}>
+          <ArrowLeft className="w-4 h-4 mr-2" />
+          Voltar ao Blog
         </Link>
       </div>
     );
@@ -74,47 +72,17 @@ export default function BlogPost() {
         category={post.category}
       />
 
-      {/* Header bar */}
-      <header className="blog-editorial-header bg-[#1C3D5A] py-4 sticky top-0 z-50">
-        <div className="container flex items-center justify-between">
-          <Link href="/">
-            <img
-              loading="eager"
-              decoding="async"
-              src="/brand/logo-site-fundo-escuro.png"
-              alt="Dr. Felipe de Bulhões - Urologista"
-              className="h-12 lg:h-14 w-auto"
-            />
-          </Link>
-          <div className="flex items-center gap-3">
-            <SiteSearchButton className="text-white hover:bg-white/10" />
-            <Link href="/blog">
-              <Button variant="outline" className="text-white border-white/20 hover:bg-white/10 bg-transparent">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Blog
-              </Button>
-            </Link>
-            <CTAButtonWithAnimation
-              href={`https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=blog&utm_campaign=blog-header`}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="max-sm:hidden"
-              onClick={() => trackDoctoraliaClick("blog_post_header")}
-              loadingText="Abrindo agenda…"
-              size="sm"
-              icon={<CalendarCheck className="w-4 h-4" />}
-            >
-              Agendar Consulta
-            </CTAButtonWithAnimation>
-          </div>
-        </div>
-      </header>
+      {/* Cabeçalho único das páginas internas; a trilha na capa substitui o antigo botão "Blog" */}
+      <InternalHeader
+        className="blog-editorial-header"
+        ctaHref={`https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=blog&utm_campaign=blog-header`}
+        onCtaClick={() => trackDoctoraliaClick("blog_post_header")}
+        loadingText="Abrindo agenda…"
+      />
 
       {/* Cover image */}
       <motion.div
-        initial={{ opacity: 0 }}
-        animate={{ opacity: 1 }}
-        transition={{ duration: 0.6 }}
+        initial={false}
         className="relative h-[40vh] lg:h-[50vh] overflow-hidden editorial-cover-frame"
       >
         <img
@@ -147,9 +115,9 @@ export default function BlogPost() {
           <div className="max-w-3xl mx-auto">
             {/* Meta bar */}
             <motion.div
-              initial={{ opacity: 0, y: 10 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.4, delay: 0.2 }}
+              initial={{ y: 8 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
               className="flex flex-wrap items-center justify-between gap-4 pb-8 mb-8 border-b border-[#1C3D5A]/8"
             >
               <div className="flex items-center gap-4">
@@ -180,23 +148,12 @@ export default function BlogPost() {
 
             {/* Article body */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.3 }}
-              className="prose prose-lg max-w-none
-                prose-headings:text-[#1C3D5A] dark:text-foreground prose-headings:font-serif
-                prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-                prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-                prose-p:text-[#1C3D5A] dark:text-foreground/70 prose-p:leading-relaxed
-                prose-strong:text-[#1C3D5A] dark:text-foreground/90
-                prose-li:text-[#1C3D5A] dark:text-foreground/70
-                prose-a:text-[#B87333] prose-a:no-underline hover:prose-a:underline
-                prose-hr:border-[#1C3D5A]/8
-                prose-ol:text-[#1C3D5A] dark:text-foreground/70
-                prose-ul:text-[#1C3D5A] dark:text-foreground/70
-              "
+              initial={{ y: 8 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+              className="min-w-0"
             >
-              <LightMarkdown>{post.content}</LightMarkdown>
+              <LightMarkdown className="blog-article">{post.content}</LightMarkdown>
             </motion.div>
 
             <aside className="mt-10 rounded-xl border border-[#2E2520]/12 bg-[#F7F5F2] p-5 sm:p-6 dark:border-border dark:bg-card">
@@ -224,9 +181,9 @@ export default function BlogPost() {
 
             {/* Share buttons */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.45 }}
+              initial={{ y: 8 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
               className="mt-12 pt-8 border-t border-[#1C3D5A]/8"
             >
               <p className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-4">Compartilhe este artigo</p>
@@ -240,14 +197,11 @@ export default function BlogPost() {
 
             {/* CTA — Agendamento Doctoralia */}
             <motion.div
-              initial={{ opacity: 0, y: 20 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5, delay: 0.5 }}
-              className="mt-14 relative overflow-hidden rounded-2xl"
+              initial={{ y: 8 }}
+              animate={{ y: 0 }}
+              transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+              className="mt-14 relative overflow-hidden rounded-md border border-[#C9B6A3]/40 bg-[#2E2520]"
             >
-              {/* Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A]" />
-              <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '24px 24px' }} />
 
               <div className="relative p-8 lg:p-12">
                 {/* Top accent */}
@@ -317,11 +271,15 @@ export default function BlogPost() {
 
             {/* Back to blog */}
             <div className="mt-10 text-center">
-              <Link href="/blog">
-                <Button variant="ghost" className="text-[#1C3D5A] dark:text-foreground/50 hover:text-[#1C3D5A] dark:text-foreground">
-                  <ArrowLeft className="w-4 h-4 mr-2" />
-                  Voltar ao Blog
-                </Button>
+              <Link
+                href="/blog"
+                className={buttonVariants({
+                  variant: "ghost",
+                  className: "min-h-11 text-[#1C3D5A] dark:text-foreground/50 hover:text-[#1C3D5A] dark:text-foreground",
+                })}
+              >
+                <ArrowLeft className="w-4 h-4 mr-2" />
+                Voltar ao Blog
               </Link>
             </div>
           </div>

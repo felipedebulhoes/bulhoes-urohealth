@@ -249,21 +249,21 @@ html {
    Só deslocamento, sem opacidade: o conteúdo já é visível no HTML pré-renderizado
    e a animação começa no primeiro desenho, sem esperar o JavaScript. */
 @keyframes heroRise {
-  from { transform: translateY(16px); }
+  from { transform: translateY(8px); }
   to { transform: translateY(0); }
 }
 
 @keyframes heroSlideIn {
-  from { transform: translateX(24px); }
+  from { transform: translateX(8px); }
   to { transform: translateX(0); }
 }
 
 .hero-rise {
-  animation: heroRise 0.6s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroRise 0.24s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 .hero-slide-in {
-  animation: heroSlideIn 0.7s cubic-bezier(0.22, 1, 0.36, 1) both;
+  animation: heroSlideIn 0.24s cubic-bezier(0.23, 1, 0.32, 1) both;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -318,12 +318,16 @@ html {
   }
 }
 
-/* Scroll reveal base class */
+/* Scroll reveal: o conteúdo vem visível no HTML. Só os blocos que estão abaixo
+   da tela quando o script roda recebem .reveal-armed e entram ao rolar. */
 .scroll-reveal {
+  transition: opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
+}
+
+.scroll-reveal.reveal-armed:not(.revealed) {
   opacity: 0;
-  transform: translateY(30px);
-  transition: opacity 0.6s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+  transform: translateY(8px);
 }
 
 .scroll-reveal.revealed {
@@ -333,21 +337,24 @@ html {
 
 /* Staggered reveal for children */
 .scroll-reveal-stagger > * {
-  opacity: 0;
-  transform: translateY(20px);
-  transition: opacity 0.5s cubic-bezier(0.4, 0, 0.2, 1),
-              transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.22s cubic-bezier(0.23, 1, 0.32, 1),
+              transform 0.22s cubic-bezier(0.23, 1, 0.32, 1);
 }
 
-.scroll-reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.05s; }
-.scroll-reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.1s; }
-.scroll-reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.15s; }
-.scroll-reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.2s; }
-.scroll-reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.25s; }
-.scroll-reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.3s; }
-.scroll-reveal-stagger.revealed > *:nth-child(7) { transition-delay: 0.35s; }
-.scroll-reveal-stagger.revealed > *:nth-child(8) { transition-delay: 0.4s; }
-.scroll-reveal-stagger.revealed > *:nth-child(9) { transition-delay: 0.45s; }
+.scroll-reveal-stagger.reveal-armed:not(.revealed) > * {
+  opacity: 0;
+  transform: translateY(8px);
+}
+
+.scroll-reveal-stagger.revealed > *:nth-child(1) { transition-delay: 0.02s; }
+.scroll-reveal-stagger.revealed > *:nth-child(2) { transition-delay: 0.04s; }
+.scroll-reveal-stagger.revealed > *:nth-child(3) { transition-delay: 0.06s; }
+.scroll-reveal-stagger.revealed > *:nth-child(4) { transition-delay: 0.08s; }
+.scroll-reveal-stagger.revealed > *:nth-child(5) { transition-delay: 0.1s; }
+.scroll-reveal-stagger.revealed > *:nth-child(6) { transition-delay: 0.12s; }
+.scroll-reveal-stagger.revealed > *:nth-child(7) { transition-delay: 0.14s; }
+.scroll-reveal-stagger.revealed > *:nth-child(8) { transition-delay: 0.16s; }
+.scroll-reveal-stagger.revealed > *:nth-child(9) { transition-delay: 0.18s; }
 
 .scroll-reveal-stagger.revealed > * {
   opacity: 1;
@@ -411,7 +418,7 @@ html {
   backdrop-filter: blur(5px);
   pointer-events: none;
   opacity: 0;
-  transition: opacity 0.35s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.1s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .page-transition-overlay.fadeIn {
@@ -420,7 +427,7 @@ html {
 
 .page-transition-overlay.fadeOut {
   opacity: 0;
-  transition: opacity 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  transition: opacity 0.14s cubic-bezier(0.4, 0, 0.2, 1);
 }
 
 .page-transition-logo {
@@ -433,7 +440,7 @@ html {
 .page-transition-icon {
   width: 74px;
   height: 74px;
-  animation: transitionLogoEnter 0.34s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  animation: transitionLogoEnter 0.1s cubic-bezier(0.23, 1, 0.32, 1) forwards;
   filter: brightness(0) invert(1) sepia(0.18);
 }
 
@@ -443,7 +450,7 @@ html {
   height: 86px;
   border-radius: 50%;
   border: 2px solid rgb(201 182 163 / 0.72);
-  animation: transitionPulse 0.74s cubic-bezier(0.23, 1, 0.32, 1) forwards;
+  animation: transitionPulse 0.24s cubic-bezier(0.23, 1, 0.32, 1) forwards;
 }
 
 @keyframes transitionLogoEnter {
@@ -1620,6 +1627,8 @@ html {
   --ed-mut: #6B5A4C;
   --ed-acc: #C9B6A3;
   --ed-line: #DDD4CA;
+  /* Rótulos em caixa alta: Café sobre off-white (contraste acima de 4,5:1); o bege fica para filetes. */
+  --ed-label: #4A3A30;
   position: relative;
   padding-top: 5rem;
   background: var(--ed-bg);
@@ -1641,12 +1650,12 @@ html {
   gap: 0.75rem;
   margin: 0 0 1.75rem;
   font-family: var(--font-sans);
-  font-size: 0.59rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
+  line-height: 1.6;
   text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--ed-mut);
+  color: var(--ed-label);
 }
 .editorial-eyebrow-rule {
   flex: none;
@@ -1657,7 +1666,7 @@ html {
 .editorial-hero .editorial-hero-name {
   margin: 0 0 1.5rem;
   font-family: var(--font-serif);
-  font-size: 1.1875rem;
+  font-size: 1.25rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   line-height: 1.3;
@@ -1701,9 +1710,9 @@ html {
   background: #4A3A30;
   color: #F7F5F2;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 0.25s ease, color 0.25s ease;
@@ -1736,9 +1745,9 @@ html {
   box-shadow: none !important;
   color: #2E2520 !important;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   transition: border-color 0.25s ease;
@@ -1758,16 +1767,16 @@ html {
 .editorial-shortcuts-label {
   flex-basis: 100%;
   margin-bottom: 0.25rem;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ed-mut);
+  color: var(--ed-label);
 }
 .editorial-shortcuts a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   color: var(--ed-fg);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -1792,14 +1801,15 @@ html {
   position: absolute;
   inset: auto 1.5rem 1.25rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
   padding-top: 0.75rem;
   border-top: 1px solid rgb(201 182 163 / 0.6);
   color: #F7F5F2;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-shadow: 0 1px 8px rgb(46 37 32 / 0.6);
 }
@@ -1846,7 +1856,7 @@ html {
 }
 @media (min-width: 700px) {
   .editorial-hero-copy { padding: 4rem 3rem; }
-  .editorial-eyebrow { font-size: 0.65625rem; letter-spacing: 0.34em; }
+  .editorial-eyebrow { font-size: 0.75rem; letter-spacing: 0.3em; }
   .editorial-eyebrow-rule { width: 2.75rem; }
   .editorial-hero-statement { font-size: 3.25rem; }
   .editorial-hero-actions { flex-direction: row; align-items: center; gap: 2rem; }
@@ -1864,7 +1874,7 @@ html {
   .editorial-hero-lead { font-size: 1.0625rem; }
   .editorial-hero-portrait { height: auto; min-height: 100%; }
   .editorial-hero-portrait img { position: absolute; inset: 0; }
-  .editorial-hero-portrait figcaption { inset: auto 2.5rem 2rem; font-size: 0.6875rem; }
+  .editorial-hero-portrait figcaption { inset: auto 2.5rem 2rem; font-size: 0.8125rem; }
   .editorial-credentials { grid-template-columns: repeat(4, 1fr); }
   .editorial-credentials li { padding: 2rem clamp(1.5rem, 3vw, 2.5rem); border-bottom: 0; }
   .editorial-credentials li:nth-child(even) { border-right: 1px solid var(--ed-line); }
@@ -1881,6 +1891,7 @@ html {
   --ed-mut: #6B5A4C;
   --ed-acc: #8D7B6B;
   --ed-line: #DDD4CA;
+  --ed-label: #4A3A30;
   padding: 4.5rem 0;
   color: var(--ed-fg);
 }
@@ -1889,6 +1900,7 @@ html {
   --ed-mut: rgb(247 245 242 / 0.7);
   --ed-acc: #C9B6A3;
   --ed-line: rgb(201 182 163 / 0.24);
+  --ed-label: #C9B6A3;
 }
 .editorial-wrap {
   width: 100%;
@@ -1900,11 +1912,11 @@ html {
 .editorial-section .editorial-kicker {
   margin: 0 0 1rem;
   font-family: var(--font-sans);
-  font-size: 0.65625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--ed-acc) !important;
+  color: var(--ed-label) !important;
 }
 .brand-site .editorial-section .editorial-title,
 .editorial-section .editorial-title {
@@ -1944,6 +1956,7 @@ html {
   letter-spacing: 0.14em;
   color: var(--ed-acc);
 }
+.editorial-section--dark .editorial-row-num { color: #C9B6A3; }
 .editorial-section .editorial-row-title {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif !important;
@@ -2006,11 +2019,11 @@ html {
 }
 .editorial-section .editorial-quote-by {
   margin: 1rem 0 0;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ed-acc) !important;
+  color: var(--ed-label) !important;
 }
 
 /* Serviços e valores */
@@ -2025,12 +2038,12 @@ html {
 }
 .editorial-fees-figure figcaption {
   margin-top: 1rem;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   line-height: 1.9;
-  color: var(--ed-acc);
+  color: var(--ed-label);
 }
 .editorial-fees-list { margin: 0; border-top: 1px solid var(--ed-line); }
 .editorial-fees-list > div {
@@ -2187,13 +2200,13 @@ html {
 .brand-site-home .editorial-places .editorial-place-name h3 { margin: 0.6rem 0 0; font-size: 1.875rem; line-height: 1.15; color: var(--ed-fg) !important; }
 .brand-site-home .editorial-places .editorial-place-highlight { margin: 0.6rem 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--ed-mut) !important; }
 .brand-site-home .editorial-place-facts { margin: 0; display: grid; gap: 0.9rem; }
-.brand-site-home .editorial-place-facts > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; align-items: baseline; }
-.brand-site-home .editorial-places .editorial-place-facts dt { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ed-acc) !important; }
+.brand-site-home .editorial-place-facts > div { display: grid; grid-template-columns: 7rem 1fr; gap: 0.75rem; align-items: baseline; }
+.brand-site-home .editorial-places .editorial-place-facts dt { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ed-label) !important; }
 .brand-site-home .editorial-places .editorial-place-facts dd { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ed-fg) !important; }
 .brand-site-home .editorial-places .editorial-place-facts dd a { color: var(--ed-fg) !important; text-decoration: none; border-bottom: 1px solid #C9B6A3; }
 .brand-site-home .editorial-place-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
 .brand-site-home .editorial-place-actions .editorial-link { align-self: flex-start; }
-.brand-site-home .editorial-places .editorial-place-minor { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--ed-mut) !important; transition: color 0.2s ease; }
+.brand-site-home .editorial-places .editorial-place-minor { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--ed-mut) !important; transition: color 0.2s ease; }
 .brand-site-home .editorial-places .editorial-place-minor:hover { color: var(--ed-fg) !important; }
 .brand-site-home .editorial-place-map { margin-top: 4rem; }
 .brand-site-home .editorial-place-map .editorial-kicker { margin-bottom: 1.25rem; }
@@ -2230,3 +2243,431 @@ html {
   .brand-site-home .editorial-guide-list { display: grid; grid-template-columns: repeat(2, 1fr); grid-template-rows: repeat(6, auto); grid-auto-flow: column; column-gap: 5rem; }
   .brand-site-home .editorial-guides .editorial-guide .editorial-row-title { font-size: 1.5rem; }
 }
+
+/* Corpo do artigo do blog (BlogPost > LightMarkdown).
+   Escopo próprio em vez do plugin @tailwindcss/typography: registrar o plugin
+   ligaria as classes "prose" de outras ~16 páginas de uma vez. Fora de @layer
+   para vencer as utilidades; seletores de filho direto para não entrar na
+   tabela (not-prose) nem nas imagens. */
+.blog-article {
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.6;
+  color: #4A3A30;
+  overflow-wrap: break-word;
+}
+@media (min-width: 640px) {
+  .blog-article { font-size: 1.0625rem; }
+}
+.blog-article > :first-child { margin-top: 0; }
+.blog-article > :last-child { margin-bottom: 0; }
+.blog-article > h1,
+.blog-article > h2 {
+  margin: 2.5rem 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.02em;
+  color: #2E2520;
+  text-wrap: balance;
+}
+@media (min-width: 640px) {
+  .blog-article > h1,
+  .blog-article > h2 { font-size: 1.625rem; }
+}
+.blog-article > h3,
+.blog-article > h4 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: #2E2520;
+}
+.blog-article > h4 { font-size: 1rem; }
+.blog-article > p { margin: 0 0 1rem; color: #4A3A30; }
+.blog-article > ul,
+.blog-article > ol { margin: 0 0 1rem; padding-left: 1.375rem; color: #4A3A30; }
+.blog-article > ul { list-style: disc; }
+.blog-article > ol { list-style: decimal; }
+.blog-article > ul > li,
+.blog-article > ol > li { margin: 0.375rem 0; padding-left: 0.25rem; }
+.blog-article > ul > li::marker,
+.blog-article > ol > li::marker { color: #8D7B6B; }
+.blog-article > ol > li::marker { font-weight: 600; }
+.blog-article strong { font-weight: 600; color: #2E2520; }
+.blog-article > :is(p, ul, ol, blockquote, h2, h3, h4) a {
+  color: #4A3A30;
+  text-decoration: underline;
+  text-decoration-color: #8D7B6B;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  overflow-wrap: anywhere;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.blog-article > :is(p, ul, ol, blockquote, h2, h3, h4) a:hover { color: #2E2520; text-decoration-color: #2E2520; }
+.blog-article > blockquote {
+  margin: 1.5rem 0;
+  padding: 0.25rem 0 0.25rem 1rem;
+  border-left: 2px solid #C9B6A3;
+  font-style: italic;
+  color: #4A3A30;
+}
+.blog-article > hr { margin: 2.5rem 0; border: 0; border-top: 1px solid #E7E1DA; }
+.blog-article > pre {
+  margin: 1.5rem 0;
+  max-width: 100%;
+  overflow-x: auto;
+  padding: 1rem;
+  border-radius: 0.5rem;
+  background: #F7F5F2;
+  border: 1px solid #E7E1DA;
+  font-size: 0.875rem;
+  line-height: 1.5;
+  color: #2E2520;
+}
+.blog-article :not(pre) > code {
+  padding: 0.1em 0.35em;
+  border-radius: 0.25rem;
+  background: #F7F5F2;
+  font-size: 0.9em;
+  color: #2E2520;
+}
+.blog-article .blog-table-scroll { -webkit-overflow-scrolling: touch; }
+.blog-article .blog-table-scroll :is(th, td) { min-width: 7.5rem; }
+
+.dark .blog-article,
+.dark .blog-article > p,
+.dark .blog-article > ul,
+.dark .blog-article > ol,
+.dark .blog-article > blockquote { color: rgb(247 245 242 / 0.78); }
+.dark .blog-article > h1,
+.dark .blog-article > h2,
+.dark .blog-article > h3,
+.dark .blog-article > h4,
+.dark .blog-article strong { color: #F7F5F2; }
+.dark .blog-article > :is(p, ul, ol, blockquote, h2, h3, h4) a { color: #F7F5F2; text-decoration-color: #C9B6A3; }
+.dark .blog-article > ul > li::marker,
+.dark .blog-article > ol > li::marker { color: #C9B6A3; }
+.dark .blog-article > hr { border-top-color: rgb(247 245 242 / 0.14); }
+.dark .blog-article > pre,
+.dark .blog-article :not(pre) > code { background: rgb(247 245 242 / 0.06); border-color: rgb(247 245 242 / 0.14); color: #F7F5F2; }
+
+/* ==========================================================================
+   caminho 2 · moldes internos
+   Cabeçalho único claro (InternalHeader), topo claro do molde educativo e
+   ritmo das seções: Off White e papel alternados com filete #E7E1DA,
+   respiro 56/72/96 px e H2 em Trajan de 24 a 28 px no celular.
+   Os :not(#inicio) repetidos só servem para vencer a regra global
+   ".brand-site main > :not(#inicio) section:not(#inicio)".
+   As regras ficam fora de @layer para vencer as utilidades do Tailwind.
+   ========================================================================== */
+.brand-site { --moldes-rule: #E7E1DA; }
+.dark .brand-site { --moldes-rule: rgb(247 243 237 / 0.14); }
+
+/* Cabeçalho único: vence ".brand-site header" e ".brand-campaign-header". */
+.brand-site header.internal-header {
+  background: #F7F5F2 !important;
+  border-bottom: 1px solid #E7E1DA !important;
+  box-shadow: none !important;
+  color: #2E2520;
+}
+.dark .brand-site header.internal-header {
+  background: rgb(46 37 32 / 0.96) !important;
+  border-bottom-color: rgb(247 243 237 / 0.14) !important;
+  color: var(--espresso-off-white);
+}
+.brand-site .internal-header .internal-header-cta {
+  box-shadow: none !important;
+  letter-spacing: 0.04em;
+}
+
+/* Topo do molde educativo: H1 Trajan regular e resumo com filete, sem cartão. */
+.brand-site .educational-hero-title {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+.brand-site .educational-hero [data-answer-summary] {
+  border: 0 !important;
+  border-left: 1px solid #C9B6A3 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+
+/* Ritmo do molde educativo: as páginas já alternam bg-white e bg-gray-50/#F8FAFB;
+   aqui elas viram Off White e papel com filete (só seções com py-*, para não pintar
+   as seções internas). O respiro 56/72/96 px vale para as seções grandes (py-12/16). */
+.brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-"]):is(.bg-white, :not([class*="bg-"])) {
+  background-color: var(--hybrid-surface) !important;
+  background-image: none !important;
+  box-shadow: none;
+}
+.brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-"]):is(.bg-gray-50, [class*="bg-[#F8FAFB]"]) {
+  background-color: var(--hybrid-card) !important;
+  background-image: none !important;
+  box-shadow: none;
+  border-top: 1px solid var(--moldes-rule);
+  border-bottom: 1px solid var(--moldes-rule);
+}
+.brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-12"], [class*="py-16"]):is(.bg-white, :not([class*="bg-"]), .bg-gray-50, [class*="bg-[#F8FAFB]"]) {
+  padding-block: 56px;
+}
+@media (min-width: 768px) {
+  .brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-12"], [class*="py-16"]):is(.bg-white, :not([class*="bg-"]), .bg-gray-50, [class*="bg-[#F8FAFB]"]) {
+    padding-block: 72px;
+  }
+}
+@media (min-width: 1024px) {
+  .brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-12"], [class*="py-16"]):is(.bg-white, :not([class*="bg-"])) {
+    padding-block: 96px;
+  }
+}
+/* H2 das seções em Trajan, pequeno e espaçado. O H2 do acordeão (SectionFold)
+   usa estilo em linha e continua igual; o da cápsula de resposta fica de fora. */
+.brand-site .educational-content section h2:not([data-answer-question]) {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+}
+@media (min-width: 1024px) {
+  .brand-site .educational-content section h2:not([data-answer-question]) { font-size: 2rem; }
+}
+
+/* H3 e H4 dos guias em Trajan regular: o manual não prevê Trajan 700. Os que
+   usam Montserrat (font-sans) continuam com o peso próprio. */
+.brand-site .educational-content :is(h3, h4).font-bold:not(.font-sans) { font-weight: 400; }
+
+/* Guias montados com cartões (Card) direto no <main>, sem <section> nem container:
+   o conteúdo ganha largura de leitura e o cartão vira bloco com filete, sem sombra. */
+.brand-site .educational-content > :is([data-slot="card"], [data-slot="alert"], .grid, div[class*="rounded-"]) {
+  width: calc(100% - 2rem);
+  max-width: 56rem;
+  margin-inline: auto;
+}
+.brand-site .educational-content > [data-slot="alert"]:first-child { margin-top: 56px; }
+.brand-site .educational-content > [data-slot="card"] {
+  margin-bottom: 0;
+  padding-block: 56px;
+  border: 0;
+  border-top: 1px solid var(--moldes-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.brand-site .educational-content > [data-slot="card"] > :is([data-slot="card-header"], [data-slot="card-content"], [data-slot="card-footer"]) {
+  padding-inline: 0;
+}
+.brand-site .educational-content > [data-slot="card"] > [data-slot="card-header"] [data-slot="card-title"] {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+}
+@media (min-width: 1024px) {
+  .brand-site .educational-content > [data-slot="card"] { padding-block: 72px; }
+  .brand-site .educational-content > [data-slot="card"] > [data-slot="card-header"] [data-slot="card-title"] { font-size: 2rem; }
+}
+
+/* ==========================================================================
+   caminho 2 · guias
+   Guias educativos (páginas com EducationalLayout): quadros em papel #FCFAF7
+   com filete, ícones no container padrão do AGENTS.md (cobre 15%) e corpo de
+   leitura em .guide-article, irmão do .blog-article, sem o plugin typography.
+   Marcador "guide-alert-bg-amber-open": não tem estilo. O nome contém
+   "bg-amber-" de propósito, porque o foldEducationalSections usa esse trecho
+   para manter abertos os blocos de aviso e complicação.
+   Fora de @layer para vencer as utilidades.
+   ========================================================================== */
+
+/* Container dos ícones: cobre 15% (AGENTS.md 3.4). A regra global antiga troca
+   qualquer bg-[#B87333]/ por Taupe 14%; nos guias vale o padrão do AGENTS. */
+.brand-site .educational-content .rounded-md[class*="bg-[#B87333]/15"] {
+  background-color: rgb(184 115 51 / 0.15) !important;
+}
+
+/* Faixas escuras chapadas que substituíram degradês (classe guide-dark).
+   A alternância global de seções (".brand-site main > * section") pinta toda
+   <section> de claro; os :not(#inicio) repetidos vencem essa regra. */
+.brand-site main section.guide-dark:not(#inicio):not(#inicio):not(#inicio) {
+  background-color: #2E2520 !important;
+  background-image: none !important;
+  color: #F7F5F2;
+}
+.brand-site main section.bg-\[\#4A3A30\]:not(#inicio):not(#inicio):not(#inicio) {
+  background-color: #4A3A30 !important;
+  background-image: none !important;
+}
+.brand-site .guide-dark span.rounded-full[style*="color"] { color: #F7F5F2 !important; }
+.brand-site .educational-content .guide-dark :is(.text-\[\#B87333\], .text-\[\#D4884A\]),
+.brand-site main .educational-content .guide-dark svg[class*="text-[#B87333]"] {
+  color: #D9C58A !important;
+}
+
+/* Modo escuro: taupe e filete claro dos quadros acompanham a superfície. */
+.dark .brand-site .educational-content .text-\[\#8D7B6B\] { color: #A08E7E !important; }
+.dark .brand-site .educational-content [class*="border-[#E7E1DA]"] { border-color: rgb(247 243 237 / 0.14) !important; }
+
+/* Corpo de leitura dos guias (substitui as classes prose sem efeito). */
+.guide-article {
+  min-width: 0;
+  max-width: 100%;
+  font-family: var(--font-sans);
+  font-size: 1rem;
+  line-height: 1.7;
+  color: #4A3A30;
+  overflow-wrap: break-word;
+}
+@media (min-width: 640px) {
+  .guide-article { font-size: 1.0625rem; }
+}
+.guide-article > :first-child { margin-top: 0; }
+.guide-article > :last-child { margin-bottom: 0; }
+.guide-article > h2 {
+  margin: 2.5rem 0 1rem;
+  font-family: var(--font-serif);
+  font-size: 1.3125rem;
+  font-weight: 400;
+  line-height: 1.3;
+  letter-spacing: 0.03em;
+  color: #2E2520;
+  text-wrap: balance;
+}
+.guide-article > h3,
+.guide-article > h4 {
+  margin: 2rem 0 0.75rem;
+  font-family: var(--font-sans);
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.4;
+  color: #2E2520;
+}
+.guide-article > h4 { font-size: 1rem; }
+.guide-article > p { margin: 0 0 1rem; color: #4A3A30; }
+.guide-article > ul,
+.guide-article > ol { margin: 0 0 1rem; padding-left: 1.375rem; color: #4A3A30; }
+.guide-article > ul { list-style: disc; }
+.guide-article > ol { list-style: decimal; }
+.guide-article > ul > li,
+.guide-article > ol > li { margin: 0.375rem 0; padding-left: 0.25rem; }
+.guide-article > ul > li::marker,
+.guide-article > ol > li::marker { color: #8D7B6B; }
+.guide-article strong { font-weight: 600; color: #2E2520; }
+.guide-article > :is(p, ul, ol) a {
+  color: #4A3A30;
+  text-decoration: underline;
+  text-decoration-color: #8D7B6B;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 3px;
+  transition: text-decoration-color 0.2s ease, color 0.2s ease;
+}
+.guide-article > :is(p, ul, ol) a:hover { color: #2E2520; text-decoration-color: #2E2520; }
+.dark .guide-article,
+.dark .guide-article > p,
+.dark .guide-article > ul,
+.dark .guide-article > ol { color: rgb(247 245 242 / 0.78); }
+.dark .guide-article > :is(h2, h3, h4),
+.dark .guide-article strong { color: #F7F5F2; }
+.dark .guide-article > :is(p, ul, ol) a { color: #F7F5F2; text-decoration-color: #C9B6A3; }
+.dark .guide-article > ul > li::marker,
+.dark .guide-article > ol > li::marker { color: #C9B6A3; }
+
+/* ==========================================================================
+   caminho 2 · landings
+   Landings de área (AreaLandingPageTemplate) e /preenchimento-peniano, marcadas
+   com .landing-editorial na raiz. Topo em Marrom chapado (sem degradê nem
+   listras), cartão de síntese com borda Café de 1 px e sem sombra, rótulo
+   editorial no lugar da pílula, resumo com filete e piso de 12 px.
+   O cabeçalho é o InternalHeader (regras em "caminho 2 · moldes internos").
+   Fora de @layer para vencer as utilidades e as regras globais com !important.
+   ========================================================================== */
+.brand-site .landing-editorial .landing-hero.brand-espresso-hero,
+.brand-site .landing-editorial .brand-dark-surface {
+  background: #2E2520 !important;
+  background-image: none !important;
+}
+.brand-site .landing-editorial .landing-hero.brand-espresso-hero::after { content: none; }
+.brand-site .landing-editorial .brand-dark-surface-panel {
+  background: #2E2520 !important;
+  border-color: #4A3A30 !important;
+  box-shadow: none !important;
+}
+.brand-site .landing-editorial .landing-synthesis {
+  border: 1px solid #4A3A30 !important;
+  box-shadow: none !important;
+}
+/* Container dos ícones: cobre 15% (AGENTS.md 3.4), como nos guias; a regra global
+   antiga troca qualquer bg-[#B87333]/ por Taupe 14%. */
+.brand-site .landing-editorial .rounded-md[class*="bg-[#B87333]/15"] {
+  background-color: rgb(184 115 51 / 0.15) !important;
+}
+/* Rótulo editorial (antes pílula com cadeado): 12 px, Bege sobre escuro. */
+.brand-site .landing-editorial .landing-eyebrow {
+  font-family: var(--font-sans);
+  font-size: 0.75rem;
+  line-height: 1.5;
+  color: #C9B6A3;
+}
+/* Resumo do topo: filete champagne à esquerda, sem cartão. */
+.brand-site .landing-editorial .landing-hero [data-answer-summary] {
+  border: 0 !important;
+  border-left: 1px solid #C9B6A3 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+.brand-site .landing-editorial [data-answer-summary] .text-\[11px\] { font-size: 0.75rem; }
+/* CTAs da página: botões chapados, sem sombra e com movimento curto. */
+.brand-site .landing-editorial :is(.schedule-cta--primary, .schedule-cta--secondary, .schedule-cta--outline) {
+  box-shadow: none !important;
+}
+.brand-site .landing-editorial .schedule-cta--primary:hover { transform: none !important; }
+/* Índice da página (desktop) abaixo do cabeçalho. */
+.dark .brand-site .landing-editorial .landing-page-nav {
+  background: rgb(46 37 32 / 0.96);
+  border-bottom-color: rgb(247 243 237 / 0.14);
+}
+
+/* ==========================================================================
+   caminho 2 · inicial
+   Seções da inicial abaixo do topo (o HeroSection não muda): fundo chapado
+   Café ou Marrom, sem degradê, bolhas ou pontinhos. Números em Trajan 400 de
+   28 a 32 px com filete champagne, em lista com filetes no lugar de cartões.
+   Fica fora de @layer para vencer as regras gerais de .brand-dark-surface e
+   .brand-stats-section, que seguem valendo nas outras páginas.
+   ========================================================================== */
+.brand-site #numeros-compromisso.brand-dark-surface {
+  background: #4A3A30 !important;
+}
+.brand-site :is(#formulario, #contato).brand-dark-surface {
+  background: #2E2520 !important;
+}
+.brand-site #formulario .brand-dark-surface-panel {
+  background: rgb(247 245 242 / 0.04) !important;
+  border-color: rgb(201 182 163 / 0.35) !important;
+  box-shadow: none !important;
+}
+.brand-site #numeros-compromisso h2 {
+  font-weight: 400;
+  letter-spacing: 0.03em;
+}
+.brand-site #numeros-compromisso .home-stat-value {
+  font-family: var(--font-serif);
+  font-size: 1.75rem;
+  font-weight: 400;
+  line-height: 1.1;
+  letter-spacing: 0.04em;
+  color: var(--espresso-off-white);
+}
+@media (min-width: 1024px) {
+  .brand-site #numeros-compromisso .home-stat-value { font-size: 2rem; }
+}
+.brand-site .mobile-contact-action:hover { background: #E7E1DA; }

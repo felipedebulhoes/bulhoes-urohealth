@@ -250,13 +250,13 @@ export default function Varicocele() {
 
   const colorMap: Record<string, { bg: string; text: string; border: string; light: string }> = {
     gray: { bg: "bg-gray-100 dark:bg-muted", text: "text-gray-700 dark:text-foreground", border: "border-gray-300", light: "bg-gray-50 dark:bg-card" },
-    yellow: { bg: "bg-yellow-100", text: "text-yellow-700", border: "border-yellow-300", light: "bg-yellow-50" },
-    orange: { bg: "bg-orange-100", text: "text-orange-700", border: "border-orange-300", light: "bg-orange-50" },
-    red: { bg: "bg-red-100", text: "text-red-700", border: "border-red-300", light: "bg-red-50" },
-    teal: { bg: "bg-amber-100", text: "text-amber-700", border: "border-amber-300", light: "bg-amber-50" },
-    blue: { bg: "bg-blue-100", text: "text-blue-700", border: "border-blue-300", light: "bg-blue-50" },
-    amber: { bg: "bg-amber-100", text: "text-amber-700", border: "border-amber-300", light: "bg-amber-50" },
-    purple: { bg: "bg-purple-100", text: "text-purple-700", border: "border-purple-300", light: "bg-purple-50" },
+    yellow: { bg: "bg-[#FCFAF7]", text: "text-[#4A3A30]", border: "border-[#C9B6A3]", light: "bg-[#FCFAF7]" },
+    orange: { bg: "bg-[#FCFAF7] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+    red: { bg: "bg-[#FCFAF7] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+    teal: { bg: "bg-[#FCFAF7] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+    blue: { bg: "bg-[#FCFAF7]", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
+    amber: { bg: "bg-[#FCFAF7] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+    purple: { bg: "bg-[#FCFAF7]", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
   };
 
   return (
@@ -275,8 +275,8 @@ export default function Varicocele() {
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                <Search className="w-6 h-6 text-amber-600" />
+              <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+                <Search className="w-6 h-6" style={{ color: "#E1B58A" }} />
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground">O que é Varicocele?</h2>
             </div>
@@ -314,8 +314,8 @@ export default function Varicocele() {
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                <Thermometer className="w-6 h-6 text-amber-600" />
+              <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+                <Thermometer className="w-6 h-6" style={{ color: "#E1B58A" }} />
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground">Como a Varicocele Afeta a Fertilidade?</h2>
             </div>
@@ -337,9 +337,9 @@ export default function Varicocele() {
                   whileInView={{ opacity: 1, y: 0 }}
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.1 }}
-                  className="bg-white dark:bg-card rounded-xl p-6 border border-gray-200 dark:border-border hover:shadow-md transition-shadow"
+                  className="bg-white dark:bg-card rounded-xl p-6 border border-gray-200 dark:border-border transition-shadow"
                 >
-                  <item.icon className="w-8 h-8 text-amber-600 mb-3" />
+                  <item.icon className="w-8 h-8 mb-3" style={{ color: "#E1B58A" }} />
                   <h3 className="font-bold text-gray-900 dark:text-foreground mb-2">{item.title}</h3>
                   <p className="text-sm text-gray-600 dark:text-muted-foreground leading-relaxed">{item.text}</p>
                 </motion.div>
@@ -354,8 +354,8 @@ export default function Varicocele() {
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                <AlertTriangle className="w-6 h-6 text-amber-600" />
+              <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+                <AlertTriangle className="w-6 h-6" style={{ color: "#D8A5A5" }} />
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground">Sintomas</h2>
             </div>
@@ -369,8 +369,8 @@ export default function Varicocele() {
                   transition={{ delay: i * 0.1 }}
                   className="flex gap-4 p-6 bg-gray-50 dark:bg-card rounded-xl border border-gray-200 dark:border-border"
                 >
-                  <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center flex-shrink-0">
-                    <s.icon className="w-6 h-6 text-amber-600" />
+                  <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center flex-shrink-0">
+                    <s.icon className="w-6 h-6" style={{ color: "#E1B58A" }} />
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 dark:text-foreground mb-1">{s.title}</h3>
@@ -388,8 +388,8 @@ export default function Varicocele() {
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                <CircleDot className="w-6 h-6 text-amber-600" />
+              <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+                <CircleDot className="w-6 h-6" style={{ color: "#E1B58A" }} />
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground">Classificação</h2>
             </div>
@@ -431,8 +431,8 @@ export default function Varicocele() {
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                <Stethoscope className="w-6 h-6 text-amber-600" />
+              <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+                <Stethoscope className="w-6 h-6" style={{ color: "#E1B58A" }} />
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground">Investigação Diagnóstica</h2>
             </div>
@@ -447,18 +447,18 @@ export default function Varicocele() {
                   className="flex gap-6 items-start"
                 >
                   <div className="flex flex-col items-center flex-shrink-0">
-                    <div className="w-14 h-14 rounded-2xl bg-amber-600 flex items-center justify-center text-white font-bold text-xl shadow-lg">
+                    <div className="w-14 h-14 rounded-2xl bg-[#4A3A30] guide-alert-bg-amber-open flex items-center justify-center text-white font-bold text-xl">
                       {step.step}
                     </div>
-                    {i < diagnosticSteps.length - 1 && <div className="w-0.5 h-12 bg-amber-200 mt-2" />}
+                    {i < diagnosticSteps.length - 1 && <div className="w-0.5 h-12 bg-[#E7E1DA] guide-alert-bg-amber-open mt-2" />}
                   </div>
                   <div className="bg-gray-50 dark:bg-card rounded-xl p-6 border border-gray-200 dark:border-border flex-1">
                     <div className="flex items-center gap-3 mb-2">
-                      <step.icon className="w-5 h-5 text-amber-600" />
+                      <step.icon className="w-5 h-5" style={{ color: "#E1B58A" }} />
                       <h3 className="font-bold text-gray-900 dark:text-foreground text-lg">{step.title}</h3>
                     </div>
                     <p className="text-gray-600 dark:text-muted-foreground leading-relaxed mb-2">{step.description}</p>
-                    <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-amber-100 text-amber-700">{step.evidence}</span>
+                    <span className="inline-block text-xs font-semibold px-3 py-1 rounded-full bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]">{step.evidence}</span>
                   </div>
                 </motion.div>
               ))}
@@ -472,13 +472,13 @@ export default function Varicocele() {
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                <Target className="w-6 h-6 text-amber-600" />
+              <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+                <Target className="w-6 h-6" style={{ color: "#E1B58A" }} />
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground">Quando Tratar?</h2>
             </div>
-            <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 mb-8">
-              <p className="text-amber-800 font-medium">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6 mb-8">
+              <p className="text-[#2E2520] font-medium">
                 <strong>Importante:</strong> A decisão de tratar a varicocele deve ser individualizada, levando em consideração a idade do casal, a reserva ovariana da parceira, os parâmetros seminais e o desejo reprodutivo.
               </p>
             </div>
@@ -491,20 +491,20 @@ export default function Varicocele() {
                   viewport={{ once: true }}
                   transition={{ delay: i * 0.15 }}
                   className={`rounded-xl border p-6 ${
-                    ind.color === "teal" ? "bg-amber-50 border-amber-200" : "bg-red-50 border-red-200"
+                    ind.color === "teal" ? "bg-[#FCFAF7] guide-alert-bg-amber-open border-[#C9B6A3]" : "bg-[#FCFAF7] guide-alert-bg-amber-open border-[#C9B6A3]"
                   }`}
                 >
                   <div className="flex items-center gap-3 mb-4">
-                    <ind.icon className={`w-6 h-6 ${ind.color === "teal" ? "text-amber-600" : "text-red-600"}`} />
-                    <h3 className={`font-bold text-lg ${ind.color === "teal" ? "text-amber-800" : "text-red-800"}`}>{ind.category}</h3>
+                    <ind.icon className={`w-6 h-6 ${ind.color === "teal" ? "text-[#4A3A30]" : "text-[#4A3A30]"}`} />
+                    <h3 className={`font-bold text-lg ${ind.color === "teal" ? "text-[#2E2520]" : "text-[#2E2520]"}`}>{ind.category}</h3>
                   </div>
                   <ul className="space-y-3">
                     {ind.items.map((item, j) => (
                       <li key={j} className="flex gap-2 items-start">
-                        <span className={`mt-1 flex-shrink-0 ${ind.color === "teal" ? "text-amber-600" : "text-red-500"}`}>
+                        <span className={`mt-1 flex-shrink-0 ${ind.color === "teal" ? "text-[#4A3A30]" : "text-[#4A3A30]"}`}>
                           {ind.color === "teal" ? <Check className="w-4 h-4" /> : <AlertTriangle className="w-4 h-4" />}
                         </span>
-                        <span className={`text-sm leading-relaxed ${ind.color === "teal" ? "text-amber-700" : "text-red-700"}`}>{item}</span>
+                        <span className={`text-sm leading-relaxed ${ind.color === "teal" ? "text-[#4A3A30]" : "text-[#4A3A30]"}`}>{item}</span>
                       </li>
                     ))}
                   </ul>
@@ -520,8 +520,8 @@ export default function Varicocele() {
         <div className="max-w-5xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <div className="flex items-center gap-3 mb-8">
-              <div className="w-12 h-12 rounded-xl bg-amber-100 flex items-center justify-center">
-                <Wrench className="w-6 h-6 text-amber-600" />
+              <div className="w-12 h-12 rounded-md bg-[#B87333]/15 flex items-center justify-center">
+                <Wrench className="w-6 h-6" style={{ color: "#E1B58A" }} />
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground">Opções de Tratamento Cirúrgico</h2>
             </div>
@@ -537,7 +537,7 @@ export default function Varicocele() {
                     viewport={{ once: true }}
                     transition={{ delay: i * 0.1 }}
                     className={`rounded-xl border transition-all ${
-                      i === 0 ? "border-amber-300 shadow-md" : "border-gray-200 dark:border-border"
+                      i === 0 ? "border-[#C9B6A3] guide-alert-bg-amber-open" : "border-gray-200 dark:border-border"
                     }`}
                   >
                     <button
@@ -562,19 +562,19 @@ export default function Varicocele() {
                       <div className="px-6 pb-6 border-t border-gray-100 pt-4">
                         <p className="text-gray-700 dark:text-foreground leading-relaxed mb-4">{t.description}</p>
                         <div className="grid md:grid-cols-2 gap-4">
-                          <div className="bg-green-50 rounded-lg p-4">
-                            <h4 className="font-semibold text-green-800 mb-2 flex items-center gap-2"><Check className="w-4 h-4" /> Vantagens</h4>
+                          <div className="bg-[#FCFAF7] rounded-lg p-4">
+                            <h4 className="font-semibold text-[#2E2520] mb-2 flex items-center gap-2"><Check className="w-4 h-4" /> Vantagens</h4>
                             <ul className="space-y-1">
                               {t.pros.map((p, j) => (
-                                <li key={j} className="text-sm text-green-700 flex gap-2"><span className="text-green-500 mt-0.5">+</span>{p}</li>
+                                <li key={j} className="text-sm text-[#4A3A30] flex gap-2"><span className="text-[#4A3A30] mt-0.5">+</span>{p}</li>
                               ))}
                             </ul>
                           </div>
-                          <div className="bg-red-50 rounded-lg p-4">
-                            <h4 className="font-semibold text-red-800 mb-2 flex items-center gap-2"><AlertTriangle className="w-4 h-4" /> Limitações</h4>
+                          <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+                            <h4 className="font-semibold text-[#2E2520] mb-2 flex items-center gap-2"><AlertTriangle className="w-4 h-4" /> Limitações</h4>
                             <ul className="space-y-1">
                               {t.cons.map((c, j) => (
-                                <li key={j} className="text-sm text-red-700 flex gap-2"><span className="text-red-500 mt-0.5">-</span>{c}</li>
+                                <li key={j} className="text-sm text-[#4A3A30] flex gap-2"><span className="text-[#4A3A30] mt-0.5">-</span>{c}</li>
                               ))}
                             </ul>
                           </div>
@@ -597,7 +597,7 @@ export default function Varicocele() {
             <div className="overflow-x-auto">
               <table className="w-full bg-white dark:bg-card rounded-xl overflow-hidden shadow-sm border border-gray-200 dark:border-border">
                 <thead>
-                  <tr className="bg-amber-600 text-white">
+                  <tr className="bg-[#4A3A30] guide-alert-bg-amber-open text-white">
                     <th className="px-4 py-3 text-left text-sm font-semibold">Técnica</th>
                     <th className="px-4 py-3 text-center text-sm font-semibold">Recorrência</th>
                     <th className="px-4 py-3 text-center text-sm font-semibold">Complicações</th>
@@ -605,9 +605,9 @@ export default function Varicocele() {
                   </tr>
                 </thead>
                 <tbody>
-                  <tr className="border-b border-gray-100 bg-amber-50">
-                    <td className="px-4 py-3 font-semibold text-amber-800">Microcirúrgica Subinguinal</td>
-                    <td className="px-4 py-3 text-center text-sm font-bold text-green-600">0,8-4%</td>
+                  <tr className="border-b border-gray-100 bg-[#FCFAF7] guide-alert-bg-amber-open">
+                    <td className="px-4 py-3 font-semibold text-[#2E2520]">Microcirúrgica Subinguinal</td>
+                    <td className="px-4 py-3 text-center text-sm font-bold text-[#4A3A30]">0,8-4%</td>
                     <td className="px-4 py-3 text-center text-sm">{'< 5%'}</td>
                     <td className="px-4 py-3 text-center text-sm">Local / Raqui</td>
                   </tr>
@@ -625,7 +625,7 @@ export default function Varicocele() {
                   </tr>
                   <tr className="border-b border-gray-100">
                     <td className="px-4 py-3 font-medium text-gray-800 dark:text-foreground">Retroperitoneal (Palomo)</td>
-                    <td className="px-4 py-3 text-center text-sm text-red-600 font-bold">15-25%</td>
+                    <td className="px-4 py-3 text-center text-sm text-[#4A3A30] font-bold">15-25%</td>
                     <td className="px-4 py-3 text-center text-sm">10-15%</td>
                     <td className="px-4 py-3 text-center text-sm">Geral / Raqui</td>
                   </tr>
@@ -656,7 +656,7 @@ export default function Varicocele() {
                     className="w-full p-5 flex items-center justify-between text-left bg-white dark:bg-card hover:bg-gray-50 dark:hover:bg-muted dark:bg-card transition-colors"
                   >
                     <span className="font-semibold text-gray-900 dark:text-foreground pr-4">{faq.question}</span>
-                    {openFaq === i ? <ChevronUp className="w-5 h-5 text-amber-600 flex-shrink-0" /> : <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />}
+                    {openFaq === i ? <ChevronUp className="w-5 h-5 flex-shrink-0" style={{ color: "#E1B58A" }} /> : <ChevronDown className="w-5 h-5 text-gray-400 flex-shrink-0" />}
                   </button>
                   {openFaq === i && (
                     <div className="px-5 pb-5 text-gray-600 dark:text-muted-foreground leading-relaxed border-t border-gray-100 pt-4">
@@ -671,11 +671,11 @@ export default function Varicocele() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-r from-amber-600 to-amber-700">
+      <section className="py-16 bg-[#2E2520] guide-dark">
         <div className="max-w-4xl mx-auto px-4 text-center">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="text-3xl font-bold text-white mb-4">Avaliação Especializada em Varicocele</h2>
-            <p className="text-amber-100 text-lg mb-8 max-w-2xl mx-auto">
+            <p className="text-[#E7E1DA] text-lg mb-8 max-w-2xl mx-auto">
               O diagnóstico precoce e o tratamento adequado podem preservar a fertilidade e melhorar a qualidade de vida.
               Agende uma consulta para avaliação individualizada.
             </p>
@@ -684,7 +684,7 @@ export default function Varicocele() {
                 href={getWhatsAppUrl({ page: "varicocele" })}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-white dark:bg-card text-amber-700 px-8 py-3 rounded-lg font-semibold hover:bg-amber-50 transition-colors shadow-lg"
+                className="inline-flex items-center justify-center gap-2 bg-white dark:bg-card text-[#4A3A30] px-8 py-3 rounded-lg font-semibold hover:bg-[#F7F5F2] guide-alert-bg-amber-open transition-colors"
               >
                 Agendar pelo WhatsApp
                 <ArrowRight className="w-4 h-4" />
@@ -693,7 +693,7 @@ export default function Varicocele() {
                 href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=varicocele" onClick={() => trackDoctoraliaClick("varicocele")}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center justify-center gap-2 bg-amber-500 text-white px-8 py-3 rounded-lg font-semibold hover:bg-amber-400 transition-colors border border-amber-400"
+                className="inline-flex items-center justify-center gap-2 bg-[#4A3A30] guide-alert-bg-amber-open text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#2E2520] transition-colors border border-[#8D7B6B]"
               >
                 Agendar pela Doctoralia
                 <ArrowRight className="w-4 h-4" />
@@ -710,7 +710,7 @@ export default function Varicocele() {
           <ol className="space-y-2">
             {references.map((ref) => (
               <li key={ref.num} className="text-sm text-gray-600 dark:text-muted-foreground flex gap-2">
-                <span className="font-semibold text-amber-700 flex-shrink-0">[{ref.num}]</span>
+                <span className="font-semibold text-[#4A3A30] flex-shrink-0">[{ref.num}]</span>
                 <span>{ref.text}</span>
               </li>
             ))}

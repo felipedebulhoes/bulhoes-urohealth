@@ -252,8 +252,10 @@ function FAQItem({ q, a, link }: { q: string; a: string; link?: { href: string; 
   return (
     <div className="border-b border-[#1C3D5A]/6 last:border-0">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-start justify-between py-4 text-left group"
+        aria-expanded={open}
+        className="w-full min-h-11 flex items-start justify-between py-4 text-left group"
       >
         <span className="text-sm font-medium text-[#1C3D5A] dark:text-foreground pr-4 group-hover:text-[#B87333] transition-colors">
           {q}
@@ -329,8 +331,10 @@ export default function FAQSection() {
           {faqs.map((cat) => (
             <button
               key={cat.category}
+              type="button"
+              aria-pressed={activeCategory === cat.category}
               onClick={() => setActiveCategory(cat.category)}
-              className={`px-4 py-2 rounded-lg text-sm font-medium transition-all ${
+              className={`min-h-11 px-4 py-2 rounded-md text-sm font-medium transition-colors duration-200 ${
                 activeCategory === cat.category
                   ? "bg-[#1C3D5A] text-white"
                   : "bg-[#F8FAFB] text-[#1C3D5A] dark:text-foreground/50 hover:text-[#1C3D5A] dark:text-foreground hover:bg-[#1C3D5A]/5"

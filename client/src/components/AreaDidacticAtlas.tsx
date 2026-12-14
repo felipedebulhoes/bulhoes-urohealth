@@ -91,7 +91,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="315" y="80" textAnchor="middle" fill="#D8A5A5" fontSize="9.5" fontWeight="700">
               Bexiga de Esforço
             </text>
-            <text x="315" y="92" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="315" y="92" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               (Urina Residual)
             </text>
             {/* Próstata Aumentada (Adenoma comprimindo o centro) */}
@@ -162,7 +162,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="22" y="76" fill="#D9C58A" fontSize="9.5" fontWeight="700">
               Nervos da Ereção
             </text>
-            <text x="22" y="88" fill="#E7E1DA" fontSize="8.5">
+            <text x="22" y="88" fill="#E7E1DA" fontSize="9">
               100% externos à cápsula
             </text>
             <line x1="75" y1="115" x2="55" y2="94" stroke="#D9C58A" strokeWidth="1.3" />
@@ -170,7 +170,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="398" y="76" textAnchor="end" fill="#C9B6A3" fontSize="9.5" fontWeight="700">
               Cápsula Prostática
             </text>
-            <text x="398" y="88" textAnchor="end" fill="#E7E1DA" fontSize="8.5">
+            <text x="398" y="88" textAnchor="end" fill="#E7E1DA" fontSize="9">
               Limite de segurança
             </text>
             <line x1="312" y1="110" x2="348" y2="92" stroke="#C9B6A3" strokeWidth="1.3" />
@@ -262,18 +262,18 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
 
             {/* Rótulos Explicativos */}
             <line x1="152" y1="104" x2="275" y2="66" stroke="#AFC1D0" strokeWidth="1.3" />
-            <text x="282" y="64" fill="#AFC1D0" fontSize="10" fontWeight="700">
+            <text x="414" y="52" textAnchor="end" fill="#AFC1D0" fontSize="10" fontWeight="700">
               1. Hidronefrose (Represamento)
             </text>
-            <text x="282" y="77" fill="#E7E1DA" fontSize="8.5">
+            <text x="414" y="64" textAnchor="end" fill="#E7E1DA" fontSize="9">
               Aumento de pressão que gera a cólica
             </text>
 
             <line x1="228" y1="187" x2="280" y2="165" stroke="#D9C58A" strokeWidth="1.5" />
-            <text x="286" y="162" fill="#D9C58A" fontSize="10" fontWeight="700">
+            <text x="414" y="160" textAnchor="end" fill="#D9C58A" fontSize="10" fontWeight="700">
               2. Cálculo Ureteral Obstrutivo
             </text>
-            <text x="286" y="175" fill="#E7E1DA" fontSize="8.5">
+            <text x="280" y="176" fill="#E7E1DA" fontSize="9">
               Bloqueia a passagem da urina
             </text>
           </svg>
@@ -392,7 +392,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="210" y="146" textAnchor="middle" fill="#E7E1DA" fontSize="10.5" fontWeight="700">
               Próstata
             </text>
-            <text x="210" y="160" textAnchor="middle" fill="#C9B6A3" fontSize="8.5">
+            <text x="210" y="160" textAnchor="middle" fill="#C9B6A3" fontSize="9">
               (Plano Capsular)
             </text>
 
@@ -447,7 +447,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
 
             {/* Cicatriz Aberta Tradicional (Tracejada em Rosa para comparação) */}
             <line x1="210" y1="125" x2="210" y2="245" stroke="#D8A5A5" strokeWidth="3" strokeDasharray="6 4" />
-            <text x="222" y="218" fill="#D8A5A5" fontSize="8.5" fontWeight="600">
+            <text x="222" y="218" fill="#D8A5A5" fontSize="9" fontWeight="600">
               Incisão aberta clássica (15–18 cm)
             </text>
 
@@ -461,7 +461,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             ].map((p, idx) => (
               <g key={idx}>
                 <circle cx={p.cx} cy={p.cy} r="7" fill="#D9C58A" stroke="#221A17" strokeWidth="2" />
-                <text x={p.cx} y={p.cy - 12} textAnchor="middle" fill="#D9C58A" fontSize="8.5" fontWeight="700">
+                <text x={p.cx} y={p.cy - 12} textAnchor="middle" fill="#D9C58A" fontSize="9" fontWeight="700">
                   {p.label}
                 </text>
               </g>
@@ -472,7 +472,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="152" y="200" textAnchor="middle" fill="#B7C0A1" fontSize="9.5" fontWeight="700">
               540°
             </text>
-            <text x="152" y="211" textAnchor="middle" fill="#E7E1DA" fontSize="7.5">
+            <text x="152" y="211" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               EndoWrist
             </text>
           </svg>
@@ -544,7 +544,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="14" y="145" fill="#7BA3C4" fontSize="9.5" fontWeight="700">
               Veias Varicosas
             </text>
-            <text x="14" y="157" fill="#D9C58A" fontSize="8.5">
+            <text x="14" y="157" fill="#D9C58A" fontSize="9">
               Ligadas com precisão
             </text>
             <line x1="92" y1="148" x2="142" y2="148" stroke="#D9C58A" strokeWidth="1.2" />
@@ -552,7 +552,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="406" y="124" textAnchor="end" fill="#D8A5A5" fontSize="9.5" fontWeight="700">
               Artéria Testicular
             </text>
-            <text x="406" y="136" textAnchor="end" fill="#E7E1DA" fontSize="8.5">
+            <text x="406" y="136" textAnchor="end" fill="#E7E1DA" fontSize="9">
               100% Preservada
             </text>
             <line x1="222" y1="128" x2="318" y2="128" stroke="#D8A5A5" strokeWidth="1.2" />
@@ -560,7 +560,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="406" y="182" textAnchor="end" fill="#B7C0A1" fontSize="9.5" fontWeight="700">
               Vasos Linfáticos
             </text>
-            <text x="406" y="194" textAnchor="end" fill="#E7E1DA" fontSize="8.5">
+            <text x="406" y="194" textAnchor="end" fill="#E7E1DA" fontSize="9">
               Evita hidrocele (&lt;1%)
             </text>
             <line x1="248" y1="184" x2="322" y2="184" stroke="#B7C0A1" strokeWidth="1.2" />
@@ -610,7 +610,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="291" y="96" textAnchor="middle" fill="#B7C0A1" fontSize="10" fontWeight="700">
               Albumina (~38%)
             </text>
-            <text x="291" y="114" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="291" y="114" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               Biodisponível
             </text>
 
@@ -619,7 +619,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="369" y="96" textAnchor="middle" fill="#221A17" fontSize="9.5" fontWeight="800">
               2–3%
             </text>
-            <text x="369" y="112" textAnchor="middle" fill="#221A17" fontSize="8" fontWeight="700">
+            <text x="369" y="112" textAnchor="middle" fill="#221A17" fontSize="9" fontWeight="700">
               Livre
             </text>
 
@@ -689,7 +689,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="105" y="108" textAnchor="middle" fill="#AFC1D0" fontSize="10" fontWeight="700">
               Detrusor Relaxado
             </text>
-            <text x="105" y="122" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="105" y="122" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               (Baixa Pressão Interna)
             </text>
             {/* Esfíncter Fechado */}
@@ -709,7 +709,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="315" y="108" textAnchor="middle" fill="#D9C58A" fontSize="10" fontWeight="700">
               Contração Eficaz
             </text>
-            <text x="315" y="122" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="315" y="122" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               (Comando Voluntário)
             </text>
             {/* Canal Aberto */}
@@ -749,7 +749,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="40" y="44" fill="#D8A5A5" fontSize="10" fontWeight="700">
               A. BEXIGA HIPERATIVA (Urgência Miccional)
             </text>
-            <text x="40" y="60" fill="#E7E1DA" fontSize="8.5">
+            <text x="40" y="60" fill="#E7E1DA" fontSize="9">
               Picos de contração involuntária durante o enchimento
             </text>
             <path
@@ -764,7 +764,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="40" y="134" fill="#AFC1D0" fontSize="10" fontWeight="700">
               B. INCONTINÊNCIA DE ESFORÇO (Tosse / Exercício)
             </text>
-            <text x="40" y="150" fill="#E7E1DA" fontSize="8.5">
+            <text x="40" y="150" fill="#E7E1DA" fontSize="9">
               Bexiga estável, mas falha na resistência do esfíncter (VLPP)
             </text>
             <path d="M 250 162 L 378 162" fill="none" stroke="#AFC1D0" strokeWidth="2.5" />
@@ -775,7 +775,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="40" y="224" fill="#D9C58A" fontSize="10" fontWeight="700">
               C. OBSTRUÇÃO PROSTÁTICA vs. BEXIGA FRACA
             </text>
-            <text x="40" y="240" fill="#E7E1DA" fontSize="8.5">
+            <text x="40" y="240" fill="#E7E1DA" fontSize="9">
               Alta pressão detrusora + baixo fluxo (confirma benefício cirúrgico)
             </text>
             <path d="M 250 262 Q 314 206 378 262" fill="none" stroke="#D9C58A" strokeWidth="2.5" />
@@ -831,7 +831,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="105" y="152" textAnchor="middle" fill="#D9C58A" fontSize="9.5" fontWeight="700">
               1 Micropunção (&lt; 4 mm)
             </text>
-            <text x="105" y="168" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="105" y="168" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               Sem lâmina · Sem pontos externos
             </text>
             <text x="105" y="248" textAnchor="middle" fill="#B7C0A1" fontSize="9.5" fontWeight="600">
@@ -851,7 +851,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <line x1="344" y1="102" x2="344" y2="136" stroke="#D8A5A5" strokeWidth="3" />
             <line x1="338" y1="110" x2="350" y2="110" stroke="#E7E1DA" strokeWidth="1.5" />
             <line x1="338" y1="126" x2="350" y2="126" stroke="#E7E1DA" strokeWidth="1.5" />
-            <text x="315" y="168" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="315" y="168" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               2 cortes com bisturi + pontos na pele
             </text>
             <text x="315" y="248" textAnchor="middle" fill="#C9B6A3" fontSize="9.5">
@@ -1013,7 +1013,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="268" y="82" textAnchor="middle" fill="#FFFFFF" fontSize="9.5" fontWeight="700">
               Tumor
             </text>
-            <text x="268" y="94" textAnchor="middle" fill="#D9C58A" fontSize="8">
+            <text x="268" y="94" textAnchor="middle" fill="#D9C58A" fontSize="9">
               Margem Livre
             </text>
 
@@ -1088,21 +1088,21 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             {/* Corpos Cavernosos */}
             <ellipse cx="172" cy="148" rx="36" ry="38" fill="#3B2E28" stroke="#C9B6A3" strokeWidth="2" />
             <ellipse cx="248" cy="148" rx="36" ry="38" fill="#3B2E28" stroke="#C9B6A3" strokeWidth="2" />
-            <text x="172" y="151" textAnchor="middle" fill="#E7E1DA" fontSize="8.5" fontWeight="600">
+            <text x="172" y="151" textAnchor="middle" fill="#E7E1DA" fontSize="9" fontWeight="600">
               Cavernoso
             </text>
-            <text x="248" y="151" textAnchor="middle" fill="#E7E1DA" fontSize="8.5" fontWeight="600">
+            <text x="248" y="151" textAnchor="middle" fill="#E7E1DA" fontSize="9" fontWeight="600">
               Cavernoso
             </text>
 
             {/* Uretra Ventral Livre */}
             <ellipse cx="210" cy="208" rx="28" ry="20" fill="#332722" stroke="#B7C0A1" strokeWidth="1.8" />
-            <text x="210" y="211" textAnchor="middle" fill="#B7C0A1" fontSize="8.5" fontWeight="600">
+            <text x="210" y="211" textAnchor="middle" fill="#B7C0A1" fontSize="9" fontWeight="600">
               Uretra
             </text>
 
             {/* Rótulo Superior */}
-            <rect x="105" y="10" width="210" height="22" rx="6" fill="#D9C58A" />
+            <rect x="94" y="10" width="232" height="22" rx="6" fill="#D9C58A" />
             <text x="210" y="24" textAnchor="middle" fill="#221A17" fontSize="9.5" fontWeight="700">
               Ácido Hialurônico (Plano Subdérmico Seguro)
             </text>
@@ -1140,7 +1140,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="105" y="28" textAnchor="middle" fill="#D8A5A5" fontSize="10" fontWeight="700">
               HIPERTONIA DO DARTOS
             </text>
-            <text x="105" y="42" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="105" y="42" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               (Retração no frio / esporte)
             </text>
             {/* Haste retraída com ondas de contração muscular */}
@@ -1158,7 +1158,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="315" y="28" textAnchor="middle" fill="#B7C0A1" fontSize="10" fontWeight="700">
               APÓS BOTOX PENIANO
             </text>
-            <text x="315" y="42" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="315" y="42" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               (Músculo Dartos Relaxado)
             </text>
             {/* Haste com maior projeção em repouso */}
@@ -1173,7 +1173,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             <text x="315" y="142" textAnchor="middle" fill="#D9C58A" fontSize="9.5" fontWeight="700">
               Maior Projeção
             </text>
-            <text x="315" y="156" textAnchor="middle" fill="#E7E1DA" fontSize="8.5">
+            <text x="315" y="156" textAnchor="middle" fill="#E7E1DA" fontSize="9">
               em Repouso
             </text>
             <text x="315" y="246" textAnchor="middle" fill="#B7C0A1" fontSize="9" fontWeight="600">
@@ -1197,17 +1197,17 @@ export function AreaDidacticAtlas({ campaignSlug }: { campaignSlug: string }) {
   if (!atlas) return null;
 
   return (
-    <div className="mb-12 rounded-2xl border border-[#2E2520]/12 bg-[#FCFAF7] dark:bg-card p-6 sm:p-8 shadow-sm">
+    <div className="mb-12 rounded-md border border-[#E7E1DA] bg-[#FCFAF7] dark:bg-card p-4 sm:p-8">
       <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#2E2520]/10">
         <div>
-          <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#4A3A30] block mb-1.5">
+          <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#4A3A30] block mb-1.5">
             {atlas.eyebrow}
           </span>
           <h3 className="text-xl sm:text-2xl font-serif text-[#2E2520] dark:text-foreground">
             {atlas.title}
           </h3>
         </div>
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#4A3A30] bg-[#4A3A30]/10 px-3 py-1.5 rounded-full self-start md:self-auto">
+        <span className="inline-flex items-center gap-2 text-xs font-medium text-[#4A3A30] self-start md:self-auto">
           <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
           {atlas.badgeText}
         </span>
@@ -1217,14 +1217,14 @@ export function AreaDidacticAtlas({ campaignSlug }: { campaignSlug: string }) {
         {atlas.figures.map((fig, idx) => (
           <div
             key={idx}
-            className="rounded-xl border border-[#2E2520]/10 bg-[#2E2520] text-white p-5 sm:p-6 flex flex-col justify-between"
+            className="rounded-md border border-[#4A3A30] bg-[#2E2520] text-white p-4 sm:p-6 flex flex-col justify-between"
           >
             <div>
               <div className="flex items-center justify-between gap-2 mb-3">
-                <span className="text-[11px] font-bold uppercase tracking-wider text-[#C9B6A3]">
+                <span className="text-xs font-bold uppercase tracking-wider text-[#C9B6A3]">
                   {fig.tag}
                 </span>
-                <span className="text-[11px] text-white/65">{fig.viewLabel}</span>
+                <span className="text-xs text-white/65">{fig.viewLabel}</span>
               </div>
               <h4 className="text-base sm:text-lg font-serif text-white mb-2">{fig.title}</h4>
               <p className="text-xs text-white/75 leading-relaxed mb-4">{fig.description}</p>
@@ -1232,7 +1232,7 @@ export function AreaDidacticAtlas({ campaignSlug }: { campaignSlug: string }) {
               <div className="relative mx-auto max-w-[380px] my-2">{fig.svg}</div>
             </div>
 
-            <div className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-2.5 text-[11px]">
+            <div className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-2.5 text-xs">
               {fig.legends.map((leg, lIdx) => (
                 <div key={lIdx} className="flex items-center gap-2">
                   {leg.dashed ? (

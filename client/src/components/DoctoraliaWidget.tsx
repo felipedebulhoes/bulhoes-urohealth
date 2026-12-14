@@ -53,25 +53,14 @@ export default function DoctoraliaWidget() {
     <section
       id="agendamento"
       ref={sectionRef}
-      className="relative py-20 lg:py-28 overflow-hidden"
+      className="relative py-20 lg:py-28 bg-[#F7F5F2] dark:bg-background"
     >
-      {/* Background */}
-      <div className="absolute inset-0 bg-gradient-to-b from-[#F0FDFA] via-white to-[#F0FDFA]" />
-      <div
-        className="absolute inset-0 opacity-[0.03]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 1px 1px, #1C3D5A 1px, transparent 0)",
-          backgroundSize: "32px 32px",
-        }}
-      />
-
-      <div className="container relative z-10">
+      <div className="container relative">
         {/* Section header */}
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.24 }}
           className="text-center max-w-2xl mx-auto mb-12"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
@@ -96,11 +85,11 @@ export default function DoctoraliaWidget() {
         <motion.div
           initial={{ opacity: 0, y: 15 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5, delay: 0.15 }}
+          transition={{ duration: 0.24, delay: 0.06 }}
           className="flex flex-wrap items-center justify-center gap-4 lg:gap-6 mb-10"
         >
           <div className="flex items-center gap-2 text-sm text-[#1C3D5A] dark:text-foreground/60">
-            <Star className="w-4 h-4 text-yellow-500 fill-yellow-500" />
+            <Star className="w-4 h-4" style={{ color: "#D9C58A", fill: "#D9C58A" }} />
             <span className="font-medium">Nota 5.0 no Doctoralia</span>
           </div>
           <div className="w-px h-4 bg-[#1C3D5A]/10 hidden sm:block" />
@@ -119,10 +108,10 @@ export default function DoctoraliaWidget() {
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.6, delay: 0.25 }}
+          transition={{ duration: 0.24, delay: 0.12 }}
           className="max-w-3xl mx-auto"
         >
-          <div className="bg-white dark:bg-card rounded-2xl shadow-xl shadow-[#1C3D5A]/5 border border-[#1C3D5A]/5 p-4 sm:p-6 lg:p-8">
+          <div className="bg-[#FCFAF7] dark:bg-card rounded-md border border-[#C9B6A3]/45 p-4 sm:p-6 lg:p-8">
             {/* Doctoralia widget anchor */}
             <a
               id="zl-url"

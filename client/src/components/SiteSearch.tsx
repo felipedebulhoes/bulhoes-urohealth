@@ -72,7 +72,7 @@ export function SiteSearchButton({ className = "" }: { className?: string }) {
       type="button"
       onClick={openSiteSearch}
       aria-label="Buscar no site"
-      className={`inline-flex items-center justify-center rounded-md p-2 text-[#1C3D5A] dark:text-foreground hover:bg-[#1C3D5A]/5 transition-colors ${className}`}
+      className={`inline-flex h-11 w-11 items-center justify-center rounded-md text-[#1C3D5A] dark:text-foreground hover:bg-[#1C3D5A]/5 transition-colors ${className}`}
     >
       <Search className="w-5 h-5" />
     </button>

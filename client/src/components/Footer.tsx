@@ -28,7 +28,7 @@ export default function Footer() {
           {/* Campinas Day Hospital */}
           <div>
             <h3 className="text-sm font-semibold text-white font-sans mb-3"><Link href="/local/campinas-day-hospital" className="hover:text-[#C9B6A3] transition-colors">Campinas Day Hospital</Link></h3>
-            <span className="inline-block text-[10px] uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded mb-3">
+            <span className="inline-block font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#C9B6A3] border border-[#C9B6A3]/40 px-2 py-0.5 rounded mb-3">
               Particular
             </span>
 
@@ -48,7 +48,7 @@ export default function Footer() {
           {/* CULT Clinic Vila Olímpia */}
           <div>
             <h3 className="text-sm font-semibold text-white font-sans mb-3"><Link href="/local/cult-med-vila-olimpia" className="hover:text-[#C9B6A3] transition-colors">CULT Clinic Vila Olímpia</Link></h3>
-            <span className="inline-block text-[10px] uppercase tracking-wider text-amber-400 bg-amber-400/10 px-2 py-0.5 rounded mb-3">
+            <span className="inline-block font-sans text-xs font-medium uppercase tracking-[0.2em] text-[#C9B6A3] border border-[#C9B6A3]/40 px-2 py-0.5 rounded mb-3">
               Particular
             </span>
             <div className="space-y-3">
@@ -139,7 +139,7 @@ export default function Footer() {
 
         {/* Navegação de Procedimentos e Especialidades (SEO Internal Linking) */}
         <div className="pt-8 pb-8 border-t border-white/8">
-          <p className="text-[11px] font-semibold uppercase tracking-wider text-white/45 mb-3">
+          <p className="text-xs font-semibold uppercase tracking-wider text-white/45 mb-3">
             Procedimentos e Áreas de Atuação em Destaque
           </p>
           <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-sans text-white/65">
@@ -186,6 +186,13 @@ export default function Footer() {
               Consultórios em São Paulo e Campinas
             </Link>
           </div>
+        </div>
+
+        {/* Assinatura clínica */}
+        <div className="pt-8 pb-8 border-t border-[#C9B6A3]/40">
+          <p className="text-[13px] font-sans font-medium tracking-[0.04em] text-[#F7F5F2]/75">
+            Dr. Felipe de Bulhões · Médico · CRM-SP 202291 · RQE 146538 · RQE 114019
+          </p>
         </div>
 
         {/* Bottom bar */}

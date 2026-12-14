@@ -76,7 +76,7 @@ export default function Vasectomia() {
       <section className="py-16 bg-white dark:bg-card">
         <div className="container max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-amber-50 to-blue-50 border-l-4 border-[#B87333] p-6 rounded-r-lg mb-10">
+            <div className="bg-[#FCFAF7] border-l border-[#B87333] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 A vasectomia é o <strong>método mais seguro e eficaz de contracepção permanente masculina</strong>. Trata-se de um procedimento ambulatorial, minimamente invasivo, com taxa de falha inferior a 1%. Segundo o <strong>AUA Vasectomy Guideline (2026)</strong>, mais de 500.000 vasectomias são realizadas anualmente nos Estados Unidos, sendo um dos procedimentos urológicos mais comuns. O procedimento <strong>não altera a libido, a ereção nem a ejaculação</strong> — apenas impede a passagem dos espermatozoides.
               </p>
@@ -103,7 +103,7 @@ export default function Vasectomia() {
                 { icon: Activity, label: "Ambulatorial", desc: "Alta no mesmo dia" },
               ].map((item, i) => (
                 <div key={i} className="bg-[#B87333]/5 rounded-xl p-5 text-center border border-[#B87333]/10">
-                  <item.icon className="w-8 h-8 text-[#B87333] mx-auto mb-2" />
+                  <item.icon className="w-8 h-8 mx-auto mb-2" style={{ color: "#C9B6A3" }} />
                   <p className="text-xl font-bold text-[#1C3D5A] dark:text-foreground">{item.label}</p>
                   <p className="text-xs text-[#64748B]">{item.desc}</p>
                 </div>
@@ -142,8 +142,8 @@ export default function Vasectomia() {
               ].map((item, i) => (
                 <div key={i} className="bg-gray-50 dark:bg-card rounded-xl p-6 border border-gray-100">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-[#B87333]/10 rounded-lg flex items-center justify-center shrink-0">
-                      <item.icon className="w-5 h-5 text-[#B87333]" />
+                    <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center shrink-0">
+                      <item.icon className="w-5 h-5" style={{ color: "#C9B6A3" }} />
                     </div>
                     <div>
                       <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-1">{item.title}</h3>
@@ -154,8 +154,8 @@ export default function Vasectomia() {
               ))}
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-blue-800">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Importante (AUA 2026):</strong> Não existe idade mínima obrigatória para a vasectomia, mas a decisão deve ser tomada com maturidade e sem pressão. Homens jovens (abaixo de 30 anos) e sem filhos devem ser aconselhados sobre a possibilidade de arrependimento futuro.
               </p>
             </div>
@@ -200,17 +200,17 @@ export default function Vasectomia() {
                   isTrue: true,
                 },
               ].map((item, i) => (
-                <div key={i} className={`rounded-xl p-5 border ${item.isTrue ? "bg-green-50 border-green-200" : "bg-red-50 border-red-200"}`}>
+                <div key={i} className={`rounded-xl p-5 border ${item.isTrue ? "bg-[#FCFAF7] border-[#E7E1DA]" : "bg-[#FCFAF7] guide-alert-bg-amber-open border-[#C9B6A3]"}`}>
                   <div className="flex items-start gap-3">
-                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${item.isTrue ? "bg-green-100" : "bg-red-100"}`}>
+                    <div className={`w-8 h-8 rounded-full flex items-center justify-center shrink-0 ${item.isTrue ? "bg-[#FCFAF7]" : "bg-[#FCFAF7] guide-alert-bg-amber-open"}`}>
                       {item.isTrue ? (
-                        <CheckCircle2 className="w-5 h-5 text-green-600" />
+                        <CheckCircle2 className="w-5 h-5" style={{ color: "#B7C0A1" }} />
                       ) : (
-                        <Ban className="w-5 h-5 text-red-500" />
+                        <Ban className="w-5 h-5" style={{ color: "#D8A5A5" }} />
                       )}
                     </div>
                     <div>
-                      <p className={`font-bold text-sm mb-1 ${item.isTrue ? "text-green-800" : "text-red-800"}`}>
+                      <p className={`font-bold text-sm mb-1 ${item.isTrue ? "text-[#2E2520]" : "text-[#2E2520]"}`}>
                         "{item.myth}"
                       </p>
                       <p className="text-sm text-[#334155] leading-relaxed">{item.truth}</p>
@@ -229,7 +229,7 @@ export default function Vasectomia() {
             </p>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <CalendarCheck className="w-5 h-5 text-[#B87333]" />
+              <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><CalendarCheck className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
               Antes do Procedimento
             </h3>
             <div className="space-y-4 mb-8">
@@ -273,10 +273,10 @@ export default function Vasectomia() {
             </div>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <Ban className="w-5 h-5 text-red-500" />
+              <Ban className="w-5 h-5" style={{ color: "#D8A5A5" }} />
               O que Evitar Antes da Vasectomia
             </h3>
-            <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6">
               <ul className="space-y-3">
                 {[
                   "Anti-inflamatórios (ibuprofeno, naproxeno) — suspender 5-7 dias antes",
@@ -285,7 +285,7 @@ export default function Vasectomia() {
                   "Suplementos com efeito anticoagulante (ginkgo biloba, ômega-3, vitamina E)",
                   "Álcool nas 24 horas antes do procedimento",
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-red-800">
+                  <li key={i} className="flex items-start gap-2 text-sm text-[#2E2520]">
                     <Ban className="w-4 h-4 mt-0.5 shrink-0" />
                     {item}
                   </li>
@@ -293,8 +293,8 @@ export default function Vasectomia() {
               </ul>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-amber-800">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Nota (AUA 2026):</strong> Antibióticos perioperatórios <strong>não são necessários</strong> para a vasectomia, exceto em pacientes de alto risco para infecção. A pele deve ser preparada com solução antisséptica antes do procedimento.
               </p>
             </div>
@@ -308,7 +308,7 @@ export default function Vasectomia() {
             </p>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <Scissors className="w-5 h-5 text-[#B87333]" />
+              <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Scissors className="w-3.5 h-3.5" style={{ color: "#C7A9C8" }} /></span>
               Passo a Passo do Procedimento
             </h3>
             <div className="space-y-4 mb-8">
@@ -400,7 +400,7 @@ export default function Vasectomia() {
             </p>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <CheckCircle2 className="w-5 h-5 text-green-600" />
+              <CheckCircle2 className="w-5 h-5" style={{ color: "#B7C0A1" }} />
               Sintomas Normais (Esperados)
             </h3>
             <div className="grid md:grid-cols-2 gap-4 mb-8">
@@ -430,19 +430,19 @@ export default function Vasectomia() {
                   icon: AlertTriangle,
                 },
               ].map((item, i) => (
-                <div key={i} className="bg-green-50 border border-green-200 rounded-xl p-5">
+                <div key={i} className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-5">
                   <div className="flex items-center gap-2 mb-2">
-                    <item.icon className="w-5 h-5 text-green-600" />
-                    <h4 className="font-bold text-green-800 text-sm">{item.title}</h4>
+                    <item.icon className="w-5 h-5" style={{ color: "#B7C0A1" }} />
+                    <h4 className="font-bold text-[#2E2520] text-sm">{item.title}</h4>
                   </div>
-                  <p className="text-xs text-green-700 font-medium mb-2">Duração: {item.duration}</p>
+                  <p className="text-xs text-[#4A3A30] font-medium mb-2">Duração: {item.duration}</p>
                   <p className="text-sm text-[#334155] leading-relaxed">{item.desc}</p>
                 </div>
               ))}
             </div>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <CalendarCheck className="w-5 h-5 text-[#B87333]" />
+              <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><CalendarCheck className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
               Orientações Pós-Operatórias
             </h3>
             <div className="space-y-3 mb-8">
@@ -456,17 +456,17 @@ export default function Vasectomia() {
                 { text: "Retorno ao trabalho leve em 2-3 dias; trabalho pesado em 7 dias", icon: Building2 },
               ].map((item, i) => (
                 <div key={i} className="flex items-start gap-3 bg-gray-50 dark:bg-card rounded-lg p-4 border border-gray-100">
-                  <item.icon className="w-5 h-5 text-[#B87333] mt-0.5 shrink-0" />
+                  <item.icon className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#C9B6A3" }} />
                   <p className="text-sm text-[#334155]">{item.text}</p>
                 </div>
               ))}
             </div>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-              <AlertTriangle className="w-5 h-5 text-red-500" />
+              <AlertTriangle className="w-5 h-5" style={{ color: "#D8A5A5" }} />
               Sinais de Alerta — Procure o Médico
             </h3>
-            <div className="bg-red-50 border border-red-200 rounded-xl p-6">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6">
               <ul className="space-y-3">
                 {[
                   "Febre acima de 38°C",
@@ -475,7 +475,7 @@ export default function Vasectomia() {
                   "Secreção purulenta (pus) no local da incisão",
                   "Vermelhidão extensa na região escrotal",
                 ].map((item, i) => (
-                  <li key={i} className="flex items-start gap-2 text-sm text-red-800">
+                  <li key={i} className="flex items-start gap-2 text-sm text-[#2E2520]">
                     <AlertTriangle className="w-4 h-4 mt-0.5 shrink-0" />
                     {item}
                   </li>
@@ -491,9 +491,9 @@ export default function Vasectomia() {
               A vasectomia <strong>não é imediatamente eficaz</strong>. Espermatozoides residuais permanecem nos ductos deferentes acima do ponto de oclusão e precisam ser eliminados. O espermograma pós-vasectomia (PVSA) é <strong>obrigatório</strong> para confirmar o sucesso do procedimento.
             </p>
 
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border border-blue-200 rounded-xl p-6 mb-6">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6 mb-6">
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-                <TestTube className="w-5 h-5 text-blue-600" />
+                <TestTube className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                 Recomendações do AUA 2026
               </h3>
               <div className="space-y-4">
@@ -523,8 +523,8 @@ export default function Vasectomia() {
               </div>
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4">
-              <p className="text-sm text-amber-800">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4">
+              <p className="text-sm text-[#2E2520]">
                 <strong>ATENÇÃO:</strong> Até a confirmação do espermograma negativo, o casal <strong>DEVE continuar usando outro método contraceptivo</strong>. A vasectomia só é considerada eficaz após o resultado do PVSA.
               </p>
             </div>
@@ -589,9 +589,9 @@ export default function Vasectomia() {
                 },
               ].map((item, i) => {
                 const colorMap: Record<string, { bg: string; border: string; text: string; badge: string }> = {
-                  blue: { bg: "bg-blue-50", border: "border-blue-200", text: "text-blue-800", badge: "bg-blue-100 text-blue-700" },
-                  amber: { bg: "bg-amber-50", border: "border-amber-200", text: "text-amber-800", badge: "bg-amber-100 text-amber-700" },
-                  red: { bg: "bg-red-50", border: "border-red-200", text: "text-red-800", badge: "bg-red-100 text-red-700" },
+                  blue: { bg: "bg-[#FCFAF7]", border: "border-[#E7E1DA]", text: "text-[#2E2520]", badge: "bg-[#FCFAF7] text-[#4A3A30]" },
+                  amber: { bg: "bg-[#FCFAF7] guide-alert-bg-amber-open", border: "border-[#C9B6A3] guide-alert-bg-amber-open", text: "text-[#2E2520]", badge: "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]" },
+                  red: { bg: "bg-[#FCFAF7] guide-alert-bg-amber-open", border: "border-[#C9B6A3] guide-alert-bg-amber-open", text: "text-[#2E2520]", badge: "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]" },
                 };
                 const c = colorMap[item.color];
                 return (
@@ -620,8 +620,8 @@ export default function Vasectomia() {
 
             <div className="grid md:grid-cols-2 gap-6 mb-6">
               <div className="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl p-6 shadow-sm">
-                <div className="w-12 h-12 bg-[#B87333]/10 rounded-lg flex items-center justify-center mb-4">
-                  <Undo2 className="w-6 h-6 text-[#B87333]" />
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                  <Undo2 className="w-6 h-6" style={{ color: "#C9B6A3" }} />
                 </div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3">Vasovasostomia</h3>
                 <p className="text-sm text-[#334155] leading-relaxed mb-3">
@@ -630,15 +630,15 @@ export default function Vasectomia() {
                 <ul className="space-y-2">
                   {["Técnica microcirúrgica", "Melhor resultado com menor tempo de obstrução", "Anastomose de 1 ou 2 camadas"].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-xs text-[#334155]">
-                      <CheckCircle2 className="w-3 h-3 text-[#B87333] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
                 </ul>
               </div>
               <div className="bg-white dark:bg-card border border-gray-200 dark:border-border rounded-xl p-6 shadow-sm">
-                <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
-                  <Baby className="w-6 h-6 text-blue-600" />
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                  <Baby className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                 </div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3">Recuperação de Espermatozoides + ICSI</h3>
                 <p className="text-sm text-[#334155] leading-relaxed mb-3">
@@ -647,7 +647,7 @@ export default function Vasectomia() {
                 <ul className="space-y-2">
                   {["Não requer reconstrução do ducto", "Indicada quando reversão não é viável", "Depende de FIV/ICSI"].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-xs text-[#334155]">
-                      <CheckCircle2 className="w-3 h-3 text-blue-600 mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
@@ -655,8 +655,8 @@ export default function Vasectomia() {
               </div>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
-              <p className="text-sm text-blue-800">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-lg p-4">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Preditores de sucesso da reversão (AUA 2026):</strong> Os melhores preditores pré-operatórios são: <strong>tempo desde a vasectomia</strong> (quanto menor, melhor), <strong>idade do paciente</strong> e <strong>idade da parceira</strong>. O melhor preditor intraoperatório é a presença de espermatozoides no fluido vasal no momento da reconstrução.
               </p>
             </div>
@@ -665,10 +665,10 @@ export default function Vasectomia() {
           {/* Onde é realizada */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={10} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Onde a Vasectomia é Realizada</h2>
-            <div className="bg-gradient-to-r from-[#1C3D5A] to-[#0D3B66] rounded-xl p-6 text-white">
+            <div className="bg-[#2E2520] guide-dark rounded-xl p-6 text-white">
               <div className="flex items-start gap-4">
                 <div className="w-12 h-12 bg-white/10 rounded-lg flex items-center justify-center shrink-0">
-                  <Building2 className="w-6 h-6 text-[#B87333]" />
+                  <Building2 className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                 </div>
                 <div>
                   <h3 className="text-lg font-bold mb-2">Campinas Day Hospital</h3>

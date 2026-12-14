@@ -14,20 +14,12 @@ export default function ContactSection() {
   const isInView = useInView(ref, { once: true, margin: "-100px" });
 
   return (
-    <section id="contato" className="brand-dark-surface relative py-20 lg:py-28 overflow-hidden" ref={ref}>
-      {/* Background */}
-      <div className="absolute inset-0 bg-[#1C3D5A]" />
-      <div className="absolute inset-0 bg-gradient-to-br from-[#1C3D5A] via-[#0D2D4A] to-[#1C3D5A]" />
-
-      {/* Decorative elements */}
-      <div className="absolute top-0 right-0 w-96 h-96 bg-[#B87333]/5 rounded-full blur-3xl" />
-      <div className="absolute bottom-0 left-0 w-64 h-64 bg-[#B87333]/5 rounded-full blur-3xl" />
-
-      <div className="container relative z-10">
+    <section id="contato" className="brand-dark-surface relative py-20 lg:py-28 bg-[#2E2520]" ref={ref}>
+      <div className="container relative">
         <motion.div
           initial={{ opacity: 0, y: 20 }}
           animate={isInView ? { opacity: 1, y: 0 } : {}}
-          transition={{ duration: 0.5 }}
+          transition={{ duration: 0.24 }}
           className="text-center max-w-2xl mx-auto"
         >
           <div className="flex items-center justify-center gap-3 mb-4">
@@ -83,7 +75,7 @@ export default function ContactSection() {
                 document.getElementById("agendamento")?.scrollIntoView({ behavior: "smooth" });
               }}
             >
-              <Button className="schedule-cta schedule-cta--primary h-13 px-8 text-base font-semibold rounded-md shadow-lg shadow-amber-900/30">
+              <Button className="schedule-cta schedule-cta--primary h-13 px-8 text-base font-semibold rounded-md">
                 <CalendarCheck className="w-5 h-5 mr-2" style={{ color: "#D9C58A" }} />
                 Agendar Consulta
               </Button>

@@ -273,7 +273,7 @@ function ProcedureSection({ proc, index }: { proc: Procedure; index: number }) {
             <div className="space-y-1.5">
               {proc.indications.map((ind, i) => (
                 <div key={i} className="flex items-start gap-2">
-                  <Check className="w-3.5 h-3.5 mt-0.5 shrink-0 text-amber-500" />
+                  <Check className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                   <span className="text-xs text-[#1C3D5A] dark:text-foreground/60">{ind}</span>
                 </div>
               ))}
@@ -288,24 +288,24 @@ function ProcedureSection({ proc, index }: { proc: Procedure; index: number }) {
 
           {/* Advantages and Risks */}
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="bg-amber-50/50 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-amber-700 mb-3">Vantagens</h3>
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+              <h3 className="text-sm font-semibold text-[#4A3A30] mb-3">Vantagens</h3>
               <div className="space-y-1.5">
                 {proc.advantages.map((a, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <Check className="w-3 h-3 mt-0.5 shrink-0 text-amber-500" />
-                    <span className="text-xs text-amber-800/70">{a}</span>
+                    <Check className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
+                    <span className="text-xs text-[#2E2520]">{a}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="bg-red-50/50 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-red-700 mb-3">Riscos</h3>
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+              <h3 className="text-sm font-semibold text-[#4A3A30] mb-3">Riscos</h3>
               <div className="space-y-1.5">
                 {proc.risks.map((r, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0 text-red-400" />
-                    <span className="text-xs text-red-800/70">{r}</span>
+                    <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
+                    <span className="text-xs text-[#2E2520]">{r}</span>
                   </div>
                 ))}
               </div>
@@ -332,28 +332,28 @@ function ProcedureSection({ proc, index }: { proc: Procedure; index: number }) {
 
           {/* Expected vs Warning symptoms */}
           <div className="grid md:grid-cols-2 gap-4">
-            <div className="border border-amber-200 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-amber-700 mb-3 flex items-center gap-2">
+            <div className="border border-[#C9B6A3] guide-alert-bg-amber-open rounded-lg p-4">
+              <h3 className="text-sm font-semibold text-[#4A3A30] mb-3 flex items-center gap-2">
                 <Check className="w-4 h-4" /> Sintomas Esperados (Normais)
               </h3>
               <div className="space-y-1.5">
                 {proc.expectedSymptoms.map((s, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <Check className="w-3 h-3 mt-0.5 shrink-0 text-amber-500" />
-                    <span className="text-xs text-amber-800/70">{s}</span>
+                    <Check className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
+                    <span className="text-xs text-[#2E2520]">{s}</span>
                   </div>
                 ))}
               </div>
             </div>
-            <div className="border border-red-200 rounded-lg p-4">
-              <h3 className="text-sm font-semibold text-red-700 mb-3 flex items-center gap-2">
+            <div className="border border-[#C9B6A3] guide-alert-bg-amber-open rounded-lg p-4">
+              <h3 className="text-sm font-semibold text-[#4A3A30] mb-3 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4" /> Sinais de Alerta — Procure o Médico
               </h3>
               <div className="space-y-1.5">
                 {proc.warningSymptoms.map((s, i) => (
                   <div key={i} className="flex items-start gap-2">
-                    <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0 text-red-500" />
-                    <span className="text-xs text-red-800/70">{s}</span>
+                    <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
+                    <span className="text-xs text-[#2E2520]">{s}</span>
                   </div>
                 ))}
               </div>
@@ -373,7 +373,6 @@ export default function ProcedimentosAndrologicos() {
       title="Procedimentos Urológicos"
       subtitle="Postectomia, Vasectomia, Varicocele e HPV"
       description="Conheça os procedimentos urológicos mais frequentes: o que são, como são realizados, a recuperação esperada e os sinais de alerta."
-      accentColor="#2563EB"
     >
       {/* Quick nav */}
       <section className="py-8 border-b border-[#1C3D5A]/6">
@@ -434,9 +433,9 @@ export default function ProcedimentosAndrologicos() {
       {/* HPV Vaccination highlight */}
       <section className="py-12 lg:py-16 bg-[#F8FAFB]">
         <div className="container max-w-3xl">
-          <div className="bg-amber-50 border border-amber-200 rounded-xl p-6 lg:p-8">
+          <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6 lg:p-8">
             <h3 className="text-lg font-semibold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-              <Shield className="w-5 h-5 text-amber-600" />
+              <Shield className="w-5 h-5" style={{ color: "#E1B58A" }} />
               Vacinação contra HPV — A Melhor Prevenção
             </h3>
             <div className="space-y-3 text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">

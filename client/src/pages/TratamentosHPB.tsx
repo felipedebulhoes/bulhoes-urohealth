@@ -577,10 +577,10 @@ const treatments: Treatment[] = [
 ];
 
 const typeConfig: Record<string, { bg: string; text: string; label: string }> = {
-  medicamento: { bg: "bg-amber-50", text: "text-amber-700", label: "Medicamentoso" },
-  "cirurgico-tradicional": { bg: "bg-blue-50", text: "text-blue-700", label: "Ressecção (RTU)" },
-  "cirurgico-laser": { bg: "bg-violet-50", text: "text-violet-700", label: "Enucleação / Laser" },
-  mist: { bg: "bg-amber-50", text: "text-amber-700", label: "MIST" },
+  medicamento: { bg: "bg-[#FCFAF7] guide-alert-bg-amber-open", text: "text-[#4A3A30]", label: "Medicamentoso" },
+  "cirurgico-tradicional": { bg: "bg-[#FCFAF7]", text: "text-[#4A3A30]", label: "Ressecção (RTU)" },
+  "cirurgico-laser": { bg: "bg-[#FCFAF7]", text: "text-[#4A3A30]", label: "Enucleação / Laser" },
+  mist: { bg: "bg-[#FCFAF7] guide-alert-bg-amber-open", text: "text-[#4A3A30]", label: "MIST" },
   aberta: { bg: "bg-slate-50", text: "text-slate-700", label: "Aberta / Robótica" },
 };
 
@@ -596,7 +596,7 @@ function TreatmentCard({ treatment, index }: { treatment: Treatment; index: numb
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: index * 0.04 }}
-      className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 overflow-hidden hover:shadow-lg transition-shadow"
+      className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 overflow-hidden transition-shadow"
     >
       <div className="p-6 cursor-pointer" onClick={() => setExpanded(!expanded)}>
         <div className="flex items-start justify-between gap-4">
@@ -621,25 +621,25 @@ function TreatmentCard({ treatment, index }: { treatment: Treatment; index: numb
         </div>
         <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 mt-4">
           <div className="flex items-center gap-2 text-xs text-[#1C3D5A] dark:text-foreground/50">
-            <Ruler className="w-3.5 h-3.5 text-[#B87333]" />
+            <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Ruler className="w-3.5 h-3.5" style={{ color: "#C9B6A3" }} /></span>
             <span>{treatment.prostateSize}</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#1C3D5A] dark:text-foreground/50">
-            <Clock className="w-3.5 h-3.5 text-[#B87333]" />
+            <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
             <span>{treatment.recovery}</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#1C3D5A] dark:text-foreground/50">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#B87333]" />
+            <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><ShieldCheck className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
             <span>{treatment.hospitalization}</span>
           </div>
           <div className="flex items-center gap-2 text-xs">
-            <Heart className="w-3.5 h-3.5 text-[#B87333]" />
+            <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Heart className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
             <span className={
               treatment.preservesEjaculation === true
-                ? "text-amber-600 font-medium"
+                ? "text-[#4A3A30] font-medium"
                 : treatment.preservesEjaculation === "parcial"
-                ? "text-amber-600 font-medium"
-                : "text-red-500 font-medium"
+                ? "text-[#4A3A30] font-medium"
+                : "text-[#4A3A30] font-medium"
             }>
               {treatment.preservesEjaculation === true
                 ? "Preserva ejaculação"
@@ -663,27 +663,27 @@ function TreatmentCard({ treatment, index }: { treatment: Treatment; index: numb
               <p className="text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">{treatment.howItWorks}</p>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-amber-50/50 rounded-lg p-4">
-                <h4 className="text-sm font-semibold text-amber-700 mb-3 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+                <h4 className="text-sm font-semibold text-[#4A3A30] mb-3 flex items-center gap-2">
                   <Check className="w-4 h-4" /> Vantagens
                 </h4>
                 <ul className="space-y-2">
                   {treatment.advantages.map((adv, i) => (
-                    <li key={i} className="text-xs text-amber-800/70 flex items-start gap-2">
-                      <Check className="w-3 h-3 mt-0.5 shrink-0 text-amber-500" />
+                    <li key={i} className="text-xs text-[#2E2520] flex items-start gap-2">
+                      <Check className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {adv}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="bg-red-50/50 rounded-lg p-4">
-                <h4 className="text-sm font-semibold text-red-700 mb-3 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+                <h4 className="text-sm font-semibold text-[#4A3A30] mb-3 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" /> Desvantagens
                 </h4>
                 <ul className="space-y-2">
                   {treatment.disadvantages.map((dis, i) => (
-                    <li key={i} className="text-xs text-red-800/70 flex items-start gap-2">
-                      <X className="w-3 h-3 mt-0.5 shrink-0 text-red-400" />
+                    <li key={i} className="text-xs text-[#2E2520] flex items-start gap-2">
+                      <X className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
                       {dis}
                     </li>
                   ))}
@@ -691,7 +691,7 @@ function TreatmentCard({ treatment, index }: { treatment: Treatment; index: numb
               </div>
             </div>
             <div className="bg-[#1C3D5A]/3 rounded-lg p-3 flex items-center gap-2">
-              <ShieldCheck className="w-4 h-4 text-[#B87333]" />
+              <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><ShieldCheck className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
               <span className="text-xs text-[#1C3D5A] dark:text-foreground/60">{treatment.evidenceLevel}</span>
             </div>
           </div>
@@ -730,7 +730,7 @@ export default function TratamentosHPB() {
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
-          <div className="prose prose-lg max-w-none prose-headings:text-[#1C3D5A] dark:text-foreground prose-p:text-[#1C3D5A] dark:text-foreground/65 prose-p:leading-relaxed prose-strong:text-[#1C3D5A] dark:text-foreground/80">
+          <div className="guide-article">
             <p>
               A <strong>Hiperplasia Prostática Benigna (HPB)</strong> é o aumento não canceroso da próstata que afeta mais de 50% dos homens acima de 60 anos e até 90% dos homens acima de 85 anos. À medida que a próstata cresce, pode comprimir a uretra e dificultar a passagem da urina, causando sintomas como jato fraco, necessidade de urinar com frequência (especialmente à noite), urgência e sensação de esvaziamento incompleto.
             </p>

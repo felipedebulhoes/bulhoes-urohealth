@@ -15,10 +15,8 @@ import {
   Calendar,
   Shield,
   Car,
-  ChevronRight,
   Star,
   Video,
-  Building2,
   CreditCard,
   MessageCircle,
 } from "lucide-react";
@@ -26,17 +24,17 @@ import { Link } from "wouter";
 import { MedicalClinicSchema } from "@/components/SchemaMarkup";
 import { getWhatsAppUrl } from "@/lib/tracking";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
+import InternalHeader from "@/components/InternalHeader";
+import Footer from "@/components/Footer";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 24 },
+  hidden: { opacity: 0, y: 12 },
   visible: (i: number) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.08, duration: 0.5 },
+    transition: { delay: i * 0.04, duration: 0.24 },
   }),
 };
-
-const LOGO_URL = "/brand/logo-site-fundo-claro.png";
 
 interface LocationData {
   name: string;
@@ -176,29 +174,33 @@ function LocationPage({ slug }: { slug: string }) {
         services={loc.services}
         hours={loc.hours}
       />
+      {/* Cabeçalho claro, o mesmo das páginas internas */}
+      <InternalHeader
+        ctaHref={bookingHref}
+        onCtaClick={() => trackDoctoraliaClick(`location_header_${locSlug}`)}
+        loadingText="Abrindo…"
+      />
+
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-28 pb-16">
+      <section className="bg-[#2E2520] text-white pt-12 pb-16 lg:pt-16">
         <div className="container max-w-4xl">
           <PageBreadcrumbs className="mb-7" />
-          <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-            <Link href="/" className="text-white/60 hover:text-white text-sm flex items-center gap-1 mb-6 transition-colors">
-              <ChevronRight className="w-4 h-4 rotate-180" /> Voltar ao início
-            </Link>
+          <motion.div initial={{ y: 8 }} animate={{ y: 0 }} transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}>
             <div className="flex items-center gap-3 mb-4">
-              <Building2 className="w-6 h-6 text-[#C9B6A3]" />
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C9B6A3]/15 text-[#C9B6A3]">
+              <span aria-hidden="true" className="h-px w-10 bg-[#C9B6A3]" />
+              <span className="font-sans text-[12px] font-medium uppercase tracking-[0.26em] text-[#C9B6A3]">
                 {loc.typeLabel ? `Atendimento ${loc.typeLabel.toLowerCase()}` : "Local de atendimento"}
               </span>
             </div>
-            <h1 className="text-3xl lg:text-4xl font-serif font-bold mb-3">{loc.fullName}</h1>
+            <h1 className="text-[1.625rem] sm:text-3xl lg:text-4xl font-serif font-normal mb-3">{loc.fullName}</h1>
             <p className="mb-5 text-white/80">
               Consultas de urologia com o Dr. Felipe de Bulhões · CRM-SP 202291 · RQE 146538
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-white/70">
-              <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+              <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 hover:text-white transition-colors">
                 <MapPin className="w-4 h-4" /> {loc.address} — {loc.city}
               </a>
-              <a href={telHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick(`location_${locSlug}`)} className="flex items-center gap-2 hover:text-white transition-colors">
+              <a href={telHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick(`location_${locSlug}`)} className="flex min-h-11 items-center gap-2 hover:text-white transition-colors">
                 <Phone className="w-4 h-4" /> WhatsApp {loc.phone}
               </a>
             </div>
@@ -235,14 +237,14 @@ function LocationPage({ slug }: { slug: string }) {
             {/* Coluna principal */}
             <div className="lg:col-span-2 space-y-8">
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-                <h2 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4">Sobre o Local</h2>
+                <h2 className="text-xl text-[#1C3D5A] dark:text-foreground mb-4">Sobre o Local</h2>
                 <p className="text-[#334155] leading-relaxed">{loc.description}</p>
                 {slug === "cult-med-vila-olimpia" && (
                   <p className="mt-4 text-[#334155] leading-relaxed">
                     Veja também como é a{" "}
-                    <Link href="/urologista-sao-paulo" className="text-[#8D7B6B] underline underline-offset-4">consulta com urologista em São Paulo</Link>{" "}
+                    <Link href="/urologista-sao-paulo" className="text-[#4A3A30] dark:text-[#C9B6A3] underline underline-offset-4">consulta com urologista em São Paulo</Link>{" "}
                     e como funciona o{" "}
-                    <Link href="/preenchimento-peniano-sao-paulo" className="text-[#8D7B6B] underline underline-offset-4">preenchimento peniano em São Paulo</Link>.
+                    <Link href="/preenchimento-peniano-sao-paulo" className="text-[#4A3A30] dark:text-[#C9B6A3] underline underline-offset-4">preenchimento peniano em São Paulo</Link>.
                   </p>
                 )}
                 {loc.photos && loc.photos.length > 0 && (
@@ -263,10 +265,10 @@ function LocationPage({ slug }: { slug: string }) {
               </motion.div>
 
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1}>
-                <h2 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4">Serviços Disponíveis</h2>
+                <h2 className="text-xl text-[#1C3D5A] dark:text-foreground mb-4">Serviços Disponíveis</h2>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {loc.services.map((s, i) => (
-                    <div key={i} className="flex items-center gap-3 bg-gray-50 dark:bg-card rounded-lg p-3 border border-gray-100">
+                    <div key={i} className="flex items-center gap-3 bg-[#FCFAF7] dark:bg-card rounded-lg p-3 border border-[#E7E1DA] dark:border-border">
                       <CheckCircle2 className="w-4 h-4 text-[#B87333] shrink-0" />
                       <span className="text-sm text-[#334155]">{s}</span>
                     </div>
@@ -275,7 +277,7 @@ function LocationPage({ slug }: { slug: string }) {
               </motion.div>
 
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2}>
-                <h2 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4">Quem Atende</h2>
+                <h2 className="text-xl text-[#1C3D5A] dark:text-foreground mb-4">Quem Atende</h2>
                 <div className="flex items-start gap-4 rounded-xl border border-[#2E2520]/10 bg-[#F7F5F2] p-5 dark:bg-card">
                   <img
                     src="/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp"
@@ -309,7 +311,7 @@ function LocationPage({ slug }: { slug: string }) {
 
               {/* Mapa */}
               <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={3}>
-                <h2 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4">Como Chegar</h2>
+                <h2 className="text-xl text-[#1C3D5A] dark:text-foreground mb-4">Como Chegar</h2>
                 <div className="rounded-xl overflow-hidden border border-gray-200 dark:border-border h-64">
                   <ConsentMapFrame
                     src={loc.mapEmbed}
@@ -321,7 +323,7 @@ function LocationPage({ slug }: { slug: string }) {
                   href={loc.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-[#B87333] hover:underline mt-3"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm text-[#B87333] hover:underline mt-1"
                 >
                   <MapPin className="w-4 h-4" /> Abrir no Google Maps
                 </a>
@@ -330,8 +332,8 @@ function LocationPage({ slug }: { slug: string }) {
 
             {/* Sidebar */}
             <div className="space-y-4">
-              <div className="bg-gray-50 dark:bg-card rounded-xl p-5 border border-gray-100 sticky top-24">
-                <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-4">Informações</h3>
+              <div className="bg-[#FCFAF7] dark:bg-card rounded-xl p-5 border border-[#E7E1DA] dark:border-border sticky top-24">
+                <h3 className="text-[#1C3D5A] dark:text-foreground mb-4">Informações</h3>
 
                 <div className="space-y-4 mb-6">
                   <div className="flex items-start gap-3">
@@ -397,7 +399,7 @@ function LocationPage({ slug }: { slug: string }) {
                   href={getWhatsAppUrl({ page: "local" })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="w-full border border-[#25D366] text-[#25D366] hover:bg-[#25D366]/5 py-3 rounded-lg font-semibold transition-colors flex items-center justify-center gap-2"
+                  className="w-full border border-[#8D7B6B] text-[#4A3A30] dark:text-[#C9B6A3] hover:bg-[#2E2520]/5 py-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2"
                 >
                   <Phone className="w-4 h-4" />
                   WhatsApp {loc.whatsapp ? loc.whatsapp : "(11) 98112-4455"}
@@ -409,27 +411,28 @@ function LocationPage({ slug }: { slug: string }) {
       </section>
 
       {/* Outros locais */}
-      <section className="py-12 bg-gray-50 dark:bg-card">
+      <section className="py-12 bg-[#F7F5F2] dark:bg-card">
         <div className="container max-w-4xl">
-          <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4">Outros Locais de Atendimento</h3>
+          <h3 className="text-lg text-[#1C3D5A] dark:text-foreground mb-4">Outros Locais de Atendimento</h3>
           <div className="grid sm:grid-cols-3 gap-4">
             {Object.entries(locations)
               .filter(([key]) => key !== slug)
               .map(([key, other]) => (
-                <Link key={key} href={`/local/${key}`} className="bg-white dark:bg-card rounded-xl p-4 border border-gray-100 hover:shadow-md transition-shadow block">
-                  <h4 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm mb-1">{other.name}</h4>
+                <Link key={key} href={`/local/${key}`} className="bg-white dark:bg-card rounded-xl p-4 border border-[#E7E1DA] dark:border-border hover:border-[#C9B6A3] transition-colors block">
+                  <h4 className="text-[#1C3D5A] dark:text-foreground text-sm mb-1">{other.name}</h4>
                   <p className="text-xs text-[#64748B] mb-2">{other.city}</p>
-                  <span className="text-xs font-medium text-[#8D7B6B]">{other.typeLabel || "Ver detalhes"}</span>
+                  <span className="text-xs font-medium text-[#4A3A30] dark:text-[#C9B6A3]">{other.typeLabel || "Ver detalhes"}</span>
                 </Link>
               ))}
-            <div className="bg-indigo-50 rounded-xl p-4 border border-indigo-100">
-              <Video className="w-5 h-5 text-indigo-500 mb-2" />
-              <h4 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm mb-1">Teleconsulta</h4>
+            <div className="bg-[#FCFAF7] dark:bg-card rounded-xl p-4 border border-[#E7E1DA] dark:border-border">
+              <Video className="w-5 h-5 text-[#4A3A30] dark:text-[#B7C0A1] mb-2" aria-hidden="true" />
+              <h4 className="text-[#1C3D5A] dark:text-foreground text-sm mb-1">Teleconsulta</h4>
               <p className="text-xs text-[#64748B]">Atendimento online para todo o Brasil</p>
             </div>
           </div>
         </div>
       </section>
+      <Footer />
       <div className="h-16 md:hidden" aria-hidden="true" />
       <MobileBottomBar source={`location_${locSlug}`} />
     </div>

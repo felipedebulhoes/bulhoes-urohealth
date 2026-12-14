@@ -189,12 +189,11 @@ export default function DisfuncaoEretil() {
       title="Disfunção Erétil"
       subtitle="Causas, Diagnóstico e Tratamentos"
       description="Entenda a complexidade da disfunção erétil, suas múltiplas causas e as diversas opções de tratamento disponíveis em decisão compartilhada entre médico e paciente."
-      accentColor="#DC2626"
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
-          <div className="prose prose-lg max-w-none prose-headings:text-[#1C3D5A] dark:text-foreground prose-p:text-[#1C3D5A] dark:text-foreground/65 prose-p:leading-relaxed prose-strong:text-[#1C3D5A] dark:text-foreground/80">
+          <div className="guide-article">
             <p>
               A <strong>disfunção erétil (DE)</strong> é definida como a incapacidade persistente de obter e/ou manter uma ereção suficiente para uma atividade sexual satisfatória. Afeta cerca de <strong>52% dos homens entre 40-70 anos</strong> em algum grau (Massachusetts Male Aging Study), com prevalência aumentando significativamente com a idade — de 5-10% aos 40 anos para 40-70% aos 70 anos.
             </p>
@@ -271,8 +270,8 @@ export default function DisfuncaoEretil() {
                 transition={{ delay: i * 0.1 }}
                 className="flex items-start gap-4 bg-white dark:bg-card rounded-xl p-5 border border-[#1C3D5A]/6"
               >
-                <div className="shrink-0 w-10 h-10 rounded-full bg-red-100 flex items-center justify-center">
-                  <span className="text-sm font-bold text-red-700">{item.step}</span>
+                <div className="shrink-0 w-10 h-10 rounded-full bg-[#FCFAF7] guide-alert-bg-amber-open flex items-center justify-center">
+                  <span className="text-sm font-bold text-[#4A3A30]">{item.step}</span>
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-1">{item.title}</h3>
@@ -287,11 +286,11 @@ export default function DisfuncaoEretil() {
       {/* Cardiovascular warning */}
       <section className="py-10">
         <div className="container max-w-3xl">
-          <div className="bg-red-50 border-l-4 border-red-500 rounded-r-xl p-6">
-            <h3 className="text-base font-semibold text-red-700 mb-2 flex items-center gap-2">
+          <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border-l border-[#8D7B6B] rounded-r-xl p-6">
+            <h3 className="text-base font-semibold text-[#4A3A30] mb-2 flex items-center gap-2">
               <Heart className="w-5 h-5" /> DE como Marcador Cardiovascular
             </h3>
-            <p className="text-sm text-red-800/70 leading-relaxed">
+            <p className="text-sm text-[#2E2520] leading-relaxed">
               A disfunção erétil e a doença cardiovascular compartilham os mesmos fatores de risco e o mesmo mecanismo — a disfunção endotelial. As artérias penianas (1-2mm) são menores que as coronárias (3-4mm), por isso são afetadas primeiro. <strong>Todo homem com DE, especialmente sem causa psicogênica óbvia, deve ser avaliado para risco cardiovascular.</strong> A DE é considerada um equivalente de doença cardiovascular pela Princeton Consensus Conference.
             </p>
           </div>
@@ -320,9 +319,9 @@ export default function DisfuncaoEretil() {
                 <div className="p-6">
                   <div className="flex items-center gap-3 mb-3">
                     <span className={`text-[10px] uppercase tracking-wider font-bold px-2 py-0.5 rounded ${
-                      t.line === "1ª Linha" ? "bg-amber-100 text-amber-700" :
-                      t.line === "2ª Linha" ? "bg-amber-100 text-amber-700" :
-                      "bg-red-100 text-red-700"
+                      t.line === "1ª Linha" ? "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]" :
+                      t.line === "2ª Linha" ? "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]" :
+                      "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30]"
                     }`}>
                       {t.line}
                     </span>
@@ -334,13 +333,13 @@ export default function DisfuncaoEretil() {
                   <p className="text-sm text-[#1C3D5A] dark:text-foreground/50 mb-3">{t.description}</p>
                   <p className="text-xs text-[#1C3D5A] dark:text-foreground/55 leading-relaxed mb-4">{t.details}</p>
                   <div className="grid sm:grid-cols-2 gap-3">
-                    <div className="bg-amber-50/50 rounded-lg p-3">
-                      <h4 className="text-[10px] uppercase tracking-wider font-semibold text-amber-700 mb-1">Eficácia</h4>
-                      <p className="text-xs text-amber-800/70">{t.efficacy}</p>
+                    <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-3">
+                      <h4 className="text-[10px] uppercase tracking-wider font-semibold text-[#4A3A30] mb-1">Eficácia</h4>
+                      <p className="text-xs text-[#2E2520]">{t.efficacy}</p>
                     </div>
-                    <div className="bg-blue-50/50 rounded-lg p-3">
-                      <h4 className="text-[10px] uppercase tracking-wider font-semibold text-blue-700 mb-1">Considerações</h4>
-                      <p className="text-xs text-blue-800/70">{t.considerations}</p>
+                    <div className="bg-[#FCFAF7] rounded-lg p-3">
+                      <h4 className="text-[10px] uppercase tracking-wider font-semibold text-[#4A3A30] mb-1">Considerações</h4>
+                      <p className="text-xs text-[#2E2520]">{t.considerations}</p>
                     </div>
                   </div>
                 </div>
@@ -355,7 +354,7 @@ export default function DisfuncaoEretil() {
         <div className="container max-w-3xl">
           <div className="bg-[#1C3D5A] rounded-xl p-6 lg:p-8 text-white">
             <h3 className="text-lg font-semibold mb-3 flex items-center gap-2">
-              <Users className="w-5 h-5 text-[#B87333]" />
+              <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Users className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
               Decisão Compartilhada
             </h3>
             <p className="text-sm text-white/70 leading-relaxed mb-4">

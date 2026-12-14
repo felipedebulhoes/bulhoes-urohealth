@@ -31,7 +31,7 @@ const categories: SurgeryCategory[] = [
     name: "Endourologia",
     icon: <Microscope className="w-7 h-7" />,
     color: "#8D7B6B",
-    bgColor: "bg-amber-50",
+    bgColor: "bg-[#FCFAF7]",
     subtitle: "Cirurgia através dos orifícios naturais",
     overview:
       "A endourologia é a subespecialidade que realiza procedimentos cirúrgicos através dos orifícios naturais do corpo (uretra), sem necessidade de incisões externas. Utiliza instrumentos finos e câmeras miniaturizadas que navegam pelo trato urinário, permitindo o tratamento de diversas condições diretamente no local da doença.",
@@ -67,8 +67,8 @@ const categories: SurgeryCategory[] = [
     id: "leco",
     name: "LECO",
     icon: <Waves className="w-7 h-7" />,
-    color: "#7C3AED",
-    bgColor: "bg-violet-50",
+    color: "#E1B58A",
+    bgColor: "bg-[#FCFAF7]",
     subtitle: "Litotripsia Extracorpórea por Ondas de Choque",
     overview:
       "A LECO é um tratamento não invasivo para cálculos renais e ureterais que utiliza ondas de choque geradas externamente ao corpo. As ondas são focalizadas no cálculo através da pele, fragmentando-o em pedaços menores que são eliminados naturalmente pela urina. É o único tratamento para cálculos renais que não requer qualquer tipo de instrumento dentro do corpo.",
@@ -96,8 +96,8 @@ const categories: SurgeryCategory[] = [
     id: "laparoscopia",
     name: "Videolaparoscopia",
     icon: <MonitorSmartphone className="w-7 h-7" />,
-    color: "#2563EB",
-    bgColor: "bg-blue-50",
+    color: "#AFC1D0",
+    bgColor: "bg-[#FCFAF7]",
     subtitle: "Cirurgia por vídeo com pequenas incisões",
     overview:
       "A videolaparoscopia revolucionou a cirurgia urológica ao permitir procedimentos complexos através de 3 a 5 pequenas incisões de 5-12mm. Uma câmera de alta definição e instrumentos longos e articulados são inseridos por esses portais, permitindo ao cirurgião operar visualizando um monitor. Comparada à cirurgia aberta, oferece menor dor, recuperação mais rápida e melhor resultado estético.",
@@ -130,8 +130,8 @@ const categories: SurgeryCategory[] = [
     id: "robotica",
     name: "Cirurgia Robótica",
     icon: <Bot className="w-7 h-7" />,
-    color: "#0F172A",
-    bgColor: "bg-slate-50",
+    color: "#C9B6A3",
+    bgColor: "bg-[#FCFAF7]",
     subtitle: "A evolução da laparoscopia com precisão robótica",
     overview:
       "A cirurgia robótica (plataforma Da Vinci) representa a forma mais avançada de cirurgia minimamente invasiva. O cirurgião opera sentado em um console, controlando braços robóticos com movimentos naturais das mãos. O sistema oferece visão 3D com ampliação de 10x, filtro de tremor e instrumentos com 7 graus de liberdade (mais que o punho humano), permitindo precisão superior em espaços confinados.",
@@ -179,16 +179,13 @@ function CategoryCard({ category, index }: { category: SurgeryCategory; index: n
       id={category.id}
       className="scroll-mt-24"
     >
-      <div className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 overflow-hidden hover:shadow-lg transition-shadow">
-        {/* Top accent bar */}
-        <div className="h-1" style={{ backgroundColor: category.color }} />
-
+      <div className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 overflow-hidden transition-shadow">
         {/* Header */}
         <div className="p-6 lg:p-8">
           <div className="flex items-start gap-5">
             <div
-              className="w-14 h-14 rounded-xl flex items-center justify-center shrink-0"
-              style={{ backgroundColor: `${category.color}10`, color: category.color }}
+              className="w-14 h-14 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0"
+              style={{ color: category.color }}
             >
               {category.icon}
             </div>
@@ -205,9 +202,9 @@ function CategoryCard({ category, index }: { category: SurgeryCategory; index: n
           <div className="grid grid-cols-2 lg:grid-cols-4 gap-3 mt-6">
             {category.characteristics.map((char, i) => (
               <div key={i} className={`${category.bgColor} rounded-lg p-3`}>
-                <div className="flex items-center gap-2 mb-1" style={{ color: category.color }}>
+                <div className="flex items-center gap-2 mb-1 text-[#4A3A30]">
                   {char.icon}
-                  <span className="text-[10px] uppercase tracking-wider font-semibold">{char.label}</span>
+                  <span className="text-xs uppercase tracking-wider font-semibold">{char.label}</span>
                 </div>
                 <p className="text-xs text-[#1C3D5A] dark:text-foreground/70 font-medium">{char.value}</p>
               </div>
@@ -217,8 +214,7 @@ function CategoryCard({ category, index }: { category: SurgeryCategory; index: n
           {/* Expand button */}
           <button
             onClick={() => setExpanded(!expanded)}
-            className="mt-5 flex items-center gap-2 text-sm font-medium transition-colors"
-            style={{ color: category.color }}
+            className="mt-5 flex items-center gap-2 text-sm font-medium text-[#4A3A30] transition-colors"
           >
             {expanded ? "Ver menos" : "Ver detalhes e procedimentos"}
             {expanded ? <ChevronUp className="w-4 h-4" /> : <ChevronDown className="w-4 h-4" />}
@@ -283,12 +279,11 @@ export default function CirurgiasMinimamenteInvasivas() {
       title="Cirurgias Minimamente Invasivas"
       subtitle="Endourologia, Laparoscopia e Robótica"
       description="Entenda as diferenças entre as técnicas cirúrgicas minimamente invasivas em urologia — como funcionam, quais procedimentos são realizados com cada uma e suas vantagens."
-      accentColor="#2563EB"
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
-          <div className="prose prose-lg max-w-none prose-headings:text-[#1C3D5A] dark:text-foreground prose-p:text-[#1C3D5A] dark:text-foreground/65 prose-p:leading-relaxed prose-strong:text-[#1C3D5A] dark:text-foreground/80">
+          <div className="guide-article">
             <p>
               A <strong>cirurgia minimamente invasiva</strong> transformou a urologia nas últimas décadas. Em vez de grandes incisões, os cirurgiões agora utilizam câmeras, instrumentos miniaturizados e até braços robóticos para realizar procedimentos complexos com menor trauma ao paciente. O resultado: menos dor, recuperação mais rápida, menor tempo de internação e melhor resultado estético.
             </p>
@@ -377,7 +372,7 @@ export default function CirurgiasMinimamenteInvasivas() {
       {/* Key message */}
       <section className="py-12 lg:py-16">
         <div className="container max-w-3xl">
-          <div className="bg-blue-50 border border-blue-100 rounded-xl p-6 lg:p-8">
+          <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6 lg:p-8">
             <h3 className="text-lg font-semibold text-[#1C3D5A] dark:text-foreground mb-3">O robô opera sozinho?</h3>
             <p className="text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed mb-4">
               <strong className="text-[#1C3D5A] dark:text-foreground/80">Não.</strong> O robô cirúrgico é uma ferramenta controlada integralmente pelo cirurgião. Ele não toma decisões nem realiza movimentos autônomos. O sistema traduz os movimentos das mãos do cirurgião para os braços robóticos com maior precisão, filtrando tremores e ampliando a visão. A experiência e o treinamento do cirurgião continuam sendo os fatores mais importantes para o sucesso da cirurgia.

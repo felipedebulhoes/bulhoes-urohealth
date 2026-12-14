@@ -30,7 +30,7 @@ export default function GuideFAQ({ items, sources }: GuideFAQProps) {
               key={item.question}
               className="group rounded-xl border border-[#8D7B6B]/25 bg-white dark:bg-background"
             >
-              <summary className="flex cursor-pointer list-none items-start justify-between gap-4 p-5 font-semibold text-[#2E2520] dark:text-foreground [&::-webkit-details-marker]:hidden">
+              <summary className="flex min-h-11 cursor-pointer list-none items-start justify-between gap-4 p-5 font-semibold text-[#2E2520] dark:text-foreground [&::-webkit-details-marker]:hidden">
                 <h3 className="text-base">{item.question}</h3>
                 <ChevronDown
                   aria-hidden="true"

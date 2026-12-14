@@ -162,12 +162,12 @@ function TreatmentCard({ treatment, index }: { treatment: Treatment; index: numb
       initial={{ opacity: 0, y: 30 }}
       animate={isInView ? { opacity: 1, y: 0 } : {}}
       transition={{ duration: 0.5, delay: index * 0.05 }}
-      className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 overflow-hidden hover:shadow-lg transition-shadow"
+      className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 overflow-hidden transition-shadow"
     >
       <div className="p-6 cursor-pointer" onClick={() => setExpanded(!expanded)}>
         <div className="flex items-start justify-between gap-4">
           <div className="flex items-start gap-4">
-            <div className="w-12 h-12 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 shrink-0">
+            <div className="w-12 h-12 rounded-lg bg-[#FCFAF7] guide-alert-bg-amber-open flex items-center justify-center text-[#4A3A30] shrink-0">
               {treatment.icon}
             </div>
             <div>
@@ -182,11 +182,11 @@ function TreatmentCard({ treatment, index }: { treatment: Treatment; index: numb
         </div>
         <div className="grid grid-cols-2 gap-3 mt-4">
           <div className="flex items-center gap-2 text-xs text-[#1C3D5A] dark:text-foreground/50">
-            <Clock className="w-3.5 h-3.5 text-[#B87333]" />
+            <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
             <span>Recuperação: {treatment.recovery.split(".")[0]}</span>
           </div>
           <div className="flex items-center gap-2 text-xs text-[#1C3D5A] dark:text-foreground/50">
-            <Ruler className="w-3.5 h-3.5 text-[#B87333]" />
+            <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><Ruler className="w-3.5 h-3.5" style={{ color: "#C9B6A3" }} /></span>
             <span>Duplo J: {treatment.needsDoubleJ.split(".")[0]}</span>
           </div>
         </div>
@@ -203,39 +203,39 @@ function TreatmentCard({ treatment, index }: { treatment: Treatment; index: numb
               <h4 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-2">Como funciona</h4>
               <p className="text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">{treatment.howItWorks}</p>
             </div>
-            <div className="bg-blue-50 rounded-lg p-4">
-              <h4 className="text-sm font-semibold text-blue-700 mb-2">Indicações</h4>
-              <p className="text-xs text-blue-800/70 leading-relaxed">{treatment.indication}</p>
+            <div className="bg-[#FCFAF7] rounded-lg p-4">
+              <h4 className="text-sm font-semibold text-[#4A3A30] mb-2">Indicações</h4>
+              <p className="text-xs text-[#2E2520] leading-relaxed">{treatment.indication}</p>
             </div>
             <div className="grid md:grid-cols-2 gap-4">
-              <div className="bg-amber-50/50 rounded-lg p-4">
-                <h4 className="text-sm font-semibold text-amber-700 mb-3 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+                <h4 className="text-sm font-semibold text-[#4A3A30] mb-3 flex items-center gap-2">
                   <Check className="w-4 h-4" /> Vantagens
                 </h4>
                 <ul className="space-y-2">
                   {treatment.advantages.map((a, i) => (
-                    <li key={i} className="text-xs text-amber-800/70 flex items-start gap-2">
-                      <Check className="w-3 h-3 mt-0.5 shrink-0 text-amber-500" />{a}
+                    <li key={i} className="text-xs text-[#2E2520] flex items-start gap-2">
+                      <Check className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />{a}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="bg-red-50/50 rounded-lg p-4">
-                <h4 className="text-sm font-semibold text-red-700 mb-3 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+                <h4 className="text-sm font-semibold text-[#4A3A30] mb-3 flex items-center gap-2">
                   <AlertTriangle className="w-4 h-4" /> Desvantagens
                 </h4>
                 <ul className="space-y-2">
                   {treatment.disadvantages.map((d, i) => (
-                    <li key={i} className="text-xs text-red-800/70 flex items-start gap-2">
-                      <X className="w-3 h-3 mt-0.5 shrink-0 text-red-400" />{d}
+                    <li key={i} className="text-xs text-[#2E2520] flex items-start gap-2">
+                      <X className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />{d}
                     </li>
                   ))}
                 </ul>
               </div>
             </div>
-            <div className="bg-amber-50 rounded-lg p-4">
-              <h4 className="text-sm font-semibold text-amber-700 mb-2">Cateter Duplo J</h4>
-              <p className="text-xs text-amber-800/70 leading-relaxed">{treatment.needsDoubleJ}</p>
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4">
+              <h4 className="text-sm font-semibold text-[#4A3A30] mb-2">Cateter Duplo J</h4>
+              <p className="text-xs text-[#2E2520] leading-relaxed">{treatment.needsDoubleJ}</p>
             </div>
           </div>
         </motion.div>
@@ -252,12 +252,11 @@ export default function CalculosRenais() {
       title="Cálculos Renais"
       subtitle="Prevenção, Tratamentos e Cateter Duplo J"
       description="Entenda como prevenir cálculos renais, conheça as técnicas minimamente invasivas de tratamento e saiba tudo sobre o cateter duplo J."
-      accentColor="#D97706"
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
-          <div className="prose prose-lg max-w-none prose-headings:text-[#1C3D5A] dark:text-foreground prose-p:text-[#1C3D5A] dark:text-foreground/65 prose-p:leading-relaxed prose-strong:text-[#1C3D5A] dark:text-foreground/80">
+          <div className="guide-article">
             <p>
               Os <strong>cálculos renais</strong> (pedras nos rins) afetam cerca de <strong>12% dos homens e 6% das mulheres</strong> ao longo da vida, com pico de incidência entre 30 e 60 anos. A prevalência vem aumentando globalmente, associada a mudanças dietéticas, obesidade e aquecimento climático. Sem medidas preventivas, a <strong>taxa de recorrência é de 50% em 5-10 anos</strong>.
             </p>
@@ -313,7 +312,7 @@ export default function CalculosRenais() {
           </h2>
           <div className="grid md:grid-cols-5 gap-8 items-start">
             <div className="md:col-span-3 space-y-4">
-              <div className="prose prose-sm max-w-none prose-p:text-[#1C3D5A] dark:text-foreground/65 prose-p:leading-relaxed prose-strong:text-[#1C3D5A] dark:text-foreground/80 prose-headings:text-[#1C3D5A] dark:text-foreground">
+              <div className="guide-article">
                 <h3>O que é?</h3>
                 <p>
                   O cateter duplo J (ou stent ureteral) é um tubo flexível de silicone ou poliuretano com extremidades em formato de "J" que é posicionado internamente entre o rim e a bexiga. Sua função é <strong>garantir a drenagem da urina</strong> do rim para a bexiga, prevenindo obstrução por fragmentos de cálculo, edema ou coágulos após procedimentos urológicos.
@@ -337,15 +336,15 @@ export default function CalculosRenais() {
                 <img loading="lazy" src={IMG.jjPlacement} alt="Posicionamento do cateter duplo J" className="educational-inline-image w-full h-auto" />
                 <div className="p-4 space-y-3">
                   <p className="text-xs text-[#1C3D5A] dark:text-foreground/50 text-center">Posicionamento do cateter duplo J no trato urinário</p>
-                  <div className="bg-amber-50 rounded-lg p-3">
-                    <h4 className="text-xs font-semibold text-amber-700 mb-1">Sintomas comuns com o cateter:</h4>
-                    <ul className="text-[10px] text-amber-800/70 space-y-1">
+                  <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-3">
+                    <h4 className="text-xs font-semibold text-[#4A3A30] mb-1">Sintomas comuns com o cateter:</h4>
+                    <ul className="text-[10px] text-[#2E2520] space-y-1">
                       <li>• Urgência e frequência urinária aumentada</li>
                       <li>• Desconforto em flanco ao urinar</li>
                       <li>• Sangue na urina (hematúria leve)</li>
                       <li>• Desconforto na bexiga ao final da micção</li>
                     </ul>
-                    <p className="text-[10px] text-amber-700 mt-2 font-medium">Estes sintomas são normais e desaparecem após a retirada.</p>
+                    <p className="text-[10px] text-[#4A3A30] mt-2 font-medium">Estes sintomas são normais e desaparecem após a retirada.</p>
                   </div>
                 </div>
               </div>
@@ -371,9 +370,9 @@ export default function CalculosRenais() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.08 }}
-                className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 p-5 hover:shadow-md transition-shadow"
+                className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 p-5 transition-shadow"
               >
-                <div className="w-10 h-10 rounded-lg bg-amber-50 flex items-center justify-center text-amber-600 mb-3">
+                <div className="w-10 h-10 rounded-lg bg-[#FCFAF7] guide-alert-bg-amber-open flex items-center justify-center text-[#4A3A30] mb-3">
                   {tip.icon}
                 </div>
                 <h3 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-2">{tip.title}</h3>

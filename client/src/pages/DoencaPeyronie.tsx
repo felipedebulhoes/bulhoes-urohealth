@@ -322,11 +322,11 @@ const references = [
 ];
 
 const colorMap: Record<string, { bg: string; text: string; border: string; light: string }> = {
-  teal: { bg: "bg-amber-500", text: "text-amber-700", border: "border-amber-200", light: "bg-amber-50" },
-  red: { bg: "bg-red-500", text: "text-red-700", border: "border-red-200", light: "bg-red-50" },
-  blue: { bg: "bg-blue-500", text: "text-blue-700", border: "border-blue-200", light: "bg-blue-50" },
-  emerald: { bg: "bg-amber-500", text: "text-amber-700", border: "border-amber-200", light: "bg-amber-50" },
-  violet: { bg: "bg-violet-500", text: "text-violet-700", border: "border-violet-200", light: "bg-violet-50" },
+  teal: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  red: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  blue: { bg: "bg-[#4A3A30]", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
+  emerald: { bg: "bg-[#4A3A30] guide-alert-bg-amber-open", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  violet: { bg: "bg-[#4A3A30]", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
 };
 
 /* ========== COMPONENT ========== */
@@ -342,7 +342,6 @@ export default function DoencaPeyronie() {
       title="Doença de Peyronie"
       subtitle="Curvatura Peniana Adquirida: Diagnóstico e Tratamentos Baseados em Evidências"
       description="Guia completo sobre a Doença de Peyronie: fases da doença, diagnóstico, tratamento conservador (CCH/Xiaflex, tração, injeções intralesionais), cirurgia (plicatura, enxerto, prótese peniana). Baseado nas guidelines EAU 2026 e AUA."
-      accentColor="#7C3AED"
       answerQuestion="A doença de Peyronie tem tratamento?"
       answerLead="Tem. Na fase inicial, o foco é aliviar a dor e acompanhar a curva; quando ela estabiliza e atrapalha a relação, há cirurgia para reduzir a curva."
       metaTitle={getPageMetadata("/educativo/doenca-peyronie").title}
@@ -375,7 +374,7 @@ export default function DoencaPeyronie() {
         <div className="max-w-4xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-6">O Que é a Doença de Peyronie?</h2>
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground space-y-4">
+            <div className="guide-article">
               <p>
                 A <strong>Doença de Peyronie (DP)</strong> é uma condição adquirida caracterizada pela formação de
                 uma <strong>placa fibrótica na túnica albugínea</strong> do pênis, resultando em curvatura peniana,
@@ -411,8 +410,8 @@ export default function DoencaPeyronie() {
               { value: "30-70%", label: "Associação com DE" },
               { value: "10-40%", label: "Associação com Dupuytren" },
             ].map((stat, i) => (
-              <div key={i} className="bg-violet-50 rounded-xl p-4 text-center">
-                <p className="text-2xl font-bold text-violet-700">{stat.value}</p>
+              <div key={i} className="bg-[#FCFAF7] rounded-xl p-4 text-center">
+                <p className="text-2xl font-bold text-[#4A3A30]">{stat.value}</p>
                 <p className="text-xs text-gray-600 dark:text-muted-foreground mt-1">{stat.label}</p>
               </div>
             ))}
@@ -488,19 +487,19 @@ export default function DoencaPeyronie() {
                 className="bg-gray-50 dark:bg-card rounded-xl p-6 border border-gray-100"
               >
                 <div className="flex items-center gap-3 mb-4">
-                  <div className="w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center text-violet-700 font-bold text-sm">
+                  <div className="w-10 h-10 rounded-full bg-[#FCFAF7] flex items-center justify-center text-[#4A3A30] font-bold text-sm">
                     {step.step}
                   </div>
                   <div>
                     <h3 className="font-bold text-gray-900 dark:text-foreground">{step.title}</h3>
-                    <span className="text-xs text-violet-600 font-medium">{step.evidence}</span>
+                    <span className="text-xs text-[#4A3A30] font-medium">{step.evidence}</span>
                   </div>
                 </div>
                 <p className="text-sm text-gray-700 dark:text-foreground mb-3">{step.description}</p>
                 <ul className="space-y-1.5">
                   {step.details.map((d, j) => (
                     <li key={j} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">
-                      <Check className="w-3.5 h-3.5 text-violet-500 shrink-0 mt-0.5" />
+                      <Check className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "#B7C0A1" }} />
                       <span>{d}</span>
                     </li>
                   ))}
@@ -541,33 +540,33 @@ export default function DoencaPeyronie() {
                   {category.treatments.map((tx, ti) => (
                     <div
                       key={ti}
-                      className={`bg-white rounded-xl border p-5 ${"highlight" in tx && tx.highlight ? "border-violet-300 ring-1 ring-violet-100" : "border-gray-200 dark:border-border"}`}
+                      className={`bg-white rounded-xl border p-5 ${"highlight" in tx && tx.highlight ? "border-[#E7E1DA] ring-1 ring-[#E7E1DA]" : "border-gray-200 dark:border-border"}`}
                     >
                       <div className="flex items-start justify-between gap-3 mb-2">
                         <h4 className="font-semibold text-gray-900 dark:text-foreground">{tx.name}</h4>
                         <div className="flex items-center gap-1.5 shrink-0">
                           {tx.recommended ? (
-                            <span className="text-xs font-medium text-amber-700 bg-amber-50 px-2 py-0.5 rounded-full">Recomendado</span>
+                            <span className="text-xs font-medium text-[#4A3A30] bg-[#FCFAF7] guide-alert-bg-amber-open px-2 py-0.5 rounded-full">Recomendado</span>
                           ) : (
-                            <span className="text-xs font-medium text-red-700 bg-red-50 px-2 py-0.5 rounded-full">Não recomendado</span>
+                            <span className="text-xs font-medium text-[#4A3A30] bg-[#FCFAF7] guide-alert-bg-amber-open px-2 py-0.5 rounded-full">Não recomendado</span>
                           )}
                         </div>
                       </div>
                       <p className="text-sm text-gray-600 dark:text-muted-foreground mb-2"><strong>Mecanismo:</strong> {tx.mechanism}</p>
                       <p className="text-sm text-gray-600 dark:text-muted-foreground mb-2"><strong>Indicação:</strong> {tx.indication}</p>
                       {"warning" in tx && tx.warning && (
-                        <div className="flex items-center gap-2 text-sm text-amber-700 bg-amber-50 rounded-lg px-3 py-1.5 mb-2">
+                        <div className="flex items-center gap-2 text-sm text-[#4A3A30] bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg px-3 py-1.5 mb-2">
                           <AlertTriangle className="w-4 h-4 shrink-0" />
                           <span>{tx.warning as string}</span>
                         </div>
                       )}
                       <div className="grid md:grid-cols-2 gap-2 mt-2">
-                        <div className="bg-blue-50 rounded-lg px-3 py-2">
-                          <p className="text-xs font-medium text-blue-700">EAU 2026</p>
+                        <div className="bg-[#FCFAF7] rounded-lg px-3 py-2">
+                          <p className="text-xs font-medium text-[#4A3A30]">EAU 2026</p>
                           <p className="text-xs text-gray-700 dark:text-foreground">{tx.eau}</p>
                         </div>
-                        <div className="bg-indigo-50 rounded-lg px-3 py-2">
-                          <p className="text-xs font-medium text-indigo-700">AUA</p>
+                        <div className="bg-[#FCFAF7] rounded-lg px-3 py-2">
+                          <p className="text-xs font-medium text-[#4A3A30]">AUA</p>
                           <p className="text-xs text-gray-700 dark:text-foreground">{tx.aua}</p>
                         </div>
                       </div>
@@ -576,7 +575,7 @@ export default function DoencaPeyronie() {
                           <ul className="space-y-1">
                             {(tx.details as string[]).map((d: string, di: number) => (
                               <li key={di} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">
-                                <ArrowRight className="w-3.5 h-3.5 text-violet-400 shrink-0 mt-0.5" />
+                                <ArrowRight className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "#C7A9C8" }} />
                                 <span>{d}</span>
                               </li>
                             ))}
@@ -675,33 +674,33 @@ export default function DoencaPeyronie() {
                         <p className="text-sm text-gray-700 dark:text-foreground">{option.results}</p>
                       </div>
                       <div className="grid md:grid-cols-2 gap-3 mb-4">
-                        <div className="bg-blue-50 rounded-lg p-3">
-                          <p className="text-xs font-medium text-blue-700">EAU 2026</p>
+                        <div className="bg-[#FCFAF7] rounded-lg p-3">
+                          <p className="text-xs font-medium text-[#4A3A30]">EAU 2026</p>
                           <p className="text-xs text-gray-700 dark:text-foreground">{option.eau}</p>
                         </div>
-                        <div className="bg-indigo-50 rounded-lg p-3">
-                          <p className="text-xs font-medium text-indigo-700">AUA</p>
+                        <div className="bg-[#FCFAF7] rounded-lg p-3">
+                          <p className="text-xs font-medium text-[#4A3A30]">AUA</p>
                           <p className="text-xs text-gray-700 dark:text-foreground">{option.aua}</p>
                         </div>
                       </div>
                       <div className="grid md:grid-cols-2 gap-4">
                         <div>
-                          <p className="text-sm font-semibold text-amber-700 mb-2">Vantagens</p>
+                          <p className="text-sm font-semibold text-[#4A3A30] mb-2">Vantagens</p>
                           <ul className="space-y-1.5">
                             {option.pros.map((p, pi) => (
                               <li key={pi} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">
-                                <Check className="w-3.5 h-3.5 text-amber-500 shrink-0 mt-0.5" />
+                                <Check className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "#B7C0A1" }} />
                                 <span>{p}</span>
                               </li>
                             ))}
                           </ul>
                         </div>
                         <div>
-                          <p className="text-sm font-semibold text-red-700 mb-2">Limitações</p>
+                          <p className="text-sm font-semibold text-[#4A3A30] mb-2">Limitações</p>
                           <ul className="space-y-1.5">
                             {option.cons.map((c, ci) => (
                               <li key={ci} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">
-                                <AlertCircle className="w-3.5 h-3.5 text-red-400 shrink-0 mt-0.5" />
+                                <AlertCircle className="w-3.5 h-3.5 shrink-0 mt-0.5" style={{ color: "#D8A5A5" }} />
                                 <span>{c}</span>
                               </li>
                             ))}
@@ -722,9 +721,9 @@ export default function DoencaPeyronie() {
         <div className="max-w-4xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-6 text-center">Impacto Psicossocial</h2>
-            <div className="bg-violet-50 rounded-2xl p-6 md:p-8 border border-violet-100">
+            <div className="bg-[#FCFAF7] rounded-2xl p-6 md:p-8 border border-[#E7E1DA]">
               <div className="flex items-start gap-3 mb-4">
-                <Heart className="w-6 h-6 text-violet-600 shrink-0 mt-1" />
+                <Heart className="w-6 h-6 shrink-0 mt-1" style={{ color: "#C7A9C8" }} />
                 <div>
                   <h3 className="font-bold text-gray-900 dark:text-foreground mb-2">A Doença de Peyronie vai além da curvatura</h3>
                   <p className="text-gray-700 dark:text-foreground text-sm mb-4">
@@ -740,7 +739,7 @@ export default function DoencaPeyronie() {
                   { stat: "81%", desc: "relatam impacto na autoimagem masculina" },
                 ].map((item, i) => (
                   <div key={i} className="bg-white dark:bg-card rounded-xl p-4 text-center">
-                    <p className="text-2xl font-bold text-violet-700">{item.stat}</p>
+                    <p className="text-2xl font-bold text-[#4A3A30]">{item.stat}</p>
                     <p className="text-xs text-gray-600 dark:text-muted-foreground mt-1">{item.desc}</p>
                   </div>
                 ))}

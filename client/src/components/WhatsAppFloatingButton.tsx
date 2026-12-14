@@ -28,7 +28,9 @@ export function WhatsAppFloatingButton({
   return (
     <motion.button
       onClick={handleWhatsAppClick}
-      className="campaign-whatsapp-cta fixed bottom-6 right-6 z-50 bg-[#147A3F] hover:bg-[#116637] text-white rounded-full p-4 shadow-lg flex items-center justify-center group focus-visible:outline-none"
+      // No celular a MobileBottomBar já leva ao WhatsApp (e a aba recolhida dela também);
+      // o botão flutuante aparece só do md para cima, para não ficar atrás da barra.
+      className="campaign-whatsapp-cta fixed bottom-6 right-6 z-50 bg-[#147A3F] hover:bg-[#116637] text-white rounded-full p-4 shadow-lg hidden md:flex items-center justify-center group focus-visible:outline-none"
       initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.35, duration: 0.24, ease: [0.23, 1, 0.32, 1] }}

@@ -7,7 +7,7 @@
 import { useEffect, useState } from "react";
 import { getIndexedDocumentMeta } from "@shared/pageMetadata";
 import { Link } from "wouter";
-import { SiteSearchButton } from "@/components/SiteSearch";
+import InternalHeader from "@/components/InternalHeader";
 import { motion } from "framer-motion";
 import {
   ShieldCheck,
@@ -15,7 +15,6 @@ import {
   AlertTriangle,
   Clock,
   Lock,
-  Sparkles,
   Stethoscope,
   Award,
   MapPin,
@@ -39,6 +38,7 @@ import {
   Quote,
 } from "lucide-react";
 import { Button } from "@/components/ui/button";
+import { cn } from "@/lib/utils";
 import { FaviconInjector } from "@/components/FaviconInjector";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
 import AnswerSummary from "@/components/AnswerSummary";
@@ -65,14 +65,13 @@ const PAGE_DESCRIPTION =
   "Preenchimento peniano com ácido hialurônico realizado por urologista em São Paulo e Campinas. Procedimento ambulatorial sem cortes, reversível, seguro e com sigilo absoluto.";
 const OG_IMAGE = "https://felipebulhoes.com/manus-storage/og-banner-estetica-intima-marrom-neutro_2f27a7fa.png";
 const PORTRAIT_URL = "/manus-storage/felipe-portrait_0e0693e4_be070ac1.webp";
-const LOGO_URL = "/brand/logo-site-fundo-claro.png";
 
 const fadeUp = {
-  hidden: { opacity: 0, y: 22 },
+  hidden: { opacity: 0, y: 12 },
   visible: (i: number = 0) => ({
     opacity: 1,
     y: 0,
-    transition: { delay: i * 0.07, duration: 0.48 },
+    transition: { delay: i * 0.04, duration: 0.24 },
   }),
 };
 
@@ -295,6 +294,8 @@ export default function PreenchimentoPeniano() {
   const [activeCategory, setActiveCategory] = useState<FaqCategory>("todos");
   const [openFaqId, setOpenFaqId] = useState<string | null>("faq-ganho");
   const [messageMode, setMessageMode] = useState<DiscreetMessageMode>("discreta");
+  // Seletor de mensagem do topo: recolhido no celular, sempre aberto no desktop.
+  const [selectorOpen, setSelectorOpen] = useState(false);
 
   // Estados da Autoavaliação Interativa de Perfil
   const [quizGoal, setQuizGoal] = useState<string>("espessura");
@@ -380,23 +381,27 @@ export default function PreenchimentoPeniano() {
         }))}
       />
 
-      <div className="brand-campaign-page min-h-screen bg-[#F7F5F2] text-[#2E2520] dark:bg-card dark:text-foreground">
+      <div className="brand-campaign-page landing-editorial min-h-screen bg-[#F7F5F2] text-[#2E2520] dark:bg-card dark:text-foreground">
         {/* ── HEADER FIXO DE CONVERSÃO ─────────────────────────────────────── */}
-        <header className="brand-campaign-header sticky top-0 z-50 border-b border-[#2E2520]/10 bg-[#FCFAF7]/95 py-3.5 backdrop-blur-md">
-          <div className="container flex items-center justify-between gap-4">
-            <Link href="/" className="shrink-0">
-              <img
-                loading="eager"
-                decoding="async"
-                src={LOGO_URL}
-                alt="Dr. Felipe de Bulhões - Urologista"
-                className="h-9 lg:h-11 w-auto"
-              />
-            </Link>
-
+        {/* Cabeçalho único das páginas internas; o CTA é o WhatsApp da página. */}
+        <InternalHeader
+          className="brand-campaign-header"
+          ctaHref={whatsappSpUrl}
+          onCtaClick={() => handleWhatsAppConversion("header_whatsapp")}
+          loadingText="Abrindo…"
+          ctaLabel={
+            <>
+              <span className="sm:hidden">Agendar</span>
+              <span className="hidden sm:inline">Agendar via WhatsApp</span>
+            </>
+          }
+        />
+        {/* Índice da página: só no desktop, numa linha fina abaixo do cabeçalho. */}
+        <div className="landing-page-nav hidden lg:block border-b border-[#E7E1DA] bg-[#F7F5F2]">
+          <div className="container flex items-center justify-between gap-4 py-2">
             <nav
               aria-label="Navegação da página"
-              className="hidden lg:flex items-center gap-6 text-sm font-medium text-[#2E2520]/80 dark:text-foreground/80"
+              className="flex items-center gap-6 text-sm font-medium text-[#2E2520]/80 dark:text-foreground/80"
             >
               <button
                 type="button"
@@ -434,62 +439,41 @@ export default function PreenchimentoPeniano() {
                 Dúvidas
               </button>
             </nav>
-
-            <div className="flex items-center gap-2.5">
-              <SiteSearchButton className="text-[#2E2520]" />
-              <a
-                href={whatsappSpUrl}
-                target="_blank"
-                rel="noopener noreferrer"
-                onClick={() => handleWhatsAppConversion("header_whatsapp")}
-              >
-                <Button className="schedule-cta schedule-cta--primary bg-[#C9B6A3] hover:bg-[#E7E1DA] text-[#2E2520] font-semibold text-xs sm:text-sm h-10 px-4">
-                  <MessageCircle className="w-4 h-4 mr-1.5" />
-                  <span>Agendar via WhatsApp</span>
-                </Button>
-              </a>
-              <button
-                type="button"
-                onClick={() => scrollToSection("agendamento")}
-                className="hidden sm:inline-flex"
-              >
-                <Button
-                  variant="outline"
-                  className="brand-campaign-outline border-[#4A3A30]/35 text-[#2E2520] hover:bg-[#4A3A30]/10 bg-transparent text-xs sm:text-sm h-10 px-3.5"
-                >
-                  <Calendar className="w-4 h-4 mr-1.5" />
-                  Locais e Agenda
-                </Button>
-              </button>
-            </div>
+            <button
+              type="button"
+              onClick={() => scrollToSection("agendamento")}
+              className="brand-campaign-outline inline-flex min-h-9 items-center gap-1.5 text-sm font-medium text-[#4A3A30] hover:text-[#2E2520] transition-colors duration-200"
+            >
+              <Calendar className="w-4 h-4" aria-hidden="true" />
+              Locais e Agenda
+            </button>
           </div>
-        </header>
+        </div>
 
         {/* ── HERO SECTION ─────────────────────────────────────────────────── */}
-        <section className="brand-campaign-hero brand-espresso-hero brand-dark-surface relative overflow-hidden py-14 lg:py-24">
+        <section className="brand-campaign-hero landing-hero brand-espresso-hero brand-dark-surface relative overflow-hidden pt-8 pb-14 lg:py-24">
           <div className="container relative z-10">
             <PageBreadcrumbs className="mb-6" />
 
             <div className="grid lg:grid-cols-12 gap-10 lg:gap-12 items-center">
               {/* Coluna Principal */}
               <motion.div
-                initial={{ opacity: 0, y: 20 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.55 }}
-                className="lg:col-span-7"
+                initial={{ y: 8 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
+                className="lg:col-span-7 flex flex-col"
               >
-                <div className="inline-flex items-center gap-2.5 px-3.5 py-1.5 rounded-full border border-[#C9B6A3]/35 bg-[#2E2520]/50 mb-5">
-                  <Lock className="w-3.5 h-3.5 text-[#C9B6A3]" />
-                  <span className="text-xs font-medium tracking-wider uppercase text-[#E7E1DA]">
-                    Estética Íntima Masculina · Sigilo médico
-                  </span>
+                {/* No celular a ordem visual é H1, subtítulo e CTAs; depois resumo, destaques e
+                    seletor. O HTML continua na ordem original (order só muda a tela). */}
+                <div className="landing-eyebrow max-lg:order-1 mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[#C9B6A3]">
+                  Estética Íntima Masculina · Sigilo médico
                 </div>
 
-                <h1 className="text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.12] mb-5 font-serif">
+                <h1 className="max-lg:order-2 text-[1.625rem] sm:text-4xl lg:text-5xl text-white leading-[1.12] mb-5 font-serif">
                   Preenchimento Peniano com Ácido Hialurônico
                 </h1>
 
-                <p className="text-base sm:text-lg text-white/80 leading-relaxed mb-7 max-w-2xl">
+                <p className="max-lg:order-3 text-base sm:text-lg font-light text-white/80 leading-relaxed mb-7 max-w-2xl">
                   Procedimento médico ambulatorial para ganho de{" "}
                   <strong className="text-white font-semibold">circunferência peniana</strong> com
                   ácido hialurônico biocompatível e reversível com hialuronidase. Realizado sem cortes, com
@@ -499,12 +483,12 @@ export default function PreenchimentoPeniano() {
                 </p>
 
                 <AnswerSummary
-                  className="mb-7"
+                  className="mb-8 max-lg:order-5"
                   text="O preenchimento peniano com ácido hialurônico aumenta a circunferência do pênis com injeções feitas em consultório, com anestesia local, sem cortes, em cerca de 30 a 45 minutos. O efeito é temporário, porque o corpo reabsorve o gel aos poucos, e pode ser desfeito com hialuronidase; a pausa sexual depois do procedimento é de 4 semanas. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) avalia cada caso em consulta em São Paulo (Vila Olímpia) e em Campinas."
                 />
 
-                {/* Destaques rápidos */}
-                <div className="grid sm:grid-cols-3 gap-3 mb-8">
+                {/* Destaques rápidos: lista com filete, ícone no container padrão */}
+                <ul className="landing-hero-highlights max-lg:order-6 mb-8 max-w-2xl border-y border-white/15 divide-y divide-white/15">
                   {[
                     {
                       icon: Clock,
@@ -522,60 +506,76 @@ export default function PreenchimentoPeniano() {
                       desc: "Aplicado fora das estruturas da ereção e da sensibilidade",
                     },
                   ].map((item, idx) => (
-                    <div
-                      key={idx}
-                      className="brand-dark-surface-panel rounded-lg border border-white/15 bg-white/[0.06] p-3.5"
-                    >
-                      <div className="flex items-center gap-2 mb-1">
-                        <item.icon className="w-4 h-4 text-[#C9B6A3] shrink-0" />
-                        <span className="text-sm font-semibold text-white">{item.title}</span>
+                    <li key={idx} className="flex items-start gap-3 py-3.5">
+                      <span className="w-7 h-7 rounded-md bg-[#B87333]/15 flex items-center justify-center shrink-0">
+                        <item.icon className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} aria-hidden="true" />
+                      </span>
+                      <div className="min-w-0">
+                        <span className="block text-sm font-semibold text-white">{item.title}</span>
+                        <p className="text-sm font-light text-white/80 leading-snug">{item.desc}</p>
                       </div>
-                      <p className="text-xs text-white/70 leading-snug">{item.desc}</p>
-                    </div>
+                    </li>
                   ))}
-                </div>
+                </ul>
 
-                {/* Seletor de Modo de Mensagem Discreta */}
-                <div className="mb-4 rounded-xl border border-white/15 bg-[#2E2520]/60 p-3.5 max-w-xl">
-                  <div className="flex items-center justify-between gap-2 mb-2">
-                    <span className="text-[11px] font-semibold uppercase tracking-wider text-[#C9B6A3] flex items-center gap-1.5">
-                      <EyeOff className="w-3.5 h-3.5 text-[#C9B6A3]" />
+                {/* Seletor de Modo de Mensagem Discreta (recolhido no celular) */}
+                <div className="landing-message-selector max-lg:order-7 mb-6 max-w-xl border-b border-white/15 pb-4">
+                  <div className="flex items-center justify-between gap-3">
+                    <button
+                      type="button"
+                      onClick={() => setSelectorOpen((open) => !open)}
+                      aria-expanded={selectorOpen}
+                      aria-controls="landing-message-options"
+                      className="flex min-h-11 flex-1 items-center gap-1.5 text-left text-xs font-semibold uppercase tracking-[0.12em] text-[#C9B6A3] lg:min-h-0 lg:cursor-default"
+                    >
                       Escolha como iniciar sua conversa no WhatsApp:
-                    </span>
-                    <span className="text-[10px] font-bold uppercase tracking-wider px-2 py-0.5 rounded-full bg-[#C9B6A3]/20 text-[#E7E1DA]">
+                      <ChevronDown
+                        className={cn(
+                          "w-4 h-4 shrink-0 transition-transform duration-200 lg:hidden",
+                          selectorOpen && "rotate-180",
+                        )}
+                        aria-hidden="true"
+                      />
+                    </button>
+                    <span className="shrink-0 text-xs font-medium text-[#E7E1DA]">
                       {activeMessageConfig.badge}
                     </span>
                   </div>
-                  <div className="grid sm:grid-cols-3 gap-2">
-                    {(Object.keys(discreetMessageOptions) as DiscreetMessageMode[]).map((modeKey) => {
-                      const opt = discreetMessageOptions[modeKey];
-                      const isSelected = messageMode === modeKey;
-                      return (
-                        <button
-                          key={modeKey}
-                          type="button"
-                          onClick={() => setMessageMode(modeKey)}
-                          className={`text-left rounded-lg px-2.5 py-2 text-xs transition-all border ${
-                            isSelected
-                              ? "bg-[#C9B6A3] text-[#2E2520] border-[#C9B6A3] font-semibold shadow-sm"
-                              : "bg-white/[0.04] text-white/80 border-white/12 hover:bg-white/[0.08]"
-                          }`}
-                        >
-                          <div className="flex items-center justify-between gap-1">
-                            <span className="truncate">{opt.label}</span>
-                            {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
-                          </div>
-                        </button>
-                      );
-                    })}
+                  <div
+                    id="landing-message-options"
+                    className={cn(selectorOpen ? "block" : "hidden", "mt-2 lg:block")}
+                  >
+                    <div className="grid sm:grid-cols-3 gap-2">
+                      {(Object.keys(discreetMessageOptions) as DiscreetMessageMode[]).map((modeKey) => {
+                        const opt = discreetMessageOptions[modeKey];
+                        const isSelected = messageMode === modeKey;
+                        return (
+                          <button
+                            key={modeKey}
+                            type="button"
+                            onClick={() => setMessageMode(modeKey)}
+                            className={`text-left rounded-md px-2.5 py-2 min-h-11 text-xs transition-colors duration-200 border ${
+                              isSelected
+                                ? "bg-[#C9B6A3] text-[#2E2520] border-[#C9B6A3] font-semibold"
+                                : "bg-transparent text-white/80 border-white/15 hover:bg-white/[0.06]"
+                            }`}
+                          >
+                            <div className="flex items-center justify-between gap-1">
+                              <span className="truncate">{opt.label}</span>
+                              {isSelected && <Check className="w-3.5 h-3.5 shrink-0" />}
+                            </div>
+                          </button>
+                        );
+                      })}
+                    </div>
+                    <p className="mt-2 text-xs text-white/80 leading-snug">
+                      {activeMessageConfig.description}
+                    </p>
                   </div>
-                  <p className="mt-2 text-[11px] text-white/70 leading-snug">
-                    {activeMessageConfig.description}
-                  </p>
                 </div>
 
                 {/* CTAs principais */}
-                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
+                <div className="max-lg:order-4 max-lg:mb-8 flex flex-col sm:flex-row items-stretch sm:items-center gap-3.5">
                   <CTAButtonWithAnimation
                     href={whatsappSpUrl}
                     target="_blank"
@@ -603,7 +603,7 @@ export default function PreenchimentoPeniano() {
                 </div>
 
                 {/* Credenciais rápidas */}
-                <div className="mt-7 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/75">
+                <div className="max-lg:order-8 mt-7 pt-6 border-t border-white/15 flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-white/80">
                   <span className="flex items-center gap-1.5">
                     <Award className="w-4 h-4 text-[#C9B6A3]" />
                     Dr. Felipe de Bulhões · CRM-SP 202291 | RQE 146538
@@ -621,15 +621,15 @@ export default function PreenchimentoPeniano() {
 
               {/* Card Lateral de Síntese Clínica */}
               <motion.div
-                initial={{ opacity: 0, y: 24 }}
-                animate={{ opacity: 1, y: 0 }}
-                transition={{ duration: 0.6, delay: 0.12 }}
+                initial={{ y: 8 }}
+                animate={{ y: 0 }}
+                transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
                 className="lg:col-span-5"
               >
-                <div className="brand-dark-surface-panel rounded-xl border border-white/20 bg-[#2E2520]/90 p-6 sm:p-7 shadow-2xl">
+                <div className="landing-synthesis rounded-md border border-[#4A3A30] bg-[#2E2520] p-6 sm:p-7">
                   <div className="flex items-center justify-between gap-3 pb-4 mb-5 border-b border-white/15">
                     <div>
-                      <span className="text-[11px] uppercase tracking-[0.16em] text-[#C9B6A3] font-semibold block">
+                      <span className="text-xs uppercase tracking-[0.16em] text-[#C9B6A3] font-semibold block">
                         Síntese Técnica Urológica
                       </span>
                       <h2 className="text-xl text-white font-serif mt-0.5">
@@ -749,7 +749,7 @@ export default function PreenchimentoPeniano() {
                   className="lg:col-span-5 flex justify-center"
                 >
                   <div className="relative w-full max-w-sm">
-                    <div className="aspect-[4/5] rounded-2xl overflow-hidden border border-[#2E2520]/15 shadow-xl bg-[#2E2520]">
+                    <div className="aspect-[4/5] rounded-md overflow-hidden border border-[#E7E1DA] bg-[#2E2520]">
                       <img
                         loading="lazy"
                         src={PORTRAIT_URL}
@@ -763,7 +763,7 @@ export default function PreenchimentoPeniano() {
                           {[...Array(5)].map((_, i) => (
                             <Star
                               key={i}
-                              className="w-4 h-4 text-amber-500 fill-amber-500"
+                              className="w-4 h-4 text-[#D9C58A] fill-[#D9C58A]"
                             />
                           ))}
                           <span className="text-xs font-bold text-[#2E2520] ml-1.5">
@@ -901,10 +901,10 @@ export default function PreenchimentoPeniano() {
                       O que os pacientes destacam sobre o atendimento
                     </h3>
                   </div>
-                  <div className="inline-flex items-center gap-2 bg-[#FCFAF7] border border-[#2E2520]/10 px-3.5 py-2 rounded-full self-start sm:self-auto">
+                  <div className="inline-flex items-center gap-2 self-start sm:self-auto">
                     <div className="flex items-center gap-0.5">
                       {[...Array(5)].map((_, idx) => (
-                        <Star key={idx} className="w-3.5 h-3.5 text-amber-500 fill-amber-500" />
+                        <Star key={idx} className="w-3.5 h-3.5 text-[#D9C58A] fill-[#D9C58A]" />
                       ))}
                     </div>
                     <span className="text-xs font-bold text-[#2E2520]">
@@ -1025,18 +1025,18 @@ export default function PreenchimentoPeniano() {
                 viewport={{ once: true }}
                 variants={fadeUp}
                 custom={2.5}
-                className="mb-12 rounded-2xl border border-[#2E2520]/12 bg-[#FCFAF7] dark:bg-card p-6 sm:p-8 shadow-sm"
+                className="mb-12 rounded-md border border-[#E7E1DA] bg-[#FCFAF7] dark:bg-card p-4 sm:p-8"
               >
                 <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 pb-6 mb-8 border-b border-[#2E2520]/10">
                   <div>
-                    <span className="text-[11px] font-semibold uppercase tracking-[0.15em] text-[#4A3A30] block mb-1.5">
+                    <span className="text-xs font-semibold uppercase tracking-[0.15em] text-[#4A3A30] block mb-1.5">
                       Atlas Anatômico Didático · Ilustração Esquematizada
                     </span>
                     <h3 className="text-xl sm:text-2xl font-serif text-[#2E2520] dark:text-foreground">
                       Onde exatamente o ácido hialurônico é depositado?
                     </h3>
                   </div>
-                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#4A3A30] bg-[#4A3A30]/10 px-3 py-1.5 rounded-full self-start md:self-auto">
+                  <span className="inline-flex items-center gap-2 text-xs font-medium text-[#4A3A30] self-start md:self-auto">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
                     Estruturas da ereção e sensibilidade 100% isoladas
                   </span>
@@ -1044,13 +1044,13 @@ export default function PreenchimentoPeniano() {
 
                 <div className="grid lg:grid-cols-2 gap-8 items-stretch">
                   {/* DIAGRAMA 1: Corte Transversal Anatômico */}
-                  <div className="rounded-xl border border-[#2E2520]/10 bg-[#2E2520] text-white p-5 sm:p-6 flex flex-col justify-between">
+                  <div className="rounded-md border border-[#4A3A30] bg-[#2E2520] text-white p-4 sm:p-6 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#C9B6A3]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#C9B6A3]">
                           Figura 1 · Corte Transversal da Haste
                         </span>
-                        <span className="text-[11px] text-white/65">Visão em Camadas</span>
+                        <span className="text-xs text-white/65">Visão em Camadas</span>
                       </div>
                       <h4 className="text-base sm:text-lg font-serif text-white mb-2">
                         Plano Interfascial Seguro (Entre Dartos e Buck)
@@ -1232,7 +1232,7 @@ export default function PreenchimentoPeniano() {
                             y="244"
                             textAnchor="middle"
                             fill="#B7C0A1"
-                            fontSize="8.5"
+                            fontSize="9"
                             fontWeight="600"
                           >
                             Uretra
@@ -1275,7 +1275,7 @@ export default function PreenchimentoPeniano() {
                           <text x="412" y="42" textAnchor="end" fill="#AFC1D0" fontSize="9.5" fontWeight="600">
                             Fáscia de Buck
                           </text>
-                          <text x="412" y="53" textAnchor="end" fill="#E7E1DA" fontSize="8.5">
+                          <text x="412" y="53" textAnchor="end" fill="#E7E1DA" fontSize="9">
                             (Barreira Protetora)
                           </text>
 
@@ -1284,7 +1284,7 @@ export default function PreenchimentoPeniano() {
                           <text x="8" y="314" fill="#D8A5A5" fontSize="9" fontWeight="600">
                             Feixe Vasculonervoso
                           </text>
-                          <text x="8" y="325" fill="#E7E1DA" fontSize="8.5">
+                          <text x="8" y="325" fill="#E7E1DA" fontSize="9">
                             (Sensibilidade intacta)
                           </text>
 
@@ -1293,7 +1293,7 @@ export default function PreenchimentoPeniano() {
                           <text x="412" y="314" textAnchor="end" fill="#B7C0A1" fontSize="9" fontWeight="600">
                             Face Ventral Livre
                           </text>
-                          <text x="412" y="325" textAnchor="end" fill="#E7E1DA" fontSize="8.5">
+                          <text x="412" y="325" textAnchor="end" fill="#E7E1DA" fontSize="9">
                             (Uretra preservada)
                           </text>
                         </svg>
@@ -1301,7 +1301,7 @@ export default function PreenchimentoPeniano() {
                     </div>
 
                     {/* Legenda rápida da Figura 1 */}
-                    <div className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-2.5 text-[11px]">
+                    <div className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-2.5 text-xs">
                       <div className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full bg-[#D9C58A] shrink-0" />
                         <span className="text-white/85">Camada de Ácido Hialurônico</span>
@@ -1322,13 +1322,13 @@ export default function PreenchimentoPeniano() {
                   </div>
 
                   {/* DIAGRAMA 2: Vista Longitudinal e Vetores de Aplicação com Microcânula */}
-                  <div className="rounded-xl border border-[#2E2520]/10 bg-[#2E2520] text-white p-5 sm:p-6 flex flex-col justify-between">
+                  <div className="rounded-md border border-[#4A3A30] bg-[#2E2520] text-white p-4 sm:p-6 flex flex-col justify-between">
                     <div>
                       <div className="flex items-center justify-between gap-2 mb-3">
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#C9B6A3]">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#C9B6A3]">
                           Figura 2 · Vista Dorsal Esquematizada
                         </span>
-                        <span className="text-[11px] text-white/65">Técnica com Microcânula</span>
+                        <span className="text-xs text-white/65">Técnica com Microcânula</span>
                       </div>
                       <h4 className="text-base sm:text-lg font-serif text-white mb-2">
                         Pontos de Entrada (10h e 2h) e Distribuição Homogênea
@@ -1524,7 +1524,7 @@ export default function PreenchimentoPeniano() {
                           <text x="102" y="73" textAnchor="end" fill="#D9C58A" fontSize="9.5" fontWeight="700">
                             Ponto 10h
                           </text>
-                          <text x="102" y="84" textAnchor="end" fill="#E7E1DA" fontSize="8.5">
+                          <text x="102" y="84" textAnchor="end" fill="#E7E1DA" fontSize="9">
                             Microcânula
                           </text>
 
@@ -1532,7 +1532,7 @@ export default function PreenchimentoPeniano() {
                           <text x="318" y="73" fill="#D9C58A" fontSize="9.5" fontWeight="700">
                             Ponto 2h
                           </text>
-                          <text x="318" y="84" fill="#E7E1DA" fontSize="8.5">
+                          <text x="318" y="84" fill="#E7E1DA" fontSize="9">
                             Microcânula
                           </text>
 
@@ -1540,14 +1540,14 @@ export default function PreenchimentoPeniano() {
                           <text x="122" y="142" textAnchor="end" fill="#D9C58A" fontSize="9" fontWeight="700">
                             + Calibre
                           </text>
-                          <text x="122" y="153" textAnchor="end" fill="#E7E1DA" fontSize="8">
+                          <text x="122" y="153" textAnchor="end" fill="#E7E1DA" fontSize="9">
                             Uniforme
                           </text>
 
                           <text x="298" y="142" fill="#D9C58A" fontSize="9" fontWeight="700">
                             + Calibre
                           </text>
-                          <text x="298" y="153" fill="#E7E1DA" fontSize="8">
+                          <text x="298" y="153" fill="#E7E1DA" fontSize="9">
                             Simétrico
                           </text>
 
@@ -1562,7 +1562,7 @@ export default function PreenchimentoPeniano() {
                           <text x="326" y="234" fill="#AFC1D0" fontSize="9" fontWeight="600">
                             Sulco Coronal
                           </text>
-                          <text x="326" y="245" fill="#E7E1DA" fontSize="8">
+                          <text x="326" y="245" fill="#E7E1DA" fontSize="9">
                             (Limite distal)
                           </text>
 
@@ -1589,7 +1589,7 @@ export default function PreenchimentoPeniano() {
                     </div>
 
                     {/* Legenda rápida da Figura 2 */}
-                    <div className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-2.5 text-[11px]">
+                    <div className="mt-4 pt-3.5 border-t border-white/10 grid grid-cols-2 gap-2.5 text-xs">
                       <div className="flex items-center gap-2">
                         <span className="w-3 h-3 rounded-full bg-[#D9C58A] shrink-0" />
                         <span className="text-white/85">2 Orifícios de Entrada (10h e 2h)</span>
@@ -1703,7 +1703,7 @@ export default function PreenchimentoPeniano() {
                     <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#2E2520]/10">
                       <div className="p-5 sm:p-6">
                         <div className="flex items-center gap-2 mb-2">
-                          <CheckCircle2 className="w-4 h-4 text-emerald-700 shrink-0" />
+                          <CheckCircle2 className="w-4 h-4 text-[#4A3A30] shrink-0" />
                           <span className="text-xs font-bold uppercase tracking-wider text-[#2E2520]">
                             Ácido Hialurônico (reabsorvível e reversível)
                           </span>
@@ -1712,7 +1712,7 @@ export default function PreenchimentoPeniano() {
                       </div>
                       <div className="p-5 sm:p-6 bg-[#2E2520]/[0.015]">
                         <div className="flex items-center gap-2 mb-2">
-                          <XCircle className="w-4 h-4 text-rose-700 shrink-0" />
+                          <XCircle className="w-4 h-4 text-[#4A3A30] shrink-0" />
                           <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                             PMMA / Preenchedores Permanentes
                           </span>
@@ -1800,7 +1800,7 @@ export default function PreenchimentoPeniano() {
                         <span className="inline-flex items-center justify-center w-9 h-9 rounded-md bg-[#2E2520] text-[#F7F5F2] text-xs font-bold tracking-wider">
                           {item.step}
                         </span>
-                        <span className="text-xs font-medium text-[#4A3A30] bg-[#4A3A30]/10 px-2.5 py-1 rounded-full">
+                        <span className="text-xs font-medium tracking-[0.06em] text-[#4A3A30]">
                           {item.duration}
                         </span>
                       </div>
@@ -1850,7 +1850,7 @@ export default function PreenchimentoPeniano() {
                   className="bg-[#FCFAF7] dark:bg-card rounded-xl p-6 sm:p-7 border border-[#2E2520]/10"
                 >
                   <div className="flex items-center gap-2.5 mb-4">
-                    <CheckCircle2 className="w-5 h-5 text-emerald-700 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 text-[#4A3A30] shrink-0" />
                     <h3 className="text-xl font-serif text-[#2E2520] dark:text-foreground">
                       Candidatos Ideais
                     </h3>
@@ -1880,7 +1880,7 @@ export default function PreenchimentoPeniano() {
                   className="bg-[#FCFAF7] dark:bg-card rounded-xl p-6 sm:p-7 border border-[#2E2520]/10"
                 >
                   <div className="flex items-center gap-2.5 mb-4">
-                    <AlertTriangle className="w-5 h-5 text-amber-600 shrink-0" />
+                    <AlertTriangle className="w-5 h-5 text-[#8D7B6B] shrink-0" />
                     <h3 className="text-xl font-serif text-[#2E2520] dark:text-foreground">
                       Limites e Contraindicações
                     </h3>
@@ -1894,7 +1894,7 @@ export default function PreenchimentoPeniano() {
                       "Não é realizado em pacientes que já possuem PMMA ou silicone líquido injetado previamente na região",
                     ].map((point, i) => (
                       <li key={i} className="flex items-start gap-2.5">
-                        <AlertTriangle className="w-4 h-4 text-amber-600 mt-0.5 shrink-0" />
+                        <AlertTriangle className="w-4 h-4 text-[#8D7B6B] mt-0.5 shrink-0" />
                         <span>{point}</span>
                       </li>
                     ))}
@@ -1977,7 +1977,7 @@ export default function PreenchimentoPeniano() {
                       className="rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5 flex flex-col justify-between"
                     >
                       <div className="mb-3 pb-3 border-b border-[#2E2520]/8">
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-rose-700 mb-1">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#4A3A30] mb-1">
                           <XCircle className="w-3.5 h-3.5" />
                           Mito Comum
                         </span>
@@ -1986,7 +1986,7 @@ export default function PreenchimentoPeniano() {
                         </p>
                       </div>
                       <div>
-                        <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-emerald-700 mb-1">
+                        <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#4A3A30] mb-1">
                           <CheckCircle2 className="w-3.5 h-3.5" />
                           Realidade Urológica
                         </span>
@@ -2018,14 +2018,13 @@ export default function PreenchimentoPeniano() {
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#2E2520]/10">
                   <div>
                     <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] flex items-center gap-1.5 mb-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#4A3A30]" />
                       Planejamento Individualizado · 30 Segundos
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-serif text-[#2E2520] dark:text-foreground">
                       Descubra como funciona o planejamento para o seu perfil
                     </h2>
                   </div>
-                  <span className="text-xs text-[#64748B] bg-[#2E2520]/[0.05] px-3 py-1.5 rounded-full self-start md:self-auto">
+                  <span className="text-xs text-[#64748B] self-start md:self-auto">
                     100% anônimo · Nenhum dado fica salvo
                   </span>
                 </div>
@@ -2049,7 +2048,7 @@ export default function PreenchimentoPeniano() {
                           key={opt.id}
                           type="button"
                           onClick={() => setQuizGoal(opt.id)}
-                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-all flex items-center justify-between gap-2 ${
+                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors duration-200 motion-reduce:transition-none flex items-center justify-between gap-2 ${
                             quizGoal === opt.id
                               ? "bg-[#2E2520] text-white border-[#2E2520]"
                               : "bg-[#FCFAF7] text-[#334155] border-[#2E2520]/10 hover:border-[#4A3A30]/40"
@@ -2080,7 +2079,7 @@ export default function PreenchimentoPeniano() {
                           key={opt.id}
                           type="button"
                           onClick={() => setQuizPriority(opt.id)}
-                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-all flex items-center justify-between gap-2 ${
+                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors duration-200 motion-reduce:transition-none flex items-center justify-between gap-2 ${
                             quizPriority === opt.id
                               ? "bg-[#2E2520] text-white border-[#2E2520]"
                               : "bg-[#FCFAF7] text-[#334155] border-[#2E2520]/10 hover:border-[#4A3A30]/40"
@@ -2111,7 +2110,7 @@ export default function PreenchimentoPeniano() {
                           key={opt.id}
                           type="button"
                           onClick={() => setQuizCity(opt.id)}
-                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-all flex items-center justify-between gap-2 ${
+                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors duration-200 motion-reduce:transition-none flex items-center justify-between gap-2 ${
                             quizCity === opt.id
                               ? "bg-[#2E2520] text-white border-[#2E2520]"
                               : "bg-[#FCFAF7] text-[#334155] border-[#2E2520]/10 hover:border-[#4A3A30]/40"
@@ -2128,7 +2127,7 @@ export default function PreenchimentoPeniano() {
                 {/* Resultado Dinâmico da Autoavaliação */}
                 <div className="rounded-xl bg-[#2E2520] text-white p-5 sm:p-6 flex flex-col lg:flex-row items-start lg:items-center justify-between gap-6">
                   <div className="space-y-1.5 max-w-2xl">
-                    <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#D9C58A]">
+                    <span className="inline-flex items-center gap-1.5 text-xs font-bold uppercase tracking-wider text-[#D9C58A]">
                       <CheckCircle2 className="w-4 h-4" />
                       Síntese para o seu perfil selecionado
                     </span>
@@ -2175,7 +2174,7 @@ export default function PreenchimentoPeniano() {
                         <Lock className="w-4 h-4 text-[#D9C58A]" />
                       </div>
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#4A3A30] block">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#4A3A30] block">
                           Privacidade Médica Estruturada
                         </span>
                         <h3 className="text-xl font-serif text-[#2E2520] dark:text-foreground">
@@ -2241,7 +2240,7 @@ export default function PreenchimentoPeniano() {
                         <Plane className="w-4 h-4 text-[#AFC1D0]" />
                       </div>
                       <div>
-                        <span className="text-[11px] font-bold uppercase tracking-wider text-[#4A3A30] block">
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#4A3A30] block">
                           Logística Simplificada · Brasil e Exterior
                         </span>
                         <h3 className="text-xl font-serif text-[#2E2520] dark:text-foreground">
@@ -2468,8 +2467,7 @@ export default function PreenchimentoPeniano() {
           className="brand-campaign-final-cta brand-dark-surface py-16 lg:py-24"
         >
           <div className="container max-w-4xl text-center">
-            <div className="inline-flex items-center gap-2 px-3.5 py-1 rounded-full border border-[#C9B6A3]/35 bg-white/5 text-xs uppercase tracking-wider text-[#E7E1DA] mb-4">
-              <Lock className="w-3.5 h-3.5 text-[#C9B6A3]" />
+            <div className="landing-eyebrow mb-4 text-xs font-medium uppercase tracking-[0.18em] text-[#C9B6A3]">
               Atendimento Particular e Individualizado
             </div>
 
@@ -2490,7 +2488,7 @@ export default function PreenchimentoPeniano() {
                   <EyeOff className="w-3.5 h-3.5 text-[#C9B6A3]" />
                   Preferência de mensagem inicial no WhatsApp:
                 </span>
-                <span className="text-[11px] text-white/65">
+                <span className="text-xs text-white/65">
                   Altera automaticamente o texto enviado aos botões abaixo
                 </span>
               </div>
@@ -2503,7 +2501,7 @@ export default function PreenchimentoPeniano() {
                       key={modeKey}
                       type="button"
                       onClick={() => setMessageMode(modeKey)}
-                      className={`text-left rounded-lg px-3 py-2 text-xs transition-all border ${
+                      className={`text-left rounded-lg px-3 py-2 text-xs transition-colors duration-200 motion-reduce:transition-none border ${
                         isSelected
                           ? "bg-[#C9B6A3] text-[#2E2520] border-[#C9B6A3] font-semibold"
                           : "bg-white/[0.03] text-white/80 border-white/12 hover:bg-white/[0.08]"

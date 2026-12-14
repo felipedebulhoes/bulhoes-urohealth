@@ -227,7 +227,7 @@ export default function RelatedContentSection({ source, currentPath, dark = fals
     <section className="mt-8 border-t border-current/10 pt-7" aria-labelledby={`related-${source}`}>
       <div className="mb-4 flex items-end justify-between gap-4">
         <div>
-          <p className={cn("text-xs font-semibold uppercase tracking-[0.16em]", dark ? "text-[#D49A6A]" : "text-[#B87333]")}>Continue explorando</p>
+          <p className={cn("text-xs font-semibold uppercase tracking-[0.16em]", dark ? "text-[#C9B6A3]" : "text-[#4A3A30] dark:text-[#C9B6A3]")}>Continue explorando</p>
           <h3 id={`related-${source}`} className={cn("mt-1 text-xl font-serif", dark ? "text-white" : "text-[#1C3D5A] dark:text-foreground")}>Conteúdos relacionados</h3>
         </div>
       </div>
@@ -241,19 +241,19 @@ export default function RelatedContentSection({ source, currentPath, dark = fals
               href={item.href}
               onClick={() => trackRelatedContentClick(source, item.href)}
               className={cn(
-                "group rounded-xl border p-4 text-left motion-safe:transition-[transform,box-shadow,border-color,background-color] motion-safe:duration-200 motion-safe:ease-[cubic-bezier(0.23,1,0.32,1)] motion-safe:hover:-translate-y-0.5 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B87333] focus-visible:ring-offset-2",
+                "group rounded-xl border p-4 text-left motion-safe:transition-colors motion-safe:duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[#B87333] focus-visible:ring-offset-2",
                 dark
                   ? "border-white/10 bg-white/[0.04] hover:border-[#D49A6A]/45 hover:bg-white/[0.07]"
-                  : "border-[#1C3D5A]/10 bg-white hover:border-[#B87333]/35 hover:shadow-lg"
+                  : "border-[#1C3D5A]/10 bg-white hover:border-[#C9B6A3]"
               )}
             >
               <div className="flex items-start justify-between gap-3">
                 <span className={cn("inline-flex h-9 w-9 items-center justify-center rounded-lg", dark ? "bg-white/10 text-[#D49A6A]" : "bg-[#B87333]/10 text-[#B87333]")}> 
                   <Icon className="h-4 w-4" aria-hidden="true" />
                 </span>
-                <ArrowUpRight className={cn("h-4 w-4 motion-safe:transition-transform group-hover:translate-x-0.5 group-hover:-translate-y-0.5", dark ? "text-white/35" : "text-[#1C3D5A]/35")} aria-hidden="true" />
+                <ArrowUpRight className={cn("h-4 w-4 motion-safe:transition-transform motion-safe:group-hover:translate-x-0.5 motion-safe:group-hover:-translate-y-0.5", dark ? "text-white/35" : "text-[#1C3D5A]/35")} aria-hidden="true" />
               </div>
-              <p className={cn("mt-3 text-[11px] font-semibold uppercase tracking-[0.12em]", dark ? "text-white/45" : "text-[#1C3D5A]/45")}>{item.label}</p>
+              <p className={cn("mt-3 text-xs font-semibold uppercase tracking-[0.12em]", dark ? "text-white/45" : "text-[#1C3D5A]/45")}>{item.label}</p>
               <h4 className={cn("mt-1 text-sm font-semibold leading-snug", dark ? "text-white" : "text-[#1C3D5A] dark:text-foreground")}>{item.title}</h4>
               <p className={cn("mt-2 text-xs leading-relaxed", dark ? "text-white/55" : "text-[#1C3D5A]/60 dark:text-foreground/60")}>{item.description}</p>
             </Link>

@@ -64,7 +64,6 @@ export default function LitotripsieLaser() {
       title="Litotripsia a Laser: Guia Completo"
       subtitle="Tratamento de Cálculos Renais e Ureterais"
       description="Tudo sobre litotripsia a laser para cálculos renais e ureterais: como funciona, indicações, tipos de laser, preparo, pós-operatório e complicações. Baseado nas diretrizes da EAU 2026 e AUA."
-      accentColor="#2563EB"
       answerQuestion="Como funciona a litotripsia a laser?"
       answerLead="Um aparelho fino entra pela uretra até a pedra, sem cortes na pele, e o laser a quebra em pedaços ou pó, que saem pela urina ou são retirados."
       metaTitle={getPageMetadata("/educativo/litotripsia-laser").title}
@@ -76,7 +75,7 @@ export default function LitotripsieLaser() {
       <section className="py-16 bg-white dark:bg-card">
         <div className="container max-w-4xl">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-blue-50 to-indigo-50 border-l-4 border-[#2563EB] p-6 rounded-r-lg mb-10">
+            <div className="bg-[#FCFAF7] border-l border-[#C9B6A3] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 A <strong>litotripsia a laser</strong> é o método mais moderno e eficaz para o tratamento de cálculos renais e ureterais (pedras nos rins e no ureter). O procedimento é realizado por via endoscópica (ureteroscopia), sem cortes, utilizando uma fibra de laser para fragmentar o cálculo em partículas minúsculas que são eliminadas naturalmente pela urina. Segundo as <strong>diretrizes da European Association of Urology (EAU 2026)</strong>, o laser Holmium:YAG e o Thulium Fiber Laser são as tecnologias recomendadas com grau de evidência forte.
               </p>
@@ -95,9 +94,9 @@ export default function LitotripsieLaser() {
             </p>
 
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
-                  <Flame className="w-6 h-6 text-[#2563EB]" />
+              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                  <Flame className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                 </div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3">Laser Holmium:YAG (Ho:YAG)</h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-3">
@@ -111,16 +110,16 @@ export default function LitotripsieLaser() {
                     "Ampla experiência clínica mundial",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-[#2563EB] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
                 </ul>
                 <p className="text-xs text-[#64748B] mt-3 italic">Recomendação forte — EAU 2026</p>
               </div>
-              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm hover:shadow-md transition-shadow">
-                <div className="w-12 h-12 bg-blue-50 rounded-lg flex items-center justify-center mb-4">
-                  <Zap className="w-6 h-6 text-[#2563EB]" />
+              <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
+                <div className="w-12 h-12 bg-[#B87333]/15 rounded-md flex items-center justify-center mb-4">
+                  <Zap className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                 </div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3">Thulium Fiber Laser (TFL)</h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-3">
@@ -134,7 +133,7 @@ export default function LitotripsieLaser() {
                     "Tempo operatório potencialmente menor",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-[#2563EB] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
@@ -143,8 +142,8 @@ export default function LitotripsieLaser() {
               </div>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-blue-800">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Recomendação EAU 2026 (Grau Forte):</strong> "Utilizar laser Holmium:YAG (Ho:YAG) ou Thulium Fiber Laser (TFL) para litotripsia durante ureteroscopia flexível." Ambas as tecnologias são igualmente recomendadas, com o TFL apresentando resultados promissores em estudos recentes.
               </p>
             </div>
@@ -197,12 +196,12 @@ export default function LitotripsieLaser() {
                 },
               ].map((item, i) => (
                 <div key={i} className="flex gap-4 bg-gray-50 dark:bg-card rounded-xl p-5 border border-gray-100">
-                  <div className="w-10 h-10 bg-[#2563EB] rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm">
+                  <div className="w-10 h-10 bg-[#4A3A30] rounded-full flex items-center justify-center shrink-0 text-white font-bold text-sm">
                     {item.step}
                   </div>
                   <div>
                     <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-1 flex items-center gap-2">
-                      <item.icon className="w-4 h-4 text-[#2563EB]" />
+                      <item.icon className="w-4 h-4" style={{ color: "#AFC1D0" }} />
                       {item.title}
                     </h3>
                     <p className="text-sm text-[#334155] leading-relaxed">{item.desc}</p>
@@ -211,8 +210,8 @@ export default function LitotripsieLaser() {
               ))}
             </div>
 
-            <div className="bg-amber-50 border border-amber-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-amber-800">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Nota importante (EAU 2026):</strong> O tempo operatório prolongado (acima de 90 minutos) está associado a maior taxa de complicações. O cirurgião deve equilibrar a completude da remoção do cálculo com a segurança do paciente, podendo optar por um segundo procedimento (staged procedure) em casos complexos.
               </p>
             </div>
@@ -226,9 +225,9 @@ export default function LitotripsieLaser() {
             </p>
 
             <div className="grid md:grid-cols-2 gap-6 mb-6">
-              <div className="bg-gradient-to-br from-blue-50 to-white border border-blue-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Waves className="w-5 h-5 text-[#2563EB]" />
+                  <Waves className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                   Dusting (Pulverização)
                 </h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-4">
@@ -236,23 +235,23 @@ export default function LitotripsieLaser() {
                 </p>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-[#334155]">Menor necessidade de extração ativa</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-[#334155]">Ideal para cálculos renais</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-[#334155]">Menor risco de fragmentos residuais grandes</span>
                   </div>
                 </div>
               </div>
 
-              <div className="bg-gradient-to-br from-indigo-50 to-white border border-indigo-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Zap className="w-5 h-5 text-indigo-600" />
+                  <Zap className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                   Fragmentação + Extração
                 </h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-4">
@@ -260,15 +259,15 @@ export default function LitotripsieLaser() {
                 </p>
                 <div className="space-y-2">
                   <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-[#334155]">Remoção completa imediata</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-[#334155]">Ideal para cálculos ureterais</span>
                   </div>
                   <div className="flex items-center gap-2 text-sm">
-                    <CheckCircle2 className="w-4 h-4 text-green-500 shrink-0" />
+                    <CheckCircle2 className="w-4 h-4 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-[#334155]">Permite análise da composição do cálculo</span>
                   </div>
                 </div>
@@ -318,8 +317,8 @@ export default function LitotripsieLaser() {
               ].map((item, i) => (
                 <div key={i} className="bg-gray-50 dark:bg-card rounded-xl p-5 border border-gray-100">
                   <div className="flex items-start gap-3">
-                    <div className="w-10 h-10 bg-blue-50 rounded-lg flex items-center justify-center shrink-0">
-                      <item.icon className="w-5 h-5 text-[#2563EB]" />
+                    <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center shrink-0">
+                      <item.icon className="w-5 h-5" style={{ color: "#AFC1D0" }} />
                     </div>
                     <div>
                       <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-1">{item.title}</h3>
@@ -380,7 +379,7 @@ export default function LitotripsieLaser() {
             <div className="grid md:grid-cols-2 gap-6">
               <div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-                  <CalendarCheck className="w-5 h-5 text-[#2563EB]" />
+                  <CalendarCheck className="w-5 h-5" style={{ color: "#B7C0A1" }} />
                   Antes do Procedimento
                 </h3>
                 <div className="space-y-3">
@@ -407,7 +406,7 @@ export default function LitotripsieLaser() {
                     },
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-3 bg-gray-50 dark:bg-card rounded-lg p-4 border border-gray-100">
-                      <item.icon className="w-5 h-5 text-[#2563EB] mt-0.5 shrink-0" />
+                      <item.icon className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#AFC1D0" }} />
                       <div>
                         <h4 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm">{item.title}</h4>
                         <p className="text-xs text-[#334155] leading-relaxed">{item.desc}</p>
@@ -419,7 +418,7 @@ export default function LitotripsieLaser() {
 
               <div>
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4 flex items-center gap-2">
-                  <ShieldAlert className="w-5 h-5 text-amber-600" />
+                  <ShieldAlert className="w-5 h-5" style={{ color: "#D8A5A5" }} />
                   Contraindicações
                 </h3>
                 <div className="space-y-3">
@@ -445,8 +444,8 @@ export default function LitotripsieLaser() {
                       desc: "Pacientes com contraindicações à anestesia geral devem ser avaliados individualmente. Alternativas como anestesia raquidiana podem ser consideradas.",
                     },
                   ].map((item, i) => (
-                    <div key={i} className="flex items-start gap-3 bg-amber-50 rounded-lg p-4 border border-amber-100">
-                      <item.icon className="w-5 h-5 text-amber-600 mt-0.5 shrink-0" />
+                    <div key={i} className="flex items-start gap-3 bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-4 border border-[#C9B6A3]">
+                      <item.icon className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#E1B58A" }} />
                       <div>
                         <h4 className="font-bold text-[#1C3D5A] dark:text-foreground text-sm">{item.title}</h4>
                         <p className="text-xs text-[#334155] leading-relaxed">{item.desc}</p>
@@ -466,9 +465,9 @@ export default function LitotripsieLaser() {
             </p>
 
             <div className="space-y-6">
-              <div className="bg-gradient-to-r from-green-50 to-white border border-green-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Clock className="w-5 h-5 text-green-600" />
+                  <Clock className="w-5 h-5" style={{ color: "#B7C0A1" }} />
                   Primeiras 24-48 horas
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -481,16 +480,16 @@ export default function LitotripsieLaser() {
                     "Repouso relativo — evitar esforço físico intenso",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-green-500 mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-blue-50 to-white border border-blue-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <CalendarCheck className="w-5 h-5 text-[#2563EB]" />
+                  <CalendarCheck className="w-5 h-5" style={{ color: "#B7C0A1" }} />
                   Primeira semana
                 </h3>
                 <div className="grid sm:grid-cols-2 gap-4">
@@ -503,16 +502,16 @@ export default function LitotripsieLaser() {
                     "Uso de analgésicos e anti-inflamatórios conforme prescrição",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-[#2563EB] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </div>
                   ))}
                 </div>
               </div>
 
-              <div className="bg-gradient-to-r from-purple-50 to-white border border-purple-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
                 <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
-                  <Stethoscope className="w-5 h-5 text-purple-600" />
+                  <Stethoscope className="w-5 h-5" style={{ color: "#C7A9C8" }} />
                   Cateter Duplo J (quando utilizado)
                 </h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-4">
@@ -526,7 +525,7 @@ export default function LitotripsieLaser() {
                     "Desconforto suprapúbico",
                   ].map((item, i) => (
                     <div key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <ArrowRight className="w-4 h-4 text-purple-500 mt-0.5 shrink-0" />
+                      <ArrowRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#C7A9C8" }} />
                       {item}
                     </div>
                   ))}
@@ -537,8 +536,8 @@ export default function LitotripsieLaser() {
               </div>
             </div>
 
-            <div className="bg-red-50 border border-red-200 rounded-lg p-4 mt-6">
-              <h4 className="font-bold text-red-800 mb-2 flex items-center gap-2">
+            <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-lg p-4 mt-6">
+              <h4 className="font-bold text-[#2E2520] mb-2 flex items-center gap-2">
                 <AlertTriangle className="w-4 h-4" />
                 Quando procurar atendimento de urgência
               </h4>
@@ -551,7 +550,7 @@ export default function LitotripsieLaser() {
                   "Impossibilidade de urinar (retenção urinária)",
                   "Náuseas e vômitos persistentes",
                 ].map((item, i) => (
-                  <div key={i} className="flex items-start gap-2 text-sm text-red-700">
+                  <div key={i} className="flex items-start gap-2 text-sm text-[#4A3A30]">
                     <AlertTriangle className="w-3 h-3 mt-0.5 shrink-0" />
                     {item}
                   </div>
@@ -569,8 +568,8 @@ export default function LitotripsieLaser() {
 
             <div className="space-y-4">
               {/* Complicações leves */}
-              <div className="bg-green-50 rounded-xl p-6 border border-green-100">
-                <h3 className="text-lg font-bold text-green-800 mb-4 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] rounded-xl p-6 border border-[#E7E1DA]">
+                <h3 className="text-lg font-bold text-[#2E2520] mb-4 flex items-center gap-2">
                   <CheckCircle2 className="w-5 h-5" />
                   Complicações Leves (Clavien I-II) — Mais comuns
                 </h3>
@@ -583,17 +582,17 @@ export default function LitotripsieLaser() {
                     { name: "Sintomas do cateter duplo J", freq: "Quando presente" },
                     { name: "Dor lombar transitória", freq: "Comum" },
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between bg-white dark:bg-card rounded-lg p-3 border border-green-100">
+                    <div key={i} className="flex items-center justify-between bg-white dark:bg-card rounded-lg p-3 border border-[#E7E1DA]">
                       <span className="text-sm text-[#334155]">{item.name}</span>
-                      <span className="text-xs bg-green-100 text-green-700 px-2 py-0.5 rounded-full">{item.freq}</span>
+                      <span className="text-xs bg-[#FCFAF7] text-[#4A3A30] px-2 py-0.5 rounded-full">{item.freq}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Complicações moderadas */}
-              <div className="bg-amber-50 rounded-xl p-6 border border-amber-100">
-                <h3 className="text-lg font-bold text-amber-800 mb-4 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-xl p-6 border border-[#C9B6A3]">
+                <h3 className="text-lg font-bold text-[#2E2520] mb-4 flex items-center gap-2">
                   <AlertTriangle className="w-5 h-5" />
                   Complicações Moderadas (Clavien III) — Incomuns
                 </h3>
@@ -604,17 +603,17 @@ export default function LitotripsieLaser() {
                     { name: "Migração do cálculo para o rim", freq: "Variável" },
                     { name: "Steinstrasse (acúmulo de fragmentos)", freq: "Raro na URS" },
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between bg-white dark:bg-card rounded-lg p-3 border border-amber-100">
+                    <div key={i} className="flex items-center justify-between bg-white dark:bg-card rounded-lg p-3 border border-[#C9B6A3] guide-alert-bg-amber-open">
                       <span className="text-sm text-[#334155]">{item.name}</span>
-                      <span className="text-xs bg-amber-100 text-amber-700 px-2 py-0.5 rounded-full">{item.freq}</span>
+                      <span className="text-xs bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30] px-2 py-0.5 rounded-full">{item.freq}</span>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Complicações graves */}
-              <div className="bg-red-50 rounded-xl p-6 border border-red-100">
-                <h3 className="text-lg font-bold text-red-800 mb-4 flex items-center gap-2">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-xl p-6 border border-[#C9B6A3]">
+                <h3 className="text-lg font-bold text-[#2E2520] mb-4 flex items-center gap-2">
                   <ShieldAlert className="w-5 h-5" />
                   Complicações Graves (Clavien IV-V) — Raras
                 </h3>
@@ -625,17 +624,17 @@ export default function LitotripsieLaser() {
                     { name: "Avulsão ureteral", freq: "0.04-0.9%" },
                     { name: "Lesão térmica por laser", freq: "Muito raro" },
                   ].map((item, i) => (
-                    <div key={i} className="flex items-center justify-between bg-white dark:bg-card rounded-lg p-3 border border-red-100">
+                    <div key={i} className="flex items-center justify-between bg-white dark:bg-card rounded-lg p-3 border border-[#C9B6A3] guide-alert-bg-amber-open">
                       <span className="text-sm text-[#334155]">{item.name}</span>
-                      <span className="text-xs bg-red-100 text-red-700 px-2 py-0.5 rounded-full">{item.freq}</span>
+                      <span className="text-xs bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30] px-2 py-0.5 rounded-full">{item.freq}</span>
                     </div>
                   ))}
                 </div>
               </div>
             </div>
 
-            <div className="bg-blue-50 border border-blue-200 rounded-lg p-4 mt-6">
-              <p className="text-sm text-blue-800">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-lg p-4 mt-6">
+              <p className="text-sm text-[#2E2520]">
                 <strong>Fatores de risco para complicações (EAU 2026):</strong> Perfurações prévias, urocultura pré-operatória positiva, comorbidades, tempo operatório prolongado (&gt; 90 min) e pressão intrarrenal elevada são os principais fatores de risco. A profilaxia antibiótica e o controle do tempo cirúrgico são medidas essenciais para minimizar complicações.
               </p>
             </div>
@@ -644,11 +643,11 @@ export default function LitotripsieLaser() {
           {/* Onde realizamos — Campinas Day Hospital */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={8} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Onde Realizamos a Litotripsia a Laser</h2>
-            <div className="bg-gradient-to-br from-[#1C3D5A] to-[#0F3460] rounded-2xl overflow-hidden">
+            <div className="bg-[#2E2520] guide-dark rounded-2xl overflow-hidden">
               <div className="p-8 lg:p-10">
                 <div className="flex items-center gap-3 mb-6">
                   <div className="w-12 h-12 bg-white/10 rounded-xl flex items-center justify-center">
-                    <Building2 className="w-6 h-6 text-[#60A5FA]" />
+                    <Building2 className="w-6 h-6" style={{ color: "#AFC1D0" }} />
                   </div>
                   <div>
                     <h3 className="text-xl font-bold text-white">Campinas Day Hospital</h3>
@@ -663,28 +662,28 @@ export default function LitotripsieLaser() {
                 <div className="grid sm:grid-cols-2 gap-4 mb-6">
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <MapPin className="w-4 h-4 text-[#60A5FA]" />
+                      <MapPin className="w-4 h-4" style={{ color: "#AFC1D0" }} />
                       <span className="text-white text-sm font-medium">Endereço</span>
                     </div>
                     <p className="text-white/60 text-sm">Av. Benjamin Constant, 1991 — Cambuí, Campinas/SP</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Shield className="w-4 h-4 text-[#60A5FA]" />
+                      <Shield className="w-4 h-4" style={{ color: "#AFC1D0" }} />
                       <span className="text-white text-sm font-medium">São Luiz Campinas</span>
                     </div>
                     <p className="text-white/60 text-sm">Allianz, Amil, Bradesco, Cassi, Porto Seguro, SulAmérica, Unimed e outros no Centro Médico São Luiz. Demais unidades: particular.</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Clock className="w-4 h-4 text-[#60A5FA]" />
+                      <Clock className="w-4 h-4" style={{ color: "#B7C0A1" }} />
                       <span className="text-white text-sm font-medium">Atendimento</span>
                     </div>
                     <p className="text-white/60 text-sm">Sexta-feira: 18h às 20h</p>
                   </div>
                   <div className="bg-white/5 rounded-xl p-4 border border-white/10">
                     <div className="flex items-center gap-2 mb-2">
-                      <Phone className="w-4 h-4 text-[#60A5FA]" />
+                      <Phone className="w-4 h-4" style={{ color: "#D9C58A" }} />
                       <span className="text-white text-sm font-medium">Contato</span>
                     </div>
                     <p className="text-white/60 text-sm">WhatsApp (11) 98112-4455 — apenas mensagens</p>
@@ -694,7 +693,7 @@ export default function LitotripsieLaser() {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <Link href="/local/campinas-day-hospital">
-                    <Button className="bg-[#2563EB] hover:bg-[#1D4ED8] text-white">
+                    <Button className="bg-[#C9B6A3] hover:bg-[#E7E1DA] text-[#2E2520]">
                       <MapPin className="w-4 h-4 mr-2" />
                       Ver Detalhes do Local
                     </Button>

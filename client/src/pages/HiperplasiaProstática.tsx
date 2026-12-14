@@ -97,7 +97,7 @@ const tratamentos = [
   {
     categoria: "Observação vigilante",
     icone: <ShieldCheck className="w-6 h-6" />,
-    cor: "bg-green-50 text-green-600 border-green-200",
+    cor: "bg-[#FCFAF7] text-[#4A3A30] border-[#E7E1DA]",
     paraQuem: "Sintomas leves (IPSS < 8) que não incomodam muito",
     descricao: "Se os sintomas são leves e não atrapalham o dia a dia, o urologista pode recomendar apenas acompanhamento com consultas periódicas. Mudanças no estilo de vida (reduzir líquidos à noite, evitar cafeína e álcool, urinar em dois tempos) podem ajudar bastante.",
     exemplos: ["Consultas a cada 6-12 meses", "Mudanças no estilo de vida", "Treinamento vesical"],
@@ -105,7 +105,7 @@ const tratamentos = [
   {
     categoria: "Medicamentos",
     icone: <Pill className="w-6 h-6" />,
-    cor: "bg-blue-50 text-blue-600 border-blue-200",
+    cor: "bg-[#FCFAF7] text-[#4A3A30] border-[#E7E1DA]",
     paraQuem: "Sintomas moderados (IPSS 8-19)",
     descricao: "Existem dois tipos principais de medicamentos: os alfa-bloqueadores (tansulosina, doxazosina), que relaxam a musculatura da próstata e aliviam os sintomas rapidamente (em dias), e os inibidores da 5-alfa-redutase (finasterida, dutasterida), que reduzem o tamanho da próstata ao longo de meses. Em próstatas grandes, a combinação dos dois é mais eficaz.",
     exemplos: ["Tansulosina (Secotex/Ominic)", "Finasterida (Proscar)", "Dutasterida (Avodart)", "Tadalafila (Cialis) — também trata disfunção erétil"],
@@ -113,7 +113,7 @@ const tratamentos = [
   {
     categoria: "Procedimentos minimamente invasivos",
     icone: <Zap className="w-6 h-6" />,
-    cor: "bg-amber-50 text-amber-600 border-amber-200",
+    cor: "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30] border-[#C9B6A3]",
     paraQuem: "Sintomas moderados a graves, ou quando medicamentos não funcionam",
     descricao: "São procedimentos realizados por dentro da uretra (sem cortes na pele), com anestesia raquidiana ou geral. A recuperação é mais rápida que a cirurgia aberta. As técnicas mais modernas incluem laser (HoLEP, ThuLEP) e vaporização, que removem o tecido prostático que obstrui a passagem da urina.",
     exemplos: ["RTU de próstata (ressecção transuretral)", "HoLEP / ThuLEP (enucleação a laser)", "Vaporização a laser (GreenLight)", "Rezum (vapor d'água)", "UroLift (implantes)"],
@@ -121,7 +121,7 @@ const tratamentos = [
   {
     categoria: "Cirurgia aberta ou robótica",
     icone: <Stethoscope className="w-6 h-6" />,
-    cor: "bg-red-50 text-red-600 border-red-200",
+    cor: "bg-[#FCFAF7] guide-alert-bg-amber-open text-[#4A3A30] border-[#C9B6A3]",
     paraQuem: "Próstatas muito grandes (> 80-100g) ou casos complexos",
     descricao: "Para próstatas muito volumosas, pode ser necessária a prostatectomia simples (remoção do tecido interno da próstata), que pode ser feita por cirurgia aberta, laparoscópica ou robótica. A cirurgia robótica oferece menor sangramento e recuperação mais rápida.",
     exemplos: ["Prostatectomia simples aberta", "Prostatectomia simples robótica", "Enucleação a laser (HoLEP) — alternativa para qualquer tamanho"],
@@ -207,7 +207,7 @@ export default function HiperplasiaProstática() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-br from-[#B87333]/5 to-[#B87333]/10 rounded-2xl p-6 md:p-8 border border-[#B87333]/15"
+          className="bg-[#FCFAF7] rounded-2xl p-6 md:p-8 border border-[#B87333]/15"
         >
           <h2 className="text-xl md:text-2xl font-serif text-[#1C3D5A] dark:text-foreground mb-4">
             O que é a Hiperplasia Prostática Benigna?
@@ -232,11 +232,11 @@ export default function HiperplasiaProstática() {
               <div className="text-xs text-[#1C3D5A] dark:text-foreground/50 mt-1">Próstata normal<br />(tamanho de uma noz)</div>
             </div>
             <div className="bg-white dark:bg-card rounded-xl p-4 text-center border border-[#1C3D5A]/6">
-              <div className="text-2xl font-bold text-amber-500">40-60g</div>
+              <div className="text-2xl font-bold text-[#4A3A30]">40-60g</div>
               <div className="text-xs text-[#1C3D5A] dark:text-foreground/50 mt-1">HPB moderada<br />(tamanho de um limão)</div>
             </div>
             <div className="bg-white dark:bg-card rounded-xl p-4 text-center border border-[#1C3D5A]/6">
-              <div className="text-2xl font-bold text-red-500">80-150g+</div>
+              <div className="text-2xl font-bold text-[#4A3A30]">80-150g+</div>
               <div className="text-xs text-[#1C3D5A] dark:text-foreground/50 mt-1">HPB volumosa<br />(tamanho de uma laranja)</div>
             </div>
           </div>
@@ -286,13 +286,13 @@ export default function HiperplasiaProstática() {
           initial={{ opacity: 0, y: 15 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="mt-6 bg-red-50 border border-red-200 rounded-xl p-5"
+          className="mt-6 bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-5"
         >
           <div className="flex items-start gap-3">
-            <AlertCircle className="w-5 h-5 text-red-500 shrink-0 mt-0.5" />
+            <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><AlertCircle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
             <div>
-              <h3 className="font-semibold text-red-700 text-sm mb-1">Quando procurar o urologista com urgência</h3>
-              <ul className="text-xs text-red-600/80 space-y-1">
+              <h3 className="font-semibold text-[#4A3A30] text-sm mb-1">Quando procurar o urologista com urgência</h3>
+              <ul className="text-xs text-[#4A3A30] space-y-1">
                 <li>• Incapacidade total de urinar (retenção urinária aguda)</li>
                 <li>• Sangue na urina (hematúria)</li>
                 <li>• Dor intensa ao urinar com febre</li>
@@ -440,7 +440,7 @@ export default function HiperplasiaProstática() {
           className="mt-6 bg-[#1C3D5A]/3 rounded-xl p-5 border border-[#1C3D5A]/6"
         >
           <div className="flex items-start gap-3">
-            <BookOpen className="w-5 h-5 text-[#B87333] shrink-0 mt-0.5" />
+            <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><BookOpen className="w-3.5 h-3.5" style={{ color: "#C9B6A3" }} /></span>
             <div>
               <h3 className="font-semibold text-[#1C3D5A] dark:text-foreground text-sm mb-1">Quer saber mais sobre cada técnica cirúrgica?</h3>
               <p className="text-xs text-[#1C3D5A] dark:text-foreground/55 mb-2">
@@ -463,7 +463,7 @@ export default function HiperplasiaProstática() {
           initial={{ opacity: 0, y: 20 }}
           whileInView={{ opacity: 1, y: 0 }}
           viewport={{ once: true }}
-          className="bg-gradient-to-br from-[#1C3D5A] to-[#1C3D5A]/90 rounded-2xl p-6 md:p-8 text-white"
+          className="bg-[#2E2520] guide-dark rounded-2xl p-6 md:p-8 text-white"
         >
           <h2 className="text-xl md:text-2xl font-serif mb-4">
             Quando procurar o urologista?
@@ -478,15 +478,15 @@ export default function HiperplasiaProstática() {
           </div>
           <div className="mt-6 grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div className="bg-white/10 rounded-xl p-4 text-center">
-              <Heart className="w-5 h-5 text-[#B87333] mx-auto mb-2" />
+              <Heart className="w-5 h-5 mx-auto mb-2" style={{ color: "#D8A5A5" }} />
               <div className="text-xs text-white/70">Atendimento humanizado e acolhedor</div>
             </div>
             <div className="bg-white/10 rounded-xl p-4 text-center">
-              <Stethoscope className="w-5 h-5 text-[#B87333] mx-auto mb-2" />
+              <Stethoscope className="w-5 h-5 mx-auto mb-2" style={{ color: "#AFC1D0" }} />
               <div className="text-xs text-white/70">Decisão compartilhada entre médico e paciente</div>
             </div>
             <div className="bg-white/10 rounded-xl p-4 text-center">
-              <ShieldCheck className="w-5 h-5 text-[#B87333] mx-auto mb-2" />
+              <ShieldCheck className="w-5 h-5 mx-auto mb-2" style={{ color: "#B7C0A1" }} />
               <div className="text-xs text-white/70">Tratamento baseado em evidências científicas</div>
             </div>
           </div>

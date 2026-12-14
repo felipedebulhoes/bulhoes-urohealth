@@ -85,14 +85,13 @@ export default function Hipogonadismo() {
       title="Hipogonadismo Masculino"
       subtitle="Deficiência de Testosterona e Reposição Hormonal"
       description="Entenda o que é o hipogonadismo, como é diagnosticado e as opções de reposição de testosterona para melhora da qualidade de vida."
-      accentColor="#7C3AED"
       answerQuestion="Como saber se tenho hipogonadismo?"
       answerLead="Pelos sintomas, como queda da libido, cansaço e ereção mais fraca, com 2 dosagens de testosterona baixas, colhidas pela manhã em dias diferentes."
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
-          <div className="prose prose-lg max-w-none prose-headings:text-[#1C3D5A] dark:text-foreground prose-p:text-[#1C3D5A] dark:text-foreground/65 prose-p:leading-relaxed prose-strong:text-[#1C3D5A] dark:text-foreground/80">
+          <div className="guide-article">
             <p>
               O <strong>hipogonadismo masculino</strong> é uma condição clínica caracterizada pela <strong>deficiência de testosterona</strong> associada a <strong>sinais e sintomas clínicos</strong>. Afeta cerca de 2-6% dos homens entre 40-79 anos, com prevalência aumentando significativamente com a idade — a testosterona total diminui em média 1-2% ao ano após os 30 anos.
             </p>
@@ -119,9 +118,9 @@ export default function Hipogonadismo() {
                 whileInView={{ opacity: 1, y: 0 }}
                 viewport={{ once: true }}
                 transition={{ delay: i * 0.06 }}
-                className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 p-5 hover:shadow-md transition-shadow"
+                className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/6 p-5 transition-shadow"
               >
-                <div className="w-10 h-10 rounded-lg bg-violet-50 flex items-center justify-center text-violet-600 mb-3">
+                <div className="w-10 h-10 rounded-lg bg-[#FCFAF7] flex items-center justify-center text-[#4A3A30] mb-3">
                   {s.icon}
                 </div>
                 <h3 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-1">{s.title}</h3>
@@ -151,8 +150,8 @@ export default function Hipogonadismo() {
                 transition={{ delay: i * 0.1 }}
                 className="flex items-start gap-4 bg-white dark:bg-card rounded-xl p-5 border border-[#1C3D5A]/6"
               >
-                <div className="shrink-0 w-10 h-10 rounded-full bg-violet-100 flex items-center justify-center">
-                  <span className="text-sm font-bold text-violet-700">{item.step}</span>
+                <div className="shrink-0 w-10 h-10 rounded-full bg-[#FCFAF7] flex items-center justify-center">
+                  <span className="text-sm font-bold text-[#4A3A30]">{item.step}</span>
                 </div>
                 <div>
                   <h3 className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-1">{item.title}</h3>
@@ -185,7 +184,7 @@ export default function Hipogonadismo() {
               >
                 <div className="flex items-center justify-between mb-3">
                   <h3 className="text-base font-semibold text-[#1C3D5A] dark:text-foreground">{opt.name}</h3>
-                  <span className="text-[10px] uppercase tracking-wider font-semibold text-violet-600 bg-violet-50 px-2 py-0.5 rounded">
+                  <span className="text-[10px] uppercase tracking-wider font-semibold text-[#4A3A30] bg-[#FCFAF7] px-2 py-0.5 rounded">
                     {opt.frequency}
                   </span>
                 </div>
@@ -194,7 +193,7 @@ export default function Hipogonadismo() {
                   <div className="space-y-1.5">
                     {opt.advantages.map((a, j) => (
                       <div key={j} className="flex items-start gap-2">
-                        <ArrowUp className="w-3 h-3 mt-0.5 shrink-0 text-amber-500" />
+                        <ArrowUp className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#E1B58A" }} />
                         <span className="text-xs text-[#1C3D5A] dark:text-foreground/55">{a}</span>
                       </div>
                     ))}
@@ -202,7 +201,7 @@ export default function Hipogonadismo() {
                   <div className="space-y-1.5">
                     {opt.disadvantages.map((d, j) => (
                       <div key={j} className="flex items-start gap-2">
-                        <ArrowDown className="w-3 h-3 mt-0.5 shrink-0 text-red-400" />
+                        <ArrowDown className="w-3 h-3 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
                         <span className="text-xs text-[#1C3D5A] dark:text-foreground/55">{d}</span>
                       </div>
                     ))}
@@ -217,21 +216,21 @@ export default function Hipogonadismo() {
       {/* Contraindications */}
       <section className="py-12 lg:py-16">
         <div className="container max-w-3xl">
-          <div className="bg-red-50 border-l-4 border-red-500 rounded-r-xl p-6">
-            <h3 className="text-lg font-semibold text-red-700 mb-4 flex items-center gap-2">
+          <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border-l border-[#8D7B6B] rounded-r-xl p-6">
+            <h3 className="text-lg font-semibold text-[#4A3A30] mb-4 flex items-center gap-2">
               <AlertTriangle className="w-5 h-5" />
               Contraindicações à TRT
             </h3>
             <div className="space-y-2">
               {contraindicacoes.map((c, i) => (
                 <div key={i} className="flex items-start gap-2">
-                  <Shield className="w-3.5 h-3.5 mt-0.5 shrink-0 text-red-500" />
-                  <span className="text-sm text-red-800/70">{c}</span>
+                  <Shield className="w-3.5 h-3.5 mt-0.5 shrink-0" style={{ color: "#D8A5A5" }} />
+                  <span className="text-sm text-[#2E2520]">{c}</span>
                 </div>
               ))}
             </div>
-            <div className="mt-4 bg-red-100/50 rounded-lg p-3">
-              <p className="text-xs text-red-700/70 leading-relaxed">
+            <div className="mt-4 bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-3">
+              <p className="text-xs text-[#4A3A30] leading-relaxed">
                 <strong>Nota sobre fertilidade:</strong> A TRT exógena suprime o eixo hipotálamo-hipófise-gonadal, reduzindo drasticamente a produção de espermatozoides. Para homens que desejam fertilidade, alternativas como clomifeno, hCG ou enobosarm devem ser consideradas.
               </p>
             </div>
@@ -292,7 +291,7 @@ export default function Hipogonadismo() {
                 transition={{ delay: i * 0.06 }}
                 className="flex items-center gap-4 bg-white dark:bg-card rounded-lg p-4 border border-[#1C3D5A]/6"
               >
-                <Check className="w-5 h-5 shrink-0 text-amber-500" />
+                <Check className="w-5 h-5 shrink-0" style={{ color: "#B7C0A1" }} />
                 <div className="flex-1">
                   <span className="text-sm font-medium text-[#1C3D5A] dark:text-foreground">{b.benefit}</span>
                   <span className="text-xs text-[#1C3D5A] dark:text-foreground/40 ml-2">({b.timeline})</span>

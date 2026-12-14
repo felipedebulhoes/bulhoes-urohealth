@@ -1,4 +1,5 @@
 import { useState, useEffect } from "react";
+import { getPrerenderSnapshot } from "@/lib/prerenderSnapshot";
 
 /**
  * SplashScreen — abertura silenciosa com o logotipo oficial.
@@ -9,6 +10,9 @@ export default function SplashScreen() {
   const [fadeOut, setFadeOut] = useState(false);
 
   useEffect(() => {
+    // Página que já chegou pronta do servidor (quem vem do Google): o texto fica
+    // visível desde o início, sem a abertura cobrindo a tela.
+    if (getPrerenderSnapshot() !== null) return;
     if (sessionStorage.getItem("splash_seen")) return;
 
     setShow(true);

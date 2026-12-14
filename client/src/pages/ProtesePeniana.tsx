@@ -163,9 +163,9 @@ const references = [
 
 /* Ícones na paleta mineral (AGENTS.md §3.3) sobre container cobre translúcido (§3.4). */
 const colorMap: Record<string, { bg: string; icon: string; text: string; border: string; light: string }> = {
-  teal: { bg: "bg-[#B87333]/15", icon: "#D5B18D", text: "text-amber-700", border: "border-amber-200", light: "bg-amber-50" },
-  blue: { bg: "bg-[#B87333]/15", icon: "#AFC1D0", text: "text-blue-700", border: "border-blue-200", light: "bg-blue-50" },
-  violet: { bg: "bg-[#B87333]/15", icon: "#C7A9C8", text: "text-violet-700", border: "border-violet-200", light: "bg-violet-50" },
+  teal: { bg: "bg-[#B87333]/15", icon: "#D5B18D", text: "text-[#4A3A30]", border: "border-[#C9B6A3] guide-alert-bg-amber-open", light: "bg-[#FCFAF7] guide-alert-bg-amber-open" },
+  blue: { bg: "bg-[#B87333]/15", icon: "#AFC1D0", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
+  violet: { bg: "bg-[#B87333]/15", icon: "#C7A9C8", text: "text-[#4A3A30]", border: "border-[#E7E1DA]", light: "bg-[#FCFAF7]" },
 };
 
 /* ========== COMPONENT ========== */
@@ -180,7 +180,6 @@ export default function ProtesePeniana() {
       title="Prótese Peniana"
       subtitle="Tipos, Indicação, Cirurgia e Recuperação"
       description="Guia sobre a prótese peniana para disfunção erétil: quando é indicada, diferenças entre prótese inflável e maleável, como é a cirurgia, recuperação e riscos. Baseado nas diretrizes EAU 2026 e AUA."
-      accentColor="#7C3AED"
       answerSummary="A prótese peniana é um implante colocado por cirurgia nos corpos cavernosos para tratar a disfunção erétil quando os remédios e outras opções não funcionam ou não são bem tolerados. Existem modelos infláveis e maleáveis; a escolha é feita em consulta, depois de explicar riscos como infecção e falha mecânica. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) faz a avaliação em São Paulo (Vila Olímpia) e em Campinas."
       answerQuestion="Como funciona a prótese peniana inflável?"
         answerLead="Dois cilindros ficam dentro do pênis e uma pequena bomba, na bolsa escrotal. Apertar a bomba enche os cilindros; um botão esvazia depois."
@@ -194,7 +193,7 @@ export default function ProtesePeniana() {
         <div className="max-w-4xl mx-auto px-4">
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-6">O Que é a Prótese Peniana?</h2>
-            <div className="prose prose-lg max-w-none text-gray-700 dark:text-foreground space-y-4">
+            <div className="guide-article">
               <p>
                 A <strong>prótese peniana</strong> é um implante colocado por cirurgia dentro dos corpos cavernosos,
                 as estruturas do pênis que se enchem de sangue na ereção. Ela é um tratamento para a{" "}
@@ -277,7 +276,7 @@ export default function ProtesePeniana() {
                     <p className="text-sm font-semibold text-gray-800 mb-1">Como funciona</p>
                     <p className="text-sm text-gray-700">{type.howItWorks}</p>
                   </div>
-                  <p className="text-sm font-semibold text-amber-700 mb-2">Vantagens</p>
+                  <p className="text-sm font-semibold text-[#4A3A30] mb-2">Vantagens</p>
                   <ul className="space-y-1.5 mb-4">
                     {type.pros.map((p, pi) => (
                       <li key={pi} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">
@@ -286,7 +285,7 @@ export default function ProtesePeniana() {
                       </li>
                     ))}
                   </ul>
-                  <p className="text-sm font-semibold text-red-700 mb-2">Limitações</p>
+                  <p className="text-sm font-semibold text-[#4A3A30] mb-2">Limitações</p>
                   <ul className="space-y-1.5">
                     {type.cons.map((c, ci) => (
                       <li key={ci} className="flex items-start gap-2 text-sm text-gray-600 dark:text-muted-foreground">

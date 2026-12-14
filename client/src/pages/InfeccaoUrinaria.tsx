@@ -33,7 +33,6 @@ export default function InfeccaoUrinaria() {
       title="Infecção Urinária no Homem: Causas, Tratamento e Quando Procurar o Urologista"
       subtitle="Urologia Geral"
       description="Entenda por que a infecção urinária no homem sempre merece atenção especial, suas causas, sintomas, diagnóstico e tratamento baseado em evidências."
-      accentColor="#EF4444"
       metaTitle="Infecção Urinária no Homem: Causas e Tratamento | Dr. Felipe de Bulhões"
       metaDescription="Infecção urinária masculina: causas, sintomas, quando procurar o urologista e tratamento. Conteúdo baseado nas diretrizes da EAU e da IDSA."
     >
@@ -41,7 +40,7 @@ export default function InfeccaoUrinaria() {
         <div className="container max-w-4xl">
           {/* Introdução */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
-            <div className="bg-gradient-to-r from-red-50 to-orange-50 border-l-4 border-red-500 p-6 rounded-r-lg mb-10">
+            <div className="bg-[#FCFAF7] border-l border-[#8D7B6B] guide-alert-bg-amber-open p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
                 A infecção urinária é menos comum no homem do que na mulher e costuma merecer avaliação médica para identificar a causa. As diretrizes recentes da EAU (2026) e da IDSA (2025) deixaram de considerar a infecção complicada apenas por ocorrer em um homem. A distinção principal hoje é entre a infecção localizada na bexiga e a infecção com sinais sistêmicos, como febre e calafrios. Como a cistite no homem sem envolvimento da próstata é incomum, a avaliação considera também a próstata.
               </p>
@@ -64,8 +63,8 @@ export default function InfeccaoUrinaria() {
               ].map((item, i) => (
                 <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-5 shadow-sm">
                   <div className="flex items-center gap-3 mb-3">
-                    <div className="w-10 h-10 bg-red-50 rounded-lg flex items-center justify-center">
-                      <item.icon className="w-5 h-5 text-red-500" />
+                    <div className="w-10 h-10 bg-[#B87333]/15 rounded-md flex items-center justify-center">
+                      <item.icon className="w-5 h-5" style={{ color: "#D8A5A5" }} />
                     </div>
                     <h3 className="font-bold text-[#1C3D5A] dark:text-foreground">{item.title}</h3>
                   </div>
@@ -82,29 +81,29 @@ export default function InfeccaoUrinaria() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Sintomas</h2>
             <div className="grid md:grid-cols-2 gap-6">
-              <div className="bg-amber-50 border border-amber-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-4">Cistite (Infecção Baixa)</h3>
                 <ul className="space-y-2">
                   {["Ardência ao urinar (disúria)", "Aumento da frequência urinária", "Urgência miccional", "Dor suprapúbica", "Urina turva ou com odor forte", "Hematúria (sangue na urina)"].map((s, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <ChevronRight className="w-4 h-4 text-amber-500 mt-0.5 shrink-0" />
+                      <ChevronRight className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#E1B58A" }} />
                       {s}
                     </li>
                   ))}
                 </ul>
               </div>
-              <div className="bg-red-50 border border-red-100 rounded-xl p-6">
+              <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-4">Pielonefrite / Prostatite (Infecção Complicada)</h3>
                 <ul className="space-y-2">
                   {["Febre alta (>38°C) com calafrios", "Dor lombar (flanco)", "Dor perineal ou pélvica", "Mal-estar geral e prostração", "Náuseas e vômitos", "Retenção urinária aguda"].map((s, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <AlertTriangle className="w-4 h-4 text-red-500 mt-0.5 shrink-0" />
+                      <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><AlertTriangle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
                       {s}
                     </li>
                   ))}
                 </ul>
-                <div className="bg-red-100 rounded-lg p-3 mt-4">
-                  <p className="text-xs text-red-800 font-semibold">
+                <div className="bg-[#FCFAF7] guide-alert-bg-amber-open rounded-lg p-3 mt-4">
+                  <p className="text-xs text-[#2E2520] font-semibold">
                     Atenção: Febre + sintomas urinários no homem = urgência urológica. Procure atendimento imediato.
                   </p>
                 </div>
@@ -123,8 +122,8 @@ export default function InfeccaoUrinaria() {
                 { icon: HeartPulse, title: "PSA (se indicado)", desc: "Pode estar elevado durante infecção/prostatite. Deve ser dosado após resolução da infecção para avaliação prostática adequada." },
               ].map((item, i) => (
                 <div key={i} className="bg-gray-50 dark:bg-card rounded-xl p-5 border border-gray-100 flex gap-4 items-start">
-                  <div className="w-10 h-10 bg-white dark:bg-card rounded-lg flex items-center justify-center shadow-sm shrink-0">
-                    <item.icon className="w-5 h-5 text-[#B87333]" />
+                  <div className="w-10 h-10 bg-[#B87333]/15 dark:bg-card rounded-md flex items-center justify-center shadow-sm shrink-0">
+                    <item.icon className="w-5 h-5" style={{ color: "#C9B6A3" }} />
                   </div>
                   <div>
                     <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-1">{item.title}</h3>
@@ -153,7 +152,7 @@ export default function InfeccaoUrinaria() {
                     "Casos graves (sepse): internação com antibiótico endovenoso",
                   ].map((item, i) => (
                     <li key={i} className="flex items-start gap-2 text-sm text-[#334155]">
-                      <CheckCircle2 className="w-4 h-4 text-[#B87333] mt-0.5 shrink-0" />
+                      <CheckCircle2 className="w-4 h-4 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                       {item}
                     </li>
                   ))}
@@ -182,7 +181,7 @@ export default function InfeccaoUrinaria() {
           {/* Prevenção */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Prevenção</h2>
-            <div className="bg-green-50 border border-green-100 rounded-xl p-6">
+            <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
               <ul className="space-y-3">
                 {[
                   "Hidratação adequada (2-2,5 litros de água por dia)",
@@ -193,7 +192,7 @@ export default function InfeccaoUrinaria() {
                   "Evitar automedicação com antibióticos — favorece resistência bacteriana",
                 ].map((item, i) => (
                   <li key={i} className="flex items-start gap-3 text-[#334155]">
-                    <CheckCircle2 className="w-5 h-5 text-green-600 mt-0.5 shrink-0" />
+                    <CheckCircle2 className="w-5 h-5 mt-0.5 shrink-0" style={{ color: "#B7C0A1" }} />
                     <span className="text-sm leading-relaxed">{item}</span>
                   </li>
                 ))}

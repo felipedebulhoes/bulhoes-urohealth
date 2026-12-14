@@ -252,8 +252,10 @@ function FAQItem({ q, a, link }: { q: string; a: string; link?: { href: string; 
   return (
     <div className="border-b border-[#1C3D5A]/6 last:border-0">
       <button
+        type="button"
         onClick={() => setOpen(!open)}
-        className="w-full flex items-start justify-between py-4 text-left group"
+        aria-expanded={open}
+        className="w-full min-h-11 flex items-start justify-between py-4 text-left group"
       >
         <span className="text-sm font-medium text-[#1C3D5A] dark:text-foreground pr-4 group-hover:text-[#B87333] transition-colors">
           {q}

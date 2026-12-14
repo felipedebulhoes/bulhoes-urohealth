@@ -140,8 +140,11 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
           {/* Educativo Dropdown */}
           <div ref={dropdownRef} className="relative">
             <button
+              type="button"
               onClick={() => setEduOpen(!eduOpen)}
               onMouseEnter={() => setEduOpen(true)}
+              aria-expanded={eduOpen}
+              aria-haspopup="true"
               className={`flex items-center gap-1 px-2.5 py-2 text-[13px] font-medium transition-colors rounded-md ${
                 usesSolidSurface
                   ? "text-[#1C3D5A] dark:text-foreground/70 hover:text-[#1C3D5A] dark:text-foreground hover:bg-[#1C3D5A]/5"
@@ -223,14 +226,14 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
 
         {/* CTA + Theme Toggle */}
         <div className="hidden xl:flex items-center gap-2">
-          <SiteSearchButton />
+          <SiteSearchButton className="min-h-11 min-w-11" />
           <ThemeToggle />
           <Link
             href="/agendamento"
             onClick={() => trackCtaClick("agendar_consulta", "header_desktop")}
           >
             <Button
-              className="brand-espresso-primary-cta schedule-cta schedule-cta--primary bg-[#B87333] hover:bg-[#D4884A] text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#B87333]/30 hover:-translate-y-0.5 rounded-md px-5 h-10 text-sm font-semibold shadow-md"
+              className="brand-espresso-primary-cta schedule-cta schedule-cta--primary bg-[#B87333] hover:bg-[#D4884A] text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#B87333]/30 hover:-translate-y-0.5 rounded-md px-5 h-11 text-sm font-semibold shadow-md"
             >
               Agendar consulta
             </Button>
@@ -239,14 +242,18 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
 
         {/* Mobile: busca + menu */}
         <div className="xl:hidden flex items-center gap-1">
-        <SiteSearchButton />
+        <SiteSearchButton className="min-h-11 min-w-11" />
         <button
+          type="button"
           onClick={() => setMobileOpen(!mobileOpen)}
-          className={`xl:hidden p-2 rounded-md transition-colors ${
+          aria-label={mobileOpen ? "Fechar menu" : "Abrir menu"}
+          aria-expanded={mobileOpen}
+          aria-controls="menu-celular"
+          className={`xl:hidden inline-flex min-h-11 min-w-11 items-center justify-center p-2.5 rounded-md transition-colors ${
             usesSolidSurface ? "text-[#1C3D5A] dark:text-foreground" : "text-white"
           }`}
         >
-          {mobileOpen ? <X className="w-6 h-6" /> : <Menu className="w-6 h-6" />}
+          {mobileOpen ? <X className="w-6 h-6" aria-hidden="true" /> : <Menu className="w-6 h-6" aria-hidden="true" />}
         </button>
         </div>
       </div>
@@ -255,6 +262,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
       <AnimatePresence>
         {mobileOpen && (
           <motion.div
+            id="menu-celular"
             initial={{ opacity: 0, height: 0 }}
             animate={{ opacity: 1, height: "auto" }}
             exit={{ opacity: 0, height: 0 }}
@@ -274,8 +282,10 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
 
               {/* Mobile Educativo accordion */}
               <button
+                type="button"
                 onClick={() => setMobileEduOpen(!mobileEduOpen)}
-                className="flex items-center justify-between px-4 py-3 text-[#1C3D5A] dark:text-foreground font-medium text-sm rounded-md hover:bg-[#1C3D5A]/5 transition-colors"
+                aria-expanded={mobileEduOpen}
+                className="flex min-h-11 items-center justify-between px-4 py-3 text-[#1C3D5A] dark:text-foreground font-medium text-sm rounded-md hover:bg-[#1C3D5A]/5 transition-colors"
               >
                 Conteúdo Educativo
                 <ChevronDown className={`w-4 h-4 transition-transform ${mobileEduOpen ? 'rotate-180' : ''}`} />
@@ -334,7 +344,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
                 }}
                 className="mt-2"
               >
-                <Button className="brand-espresso-primary-cta schedule-cta schedule-cta--primary w-full bg-[#B87333] hover:bg-[#D4884A] text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#B87333]/30 hover:-translate-y-0.5">
+                <Button className="brand-espresso-primary-cta schedule-cta schedule-cta--primary h-12 w-full bg-[#B87333] hover:bg-[#D4884A] text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#B87333]/30 hover:-translate-y-0.5">
                   Agendar consulta
                 </Button>
               </Link>

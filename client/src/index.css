@@ -1627,6 +1627,8 @@ html {
   --ed-mut: #6B5A4C;
   --ed-acc: #C9B6A3;
   --ed-line: #DDD4CA;
+  /* Rótulos em caixa alta: Café sobre off-white (contraste acima de 4,5:1); o bege fica para filetes. */
+  --ed-label: #4A3A30;
   position: relative;
   padding-top: 5rem;
   background: var(--ed-bg);
@@ -1648,12 +1650,12 @@ html {
   gap: 0.75rem;
   margin: 0 0 1.75rem;
   font-family: var(--font-sans);
-  font-size: 0.59rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
+  line-height: 1.6;
   text-transform: uppercase;
-  white-space: nowrap;
-  color: var(--ed-mut);
+  color: var(--ed-label);
 }
 .editorial-eyebrow-rule {
   flex: none;
@@ -1765,11 +1767,11 @@ html {
 .editorial-shortcuts-label {
   flex-basis: 100%;
   margin-bottom: 0.25rem;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ed-mut);
+  color: var(--ed-label);
 }
 .editorial-shortcuts a {
   display: inline-flex;
@@ -1799,14 +1801,15 @@ html {
   position: absolute;
   inset: auto 1.5rem 1.25rem;
   display: flex;
+  flex-wrap: wrap;
   justify-content: space-between;
-  gap: 1rem;
+  gap: 0.25rem 1rem;
   padding-top: 0.75rem;
   border-top: 1px solid rgb(201 182 163 / 0.6);
   color: #F7F5F2;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.18em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-shadow: 0 1px 8px rgb(46 37 32 / 0.6);
 }
@@ -1853,7 +1856,7 @@ html {
 }
 @media (min-width: 700px) {
   .editorial-hero-copy { padding: 4rem 3rem; }
-  .editorial-eyebrow { font-size: 0.65625rem; letter-spacing: 0.34em; }
+  .editorial-eyebrow { font-size: 0.75rem; letter-spacing: 0.3em; }
   .editorial-eyebrow-rule { width: 2.75rem; }
   .editorial-hero-statement { font-size: 3.25rem; }
   .editorial-hero-actions { flex-direction: row; align-items: center; gap: 2rem; }
@@ -1871,7 +1874,7 @@ html {
   .editorial-hero-lead { font-size: 1.0625rem; }
   .editorial-hero-portrait { height: auto; min-height: 100%; }
   .editorial-hero-portrait img { position: absolute; inset: 0; }
-  .editorial-hero-portrait figcaption { inset: auto 2.5rem 2rem; font-size: 0.6875rem; }
+  .editorial-hero-portrait figcaption { inset: auto 2.5rem 2rem; font-size: 0.8125rem; }
   .editorial-credentials { grid-template-columns: repeat(4, 1fr); }
   .editorial-credentials li { padding: 2rem clamp(1.5rem, 3vw, 2.5rem); border-bottom: 0; }
   .editorial-credentials li:nth-child(even) { border-right: 1px solid var(--ed-line); }
@@ -1888,6 +1891,7 @@ html {
   --ed-mut: #6B5A4C;
   --ed-acc: #8D7B6B;
   --ed-line: #DDD4CA;
+  --ed-label: #4A3A30;
   padding: 4.5rem 0;
   color: var(--ed-fg);
 }
@@ -1896,6 +1900,7 @@ html {
   --ed-mut: rgb(247 245 242 / 0.7);
   --ed-acc: #C9B6A3;
   --ed-line: rgb(201 182 163 / 0.24);
+  --ed-label: #C9B6A3;
 }
 .editorial-wrap {
   width: 100%;
@@ -1907,11 +1912,11 @@ html {
 .editorial-section .editorial-kicker {
   margin: 0 0 1rem;
   font-family: var(--font-sans);
-  font-size: 0.65625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.3em;
+  letter-spacing: 0.28em;
   text-transform: uppercase;
-  color: var(--ed-acc) !important;
+  color: var(--ed-label) !important;
 }
 .brand-site .editorial-section .editorial-title,
 .editorial-section .editorial-title {
@@ -2013,11 +2018,11 @@ html {
 }
 .editorial-section .editorial-quote-by {
   margin: 1rem 0 0;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
-  color: var(--ed-acc) !important;
+  color: var(--ed-label) !important;
 }
 
 /* Serviços e valores */
@@ -2032,12 +2037,12 @@ html {
 }
 .editorial-fees-figure figcaption {
   margin-top: 1rem;
-  font-size: 0.625rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.2em;
+  letter-spacing: 0.24em;
   text-transform: uppercase;
   line-height: 1.9;
-  color: var(--ed-acc);
+  color: var(--ed-label);
 }
 .editorial-fees-list { margin: 0; border-top: 1px solid var(--ed-line); }
 .editorial-fees-list > div {
@@ -2194,8 +2199,8 @@ html {
 .brand-site-home .editorial-places .editorial-place-name h3 { margin: 0.6rem 0 0; font-size: 1.875rem; line-height: 1.15; color: var(--ed-fg) !important; }
 .brand-site-home .editorial-places .editorial-place-highlight { margin: 0.6rem 0 0; font-size: 0.875rem; line-height: 1.6; color: var(--ed-mut) !important; }
 .brand-site-home .editorial-place-facts { margin: 0; display: grid; gap: 0.9rem; }
-.brand-site-home .editorial-place-facts > div { display: grid; grid-template-columns: 5.5rem 1fr; gap: 0.75rem; align-items: baseline; }
-.brand-site-home .editorial-places .editorial-place-facts dt { font-size: 0.625rem; font-weight: 500; letter-spacing: 0.22em; text-transform: uppercase; color: var(--ed-acc) !important; }
+.brand-site-home .editorial-place-facts > div { display: grid; grid-template-columns: 7rem 1fr; gap: 0.75rem; align-items: baseline; }
+.brand-site-home .editorial-places .editorial-place-facts dt { font-size: 0.75rem; font-weight: 500; letter-spacing: 0.24em; text-transform: uppercase; color: var(--ed-label) !important; }
 .brand-site-home .editorial-places .editorial-place-facts dd { margin: 0; font-size: 0.9375rem; line-height: 1.55; color: var(--ed-fg) !important; }
 .brand-site-home .editorial-places .editorial-place-facts dd a { color: var(--ed-fg) !important; text-decoration: none; border-bottom: 1px solid #C9B6A3; }
 .brand-site-home .editorial-place-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }

@@ -246,14 +246,15 @@ export default function EducationalLayout({
       {/* Footer */}
       <footer className="bg-[#0F2A3F] py-8">
         <div className="container text-center">
-          <p className="text-white/70 text-sm mb-3">
+          <p className="text-[#F7F5F2]/75 text-sm mb-4">
             Conteúdo médico de responsabilidade do Dr. Felipe de Bulhões Ojeda — CRM-SP 202291 · RQE 146538 (Urologia) · RQE 114019 (Cirurgia Geral).
             {reviewDate && ` Revisado em ${formatMedicalReviewDate(reviewDate)}.`}
           </p>
-          <p className="text-white/30 text-sm">
+          <div aria-hidden="true" className="mx-auto mb-4 h-px w-12 bg-[#C9B6A3]" />
+          <p className="text-[#F7F5F2]/70 text-sm">
             &copy; {new Date().getFullYear()} Dr. Felipe de Bulhões — Urologista | CRM-SP 202291
           </p>
-          <p className="text-white/20 text-xs mt-2">
+          <p className="text-[#F7F5F2]/70 text-[13px] mt-2">
             Este conteúdo é informativo e não substitui a consulta médica. Procure sempre um especialista.
           </p>
         </div>

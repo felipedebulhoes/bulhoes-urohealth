@@ -15,10 +15,8 @@ import {
   Calendar,
   Shield,
   Car,
-  ChevronRight,
   Star,
   Video,
-  Building2,
   CreditCard,
   MessageCircle,
 } from "lucide-react";
@@ -26,6 +24,9 @@ import { Link } from "wouter";
 import { MedicalClinicSchema } from "@/components/SchemaMarkup";
 import { getWhatsAppUrl } from "@/lib/tracking";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
+import { SiteSearchButton } from "@/components/SiteSearch";
+import { CTAButtonWithAnimation } from "@/components/CTAButtonWithAnimation";
+import Footer from "@/components/Footer";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 12 },
@@ -176,29 +177,54 @@ function LocationPage({ slug }: { slug: string }) {
         services={loc.services}
         hours={loc.hours}
       />
+      {/* Cabeçalho claro, o mesmo das páginas internas */}
+      <header className="brand-campaign-header bg-[#F7F5F2] py-4 sticky top-0 z-50 border-b border-[#2E2520]/10">
+        <div className="container flex items-center justify-between gap-3">
+          <Link href="/">
+            <img
+              loading="eager"
+              src={LOGO_URL}
+              alt="Dr. Felipe de Bulhões - Urologista"
+              className="h-10 sm:h-12 lg:h-14 w-auto"
+            />
+          </Link>
+          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
+            <SiteSearchButton className="min-h-11 min-w-11 text-[#2E2520]" />
+            <CTAButtonWithAnimation
+              href={bookingHref}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackDoctoraliaClick(`location_header_${locSlug}`)}
+              loadingText="Abrindo…"
+              size="sm"
+              className="h-11"
+            >
+              Agendar
+            </CTAButtonWithAnimation>
+          </div>
+        </div>
+      </header>
+
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-28 pb-16">
+      <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-12 pb-16 lg:pt-16">
         <div className="container max-w-4xl">
           <PageBreadcrumbs className="mb-7" />
           <motion.div initial={{ y: 8 }} animate={{ y: 0 }} transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}>
-            <Link href="/" className="text-white/60 hover:text-white text-sm flex items-center gap-1 mb-6 transition-colors">
-              <ChevronRight className="w-4 h-4 rotate-180" /> Voltar ao início
-            </Link>
             <div className="flex items-center gap-3 mb-4">
-              <Building2 className="w-6 h-6 text-[#C9B6A3]" />
-              <span className="px-3 py-1 rounded-full text-xs font-semibold bg-[#C9B6A3]/15 text-[#C9B6A3]">
+              <span aria-hidden="true" className="h-px w-10 bg-[#C9B6A3]" />
+              <span className="font-sans text-[12px] font-medium uppercase tracking-[0.26em] text-[#C9B6A3]">
                 {loc.typeLabel ? `Atendimento ${loc.typeLabel.toLowerCase()}` : "Local de atendimento"}
               </span>
             </div>
-            <h1 className="text-3xl lg:text-4xl font-serif font-bold mb-3">{loc.fullName}</h1>
+            <h1 className="text-3xl lg:text-4xl font-serif font-normal mb-3">{loc.fullName}</h1>
             <p className="mb-5 text-white/80">
               Consultas de urologia com o Dr. Felipe de Bulhões · CRM-SP 202291 · RQE 146538
             </p>
             <div className="flex flex-wrap items-center gap-x-5 gap-y-2 text-white/70">
-              <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 hover:text-white transition-colors">
+              <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 hover:text-white transition-colors">
                 <MapPin className="w-4 h-4" /> {loc.address} — {loc.city}
               </a>
-              <a href={telHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick(`location_${locSlug}`)} className="flex items-center gap-2 hover:text-white transition-colors">
+              <a href={telHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick(`location_${locSlug}`)} className="flex min-h-11 items-center gap-2 hover:text-white transition-colors">
                 <Phone className="w-4 h-4" /> WhatsApp {loc.phone}
               </a>
             </div>
@@ -321,7 +347,7 @@ function LocationPage({ slug }: { slug: string }) {
                   href={loc.mapUrl}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="inline-flex items-center gap-2 text-sm text-[#B87333] hover:underline mt-3"
+                  className="inline-flex min-h-11 items-center gap-2 text-sm text-[#B87333] hover:underline mt-1"
                 >
                   <MapPin className="w-4 h-4" /> Abrir no Google Maps
                 </a>
@@ -430,6 +456,7 @@ function LocationPage({ slug }: { slug: string }) {
           </div>
         </div>
       </section>
+      <Footer />
       <div className="h-16 md:hidden" aria-hidden="true" />
       <MobileBottomBar source={`location_${locSlug}`} />
     </div>

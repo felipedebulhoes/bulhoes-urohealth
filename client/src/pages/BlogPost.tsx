@@ -181,20 +181,9 @@ export default function BlogPost() {
               initial={{ y: 8 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="prose prose-lg max-w-none
-                prose-headings:text-[#1C3D5A] dark:text-foreground prose-headings:font-serif
-                prose-h2:text-2xl prose-h2:mt-10 prose-h2:mb-4
-                prose-h3:text-xl prose-h3:mt-8 prose-h3:mb-3
-                prose-p:text-[#1C3D5A] dark:text-foreground/70 prose-p:leading-relaxed
-                prose-strong:text-[#1C3D5A] dark:text-foreground/90
-                prose-li:text-[#1C3D5A] dark:text-foreground/70
-                prose-a:text-[#B87333] prose-a:no-underline hover:prose-a:underline
-                prose-hr:border-[#1C3D5A]/8
-                prose-ol:text-[#1C3D5A] dark:text-foreground/70
-                prose-ul:text-[#1C3D5A] dark:text-foreground/70
-              "
+              className="min-w-0"
             >
-              <LightMarkdown>{post.content}</LightMarkdown>
+              <LightMarkdown className="blog-article">{post.content}</LightMarkdown>
             </motion.div>
 
             <aside className="mt-10 rounded-xl border border-[#2E2520]/12 bg-[#F7F5F2] p-5 sm:p-6 dark:border-border dark:bg-card">

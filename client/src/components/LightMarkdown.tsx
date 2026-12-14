@@ -145,9 +145,9 @@ export default function LightMarkdown({ children, className }: LightMarkdownProp
         index += 1;
       }
       blocks.push(
-        <div key={`table-${index}`} className="not-prose my-6 overflow-x-auto rounded-lg border border-[#2E2520]/12 dark:border-border">
+        <div key={`table-${index}`} className="not-prose blog-table-scroll my-6 max-w-full overflow-x-auto rounded-lg border border-[#E7E1DA] dark:border-border">
           <table className="w-full border-collapse text-left text-sm leading-relaxed">
-            <thead className="bg-[#E7E1DA]/60 dark:bg-card">
+            <thead className="bg-[#F7F5F2] dark:bg-card">
               <tr>
                 {header.map((cell, cellIndex) => (
                   <th key={cellIndex} scope="col" className="px-4 py-3 font-semibold text-[#2E2520] dark:text-foreground">
@@ -158,7 +158,7 @@ export default function LightMarkdown({ children, className }: LightMarkdownProp
             </thead>
             <tbody>
               {rows.map((row, rowIndex) => (
-                <tr key={rowIndex} className="border-t border-[#2E2520]/10 align-top dark:border-border">
+                <tr key={rowIndex} className="border-t border-[#E7E1DA] align-top dark:border-border">
                   {header.map((_, cellIndex) => (
                     <td key={cellIndex} className="px-4 py-3 text-[#2E2520]/90 dark:text-foreground/85">
                       {renderInline(row[cellIndex] ?? "")}

@@ -102,7 +102,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
 
   return (
     <header
-      className={`fixed ${previewMode ? "top-10 sm:top-0" : "top-0"} left-0 right-0 z-50 transition-all duration-300 ${
+      className={`fixed ${previewMode ? "top-10 sm:top-0" : "top-0"} left-0 right-0 z-50 transition-[background-color,box-shadow,border-color] duration-200 motion-reduce:transition-none ${
         usesSolidSurface
           ? "bg-white/95 dark:bg-card/95 backdrop-blur-md shadow-sm border-b border-[#C4C4C4]/30"
           : "bg-transparent"
@@ -116,7 +116,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
             decoding="async"
             src="/brand/logo-site-fundo-claro.png"
             alt="Dr. Felipe de Bulhões - Urologista"
-            className="h-12 2xl:h-14 w-auto max-w-none transition-all duration-300"
+            className="h-12 2xl:h-14 w-auto max-w-none transition-opacity duration-200 motion-reduce:transition-none"
           />
         </a>
 
@@ -233,7 +233,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
             onClick={() => trackCtaClick("agendar_consulta", "header_desktop")}
           >
             <Button
-              className="brand-espresso-primary-cta schedule-cta schedule-cta--primary bg-[#B87333] hover:bg-[#D4884A] text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#B87333]/30 hover:-translate-y-0.5 rounded-md px-5 h-11 text-sm font-semibold shadow-md"
+              className="brand-espresso-primary-cta schedule-cta schedule-cta--primary bg-[#B87333] hover:bg-[#D4884A] text-white transition-[background-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:shadow-lg hover:shadow-[#B87333]/30 motion-safe:hover:-translate-y-0.5 rounded-md px-5 h-11 text-sm font-semibold shadow-md"
             >
               Agendar consulta
             </Button>
@@ -344,7 +344,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
                 }}
                 className="mt-2"
               >
-                <Button className="brand-espresso-primary-cta schedule-cta schedule-cta--primary h-12 w-full bg-[#B87333] hover:bg-[#D4884A] text-white transition-all duration-300 hover:shadow-lg hover:shadow-[#B87333]/30 hover:-translate-y-0.5">
+                <Button className="brand-espresso-primary-cta schedule-cta schedule-cta--primary h-12 w-full bg-[#B87333] hover:bg-[#D4884A] text-white transition-[background-color,box-shadow,transform] duration-200 motion-reduce:transition-none hover:shadow-lg hover:shadow-[#B87333]/30 motion-safe:hover:-translate-y-0.5">
                   Agendar consulta
                 </Button>
               </Link>

@@ -1666,7 +1666,7 @@ html {
 .editorial-hero .editorial-hero-name {
   margin: 0 0 1.5rem;
   font-family: var(--font-serif);
-  font-size: 1.1875rem;
+  font-size: 1.25rem;
   font-weight: 400;
   letter-spacing: 0.14em;
   line-height: 1.3;
@@ -1710,9 +1710,9 @@ html {
   background: #4A3A30;
   color: #F7F5F2;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   transition: background-color 0.25s ease, color 0.25s ease;
@@ -1745,9 +1745,9 @@ html {
   box-shadow: none !important;
   color: #2E2520 !important;
   font-family: var(--font-sans);
-  font-size: 0.6875rem;
+  font-size: 0.75rem;
   font-weight: 500;
-  letter-spacing: 0.22em;
+  letter-spacing: 0.16em;
   text-transform: uppercase;
   text-decoration: none;
   transition: border-color 0.25s ease;
@@ -1776,7 +1776,7 @@ html {
 .editorial-shortcuts a {
   display: inline-flex;
   align-items: center;
-  min-height: 2.25rem;
+  min-height: 2.75rem;
   color: var(--ed-fg);
   text-decoration: none;
   border-bottom: 1px solid transparent;
@@ -1956,6 +1956,7 @@ html {
   letter-spacing: 0.14em;
   color: var(--ed-acc);
 }
+.editorial-section--dark .editorial-row-num { color: #C9B6A3; }
 .editorial-section .editorial-row-title {
   margin: 0;
   font-family: "Cormorant Garamond", Georgia, serif !important;
@@ -2205,7 +2206,7 @@ html {
 .brand-site-home .editorial-places .editorial-place-facts dd a { color: var(--ed-fg) !important; text-decoration: none; border-bottom: 1px solid #C9B6A3; }
 .brand-site-home .editorial-place-actions { display: flex; flex-direction: column; align-items: flex-start; gap: 0.35rem; }
 .brand-site-home .editorial-place-actions .editorial-link { align-self: flex-start; }
-.brand-site-home .editorial-places .editorial-place-minor { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.2em; text-transform: uppercase; text-decoration: none; color: var(--ed-mut) !important; transition: color 0.2s ease; }
+.brand-site-home .editorial-places .editorial-place-minor { display: inline-flex; align-items: center; min-height: 2.75rem; font-size: 0.75rem; font-weight: 500; letter-spacing: 0.16em; text-transform: uppercase; text-decoration: none; color: var(--ed-mut) !important; transition: color 0.2s ease; }
 .brand-site-home .editorial-places .editorial-place-minor:hover { color: var(--ed-fg) !important; }
 .brand-site-home .editorial-place-map { margin-top: 4rem; }
 .brand-site-home .editorial-place-map .editorial-kicker { margin-bottom: 1.25rem; }
@@ -2439,6 +2440,10 @@ html {
 @media (min-width: 1024px) {
   .brand-site .educational-content section h2:not([data-answer-question]) { font-size: 2rem; }
 }
+
+/* H3 e H4 dos guias em Trajan regular: o manual não prevê Trajan 700. Os que
+   usam Montserrat (font-sans) continuam com o peso próprio. */
+.brand-site .educational-content :is(h3, h4).font-bold:not(.font-sans) { font-weight: 400; }
 
 /* Guias montados com cartões (Card) direto no <main>, sem <section> nem container:
    o conteúdo ganha largura de leitura e o cartão vira bloco com filete, sem sombra. */

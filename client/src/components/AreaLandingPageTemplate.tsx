@@ -16,7 +16,6 @@ import {
   AlertTriangle,
   Clock,
   Lock,
-  Sparkles,
   Stethoscope,
   Award,
   MapPin,
@@ -456,7 +455,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                   {config.heroBadge}
                 </div>
 
-                <h1 className="max-lg:order-2 text-3xl sm:text-4xl lg:text-5xl text-white leading-[1.12] mb-5 font-serif">
+                <h1 className="max-lg:order-2 text-[1.625rem] sm:text-4xl lg:text-5xl text-white leading-[1.12] mb-5 font-serif">
                   {config.heroTitle}
                 </h1>
 
@@ -504,7 +503,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                       Personalize como iniciar seu atendimento no WhatsApp:
                       <ChevronDown
                         className={cn(
-                          "w-4 h-4 shrink-0 transition-transform duration-200 lg:hidden",
+                          "w-4 h-4 shrink-0 transition-transform duration-200 motion-reduce:transition-none lg:hidden",
                           selectorOpen && "rotate-180",
                         )}
                         aria-hidden="true"
@@ -1262,7 +1261,6 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                 <div className="flex flex-col md:flex-row md:items-center justify-between gap-4 pb-6 mb-6 border-b border-[#2E2520]/10">
                   <div>
                     <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] flex items-center gap-1.5 mb-1.5">
-                      <Sparkles className="w-3.5 h-3.5 text-[#4A3A30]" />
                       Planejamento Individualizado · 30 Segundos
                     </span>
                     <h2 className="text-2xl sm:text-3xl font-serif text-[#2E2520] dark:text-foreground">
@@ -1289,7 +1287,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                           key={opt.id}
                           type="button"
                           onClick={() => setQuizGoal(opt.id)}
-                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-all flex items-center justify-between gap-2 ${
+                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors duration-200 motion-reduce:transition-none flex items-center justify-between gap-2 ${
                             quizGoal === opt.id
                               ? "bg-[#2E2520] text-white border-[#2E2520]"
                               : "bg-[#FCFAF7] text-[#334155] border-[#2E2520]/10 hover:border-[#4A3A30]/40"
@@ -1316,7 +1314,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                           key={opt.id}
                           type="button"
                           onClick={() => setQuizPriority(opt.id)}
-                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-all flex items-center justify-between gap-2 ${
+                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors duration-200 motion-reduce:transition-none flex items-center justify-between gap-2 ${
                             quizPriority === opt.id
                               ? "bg-[#2E2520] text-white border-[#2E2520]"
                               : "bg-[#FCFAF7] text-[#334155] border-[#2E2520]/10 hover:border-[#4A3A30]/40"
@@ -1347,7 +1345,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                           key={opt.id}
                           type="button"
                           onClick={() => setQuizCity(opt.id)}
-                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-all flex items-center justify-between gap-2 ${
+                          className={`w-full text-left px-3 py-2.5 rounded-lg text-xs font-medium border transition-colors duration-200 motion-reduce:transition-none flex items-center justify-between gap-2 ${
                             quizCity === opt.id
                               ? "bg-[#2E2520] text-white border-[#2E2520]"
                               : "bg-[#FCFAF7] text-[#334155] border-[#2E2520]/10 hover:border-[#4A3A30]/40"
@@ -1703,7 +1701,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                       key={modeKey}
                       type="button"
                       onClick={() => setMessageMode(modeKey)}
-                      className={`text-left rounded-lg px-3 py-2 text-xs transition-all border ${
+                      className={`text-left rounded-lg px-3 py-2 text-xs transition-colors duration-200 motion-reduce:transition-none border ${
                         isSelected
                           ? "bg-[#C9B6A3] text-[#2E2520] border-[#C9B6A3] font-semibold"
                           : "bg-white/[0.03] text-white/80 border-white/12 hover:bg-white/[0.08]"

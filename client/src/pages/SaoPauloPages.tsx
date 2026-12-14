@@ -121,9 +121,9 @@ function FaqList({ items }: { items: Faq[] }) {
         <details key={item.question} className="group rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5">
           <summary className="cursor-pointer list-none font-semibold text-[#2E2520] dark:text-foreground flex items-start justify-between gap-4">
             {item.question}
-            <ChevronRight className="w-4 h-4 mt-1 shrink-0 transition-transform group-open:rotate-90" />
+            <ChevronRight className="w-4 h-4 mt-1 shrink-0 transition-transform motion-reduce:transition-none group-open:rotate-90" />
           </summary>
-          <p className="mt-3 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{item.answer}</p>
+          <p className="mt-3 text-base leading-relaxed text-[#4A3A30] dark:text-foreground/80">{item.answer}</p>
         </details>
       ))}
     </div>
@@ -149,7 +149,7 @@ function DoctorCard({ text }: { text: string }) {
         <p className="text-sm text-[#4A3A30] dark:text-foreground/70">
           Urologista · CRM-SP 202291 · RQE 146538 (Urologia) · RQE 114019 (Cirurgia Geral)
         </p>
-        <p className="mt-2 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/70">{text}</p>
+        <p className="mt-2 text-base leading-relaxed text-[#4A3A30] dark:text-foreground/70">{text}</p>
         <Link href="/sobre" className="inline-block py-3 text-sm font-medium text-[#4A3A30] underline underline-offset-4 hover:text-[#2E2520]">
           Conheça o médico
         </Link>
@@ -321,7 +321,7 @@ export function UrologistaSaoPaulo() {
               <IconBadge>
                 <Icon className="w-3.5 h-3.5" style={{ color }} />
               </IconBadge>
-              <p className="text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{text}</p>
+              <p className="text-base leading-relaxed text-[#4A3A30] dark:text-foreground/80">{text}</p>
             </div>
           ))}
         </div>
@@ -341,7 +341,7 @@ export function UrologistaSaoPaulo() {
       </Section>
 
       <Section title="Também atende em Campinas">
-        <p className="text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">
+        <p className="text-base leading-relaxed text-[#4A3A30] dark:text-foreground/80">
           Às sextas, no{" "}
           <Link href="/local/campinas-day-hospital" className="underline underline-offset-4">
             Campinas Day Hospital
@@ -471,7 +471,7 @@ export function PreenchimentoPenianoSaoPaulo() {
               <IconBadge>
                 <Icon className="w-3.5 h-3.5" style={{ color }} />
               </IconBadge>
-              <p className="text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{text}</p>
+              <p className="text-base leading-relaxed text-[#4A3A30] dark:text-foreground/80">{text}</p>
             </div>
           ))}
         </div>
@@ -497,7 +497,7 @@ export function PreenchimentoPenianoSaoPaulo() {
               </span>
               <div>
                 <h3 className="font-semibold text-[#2E2520] dark:text-foreground">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{step.text}</p>
+                <p className="mt-1 text-base leading-relaxed text-[#4A3A30] dark:text-foreground/80">{step.text}</p>
               </div>
             </li>
           ))}
@@ -631,7 +631,7 @@ export function DisfuncaoEretilCampinas() {
               </span>
               <div>
                 <h3 className="font-semibold text-[#2E2520] dark:text-foreground">{step.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">{step.text}</p>
+                <p className="mt-1 text-base leading-relaxed text-[#4A3A30] dark:text-foreground/80">{step.text}</p>
               </div>
             </li>
           ))}

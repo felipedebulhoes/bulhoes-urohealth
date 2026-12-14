@@ -54,7 +54,7 @@ export default function ProcedureSummary({
           <ol className="grid gap-4 sm:grid-cols-2">
             {steps.slice(0, 4).map((item, index) => (
               <li key={item.title} className="flex items-start gap-4">
-                <span className="font-serif text-lg leading-6 text-[#8D7B6B]" aria-hidden="true">{index + 1}</span>
+                <span className="font-serif text-lg leading-6 text-[#6B5A4C] dark:text-[#C9B6A3]" aria-hidden="true">{index + 1}</span>
                 <span className="text-[15px] leading-6 text-[#2E2520] dark:text-foreground">{item.title}</span>
               </li>
             ))}

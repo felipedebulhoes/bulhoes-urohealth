@@ -200,11 +200,8 @@ export default function BlogPost() {
               initial={{ y: 8 }}
               animate={{ y: 0 }}
               transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
-              className="mt-14 relative overflow-hidden rounded-2xl"
+              className="mt-14 relative overflow-hidden rounded-md border border-[#C9B6A3]/40 bg-[#2E2520]"
             >
-              {/* Background */}
-              <div className="absolute inset-0 bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A]" />
-              <div className="absolute inset-0 opacity-[0.04]" style={{ backgroundImage: 'radial-gradient(circle at 1px 1px, white 1px, transparent 0)', backgroundSize: '24px 24px' }} />
 
               <div className="relative p-8 lg:p-12">
                 {/* Top accent */}

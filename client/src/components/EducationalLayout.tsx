@@ -4,10 +4,8 @@
  */
 import { useEffect } from "react";
 import { Link } from "wouter";
-import { SiteSearchButton } from "@/components/SiteSearch";
 import { motion } from "framer-motion";
-import { ArrowLeft, Phone } from "lucide-react";
-import { Button } from "@/components/ui/button";
+import InternalHeader from "@/components/InternalHeader";
 import WhatsAppButton from "./WhatsAppButton";
 import MobileBottomBar from "./MobileBottomBar";
 import { trackEducationalPageView, trackDoctoraliaClick, trackWhatsAppClick } from "@/lib/analytics";
@@ -27,6 +25,7 @@ interface EducationalLayoutProps {
   title: string;
   subtitle: string;
   description: string;
+  /** Mantido por compatibilidade: o filete do topo agora é sempre champagne (#C9B6A3). */
   accentColor?: string;
   metaTitle?: string;
   metaDescription?: string;
@@ -43,7 +42,6 @@ export default function EducationalLayout({
   title,
   subtitle,
   description,
-  accentColor = "#C9B6A3",
   metaTitle,
   metaDescription,
   medicalCondition,
@@ -97,83 +95,58 @@ export default function EducationalLayout({
         medicalCondition={medicalCondition || title}
       />
 
-      {/* Header */}
-      <header className="brand-campaign-header bg-[#F7F5F2] py-4 sticky top-0 z-50 border-b border-[#2E2520]/10">
-        <div className="container flex items-center justify-between">
-          <Link href="/">
-            <img loading="eager"
-              src="/brand/logo-site-fundo-claro.png"
-              alt="Dr. Felipe de Bulhões - Urologista"
-              className="h-12 lg:h-14 w-auto"
-            />
-          </Link>
-          <div className="flex items-center gap-3">
-            <SiteSearchButton className="text-[#2E2520]" />
-            <Link href="/">
-              <Button variant="outline" className="brand-campaign-outline text-[#2E2520] border-[#4A3A30]/35 hover:bg-[#4A3A30]/10 bg-transparent">
-                <ArrowLeft className="w-4 h-4 mr-2" />
-                Voltar
-              </Button>
-            </Link>
-            <CTAButtonWithAnimation
-              href={doctoraliaUrl}
-              target="_blank"
-              rel="noopener noreferrer"
-              className="max-sm:hidden"
-              onClick={handleDoctoraliaClick}
-              loadingText="Abrindo agenda…"
-              size="sm"
-              icon={<Phone className="w-4 h-4" />}
-            >
-              Agendar Consulta
-            </CTAButtonWithAnimation>
-          </div>
-        </div>
-      </header>
+      {/* Cabeçalho único das páginas internas (logotipo /brand/logo-site-fundo-claro.png, busca e Agendar) */}
+      <InternalHeader
+        className="brand-campaign-header"
+        ctaHref={doctoraliaUrl}
+        onCtaClick={handleDoctoraliaClick}
+        loadingText="Abrindo agenda…"
+      />
 
-      {/* Hero */}
-      <section className="bg-gradient-to-b from-[#1C3D5A] to-[#0F3460] py-16 lg:py-24">
+      {/* Topo claro, caminho 2: rótulo curto, H1, linha de apoio e assinatura */}
+      <section className="educational-hero border-b border-[#E7E1DA] bg-[#F7F5F2] pt-8 pb-14 lg:pt-12 lg:pb-20">
         <div className="container">
-          <PageBreadcrumbs className="mb-7" />
+          <PageBreadcrumbs tone="default" className="mb-8" />
           <motion.div
             initial={{ y: 8 }}
             animate={{ y: 0 }}
             transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}
             className="max-w-3xl"
           >
-            <div className="flex items-center gap-3 mb-4">
-              <div className="h-px w-10" style={{ backgroundColor: accentColor }} />
-              <span
-                className="text-sm font-semibold uppercase tracking-[0.15em] text-[#C9B6A3]"
-              >
-                {subtitle}
+            <div className="mb-4 flex items-center gap-3">
+              <span aria-hidden="true" className="h-px w-10 bg-[#C9B6A3]" />
+              <span className="font-sans text-[12px] font-medium uppercase tracking-[0.24em] text-[#4A3A30]">
+                Guia educativo
               </span>
             </div>
-            <h1 className="text-3xl lg:text-5xl text-white leading-tight mb-4">
+            <h1 className="educational-hero-title text-[1.625rem] leading-[1.2] text-[#2E2520] sm:text-4xl lg:text-[2.75rem]">
               {title}
             </h1>
-            <p className="text-white/60 text-lg leading-relaxed">{description}</p>
+            <p className="educational-hero-subtitle mt-3 font-sans text-base font-light leading-relaxed text-[#4A3A30]">
+              {subtitle}
+            </p>
+            <p className="mt-5 font-sans text-base leading-relaxed text-[#2E2520]/80 lg:text-lg">{description}</p>
             {(answerSummary || (answerQuestion && answerLead)) && (
-              <AnswerSummary text={answerSummary} question={answerQuestion} lead={answerLead} className="mt-5" />
+              <AnswerSummary text={answerSummary} question={answerQuestion} lead={answerLead} tone="light" className="mt-6" />
             )}
-            <div className="mt-7 flex items-center gap-3 border-t border-white/12 pt-5">
+            <div className="mt-8 flex items-center gap-3 border-t border-[#C9B6A3]/60 pt-5">
               <img
                 src="/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp"
                 alt=""
                 width={44}
                 height={44}
                 loading="eager"
-                className="h-11 w-11 shrink-0 rounded-full border border-[#C9B6A3]/50 object-cover"
+                className="h-11 w-11 shrink-0 rounded-full border border-[#C9B6A3]/60 object-cover"
                 onError={(event) => { event.currentTarget.style.display = "none"; }}
               />
-              <p className="text-sm leading-relaxed text-white/75">
-                <span className="font-semibold text-white">Dr. Felipe de Bulhões</span> · Urologista
+              <p className="text-sm leading-relaxed text-[#4A3A30]">
+                <span className="font-semibold text-[#2E2520]">Dr. Felipe de Bulhões</span> · Urologista
                 <br />
-                <span className="text-white/60">
+                <span className="text-[#4A3A30]">
                   CRM-SP 202291 · RQE 146538
                   {reviewDate && ` · Revisado em ${formatMedicalReviewDate(reviewDate)}`}
                   {" · "}
-                  <Link href="/sobre" className="underline decoration-[#C9B6A3]/60 underline-offset-4 hover:text-white">
+                  <Link href="/sobre" className="underline decoration-[#8D7B6B] underline-offset-4 hover:text-[#2E2520]">
                     Sobre o médico
                   </Link>
                 </span>
@@ -182,9 +155,8 @@ export default function EducationalLayout({
           </motion.div>
         </div>
       </section>
-
-      {/* Content */}
-      <main>
+      {/* Conteúdo: superfícies alternadas e respiro no bloco "caminho 2 · moldes internos" do index.css */}
+      <main className="educational-content">
         {foldEducationalSections(
           children,
           <InlineConsultCTA
@@ -196,18 +168,18 @@ export default function EducationalLayout({
         )}
       </main>
 
-      <section className="border-y border-[#1C3D5A]/8 bg-[#F7F8F8] py-8 dark:bg-card">
+      <section className="border-y border-[#E7E1DA] bg-[#FCFAF7] py-10 dark:bg-card">
         <div className="container flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div>
-            <h2 className="text-lg font-semibold text-[#1C3D5A] dark:text-foreground">Compartilhe informação confiável</h2>
-            <p className="mt-1 text-sm text-[#1C3D5A]/55 dark:text-foreground/55">Ajude outras pessoas a encontrar conteúdo médico educativo.</p>
+            <h2 className="text-lg text-[#2E2520] dark:text-foreground">Compartilhe informação confiável</h2>
+            <p className="mt-1 text-sm text-[#4A3A30] dark:text-foreground/70">Ajude outras pessoas a encontrar conteúdo médico educativo.</p>
           </div>
           <SocialShareButtons title={title} text={description} source={`educational_${pageSlug}`} />
         </div>
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-gradient-to-br from-[#1C3D5A] to-[#0F3460]">
+      <section className="bg-[#2E2520] py-14 lg:py-24">
         <div className="container text-center">
           <h2 className="text-2xl lg:text-3xl text-white mb-3 font-serif">
             Cada caso pede uma avaliação própria

@@ -24,8 +24,7 @@ import { Link } from "wouter";
 import { MedicalClinicSchema } from "@/components/SchemaMarkup";
 import { getWhatsAppUrl } from "@/lib/tracking";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
-import { SiteSearchButton } from "@/components/SiteSearch";
-import { CTAButtonWithAnimation } from "@/components/CTAButtonWithAnimation";
+import InternalHeader from "@/components/InternalHeader";
 import Footer from "@/components/Footer";
 
 const fadeUp = {
@@ -36,8 +35,6 @@ const fadeUp = {
     transition: { delay: i * 0.04, duration: 0.24 },
   }),
 };
-
-const LOGO_URL = "/brand/logo-site-fundo-claro.png";
 
 interface LocationData {
   name: string;
@@ -178,32 +175,11 @@ function LocationPage({ slug }: { slug: string }) {
         hours={loc.hours}
       />
       {/* Cabeçalho claro, o mesmo das páginas internas */}
-      <header className="brand-campaign-header bg-[#F7F5F2] py-4 sticky top-0 z-50 border-b border-[#2E2520]/10">
-        <div className="container flex items-center justify-between gap-3">
-          <Link href="/">
-            <img
-              loading="eager"
-              src={LOGO_URL}
-              alt="Dr. Felipe de Bulhões - Urologista"
-              className="h-10 sm:h-12 lg:h-14 w-auto"
-            />
-          </Link>
-          <div className="flex shrink-0 items-center gap-1 sm:gap-2">
-            <SiteSearchButton className="min-h-11 min-w-11 text-[#2E2520]" />
-            <CTAButtonWithAnimation
-              href={bookingHref}
-              target="_blank"
-              rel="noopener noreferrer"
-              onClick={() => trackDoctoraliaClick(`location_header_${locSlug}`)}
-              loadingText="Abrindo…"
-              size="sm"
-              className="h-11"
-            >
-              Agendar
-            </CTAButtonWithAnimation>
-          </div>
-        </div>
-      </header>
+      <InternalHeader
+        ctaHref={bookingHref}
+        onCtaClick={() => trackDoctoraliaClick(`location_header_${locSlug}`)}
+        loadingText="Abrindo…"
+      />
 
       {/* Hero */}
       <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-12 pb-16 lg:pt-16">

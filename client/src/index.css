@@ -2355,3 +2355,119 @@ html {
 .dark .blog-article > hr { border-top-color: rgb(247 245 242 / 0.14); }
 .dark .blog-article > pre,
 .dark .blog-article :not(pre) > code { background: rgb(247 245 242 / 0.06); border-color: rgb(247 245 242 / 0.14); color: #F7F5F2; }
+
+/* ==========================================================================
+   caminho 2 · moldes internos
+   Cabeçalho único claro (InternalHeader), topo claro do molde educativo e
+   ritmo das seções: Off White e papel alternados com filete #E7E1DA,
+   respiro 56/72/96 px e H2 em Trajan de 24 a 28 px no celular.
+   Os :not(#inicio) repetidos só servem para vencer a regra global
+   ".brand-site main > :not(#inicio) section:not(#inicio)".
+   As regras ficam fora de @layer para vencer as utilidades do Tailwind.
+   ========================================================================== */
+.brand-site { --moldes-rule: #E7E1DA; }
+.dark .brand-site { --moldes-rule: rgb(247 243 237 / 0.14); }
+
+/* Cabeçalho único: vence ".brand-site header" e ".brand-campaign-header". */
+.brand-site header.internal-header {
+  background: #F7F5F2 !important;
+  border-bottom: 1px solid #E7E1DA !important;
+  box-shadow: none !important;
+  color: #2E2520;
+}
+.dark .brand-site header.internal-header {
+  background: rgb(46 37 32 / 0.96) !important;
+  border-bottom-color: rgb(247 243 237 / 0.14) !important;
+  color: var(--espresso-off-white);
+}
+.brand-site .internal-header .internal-header-cta {
+  box-shadow: none !important;
+  letter-spacing: 0.04em;
+}
+
+/* Topo do molde educativo: H1 Trajan regular e resumo com filete, sem cartão. */
+.brand-site .educational-hero-title {
+  font-weight: 400;
+  letter-spacing: 0.02em;
+  text-wrap: balance;
+}
+.brand-site .educational-hero [data-answer-summary] {
+  border: 0 !important;
+  border-left: 1px solid #C9B6A3 !important;
+  border-radius: 0 !important;
+  background: transparent !important;
+  padding: 0.25rem 0 0.25rem 1rem;
+}
+
+/* Ritmo do molde educativo: as páginas já alternam bg-white e bg-gray-50/#F8FAFB;
+   aqui elas viram Off White e papel com filete (só seções com py-*, para não pintar
+   as seções internas). O respiro 56/72/96 px vale para as seções grandes (py-12/16). */
+.brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-"]):is(.bg-white, :not([class*="bg-"])) {
+  background-color: var(--hybrid-surface) !important;
+  background-image: none !important;
+  box-shadow: none;
+}
+.brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-"]):is(.bg-gray-50, [class*="bg-[#F8FAFB]"]) {
+  background-color: var(--hybrid-card) !important;
+  background-image: none !important;
+  box-shadow: none;
+  border-top: 1px solid var(--moldes-rule);
+  border-bottom: 1px solid var(--moldes-rule);
+}
+.brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-12"], [class*="py-16"]):is(.bg-white, :not([class*="bg-"]), .bg-gray-50, [class*="bg-[#F8FAFB]"]) {
+  padding-block: 56px;
+}
+@media (min-width: 768px) {
+  .brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-12"], [class*="py-16"]):is(.bg-white, :not([class*="bg-"]), .bg-gray-50, [class*="bg-[#F8FAFB]"]) {
+    padding-block: 72px;
+  }
+}
+@media (min-width: 1024px) {
+  .brand-site .educational-content section:not(#inicio):not(#inicio):not(#inicio):is([class*="py-12"], [class*="py-16"]):is(.bg-white, :not([class*="bg-"])) {
+    padding-block: 96px;
+  }
+}
+/* H2 das seções em Trajan, pequeno e espaçado. O H2 do acordeão (SectionFold)
+   usa estilo em linha e continua igual; o da cápsula de resposta fica de fora. */
+.brand-site .educational-content section h2:not([data-answer-question]) {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+}
+@media (min-width: 1024px) {
+  .brand-site .educational-content section h2:not([data-answer-question]) { font-size: 2rem; }
+}
+
+/* Guias montados com cartões (Card) direto no <main>, sem <section> nem container:
+   o conteúdo ganha largura de leitura e o cartão vira bloco com filete, sem sombra. */
+.brand-site .educational-content > :is([data-slot="card"], [data-slot="alert"], .grid, div[class*="rounded-"]) {
+  width: calc(100% - 2rem);
+  max-width: 56rem;
+  margin-inline: auto;
+}
+.brand-site .educational-content > [data-slot="alert"]:first-child { margin-top: 56px; }
+.brand-site .educational-content > [data-slot="card"] {
+  margin-bottom: 0;
+  padding-block: 56px;
+  border: 0;
+  border-top: 1px solid var(--moldes-rule);
+  border-radius: 0;
+  background: transparent;
+  box-shadow: none;
+}
+.brand-site .educational-content > [data-slot="card"] > :is([data-slot="card-header"], [data-slot="card-content"], [data-slot="card-footer"]) {
+  padding-inline: 0;
+}
+.brand-site .educational-content > [data-slot="card"] > [data-slot="card-header"] [data-slot="card-title"] {
+  font-family: var(--font-serif);
+  font-size: clamp(1.5rem, 1.25rem + 1.1vw, 1.75rem);
+  font-weight: 400;
+  line-height: 1.25;
+  letter-spacing: 0.03em;
+}
+@media (min-width: 1024px) {
+  .brand-site .educational-content > [data-slot="card"] { padding-block: 72px; }
+  .brand-site .educational-content > [data-slot="card"] > [data-slot="card-header"] [data-slot="card-title"] { font-size: 2rem; }
+}

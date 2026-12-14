@@ -25,6 +25,8 @@ import {
   Video,
 } from "lucide-react";
 import PageBreadcrumbs from "@/components/PageBreadcrumbs";
+import InternalHeader from "@/components/InternalHeader";
+import Footer from "@/components/Footer";
 import MobileBottomBar from "@/components/MobileBottomBar";
 import { FAQSchema, MedicalPageSchema } from "@/components/SchemaMarkup";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -172,14 +174,15 @@ function Hero({
   trackId: string;
 }) {
   return (
-    <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-28 pb-14">
+    <section className="bg-[#2E2520] text-white pt-8 pb-14 lg:pt-12 lg:pb-16">
       <div className="container max-w-4xl">
         <PageBreadcrumbs className="mb-7" />
-        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 0.5 }}>
-          <span className="inline-block px-3 py-1 rounded-full text-xs font-semibold bg-[#C9B6A3]/15 text-[#C9B6A3] mb-4">
-            {eyebrow}
-          </span>
-          <h1 className="text-3xl lg:text-5xl font-serif mb-4">{title}</h1>
+        <motion.div initial={{ y: 8 }} animate={{ y: 0 }} transition={{ duration: 0.22, ease: [0.23, 1, 0.32, 1] }}>
+          <div className="mb-4 flex items-center gap-3">
+            <span aria-hidden="true" className="h-px w-10 bg-[#C9B6A3]" />
+            <span className="font-sans text-[12px] font-medium uppercase tracking-[0.24em] text-[#C9B6A3]">{eyebrow}</span>
+          </div>
+          <h1 className="mb-4 font-serif text-[1.625rem] font-normal leading-[1.2] [text-wrap:balance] sm:text-4xl lg:text-5xl">{title}</h1>
           <p className="text-white/85 text-lg leading-relaxed max-w-3xl">{lead}</p>
           <p className="mt-4 text-sm text-white/60">Dr. Felipe de Bulhões · CRM-SP 202291 · RQE 146538</p>
           <div className="mt-7 flex flex-col gap-3 sm:flex-row">
@@ -267,6 +270,7 @@ export function UrologistaSaoPaulo() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-background">
+      <InternalHeader ctaHref="/consulta" />
       <MedicalPageSchema title={meta.title} description={meta.description} path="/urologista-sao-paulo" />
       <FAQSchema questions={UROLOGY_FAQ} />
       <Hero
@@ -354,7 +358,8 @@ export function UrologistaSaoPaulo() {
         </p>
       </Section>
 
-      <div className="h-16 md:hidden" aria-hidden="true" />
+      <Footer />
+      <div className="h-16 bg-[#2E2520] md:hidden" aria-hidden="true" />
       <MobileBottomBar source="urologista-sao-paulo" />
     </div>
   );
@@ -443,6 +448,7 @@ export function PreenchimentoPenianoSaoPaulo() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-background">
+      <InternalHeader ctaHref="/consulta" />
       <MedicalPageSchema
         title={meta.title}
         description={meta.description}
@@ -514,7 +520,8 @@ export function PreenchimentoPenianoSaoPaulo() {
         </p>
       </Section>
 
-      <div className="h-16 md:hidden" aria-hidden="true" />
+      <Footer />
+      <div className="h-16 bg-[#2E2520] md:hidden" aria-hidden="true" />
       <MobileBottomBar source="preenchimento-peniano-sao-paulo" />
     </div>
   );
@@ -603,6 +610,7 @@ export function DisfuncaoEretilCampinas() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-background">
+      <InternalHeader ctaHref="/consulta" />
       <MedicalPageSchema title={meta.title} description={meta.description} path="/disfuncao-eretil-campinas" />
       <FAQSchema questions={ED_FAQ} />
       <Hero
@@ -670,7 +678,8 @@ export function DisfuncaoEretilCampinas() {
         </p>
       </Section>
 
-      <div className="h-16 md:hidden" aria-hidden="true" />
+      <Footer />
+      <div className="h-16 bg-[#2E2520] md:hidden" aria-hidden="true" />
       <MobileBottomBar source="disfuncao-eretil-campinas" />
     </div>
   );

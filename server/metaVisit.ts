@@ -1,4 +1,5 @@
 import express, { type Express, type Request, type Response } from "express";
+import { clientKey, createLimitNotice, createRateLimiter, type RateLimiter } from "./rateLimit";
 
 /**
  * Visita avisada à Meta pelo servidor (API de Conversões), sem dizer a página.
@@ -56,7 +57,12 @@ export type MetaVisitOptions = {
   /** Troca o envio real nos testes. */
   send?: MetaVisitSender;
   now?: () => number;
+  /** Troca o limite por visitante nos testes. */
+  limiter?: RateLimiter;
 };
+
+/** Por endereço: 60 por minuto e 600 por hora. Quem navega rápido fica em uns 20 por minuto. */
+export const META_VISIT_LIMIT = { perMinute: 60, perHour: 600, globalPerMinute: 1200 } as const;
 
 function firstForwardedIp(req: Request): string {
   const header = req.headers["x-forwarded-for"];
@@ -118,6 +124,8 @@ function graphSender(token: string): MetaVisitSender {
 export function registerMetaVisit(app: Express, options: MetaVisitOptions = {}) {
   const token = options.token ?? process.env.META_CAPI_TOKEN;
   const send = options.send ?? (token ? graphSender(token) : undefined);
+  const limiter = options.limiter ?? createRateLimiter({ ...META_VISIT_LIMIT, now: options.now });
+  const notice = createLimitNotice("visita", options.now);
 
   app.post(
     "/registro/visita",
@@ -126,7 +134,9 @@ export function registerMetaVisit(app: Express, options: MetaVisitOptions = {}) 
       res.setHeader("Cache-Control", "no-store");
       res.setHeader("X-Robots-Tag", "noindex, nofollow");
 
-      const event = send && sameSite(req) ? buildMetaVisitEvent(req, options.now) : null;
+      const allowed = limiter.allow(clientKey(req));
+      if (!allowed) notice();
+      const event = allowed && send && sameSite(req) ? buildMetaVisitEvent(req, options.now) : null;
       if (event && send) {
         try {
           await send(event);

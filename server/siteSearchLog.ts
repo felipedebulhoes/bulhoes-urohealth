@@ -1,6 +1,7 @@
 import express, { type Express, type Request, type Response } from "express";
 import { intentOf, sanitizeTerms, type SearchIntent } from "../shared/searchVocabulary";
 import { GENERAL_TOPIC, TOPIC_CODES } from "../shared/topicCodes";
+import { clientKey, createLimitNotice, createRateLimiter, type RateLimiter } from "./rateLimit";
 
 /**
  * Registro anônimo do uso da busca interna: uma linha no log do Cloud Run, sem
@@ -17,7 +18,11 @@ import { GENERAL_TOPIC, TOPIC_CODES } from "../shared/topicCodes";
  * automático de acesso do Cloud Run (que guarda o IP).
  *
  * Nada disso vai para a Meta.
+ *
+ * Limite: 30 registros por minuto e 300 por hora por endereço (server/rateLimit.ts).
+ * O endereço só é usado na memória para contar; não entra no registro.
  */
+export const SITE_SEARCH_LIMIT = { perMinute: 30, perHour: 300, globalPerMinute: 600 } as const;
 export type SiteSearchAction = "busca" | "abriu" | "whatsapp";
 
 export type SiteSearchLog = {
@@ -58,8 +63,16 @@ export function buildSiteSearchLog(body: Record<string, unknown>): SiteSearchLog
 
 export function registerSiteSearchLog(
   app: Express,
-  log: (entry: SiteSearchLog) => void = (entry) => console.log(JSON.stringify(entry))
+  log: (entry: SiteSearchLog) => void = (entry) => console.log(JSON.stringify(entry)),
+  limiter: RateLimiter = createRateLimiter(SITE_SEARCH_LIMIT)
 ) {
+  const notice = createLimitNotice("busca");
+  // O formato novo e o antigo dividem a mesma contagem.
+  const record = (req: Request, entry: () => SiteSearchLog) => {
+    if (limiter.allow(clientKey(req))) log(entry());
+    else notice();
+  };
+
   const done = (res: Response) => {
     res.setHeader("Cache-Control", "no-store");
     res.setHeader("X-Robots-Tag", "noindex, nofollow");
@@ -72,14 +85,14 @@ export function registerSiteSearchLog(
     express.json({ limit: "2kb", type: ["application/json", "text/plain"] }),
     (req: Request, res: Response) => {
       const body = req.body && typeof req.body === "object" ? (req.body as Record<string, unknown>) : {};
-      log(buildSiteSearchLog(body));
+      record(req, () => buildSiteSearchLog(body));
       done(res);
     }
   );
 
   // Formato antigo (páginas abertas antes da atualização): só o código, nada do endereço.
   app.get("/registro/busca", (req: Request, res: Response) => {
-    log(buildSiteSearchLog({ tema: req.query.tema, resultados: req.query.resultados }));
+    record(req, () => buildSiteSearchLog({ tema: req.query.tema, resultados: req.query.resultados }));
     done(res);
   });
 }

@@ -307,7 +307,7 @@ const config: AreaLandingPageConfig = {
       category: "indicacoes",
       question: "Onde é feita a cirurgia de pedra no rim em São Paulo?",
       answer:
-        "A consulta é na CULT Clinic (Rua do Rocio, 199, 8º andar, Vila Olímpia). A cirurgia a laser pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso, sempre com o urologista Dr. Felipe de Bulhões.",
+        "A consulta é na CULT Clinic (Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia). A cirurgia a laser pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso, sempre com o urologista Dr. Felipe de Bulhões.",
     },
     {
       id: "faq-tamanho-pedra",

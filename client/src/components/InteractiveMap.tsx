@@ -30,7 +30,7 @@ const clinics: ClinicLocation[] = [
     id: "vila-olimpia",
     name: "CULT Clinic Vila Olímpia",
     shortName: "Vila Olímpia",
-    address: "Rua do Rocio, 199, 8º andar",
+    address: "Rua do Rocio, 199, conjunto 81, 8º andar",
     neighborhood: "Vila Olímpia, São Paulo - SP",
     phone: "(11) 98112-4455",
     directionsUrl: "https://www.google.com/maps/dir/?api=1&destination=Rua+do+Rocio+199+Vila+Ol%C3%ADmpia+S%C3%A3o+Paulo+SP",

@@ -785,7 +785,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                         São Paulo (Capital)
                       </div>
                       <p className="text-xs text-[#64748B]">
-                        CULT Clinic (Rua do Rocio, 199, 8º andar, Vila Olímpia)
+                        CULT Clinic (Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia)
                       </p>
                     </div>
                     <div className="rounded-xl bg-[#FCFAF7] p-4 border border-[#2E2520]/10">

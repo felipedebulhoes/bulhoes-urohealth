@@ -231,7 +231,7 @@ const UROLOGY_FAQ: Faq[] = [
   {
     question: "Onde o Dr. Felipe de Bulhões atende em São Paulo?",
     answer:
-      "No consultório particular da CULT Clinic, na Rua do Rocio, 199, 8º andar, Vila Olímpia, às segundas e quartas. Também há teleconsulta por vídeo e atendimento em Campinas.",
+      "No consultório particular da CULT Clinic, na Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia, às segundas e quartas. Também há teleconsulta por vídeo e atendimento em Campinas.",
   },
   {
     question: "Quanto custa a consulta com urologista particular?",
@@ -404,7 +404,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Onde é feito o preenchimento peniano em São Paulo?",
     answer:
-      "A avaliação e o procedimento são feitos na CULT Clinic (Rua do Rocio, 199, 8º andar, Vila Olímpia), com o urologista Dr. Felipe de Bulhões.",
+      "A avaliação e o procedimento são feitos na CULT Clinic (Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia), com o urologista Dr. Felipe de Bulhões.",
   },
   {
     question: "Quanto tempo dura o resultado?",

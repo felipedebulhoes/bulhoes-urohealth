@@ -57,7 +57,7 @@ export default function Footer() {
                   <MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} />
                 </div>
                 <span className="text-xs font-sans text-white/70 leading-relaxed">
-                  Rua do Rocio, 199, 8º andar<br />
+                  Rua do Rocio, 199, conjunto 81, 8º andar<br />
                   Vila Olímpia, São Paulo - SP
                 </span>
               </div>

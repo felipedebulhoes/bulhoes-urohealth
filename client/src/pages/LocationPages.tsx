@@ -97,7 +97,7 @@ const locations: Record<string, LocationData> = {
     hours: ["Segunda e quarta: 14h às 21h"],
     services: ["Consultas", "Teleconsulta", "Preenchimento peniano", "Acompanhamento pós-operatório"],
     parking: "Pergunte pelo WhatsApp as opções de estacionamento perto do consultório",
-    description: "A CULT Clinic (área médica, a CULT Méd) fica na Rua do Rocio, 199, na Vila Olímpia, em São Paulo. É onde o Dr. Felipe de Bulhões faz as consultas particulares na capital e procedimentos de consultório, como o preenchimento peniano. Pagamento no local por PIX ou cartão de crédito ou débito.",
+    description: "A CULT Clinic (área médica, a CULT Méd) fica na Rua do Rocio, 199, conjunto 81, na Vila Olímpia, em São Paulo. É onde o Dr. Felipe de Bulhões faz as consultas particulares na capital e procedimentos de consultório, como o preenchimento peniano. Pagamento no local por PIX ou cartão de crédito ou débito.",
     metaTitle: getPageMetadata("/local/cult-med-vila-olimpia").title,
     metaDescription: getPageMetadata("/local/cult-med-vila-olimpia").description,
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],

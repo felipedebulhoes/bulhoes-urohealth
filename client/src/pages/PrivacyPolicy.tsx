@@ -23,7 +23,7 @@ export default function PrivacyPolicy() {
             Política de Privacidade
           </h1>
           <p className="text-[#C4C4C4] mt-3 text-sm">
-            Última atualização: 6 de dezembro de 2026
+            Última atualização: 19 de dezembro de 2026
           </p>
         </div>
       </div>
@@ -185,7 +185,7 @@ export default function PrivacyPolicy() {
               <li><strong>Meta Platforms:</strong> para mensuração de campanhas por meio do Meta Pixel e da API de Conversões, somente se você aceitar os cookies de marketing. Nas páginas sobre assuntos de saúde, o Pixel não é carregado: o nosso servidor informa à Meta apenas que houve uma visita ao site (endereço do domínio, IP e navegador), sem a página visitada, o título ou o assunto</li>
               <li><strong>TikTok Ads:</strong> quando você preenche um formulário instantâneo, para receber e encaminhar os dados administrativos necessários à solicitação de contato</li>
               <li><strong>Plataformas de agendamento:</strong> Doctoralia e Rede D'Or para marcação de consultas</li>
-              <li><strong>Serviços de comunicação:</strong> WhatsApp, e-mail e telefonia para responder à solicitação pelo canal escolhido</li>
+              <li><strong>Serviços de comunicação:</strong> WhatsApp, e-mail e telefonia para responder à solicitação pelo canal escolhido (veja a seção 5.2 sobre o atendimento por WhatsApp)</li>
               <li><strong>Hospedagem:</strong> prestadores estritamente necessários à operação e à segurança do site</li>
               <li><strong>Autoridades competentes:</strong> quando exigido por lei ou ordem judicial</li>
             </ul>
@@ -218,6 +218,23 @@ export default function PrivacyPolicy() {
               </Link>{" "}
               deste site.
             </p>
+
+            <h3 className="text-xl text-[#1C3D5A] dark:text-gray-100 mt-6">5.2 Atendimento por WhatsApp com assistente virtual</h3>
+            <p className="leading-relaxed">
+              Parte do atendimento pelo WhatsApp da clínica conta com um assistente virtual, que usa inteligência
+              artificial para responder dúvidas administrativas (consulta, locais, horários) e organizar
+              agendamentos. A equipe acompanha as conversas e pode assumir o atendimento a qualquer momento. O
+              assistente não decide sobre tratamento.
+            </p>
+            <ul className="list-disc pl-6 space-y-2">
+              <li><strong>Finalidade:</strong> atender e agendar</li>
+              <li><strong>Dados tratados:</strong> nome, telefone, texto das mensagens, transcrição dos áudios e histórico da conversa</li>
+              <li><strong>Prestadores que tratam esses dados:</strong> Meta Platforms (WhatsApp Business), para transportar as mensagens; Kommo, sistema que organiza contatos e conversas; Google Cloud, para hospedagem, banco de dados em São Paulo e transcrição de áudio; Anthropic, que gera o texto da resposta automática</li>
+              <li><strong>Treinamento de modelos:</strong> nos termos comerciais do serviço contratado, a Anthropic não usa o conteúdo das conversas para treinar seus modelos</li>
+              <li><strong>Guarda:</strong> o histórico que o assistente usa para responder é apagado automaticamente em 30 dias. A conversa fica registrada no sistema de atendimento enquanto necessária ao atendimento e pode ser apagada a seu pedido, pelo e-mail da seção 12</li>
+              <li><strong>Orientação:</strong> não envie sintomas detalhados, exames ou fotos por esse canal (veja a seção 8)</li>
+              <li><strong>Transferência internacional:</strong> a Anthropic, a Meta e partes do Google Cloud podem tratar dados fora do Brasil (veja a seção 10)</li>
+            </ul>
           </section>
 
           {/* 6. Armazenamento e segurança */}
@@ -227,7 +244,7 @@ export default function PrivacyPolicy() {
             </h2>
             <p className="leading-relaxed">
               Este site não mantém banco de dados de pacientes nem guarda o conteúdo digitado nos formulários.
-              Adotamos medidas técnicas e organizacionais para proteger as informações tratadas contra acesso não
+              O histórico do atendimento por WhatsApp é tratado conforme a seção 5.2. Adotamos medidas técnicas e organizacionais para proteger as informações tratadas contra acesso não
               autorizado, destruição, perda, alteração ou divulgação indevida, incluindo:
             </p>
             <ul className="list-disc pl-6 space-y-2">
@@ -314,8 +331,8 @@ export default function PrivacyPolicy() {
               10. Transferência Internacional de Dados
             </h2>
             <p className="leading-relaxed">
-              Alguns prestadores, incluindo plataformas de publicidade, comunicação, analytics e hospedagem,
-              podem tratar dados fora do Brasil. Quando houver transferência internacional, adotamos um mecanismo
+              Alguns prestadores, incluindo plataformas de publicidade, comunicação, analytics, hospedagem e
+              inteligência artificial (como Google, Meta e Anthropic), podem tratar dados fora do Brasil. Quando houver transferência internacional, adotamos um mecanismo
               previsto no Art. 33 da LGPD e na Resolução CD/ANPD nº 19/2024, conforme o fluxo e o fornecedor,
               além de medidas de transparência, necessidade e segurança.
             </p>

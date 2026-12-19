@@ -253,9 +253,13 @@ export default function PrivacyPolicy() {
               <li>Registros técnicos de acesso e de erros do servidor</li>
             </ul>
             <p className="mt-4 leading-relaxed">
-              Aplicamos prazos de retenção conforme a finalidade. Leads que não resultem em agendamento são mantidos
-              por até 180 dias após o último contato relevante e depois eliminados ou anonimizados, salvo obrigação
-              legal ou necessidade de exercício regular de direitos. Registros de consentimento para marketing são
+              Aplicamos prazos de retenção conforme a finalidade. Contatos recebidos por formulários, como os de
+              plataformas de publicidade, que não resultem em agendamento são mantidos por até 180 dias após o
+              último contato relevante e depois eliminados ou anonimizados, salvo obrigação legal ou necessidade de
+              exercício regular de direitos. As conversas de WhatsApp ficam guardadas no aplicativo e no sistema de
+              atendimento (Kommo) enquanto forem necessárias ao atendimento, sem prazo automático de eliminação, e
+              são apagadas a pedido do titular, pelo e-mail da seção 12. O histórico que o assistente virtual usa
+              para responder é apagado automaticamente em 30 dias (seção 5.2). Registros de consentimento para marketing são
               mantidos enquanto a autorização estiver ativa e pelo período necessário para demonstrar sua gestão;
               a revogação interrompe novos envios promocionais.
             </p>

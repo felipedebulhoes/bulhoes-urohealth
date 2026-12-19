@@ -219,7 +219,7 @@ export default function PrivacyPolicy() {
               deste site.
             </p>
 
-            <h3 className="text-xl text-[#1C3D5A] dark:text-gray-100 mt-6">5.2 Atendimento por WhatsApp com assistente virtual</h3>
+            <h3 className="text-xl text-[#2E2520] dark:text-gray-100 mt-6">5.2 Atendimento por WhatsApp com assistente virtual</h3>
             <p className="leading-relaxed">
               Parte do atendimento pelo WhatsApp da clínica conta com um assistente virtual, que usa inteligência
               artificial para responder dúvidas administrativas (consulta, locais, horários) e organizar

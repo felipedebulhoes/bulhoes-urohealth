@@ -231,7 +231,7 @@ export default function PrivacyPolicy() {
               <li><strong>Dados tratados:</strong> nome, telefone, texto das mensagens, transcrição dos áudios e histórico da conversa</li>
               <li><strong>Prestadores que tratam esses dados:</strong> Meta Platforms (WhatsApp Business), para transportar as mensagens; Kommo, sistema que organiza contatos e conversas; Google Cloud, para hospedagem, banco de dados em São Paulo e transcrição de áudio; Anthropic, que gera o texto da resposta automática</li>
               <li><strong>Treinamento de modelos:</strong> nos termos comerciais do serviço contratado, a Anthropic não usa o conteúdo das conversas para treinar seus modelos</li>
-              <li><strong>Guarda:</strong> o histórico que o assistente usa para responder é apagado automaticamente em 30 dias. A conversa fica registrada no sistema de atendimento enquanto necessária ao atendimento e pode ser apagada a seu pedido, pelo e-mail da seção 12</li>
+              <li><strong>Guarda:</strong> o histórico que o assistente usa para responder é apagado automaticamente em 30 dias. A conversa fica registrada no sistema de atendimento enquanto necessária ao atendimento. A pedido, excluímos o cadastro e as conversas nos sistemas que permitem a exclusão (veja a seção 6)</li>
               <li><strong>Orientação:</strong> não envie sintomas detalhados, exames ou fotos por esse canal (veja a seção 8)</li>
               <li><strong>Transferência internacional:</strong> a Anthropic, a Meta e partes do Google Cloud podem tratar dados fora do Brasil (veja a seção 10)</li>
             </ul>
@@ -257,8 +257,10 @@ export default function PrivacyPolicy() {
               plataformas de publicidade, que não resultem em agendamento são mantidos por até 180 dias após o
               último contato relevante e depois eliminados ou anonimizados, salvo obrigação legal ou necessidade de
               exercício regular de direitos. As conversas de WhatsApp ficam guardadas no aplicativo e no sistema de
-              atendimento (Kommo) enquanto forem necessárias ao atendimento, sem prazo automático de eliminação, e
-              são apagadas a pedido do titular, pelo e-mail da seção 12. O histórico que o assistente virtual usa
+              atendimento (Kommo) enquanto forem necessárias ao atendimento, sem prazo automático de eliminação.
+              A pedido do titular, pelo e-mail da seção 12, excluímos o cadastro e as conversas nos sistemas que
+              permitem a exclusão: no sistema próprio de atendimento a exclusão é completa; no Kommo, é feita pela
+              tela da ferramenta, até onde ela permite. O histórico que o assistente virtual usa
               para responder é apagado automaticamente em 30 dias (seção 5.2). Registros de consentimento para marketing são
               mantidos enquanto a autorização estiver ativa e pelo período necessário para demonstrar sua gestão;
               a revogação interrompe novos envios promocionais.

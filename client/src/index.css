@@ -2074,6 +2074,19 @@ html {
 /* Ajustes do topo */
 @media (max-width: 699px) {
   .editorial-eyebrow { white-space: normal; letter-spacing: 0.16em; line-height: 1.8; }
+
+  /* Celular: o retrato sobe para a primeira tela, numa faixa sob o cabeçalho,
+     e o texto fica mais compacto para o botão de agendar continuar visível. */
+  .editorial-hero-portrait { order: -1; height: clamp(10rem, 28vh, 14rem); height: clamp(10rem, 28svh, 14rem); }
+  .editorial-hero-portrait img { object-position: 50% 12%; }
+  .editorial-hero-portrait figcaption { inset: auto 1.5rem 1rem; padding-top: 0.5rem; font-size: 0.6875rem; }
+  .editorial-hero-copy { padding: 1.75rem 1.5rem 2.5rem; }
+  .editorial-eyebrow { margin-bottom: 1rem; }
+  .editorial-hero .editorial-hero-name { margin-bottom: 0.75rem; }
+  .editorial-hero-statement { margin-bottom: 1rem; font-size: 2.125rem; }
+  .editorial-hero-lead { margin-bottom: 1.5rem; }
+  .editorial-hero-actions { gap: 0.75rem; }
+  .editorial-shortcuts { margin-top: 1.75rem; }
 }
 
 /* Demais seções da home: mesma voz tipográfica, cantos retos, sombras discretas */

@@ -127,13 +127,15 @@ export default function DoctoraliaWidget() {
               data-zlw-a11y-title="Widget de marcação de consultas médicas"
               style={{ display: "block", textAlign: "center" }}
             >
-              {/* Fallback while widget loads */}
+              {/* Fallback: o calendário só carrega quando a seção entra na tela.
+                  Para quem não rola a página (captura da página inteira, robôs),
+                  este texto é um link útil em vez de "Carregando...". */}
               <div className="py-12 flex flex-col items-center gap-4">
                 <div className="w-12 h-12 rounded-full bg-[#B87333]/10 flex items-center justify-center">
                   <CalendarCheck className="w-6 h-6 text-[#B87333]" />
                 </div>
                 <p className="text-[#1C3D5A] dark:text-foreground/60 text-sm">
-                  Carregando calendário de agendamento...
+                  Ver os horários disponíveis na Doctoralia
                 </p>
               </div>
             </a>

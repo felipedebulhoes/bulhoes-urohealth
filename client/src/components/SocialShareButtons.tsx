@@ -120,7 +120,7 @@ export default function SocialShareButtons({
         aria-busy={activeMethod === "whatsapp"}
       >
         {activeMethod === "whatsapp" ? <Loader2 className="h-4 w-4 motion-safe:animate-spin" /> : <span className="font-bold" aria-hidden="true">W</span>}
-        {!compact && "WhatsApp"}<span className="sr-only">Compartilhar no WhatsApp</span>
+        {compact ? <span className="sr-only">Compartilhar no WhatsApp</span> : "Compartilhar no WhatsApp"}
       </button>
       <button
         type="button"

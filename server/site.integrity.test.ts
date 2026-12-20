@@ -627,7 +627,7 @@ describe("Integridade das páginas públicas", () => {
     expect(privacyPolicy).not.toContain("CRM-SP 000000");
     expect(privacyPolicy).toContain("TikTok Ads");
     expect(privacyPolicy).toContain("Não compartilhamos dados de saúde com plataformas de publicidade");
-    expect(privacyPolicy).toContain("Leads que não resultem em agendamento");
+    expect(privacyPolicy).toContain("que não resultem em agendamento são mantidos por até 180 dias");
     expect(privacyPolicy).toContain("Resolução CD/ANPD nº 19/2024");
     expect(privacyPolicy).not.toContain("Privacy Shield");
   });

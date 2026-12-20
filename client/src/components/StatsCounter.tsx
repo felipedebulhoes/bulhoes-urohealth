@@ -62,10 +62,10 @@ const stats: Stat[] = [
   {
     icon: MapPin,
     iconColor: "#AFC1D0",
-    value: 4,
+    value: 3,
     suffix: "",
     label: "Locais de Atendimento",
-    description: "Campinas e São Paulo, além da teleconsulta",
+    description: "Presenciais em Campinas e São Paulo, além da teleconsulta",
   },
 ];
 

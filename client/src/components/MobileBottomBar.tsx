@@ -118,8 +118,9 @@ export default function MobileBottomBar({ source = "homepage", whatsappMessage }
         <nav
           ref={navRef}
           aria-label="Contato rápido"
-          className="bg-[#F7F5F2] border-t border-[#E7E1DA] shadow-[0_-2px_8px_rgba(46,37,32,0.08)] px-2 py-2 safe-area-pb"
+          className="bg-[#F7F5F2] border-t border-[#E7E1DA] shadow-[0_-2px_8px_rgba(46,37,32,0.08)] px-2 py-1.5 safe-area-pb"
         >
+          {/* Uma linha só (ícone ao lado do nome): a barra ocupa menos da tela e não cobre o texto. */}
           <div className="flex items-center justify-around gap-1 max-w-md mx-auto">
             {/* WhatsApp */}
             <a
@@ -127,26 +128,26 @@ export default function MobileBottomBar({ source = "homepage", whatsappMessage }
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackWhatsAppClick(`mobile_bar_${source}`)}
-              className="mobile-contact-action mobile-contact-action--whatsapp flex flex-col items-center gap-0.5 flex-1 min-h-11 py-1.5 px-2 rounded-md active:bg-[#E7E1DA] focus-visible:outline-none"
+              className="mobile-contact-action mobile-contact-action--whatsapp flex items-center justify-center gap-2 flex-1 min-h-11 px-2 rounded-md active:bg-[#E7E1DA] focus-visible:outline-none"
             >
-              <div className="w-9 h-9 rounded-full bg-[#147A3F] flex items-center justify-center shadow-sm">
-                <MessageCircle className="w-5 h-5 text-white fill-white" />
-              </div>
-              <span className="text-xs font-medium text-[#4A3A30]">WhatsApp</span>
+              <span className="w-8 h-8 rounded-full bg-[#147A3F] flex items-center justify-center" aria-hidden="true">
+                <MessageCircle className="w-4 h-4 text-white fill-white" />
+              </span>
+              <span className="text-sm font-medium text-[#4A3A30]">WhatsApp</span>
             </a>
 
-            {/* Doctoralia - Botão principal (maior) */}
+            {/* Doctoralia */}
             <a
               href={doctoraliaUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => trackDoctoraliaClick(`mobile_bar_${source}`)}
-              className="mobile-contact-action mobile-contact-action--schedule flex flex-col items-center gap-0.5 flex-1 min-h-11 py-1.5 px-2 rounded-md active:bg-[#E7E1DA] focus-visible:outline-none"
+              className="mobile-contact-action mobile-contact-action--schedule flex items-center justify-center gap-2 flex-1 min-h-11 px-2 rounded-md active:bg-[#E7E1DA] focus-visible:outline-none"
             >
-              <div className="w-11 h-11 rounded-full bg-[#4A3A30] flex items-center justify-center shadow-[0_2px_6px_rgba(46,37,32,0.16)] -mt-3 border-2 border-[#F7F5F2]">
-                <Calendar className="w-6 h-6 text-[#F7F5F2]" />
-              </div>
-              <span className="text-xs font-medium text-[#4A3A30]">Agendar</span>
+              <span className="w-8 h-8 rounded-full bg-[#4A3A30] flex items-center justify-center" aria-hidden="true">
+                <Calendar className="w-4 h-4 text-[#F7F5F2]" />
+              </span>
+              <span className="text-sm font-medium text-[#4A3A30]">Agendar</span>
             </a>
 
             {/* Ocultar a barra: alvo de 44 px dentro da própria barra, sem cobrir o texto da página */}

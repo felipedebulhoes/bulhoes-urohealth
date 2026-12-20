@@ -95,12 +95,19 @@ export default function EducationalLayout({
         medicalCondition={medicalCondition || title}
       />
 
-      {/* Cabeçalho único das páginas internas (logotipo /brand/logo-site-fundo-claro.png, busca e Agendar) */}
+      {/* Cabeçalho único das páginas internas (logotipo /brand/logo-site-fundo-claro.png, busca e Agendar).
+          O CTA do topo é o WhatsApp, o mesmo caminho do preenchimento; a Doctoralia segue no fecho da página. */}
       <InternalHeader
         className="brand-campaign-header"
-        ctaHref={doctoraliaUrl}
-        onCtaClick={handleDoctoraliaClick}
-        loadingText="Abrindo agenda…"
+        ctaHref={whatsappCtaUrl}
+        onCtaClick={() => trackWhatsAppClick(`educational_header_${pageSlug}`)}
+        loadingText="Abrindo…"
+        ctaLabel={
+          <>
+            <span className="sm:hidden">Agendar</span>
+            <span className="hidden sm:inline">Agendar via WhatsApp</span>
+          </>
+        }
       />
 
       {/* Topo claro, caminho 2: rótulo curto, H1, linha de apoio e assinatura */}

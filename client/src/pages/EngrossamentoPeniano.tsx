@@ -648,7 +648,7 @@ export default function EngrossamentoPeniano() {
               </span>
               <Link href="/preenchimento-peniano" className="shrink-0">
                 <Button className="bg-[#4A3A30] hover:bg-[#2E2520] text-white text-xs h-11 px-4">
-                  Acessar Página de Agendamento
+                  Ver a página do procedimento
                   <ArrowRight className="w-3.5 h-3.5 ml-1.5" />
                 </Button>
               </Link>

@@ -35,8 +35,12 @@ interface EducationalLayoutProps {
   /** Cápsula de resposta: pergunta (H2) e resposta de 120 a 150 caracteres, sem link. */
   answerQuestion?: string;
   answerLead?: string;
+  /** Mostra o retrato do médico no topo (faixa no celular, coluna à direita no computador). */
+  authorPortrait?: boolean;
   children: React.ReactNode;
 }
+
+const AUTHOR_PORTRAIT = "/manus-storage/felipe-portrait_0e0693e4_be070ac1.webp";
 
 export default function EducationalLayout({
   title,
@@ -48,6 +52,7 @@ export default function EducationalLayout({
   answerSummary,
   answerQuestion,
   answerLead,
+  authorPortrait = false,
   children,
 }: EducationalLayoutProps) {
   const [currentPath] = useLocation();
@@ -113,7 +118,21 @@ export default function EducationalLayout({
       {/* Topo claro, caminho 2: rótulo curto, H1, linha de apoio e assinatura */}
       <section className="educational-hero border-b border-[#E7E1DA] bg-[#F7F5F2] pt-8 pb-14 lg:pt-12 lg:pb-20">
         <div className="container">
-          <PageBreadcrumbs tone="default" className="mb-8" />
+          <PageBreadcrumbs tone="default" className={authorPortrait ? "mb-5 lg:mb-8" : "mb-8"} />
+          <div className={authorPortrait ? "educational-hero-grid" : undefined}>
+          {authorPortrait && (
+            <figure className="educational-hero-portrait">
+              <img
+                src={AUTHOR_PORTRAIT}
+                alt="Dr. Felipe de Bulhões, urologista"
+                width={1440}
+                height={1440}
+                loading="eager"
+                fetchPriority="high"
+                decoding="async"
+              />
+            </figure>
+          )}
           <motion.div
             initial={{ y: 8 }}
             animate={{ y: 0 }}
@@ -137,7 +156,7 @@ export default function EducationalLayout({
               <AnswerSummary text={answerSummary} question={answerQuestion} lead={answerLead} tone="light" className="mt-6" />
             )}
             <div className="mt-8 flex items-center gap-3 border-t border-[#C9B6A3]/60 pt-5">
-              <img
+              {!authorPortrait && <img
                 src="/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp"
                 alt=""
                 width={44}
@@ -145,7 +164,7 @@ export default function EducationalLayout({
                 loading="eager"
                 className="h-11 w-11 shrink-0 rounded-full border border-[#C9B6A3]/60 object-cover"
                 onError={(event) => { event.currentTarget.style.display = "none"; }}
-              />
+              />}
               <p className="text-sm leading-relaxed text-[#4A3A30]">
                 <span className="font-semibold text-[#2E2520]">Dr. Felipe de Bulhões</span> · Urologista
                 <br />
@@ -160,6 +179,7 @@ export default function EducationalLayout({
               </p>
             </div>
           </motion.div>
+          </div>
         </div>
       </section>
       {/* Conteúdo: superfícies alternadas e respiro no bloco "caminho 2 · moldes internos" do index.css */}

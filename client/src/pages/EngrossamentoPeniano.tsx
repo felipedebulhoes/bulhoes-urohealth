@@ -108,6 +108,7 @@ export default function EngrossamentoPeniano() {
       metaTitle={getPageMetadata("/educativo/engrossamento-peniano").title}
       metaDescription={getPageMetadata("/educativo/engrossamento-peniano").description}
       medicalCondition="Engrossamento Peniano"
+      authorPortrait
       answerQuestion="Como é feito o engrossamento peniano?"
       answerLead="Com ácido hialurônico aplicado por cânula, sob anestesia local, em 30 a 45 minutos no consultório. Aumenta a espessura, não o comprimento."
       answerSummary="O engrossamento peniano com ácido hialurônico aumenta a circunferência (a espessura) do pênis, não o comprimento. É feito em consultório, com anestesia local e cânula, em cerca de 30 a 45 minutos; o efeito dura em média 12 a 18 meses e pode ser revertido com hialuronidase. A indicação depende de consulta com o urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538), que atende em São Paulo (Vila Olímpia) e em Campinas."
@@ -177,6 +178,30 @@ export default function EngrossamentoPeniano() {
               </p>
             </CardContent>
           </Card>
+
+          {/* Esquema das etapas: resume, em texto, o passo a passo descrito mais abaixo.
+              Sem anatomia nem técnica em imagem. */}
+          <div className="space-y-6">
+            <h2 className={GUIDE_TITLE}>Quais são as etapas, da consulta ao retorno?</h2>
+            <ol className="guide-steps">
+              <li>
+                <h3>Consulta e exame</h3>
+                <p>História clínica, exame físico e conversa sobre expectativas e riscos.</p>
+              </li>
+              <li>
+                <h3>Consentimento</h3>
+                <p>Termo com o procedimento, os riscos, os benefícios e as alternativas.</p>
+              </li>
+              <li>
+                <h3>Procedimento</h3>
+                <p>No consultório, com anestesia local, em cerca de 30 a 45 minutos.</p>
+              </li>
+              <li>
+                <h3>Retorno</h3>
+                <p>Seguimento em 2 semanas e em 1 mês.</p>
+              </li>
+            </ol>
+          </div>
         </div>
       </section>
 

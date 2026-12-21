@@ -14,7 +14,6 @@ import { ScrollReveal } from "@/components/ScrollReveal";
 import DeferredSection from "@/components/DeferredSection";
 
 const EducationalPreviewSection = lazy(() => import("@/components/EducationalPreviewSection"));
-const TestimonialsSection = lazy(() => import("@/components/TestimonialsSection"));
 const LocationCardsSection = lazy(() => import("@/components/LocationCardsSection"));
 const FAQSection = lazy(() => import("@/components/FAQSection"));
 const QuickContactForm = lazy(() => import("@/components/QuickContactForm"));
@@ -72,9 +71,6 @@ export default function Home({
         <HeroSection palette="espresso" />
         <ScrollReveal><DoctoraliaBadge /></ScrollReveal>
         <ScrollReveal><SpecialtiesSection /></ScrollReveal>
-        <DeferredSection minHeight={560}>
-          <ScrollReveal><TestimonialsSection /></ScrollReveal>
-        </DeferredSection>
         <DeferredSection minHeight={820}>
           <ScrollReveal><LocationCardsSection /></ScrollReveal>
         </DeferredSection>

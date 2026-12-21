@@ -126,7 +126,8 @@ export default function DoctoraliaBadge() {
   return (
     <section id="avaliacoes" className="editorial-section editorial-reviews">
       <ReviewSchema />
-      <div className="editorial-wrap editorial-reviews-grid">
+      {/* id="depoimentos": o endereço antigo /depoimentos redireciona para /#depoimentos. */}
+      <div id="depoimentos" className="editorial-wrap editorial-reviews-grid">
         <div className="editorial-reviews-score">
           <p className="editorial-kicker">Reputação</p>
           <h2 className="editorial-display editorial-title">Avaliações na Doctoralia</h2>
@@ -150,8 +151,7 @@ export default function DoctoraliaBadge() {
           </a>
         </div>
 
-        {/* id="depoimentos": o endereço antigo /depoimentos redireciona para /#depoimentos. */}
-        <ul id="depoimentos" className="editorial-quotes">
+        <ul className="editorial-quotes">
           {reviews.map((review) => (
             <li key={review.name}>
               <blockquote className="editorial-display">“{review.text}”</blockquote>

@@ -1,4 +1,4 @@
-import { lazy } from "react";
+import { lazy, useEffect } from "react";
 import Header from "@/components/Header";
 import HeroSection from "@/components/HeroSection";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -46,6 +46,24 @@ export default function Home({
       : "Dr. Felipe de Bulhões — Urologista em São Paulo e Campinas. Cirurgia robótica, endourologia e saúde do homem. Atendimento particular. Formado pelo Instituto D'Or. Agende.",
     canonical: isVisualPreview ? undefined : "https://felipebulhoes.com/",
   });
+
+  // Endereços com # (/#depoimentos, vindo do redirecionamento de /depoimentos, ou
+  // /#especialidades, vindo do menu de outra página): o navegador não rola sozinho,
+  // porque a página é montada depois do carregamento. Espera a seção existir
+  // (até 2 s) e desconta o cabeçalho fixo, como o menu faz.
+  useEffect(() => {
+    const id = decodeURIComponent(window.location.hash.slice(1));
+    if (!id) return;
+    let tries = 0;
+    const timer = window.setInterval(() => {
+      tries += 1;
+      const el = document.getElementById(id);
+      if (!el && tries < 40) return;
+      window.clearInterval(timer);
+      if (el) window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 96 });
+    }, 50);
+    return () => window.clearInterval(timer);
+  }, []);
 
   return (
     <div

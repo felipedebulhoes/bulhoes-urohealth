@@ -155,15 +155,15 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
               <ChevronDown className={`w-3.5 h-3.5 transition-transform ${eduOpen ? 'rotate-180' : ''}`} />
             </button>
 
-            <AnimatePresence>
-              {eduOpen && (
-                <motion.div
-                  initial={{ opacity: 0, y: 8 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: 8 }}
-                  transition={{ duration: 0.15 }}
-                  onMouseLeave={() => setEduOpen(false)}
-                  className="absolute top-full left-0 mt-1 w-72 bg-white dark:bg-card rounded-xl shadow-xl border border-[#1C3D5A]/8 overflow-hidden py-2"
+            {/* Fica sempre no HTML, para os links dos guias existirem sem clique. */}
+            <motion.div
+              initial={false}
+              animate={eduOpen ? { opacity: 1, y: 0 } : { opacity: 0, y: 8 }}
+              transition={{ duration: 0.15 }}
+              onMouseLeave={() => setEduOpen(false)}
+              className={`absolute top-full left-0 mt-1 w-72 bg-white dark:bg-card rounded-xl shadow-xl border border-[#1C3D5A]/8 overflow-hidden py-2 ${
+                eduOpen ? "" : "invisible pointer-events-none"
+              }`}
                 >
                   {educationalLinks.map((link) => (
                     <Link
@@ -176,9 +176,7 @@ export default function Header({ previewMode = false, previewHref = "/preview-pa
                       </div>
                     </Link>
                   ))}
-                </motion.div>
-              )}
-            </AnimatePresence>
+            </motion.div>
           </div>
 
           {quickLinks.map((link) => (

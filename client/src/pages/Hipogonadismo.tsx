@@ -82,6 +82,7 @@ export default function Hipogonadismo() {
 
   return (
     <EducationalLayout
+      medicalCondition="Hipogonadismo masculino"
       title="Hipogonadismo Masculino"
       subtitle="Deficiência de Testosterona e Reposição Hormonal"
       description="Entenda o que é o hipogonadismo, como é diagnosticado e as opções de reposição de testosterona para melhora da qualidade de vida."
@@ -96,8 +97,8 @@ export default function Hipogonadismo() {
               O <strong>hipogonadismo masculino</strong> é uma condição clínica caracterizada pela <strong>deficiência de testosterona</strong> associada a <strong>sinais e sintomas clínicos</strong>. Afeta cerca de 2-6% dos homens entre 40-79 anos, com prevalência aumentando significativamente com a idade — a testosterona total diminui em média 1-2% ao ano após os 30 anos.
             </p>
             <p>
-              É fundamental diferenciar o hipogonadismo do declínio fisiológico normal da testosterona com a idade. O diagnóstico exige a <strong>combinação de sintomas clínicos</strong> (diminuição da libido, disfunção erétil, fadiga, perda muscular) <strong>com confirmação laboratorial</strong> (testosterona total &lt;300 ng/dL em duas dosagens matinais). A reposição de testosterona (TRT) pode melhorar significativamente a qualidade de vida quando bem indicada, mas requer acompanhamento médico rigoroso. Veja como é o{" "}
-              <Link href="/andrologia-performance-masculina" className="underline hover:text-[#B87333]">atendimento em andrologia em São Paulo</Link>.
+              É fundamental diferenciar o hipogonadismo do declínio fisiológico normal da testosterona com a idade. O diagnóstico exige a <strong>combinação de sintomas clínicos</strong> (diminuição da libido, disfunção erétil, fadiga, perda muscular) <strong>com confirmação laboratorial</strong> (testosterona total &lt;300 ng/dL em duas dosagens matinais). A reposição de testosterona (TRT) pode melhorar significativamente a qualidade de vida quando bem indicada, mas requer acompanhamento médico rigoroso. Veja como é a{" "}
+              <Link href="/andrologia-performance-masculina" className="underline hover:text-[#B87333]">consulta de andrologia para testosterona baixa</Link>.
             </p>
           </div>
         </div>

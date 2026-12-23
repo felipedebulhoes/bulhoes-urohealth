@@ -108,7 +108,8 @@ export interface AreaLandingPageConfig {
   pageTitle: string;
   pageDescription: string;
   ogImage?: string;
-  medicalCondition: string;
+  medicalCondition?: string;
+  medicalProcedure?: string;
   heroBadge: string;
   heroTitle: string;
   heroSubtitleHtml: React.ReactNode;
@@ -160,6 +161,8 @@ export interface AreaLandingPageConfig {
     modernLabel: string;
     conventionalLabel: string;
     rows: AreaComparisonRow[];
+    /** Parágrafo opcional logo abaixo da tabela. */
+    note?: string;
     calloutTitle: string;
     calloutDescription: string;
   };
@@ -307,7 +310,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
         : `Olá! Fiz a autoavaliação na página de ${config.heroTitle} (${selectedGoalOption?.summaryText}) e gostaria de agendar consulta em ${quizCityLabel[quizCity]}.`,
   });
 
-  const doctoraliaUrl = `https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=landing_page&utm_campaign=${config.campaignSlug}`;
+  const doctoraliaUrl = `https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=landing_page&utm_campaign=${config.campaignSlug}`;
 
   useEffect(() => {
     // Nas páginas indexáveis, vale o mesmo título e descrição do servidor.
@@ -352,6 +355,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
         description={config.pageDescription}
         path={config.path}
         medicalCondition={config.medicalCondition}
+        medicalProcedure={config.medicalProcedure}
       />
       <FAQSchema
         questions={config.faqs.map((item) => ({
@@ -659,7 +663,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
 
           <InlineConsultCTA
             title="Quer saber se este caminho faz sentido para você?"
-            note="Nota 5,0 · 38 avaliações na Doctoralia"
+            note="Nota 5,0 · 45 avaliações na Doctoralia"
             href={whatsappSpUrl}
             onClick={() => handleWhatsAppConversion("inline_resumo")}
           />
@@ -826,7 +830,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                       ))}
                     </div>
                     <span className="text-xs font-bold text-[#2E2520]">
-                      Nota 5,0 · 38 avaliações na Doctoralia
+                      Nota 5,0 · 45 avaliações na Doctoralia
                     </span>
                   </div>
                 </div>
@@ -854,9 +858,9 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] block mb-2">
                   {config.howItWorks.eyebrow}
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif mb-4">
+                <p className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance mb-4">
                   {config.howItWorks.title}
-                </h2>
+                </p>
                 <p className="text-[#334155] leading-relaxed">{config.howItWorks.intro}</p>
               </motion.div>
 
@@ -952,55 +956,68 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] block mb-2">
                   {config.comparison.eyebrow}
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif mb-4">
+                <p className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance mb-4">
                   {config.comparison.title}
-                </h2>
+                </p>
                 <p className="text-[#334155] leading-relaxed">{config.comparison.intro}</p>
               </motion.div>
 
-              <div className="space-y-4">
+              <table role="table" className="block w-full text-left">
+                <caption className="sr-only">{config.comparison.title}</caption>
+                <thead role="rowgroup" className="sr-only">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">Critério</th>
+                    <th role="columnheader" scope="col">{config.comparison.modernLabel}</th>
+                    <th role="columnheader" scope="col">{config.comparison.conventionalLabel}</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup" className="block space-y-4">
                 {config.comparison.rows.map((row, index) => (
-                  <motion.div
+                  <motion.tr
+                    role="row"
                     key={row.criterion}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={fadeUp}
                     custom={index * 0.4}
-                    className="bg-[#FCFAF7] dark:bg-card rounded-xl border border-[#2E2520]/10 overflow-hidden shadow-sm"
+                    className="grid md:grid-cols-2 bg-[#FCFAF7] dark:bg-card rounded-xl border border-[#2E2520]/10 overflow-hidden shadow-sm"
                   >
-                    <div className="bg-[#2E2520]/[0.04] px-6 py-3 border-b border-[#2E2520]/10">
-                      <h3 className="text-sm font-semibold text-[#2E2520] dark:text-foreground not-italic font-sans">
-                        {row.criterion}
-                      </h3>
-                    </div>
-                    <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#2E2520]/10">
-                      <div className="p-5 sm:p-6">
-                        <div className="flex items-center gap-2 mb-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#4A3A30] shrink-0" />
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#2E2520]">
-                            {config.comparison.modernLabel}
-                          </span>
-                        </div>
-                        <p className="text-sm text-[#334155] leading-relaxed">
-                          {row.modernApproach}
-                        </p>
+                    <th
+                      role="rowheader"
+                      scope="row"
+                      className="md:col-span-2 bg-[#2E2520]/[0.04] px-6 py-3 border-b border-[#2E2520]/10 text-left text-sm font-semibold text-[#2E2520] dark:text-foreground not-italic font-sans"
+                    >
+                      {row.criterion}
+                    </th>
+                    <td role="cell" className="p-5 sm:p-6 align-top">
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#4A3A30] shrink-0" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#2E2520]">
+                          {config.comparison.modernLabel}
+                        </span>
                       </div>
-                      <div className="p-5 sm:p-6 bg-[#2E2520]/[0.015]">
-                        <div className="flex items-center gap-2 mb-2">
-                          <XCircle className="w-4 h-4 text-[#4A3A30] shrink-0" />
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                            {config.comparison.conventionalLabel}
-                          </span>
-                        </div>
-                        <p className="text-sm text-[#64748B] leading-relaxed">
-                          {row.conventionalApproach}
-                        </p>
+                      <p className="text-sm text-[#334155] leading-relaxed">{row.modernApproach}</p>
+                    </td>
+                    <td
+                      role="cell"
+                      className="p-5 sm:p-6 align-top bg-[#2E2520]/[0.015] border-t md:border-t-0 md:border-l border-[#2E2520]/10"
+                    >
+                      <div className="flex items-center gap-2 mb-2">
+                        <XCircle className="w-4 h-4 text-[#4A3A30] shrink-0" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                          {config.comparison.conventionalLabel}
+                        </span>
                       </div>
-                    </div>
-                  </motion.div>
+                      <p className="text-sm text-[#64748B] leading-relaxed">{row.conventionalApproach}</p>
+                    </td>
+                  </motion.tr>
                 ))}
-              </div>
+                </tbody>
+              </table>
+              {config.comparison.note && (
+                <p className="mt-6 text-sm text-[#334155] leading-relaxed">{config.comparison.note}</p>
+              )}
 
               <motion.div
                 initial="hidden"
@@ -1052,9 +1069,9 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] block mb-2">
                   {config.stepByStep.eyebrow}
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif mb-4">
+                <p className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance mb-4">
                   {config.stepByStep.title}
-                </h2>
+                </p>
                 <p className="text-[#334155] leading-relaxed">{config.stepByStep.intro}</p>
               </motion.div>
 
@@ -1105,9 +1122,9 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] block mb-2">
                   {config.indicationsAndLimits.eyebrow}
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif mb-4">
+                <p className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance mb-4">
                   {config.indicationsAndLimits.title}
-                </h2>
+                </p>
                 <p className="text-[#334155] leading-relaxed">
                   {config.indicationsAndLimits.intro}
                 </p>
@@ -1263,9 +1280,9 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                     <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] flex items-center gap-1.5 mb-1.5">
                       Planejamento Individualizado · 30 Segundos
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-serif text-[#2E2520] dark:text-foreground">
+                    <p className="text-2xl sm:text-3xl font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance text-[#2E2520] dark:text-foreground">
                       {config.quiz.title}
-                    </h2>
+                    </p>
                   </div>
                   <span className="text-xs text-[#64748B] self-start md:self-auto">
                     100% anônimo · Nenhum dado fica salvo

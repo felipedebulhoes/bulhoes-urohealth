@@ -61,6 +61,7 @@ const litotripsieLaserFAQs = [
 export default function LitotripsieLaser() {
   return (
     <EducationalLayout
+      medicalProcedure="Litotripsia a laser"
       title="Litotripsia a Laser: Guia Completo"
       subtitle="Tratamento de Cálculos Renais e Ureterais"
       description="Tudo sobre litotripsia a laser para cálculos renais e ureterais: como funciona, indicações, tipos de laser, preparo, pós-operatório e complicações. Baseado nas diretrizes da EAU 2026 e AUA."
@@ -699,7 +700,7 @@ export default function LitotripsieLaser() {
                     </Button>
                   </Link>
                   <a
-                    href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=litotripsia-laser" onClick={() => trackDoctoraliaClick("litotripsia_laser")}
+                    href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=educational&utm_campaign=litotripsia-laser" onClick={() => trackDoctoraliaClick("litotripsia_laser")}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

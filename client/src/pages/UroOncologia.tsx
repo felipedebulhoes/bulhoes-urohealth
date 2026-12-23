@@ -13,7 +13,7 @@ const config: AreaLandingPageConfig = {
   pageTitle: "Uro-Oncologia em SP e Campinas: Próstata, Rim e Bexiga | Dr. Felipe de Bulhões",
   pageDescription:
     "Diagnóstico e tratamento cirúrgico de tumores urológicos (câncer de próstata, rim, bexiga e testículo) em São Paulo e Campinas. Cirurgia robótica, precisão oncológica e cuidado acolhedor.",
-  medicalCondition: "Neoplasias Urológicas (Câncer de Próstata, Rim, Bexiga e Testículo)",
+  medicalCondition: "Câncer urológico",
   heroBadge: "Uro-Oncologia · Protocolos Internacionais EAU, AUA e NCCN",
   heroTitle: "Uro-Oncologia: Diagnóstico Preciso e Cirurgia Oncológica Minimamente Invasiva",
   heroSubtitleHtml: (

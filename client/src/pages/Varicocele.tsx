@@ -261,6 +261,7 @@ export default function Varicocele() {
 
   return (
     <EducationalLayout
+      medicalCondition="Varicocele"
       title="Varicocele"
       subtitle="Causas, Diagnóstico e Tratamento"
       description="Entenda o que é varicocele, como é diagnosticada, quando o tratamento é indicado e quais são as técnicas cirúrgicas disponíveis. Baseado nas EAU Guidelines 2026 e AUA/ASRM 2024."
@@ -690,7 +691,7 @@ export default function Varicocele() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=varicocele" onClick={() => trackDoctoraliaClick("varicocele")}
+                href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=educational&utm_campaign=varicocele" onClick={() => trackDoctoraliaClick("varicocele")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-[#4A3A30] guide-alert-bg-amber-open text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#2E2520] transition-colors border border-[#8D7B6B]"

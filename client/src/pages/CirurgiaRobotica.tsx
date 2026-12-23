@@ -62,6 +62,7 @@ const cirurgiaRoboticaFAQs = [
 export default function CirurgiaRobotica() {
   return (
     <EducationalLayout
+      medicalProcedure="Cirurgia robótica urológica"
       title="Cirurgia Robótica em Urologia"
       subtitle="Tecnologia de Ponta"
       description="Guia completo sobre cirurgia robótica aplicada à urologia: como funciona, indicações, vantagens, principais procedimentos, recuperação e resultados baseados em evidências das diretrizes da EAU 2026 e AUA."
@@ -88,7 +89,7 @@ export default function CirurgiaRobotica() {
               A cirurgia robótica — também chamada de <strong>cirurgia assistida por robô</strong> — é uma modalidade de cirurgia minimamente invasiva na qual o cirurgião opera sentado em um console, controlando braços robóticos que seguram instrumentos miniaturizados e uma câmera de alta definição 3D. O robô não opera sozinho: ele é um instrumento que amplifica as habilidades do cirurgião, filtrando tremores naturais das mãos e permitindo movimentos com até 7 graus de liberdade em espaços anatômicos reduzidos.
             </p>
             <p className="text-[#334155] leading-relaxed mb-6">
-              O sistema mais utilizado mundialmente é o <strong>Da Vinci</strong> (Intuitive Surgical), atualmente na geração <strong>Da Vinci Xi e Da Vinci 5</strong>. Novas plataformas como o <strong>Hugo RAS</strong> (Medtronic), <strong>Hinotori</strong> (Medicaroid) e <strong>Versius</strong> (CMR Surgical) também estão sendo adotadas em centros de referência.
+              O sistema mais utilizado mundialmente é o <strong>Da Vinci</strong> (Intuitive Surgical), atualmente na geração <strong>Da Vinci Xi e Da Vinci 5</strong>. Novas plataformas como o <strong>Hugo RAS</strong> (Medtronic), <strong>Hinotori</strong> (Medicaroid) e <strong>Versius</strong> (CMR Surgical) também estão sendo adotadas em centros de referência.{" "}Veja como é a <Link href="/cirurgia-robotica-urologia" className="underline hover:text-[#B87333]">consulta sobre cirurgia robótica urológica</Link>.
             </p>
 
             {/* Imagem ilustrativa */}
@@ -685,7 +686,7 @@ export default function CirurgiaRobotica() {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                   <a
-                    href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=cirurgia-robotica" onClick={() => trackDoctoraliaClick("cirurgia_robotica")}
+                    href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=educational&utm_campaign=cirurgia-robotica" onClick={() => trackDoctoraliaClick("cirurgia_robotica")}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

@@ -158,7 +158,7 @@ function LocationPage({ slug }: { slug: string }) {
 
   const locSlug = loc.name.toLowerCase().replace(/ /g, "-");
   const telHref = `https://wa.me/55${loc.phone.replace(/\D/g, "")}`;
-  const bookingHref = `${loc.bookingUrl || "https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas"}?utm_source=site&utm_medium=location&utm_campaign=${locSlug}`;
+  const bookingHref = `${loc.bookingUrl || "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes"}?utm_source=site&utm_medium=location&utm_campaign=${locSlug}`;
 
   return (
     <div className="min-h-screen bg-white dark:bg-card">

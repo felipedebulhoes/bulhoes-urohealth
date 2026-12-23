@@ -7,7 +7,7 @@ import { useEffect, useState, useRef } from "react";
 import { trackDoctoraliaClick, trackEvent } from "@/lib/analytics";
 import { Calendar } from "lucide-react";
 
-const DOCTORALIA_URL = "https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas";
+const DOCTORALIA_URL = "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes";
 const REDIRECT_SECONDS = 3;
 
 export default function AgendarDoctoralia() {

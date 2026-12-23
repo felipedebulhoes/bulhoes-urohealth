@@ -325,7 +325,7 @@ export default function VideosSection() {
                 </p>
                 <div className="mt-4 flex items-center gap-3">
                   <a
-                    href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas"
+                    href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes"
                     target="_blank"
                     rel="noopener noreferrer"
                   >

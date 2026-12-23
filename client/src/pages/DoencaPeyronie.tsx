@@ -339,6 +339,7 @@ export default function DoencaPeyronie() {
 
   return (
     <EducationalLayout
+      medicalCondition="Doença de Peyronie"
       title="Doença de Peyronie"
       subtitle="Curvatura Peniana Adquirida: Diagnóstico e Tratamentos Baseados em Evidências"
       description="Guia completo sobre a Doença de Peyronie: fases da doença, diagnóstico, tratamento conservador (CCH/Xiaflex, tração, injeções intralesionais), cirurgia (plicatura, enxerto, prótese peniana). Baseado nas guidelines EAU 2026 e AUA."

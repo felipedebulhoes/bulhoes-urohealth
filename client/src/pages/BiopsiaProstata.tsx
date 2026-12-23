@@ -54,6 +54,7 @@ const biopsiaProstataFAQs = [
 export default function BiopsiaProstata() {
   return (
     <EducationalLayout
+      medicalProcedure="Biópsia de próstata"
       title="Biópsia de Próstata: Guia Completo"
       subtitle="Procedimento Diagnóstico"
       description="Tudo o que você precisa saber sobre a biópsia de próstata: indicações, preparo, como é realizada, pós-procedimento e possíveis complicações. Informações baseadas nas diretrizes da EAU 2026, AUA e SBU."
@@ -585,7 +586,7 @@ export default function BiopsiaProstata() {
                     </Button>
                   </Link>
                   <a
-                    href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=biopsia-prostata" onClick={() => trackDoctoraliaClick("biopsia_prostata")}
+                    href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=educational&utm_campaign=biopsia-prostata" onClick={() => trackDoctoraliaClick("biopsia_prostata")}
                     target="_blank"
                     rel="noopener noreferrer"
                   >

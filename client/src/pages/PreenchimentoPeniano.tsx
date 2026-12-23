@@ -338,7 +338,7 @@ export default function PreenchimentoPeniano() {
         : `Olá! Fiz a autoavaliação na página de Preenchimento Peniano (objetivo: ${quizGoalLabel[quizGoal]}) e gostaria de agendar consulta em ${quizCityLabel[quizCity]}.`,
   });
 
-  const doctoraliaUrl = `https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=landing_page&utm_campaign=${CAMPAIGN_SLUG}`;
+  const doctoraliaUrl = `https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=landing_page&utm_campaign=${CAMPAIGN_SLUG}`;
 
   useEffect(() => {
     document.title = getIndexedDocumentMeta(window.location.pathname)?.title ?? PAGE_TITLE;
@@ -372,7 +372,7 @@ export default function PreenchimentoPeniano() {
         title={PAGE_TITLE}
         description={PAGE_DESCRIPTION}
         path="/preenchimento-peniano"
-        medicalCondition="Estética Genital Masculina e Engrossamento Peniano com Ácido Hialurônico"
+        medicalProcedure="Preenchimento peniano com ácido hialurônico"
       />
       <FAQSchema
         questions={faqItems.map((item) => ({
@@ -730,7 +730,7 @@ export default function PreenchimentoPeniano() {
 
           <InlineConsultCTA
             title="Quer saber se este caminho faz sentido para você?"
-            note="Nota 5,0 · 38 avaliações na Doctoralia"
+            note="Nota 5,0 · 45 avaliações na Doctoralia"
             href={whatsappSpUrl}
             onClick={() => handleWhatsAppConversion("inline_resumo")}
           />
@@ -908,7 +908,7 @@ export default function PreenchimentoPeniano() {
                       ))}
                     </div>
                     <span className="text-xs font-bold text-[#2E2520]">
-                      Nota 5,0 · 38 avaliações na Doctoralia
+                      Nota 5,0 · 45 avaliações na Doctoralia
                     </span>
                   </div>
                 </div>
@@ -936,9 +936,9 @@ export default function PreenchimentoPeniano() {
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] block mb-2">
                   Anatomia e Precisão Urológica
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif mb-4">
+                <p className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance mb-4">
                   Como funciona o preenchimento peniano com ácido hialurônico?
-                </h2>
+                </p>
                 <p className="text-[#334155] leading-relaxed">
                   Diferente de cirurgias invasivas de enxerto de gordura ou matrizes dérmicas — que
                   apresentam risco elevado de reabsorção assimétrica, fibrose e retração —, o
@@ -1673,9 +1673,9 @@ export default function PreenchimentoPeniano() {
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] block mb-2">
                   Segurança em Primeiro Lugar
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif mb-4">
+                <p className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance mb-4">
                   Por que utilizamos apenas Ácido Hialurônico (e nunca PMMA)?
-                </h2>
+                </p>
                 <p className="text-[#334155] leading-relaxed">
                   Uma das dúvidas mais importantes na consulta urológica diz respeito à escolha do
                   material. Substâncias permanentes como o{" "}
@@ -1684,45 +1684,59 @@ export default function PreenchimentoPeniano() {
                 </p>
               </motion.div>
 
-              <div className="space-y-4">
+              <table role="table" className="block w-full text-left">
+                <caption className="sr-only">Ácido hialurônico e PMMA no preenchimento peniano: comparação</caption>
+                <thead role="rowgroup" className="sr-only">
+                  <tr role="row">
+                    <th role="columnheader" scope="col">Critério</th>
+                    <th role="columnheader" scope="col">Ácido Hialurônico (reabsorvível e reversível)</th>
+                    <th role="columnheader" scope="col">PMMA / Preenchedores Permanentes</th>
+                  </tr>
+                </thead>
+                <tbody role="rowgroup" className="block space-y-4">
                 {comparisonRows.map((row, index) => (
-                  <motion.div
+                  <motion.tr
+                    role="row"
                     key={row.criterion}
                     initial="hidden"
                     whileInView="visible"
                     viewport={{ once: true }}
                     variants={fadeUp}
                     custom={index * 0.5}
-                    className="bg-[#FCFAF7] dark:bg-card rounded-xl border border-[#2E2520]/10 overflow-hidden shadow-sm"
+                    className="grid md:grid-cols-2 bg-[#FCFAF7] dark:bg-card rounded-xl border border-[#2E2520]/10 overflow-hidden shadow-sm"
                   >
-                    <div className="bg-[#2E2520]/[0.04] px-6 py-3 border-b border-[#2E2520]/10">
-                      <h3 className="text-sm font-semibold text-[#2E2520] dark:text-foreground not-italic font-sans">
-                        {row.criterion}
-                      </h3>
-                    </div>
-                    <div className="grid md:grid-cols-2 divide-y md:divide-y-0 md:divide-x divide-[#2E2520]/10">
-                      <div className="p-5 sm:p-6">
-                        <div className="flex items-center gap-2 mb-2">
-                          <CheckCircle2 className="w-4 h-4 text-[#4A3A30] shrink-0" />
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#2E2520]">
-                            Ácido Hialurônico (reabsorvível e reversível)
-                          </span>
-                        </div>
-                        <p className="text-sm text-[#334155] leading-relaxed">{row.ha}</p>
+                    <th
+                      role="rowheader"
+                      scope="row"
+                      className="md:col-span-2 bg-[#2E2520]/[0.04] px-6 py-3 border-b border-[#2E2520]/10 text-left text-sm font-semibold text-[#2E2520] dark:text-foreground not-italic font-sans"
+                    >
+                      {row.criterion}
+                    </th>
+                    <td role="cell" className="p-5 sm:p-6 align-top">
+                      <div className="flex items-center gap-2 mb-2">
+                        <CheckCircle2 className="w-4 h-4 text-[#4A3A30] shrink-0" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#2E2520]">
+                          Ácido Hialurônico (reabsorvível e reversível)
+                        </span>
                       </div>
-                      <div className="p-5 sm:p-6 bg-[#2E2520]/[0.015]">
-                        <div className="flex items-center gap-2 mb-2">
-                          <XCircle className="w-4 h-4 text-[#4A3A30] shrink-0" />
-                          <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
-                            PMMA / Preenchedores Permanentes
-                          </span>
-                        </div>
-                        <p className="text-sm text-[#64748B] leading-relaxed">{row.pmma}</p>
+                      <p className="text-sm text-[#334155] leading-relaxed">{row.ha}</p>
+                    </td>
+                    <td
+                      role="cell"
+                      className="p-5 sm:p-6 align-top bg-[#2E2520]/[0.015] border-t md:border-t-0 md:border-l border-[#2E2520]/10"
+                    >
+                      <div className="flex items-center gap-2 mb-2">
+                        <XCircle className="w-4 h-4 text-[#4A3A30] shrink-0" />
+                        <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
+                          PMMA / Preenchedores Permanentes
+                        </span>
                       </div>
-                    </div>
-                  </motion.div>
+                      <p className="text-sm text-[#64748B] leading-relaxed">{row.pmma}</p>
+                    </td>
+                  </motion.tr>
                 ))}
-              </div>
+                </tbody>
+              </table>
 
               <motion.div
                 initial="hidden"
@@ -1760,7 +1774,7 @@ export default function PreenchimentoPeniano() {
           </section>
           </SectionFold>
 
-          <SectionFold title={"Como é realizada a jornada do paciente, passo a passo"}>
+          <SectionFold title={"Como é o preenchimento peniano, passo a passo?"}>
           {/* 3. PASSO A PASSO VISUAL DA JORNADA */}
           <section id="passo-a-passo" className="py-16 lg:py-24 scroll-mt-20">
             <div className="container max-w-5xl">
@@ -1775,9 +1789,9 @@ export default function PreenchimentoPeniano() {
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] block mb-2">
                   Protocolo Clínico Padronizado
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif mb-4">
-                  Como é realizada a jornada do paciente, passo a passo
-                </h2>
+                <p className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance mb-4">
+                  Como é o preenchimento peniano, passo a passo?
+                </p>
                 <p className="text-[#334155] leading-relaxed">
                   Da avaliação inicial ao retorno de acompanhamento, cada etapa segue rigoroso
                   padrão de antissepsia, conforto anestésico e controle anatômico.
@@ -1816,7 +1830,7 @@ export default function PreenchimentoPeniano() {
           </section>
           </SectionFold>
 
-          <SectionFold title={"Para quem o procedimento é indicado — e o que ele não faz"}>
+          <SectionFold title={"Para quem o preenchimento peniano é indicado e o que ele não faz?"}>
           {/* 4. INDICAÇÕES, LIMITAÇÕES E RECUPERAÇÃO */}
           <section className="py-16 lg:py-24">
             <div className="container max-w-5xl">
@@ -1831,9 +1845,9 @@ export default function PreenchimentoPeniano() {
                 <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] block mb-2">
                   Transparência e Critério Médico
                 </span>
-                <h2 className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif mb-4">
-                  Para quem o procedimento é indicado — e o que ele não faz
-                </h2>
+                <p className="text-2xl sm:text-3xl lg:text-4xl text-[#2E2520] dark:text-foreground font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance mb-4">
+                  Para quem o preenchimento peniano é indicado e o que ele não faz?
+                </p>
                 <p className="text-[#334155] leading-relaxed">
                   Uma avaliação ética começa diferenciando o que pode ser alcançado com segurança do
                   que seria promessa irreal. Nem todo paciente tem indicação para o procedimento.
@@ -2020,9 +2034,9 @@ export default function PreenchimentoPeniano() {
                     <span className="text-xs font-semibold uppercase tracking-[0.14em] text-[#4A3A30] flex items-center gap-1.5 mb-1.5">
                       Planejamento Individualizado · 30 Segundos
                     </span>
-                    <h2 className="text-2xl sm:text-3xl font-serif text-[#2E2520] dark:text-foreground">
+                    <p className="text-2xl sm:text-3xl font-serif font-normal tracking-[0.02em] leading-[1.22] text-balance text-[#2E2520] dark:text-foreground">
                       Descubra como funciona o planejamento para o seu perfil
-                    </h2>
+                    </p>
                   </div>
                   <span className="text-xs text-[#64748B] self-start md:self-auto">
                     100% anônimo · Nenhum dado fica salvo

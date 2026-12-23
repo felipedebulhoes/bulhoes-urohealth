@@ -108,7 +108,7 @@ export default function Footer() {
                 <span className="text-xs font-sans">WhatsApp (11) 98112-4455 · só mensagens</span>
               </a>
               <a
-                href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=footer&utm_campaign=footer"
+                href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=footer&utm_campaign=footer"
                 target="_blank"
                 rel="noopener noreferrer"
                 className="flex items-center gap-2.5 text-white/70 hover:text-white transition-colors group"
@@ -184,6 +184,32 @@ export default function Footer() {
             </Link>
             <Link href="/consultorios" className="hover:text-white transition-colors">
               Consultórios em São Paulo e Campinas
+            </Link>
+          </div>
+          <p className="text-xs font-semibold uppercase tracking-wider text-white/45 mt-6 mb-3">
+            Guias
+          </p>
+          <div className="flex flex-wrap gap-x-6 gap-y-2 text-xs font-sans text-white/65">
+            <Link href="/guia-glp1" className="hover:text-white transition-colors">
+              Canetas emagrecedoras (GLP-1)
+            </Link>
+            <Link href="/educativo/cancer-prostata" className="hover:text-white transition-colors">
+              Câncer de próstata
+            </Link>
+            <Link href="/educativo/cancer-bexiga" className="hover:text-white transition-colors">
+              Câncer de bexiga
+            </Link>
+            <Link href="/educativo/hipogonadismo" className="hover:text-white transition-colors">
+              Hipogonadismo e testosterona
+            </Link>
+            <Link href="/educativo/incontinencia-urinaria" className="hover:text-white transition-colors">
+              Incontinência urinária
+            </Link>
+            <Link href="/educativo/sindrome-metabolica" className="hover:text-white transition-colors">
+              Síndrome metabólica
+            </Link>
+            <Link href="/blog" className="hover:text-white transition-colors">
+              Blog
             </Link>
           </div>
         </div>

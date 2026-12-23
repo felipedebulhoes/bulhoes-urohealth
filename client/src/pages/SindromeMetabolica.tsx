@@ -85,6 +85,8 @@ export default function SindromeMetabolica() {
       title="Síndrome Metabólica e Saúde Masculina"
       subtitle="Peso, Testosterona e Envelhecimento Saudável"
       description="Entenda a relação entre síndrome metabólica, testosterona e qualidade de vida, e como exercícios aeróbicos e de resistência são fundamentais para um bom envelhecimento."
+      answerQuestion="A testosterona acelera o metabolismo?"
+      answerLead="A testosterona ajuda a manter a massa muscular e o gasto de energia em repouso. A reposição só entra quando exames confirmam a falta do hormônio."
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">

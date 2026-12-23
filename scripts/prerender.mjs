@@ -3,6 +3,7 @@
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
 import { fileURLToPath, pathToFileURL } from "node:url";
+import { stripInterfaceLines } from "./llms-text.mjs";
 
 const root = resolve(dirname(fileURLToPath(import.meta.url)), "..");
 const output = resolve(root, "dist/prerender");
@@ -24,10 +25,14 @@ const textLength = html =>
 const ENTITIES = { amp: "&", lt: "<", gt: ">", quot: "\"", nbsp: " " };
 const plainText = html =>
   html
+    .replace(/<(h[1-6])([^>]*)>\s*<button[^>]*>([\s\S]*?)<\/button>\s*<\/\1>/g, "<$1$2>$3</$1>")
+    // Pergunta de FAQ em botão (sanfona): vira título, para a resposta não ficar solta.
+    .replace(/<button[^>]*aria-controls="[^"]*"[^>]*>([\s\S]*?)<\/button>/g, "<h3>$1</h3>")
+    .replace(/<(caption|thead)[\s\S]*?<\/\1>/g, " ")
     .replace(/<(script|style|svg|header|nav|footer|button)[\s\S]*?<\/\1>/g, " ")
     .replace(/<h([1-3])[^>]*>/g, (_m, level) => `\n\n${"#".repeat(Number(level) + 1)} `)
     .replace(/<li[^>]*>/g, "\n- ")
-    .replace(/<\/(p|h[1-6]|li|div|section|tr)>|<br\s*\/?>/g, "\n")
+    .replace(/<\/(p|h[1-6]|li|div|section|tr|th|td)>|<br\s*\/?>/g, "\n")
     .replace(/<[^>]+>/g, " ")
     .replace(/&#x([0-9a-f]+);/gi, (_m, hex) => String.fromCodePoint(parseInt(hex, 16)))
     .replace(/&#(\d+);/g, (_m, dec) => String.fromCodePoint(Number(dec)))
@@ -62,7 +67,7 @@ for (const path of prerenderPaths) {
     }
     const key = path === "/" ? "index" : path.slice(1).replaceAll("/", "__");
     await writeFile(resolve(output, `${key}.json`), JSON.stringify({ html, jsonLd }));
-    if (sitemapPaths.has(path)) llmsSections.push(`---\n\nURL: ${SITE}${path === "/" ? "/" : path}\n\n${plainText(html)}`);
+    if (sitemapPaths.has(path)) llmsSections.push(`---\n\nURL: ${SITE}${path === "/" ? "/" : path}\n\n${stripInterfaceLines(plainText(html))}`);
   } catch (error) {
     failures.push({ path, problems: [error instanceof Error ? error.stack ?? error.message : String(error)] });
   }

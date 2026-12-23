@@ -287,6 +287,7 @@ export default function InfertilidadeMasculina() {
 
   return (
     <EducationalLayout
+      medicalCondition="Infertilidade masculina"
       title="Infertilidade Masculina"
       subtitle="Causas, Diagnóstico e Tratamentos Baseados em Evidências"
       description="Guia completo sobre infertilidade masculina: espermograma, varicocele, azoospermia, terapia hormonal, micro-TESE e reprodução assistida. Baseado nas guidelines EAU 2026 e AUA/ASRM 2024."
@@ -724,7 +725,7 @@ export default function InfertilidadeMasculina() {
                 <ArrowRight className="w-4 h-4" />
               </a>
               <a
-                href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=infertilidade-masculina" onClick={() => trackDoctoraliaClick("infertilidade_masculina")}
+                href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=educational&utm_campaign=infertilidade-masculina" onClick={() => trackDoctoraliaClick("infertilidade_masculina")}
                 target="_blank"
                 rel="noopener noreferrer"
                 className="inline-flex items-center justify-center gap-2 bg-[#4A3A30] guide-alert-bg-amber-open text-white px-8 py-3 rounded-lg font-semibold hover:bg-[#2E2520] transition-colors border border-[#8D7B6B]"

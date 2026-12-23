@@ -28,6 +28,7 @@ interface CampaignLayoutProps {
   metaDescription?: string;
   ogImage?: string; // URL do banner Open Graph
   medicalCondition?: string;
+  medicalProcedure?: string;
   trustBadges?: string[];
   children: React.ReactNode;
 }
@@ -42,12 +43,13 @@ export default function CampaignLayout({
   metaDescription,
   ogImage,
   medicalCondition,
+  medicalProcedure,
   trustBadges = ["Formado pelo Instituto D'Or", "CRM-SP 202291", "Atendimento Particular"],
   children,
 }: CampaignLayoutProps) {
   const [currentPath] = useLocation();
   const whatsappUrl = getWhatsAppUrl({ page: campaignSlug });
-  const doctoraliaUrl = `https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=campaign&utm_campaign=${campaignSlug}`;
+  const doctoraliaUrl = `https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=campaign&utm_campaign=${campaignSlug}`;
 
   useEffect(() => {
     // Nas páginas indexáveis, vale o mesmo título e descrição do servidor.
@@ -127,6 +129,7 @@ export default function CampaignLayout({
         description={metaDescription || description}
         path={currentPath}
         medicalCondition={medicalCondition || title}
+        medicalProcedure={medicalProcedure}
       />
 
       {/* Header — minimal, focused on conversion */}

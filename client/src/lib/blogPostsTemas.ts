@@ -25,6 +25,7 @@ export const temaPosts: BlogPost[] = [
     coverImage: cover("ejaculacao-precoce-causas-e-tratamentos"),
     category: "Saúde Sexual",
     date: DATE,
+    updatedAt: "2026-12-23",
     readTime: "6 min de leitura",
     author,
     content: `
@@ -120,6 +121,7 @@ A consulta é sigilosa e sem julgamentos. **Ejaculação precoce não é falha p
     coverImage: cover("cancer-de-rim-sintomas-diagnostico-tratamento"),
     category: "Uro-oncologia",
     date: DATE,
+    updatedAt: "2026-12-23",
     readTime: "7 min de leitura",
     author,
     content: `
@@ -175,7 +177,7 @@ O tratamento depende do tamanho do tumor, da idade, da saúde do rim e de outras
 Sempre que possível, a cirurgia retira **só o tumor e preserva o resto do rim** (nefrectomia parcial). Isso protege a função dos rins no futuro.
 
 ### Tumores maiores
-Quando não dá para preservar, retira-se o rim inteiro. Hoje isso costuma ser feito por **videolaparoscopia ou cirurgia robótica**, com cortes pequenos e recuperação mais rápida do que a cirurgia aberta.
+Quando não dá para preservar, retira-se o rim inteiro. Hoje isso costuma ser feito por videolaparoscopia ou [cirurgia robótica](/cirurgia-robotica-urologia), com cortes pequenos e recuperação mais rápida do que a cirurgia aberta.
 
 ### Acompanhar em vez de operar
 Para **tumores muito pequenos** (menores de 4 cm), principalmente em pessoas mais velhas ou com outras doenças, pode ser possível **acompanhar com exames periódicos**, tratando só se o tumor crescer.
@@ -190,7 +192,7 @@ Para **tumores muito pequenos** (menores de 4 cm), principalmente em pessoas mai
 
 ## Quando procurar o urologista?
 
-Procure avaliação se tiver **sangue na urina**, **dor nas costas que não passa** ou se algum exame mostrou **nódulo ou cisto no rim**. A maioria desses achados não é grave, mas só a avaliação especializada diz se é preciso acompanhar, investigar ou tratar.
+Procure avaliação se tiver **sangue na urina**, **dor nas costas que não passa** ou se algum exame mostrou **nódulo ou cisto no rim**. A maioria desses achados não é grave, mas só a avaliação especializada diz se é preciso acompanhar, investigar ou tratar. Veja como funciona a [avaliação de tumores urológicos](/uro-oncologia).
 
 ---
 
@@ -210,6 +212,7 @@ Procure avaliação se tiver **sangue na urina**, **dor nas costas que não pass
     coverImage: cover("cancer-de-testiculo-sinais-e-autoexame"),
     category: "Uro-oncologia",
     date: DATE,
+    updatedAt: "2026-12-23",
     readTime: "6 min de leitura",
     author,
     content: `
@@ -227,7 +230,7 @@ A notícia mais importante: com diagnóstico e tratamento corretos, **mais de 95
 - Às vezes, dor no saco, na barriga ou nas costas
 - Mais raramente, **aumento das mamas**
 
-Como o caroço quase nunca dói, muitos homens deixam para depois. **Qualquer mudança no testículo deve ser avaliada logo por um urologista.** Na maioria das vezes não é câncer, mas só o exame permite saber.
+Como o caroço quase nunca dói, muitos homens deixam para depois. **Qualquer mudança no testículo deve ser avaliada logo por um urologista.** Na maioria das vezes não é câncer, mas só o exame permite saber. Saiba como é o [atendimento em uro-oncologia](/uro-oncologia).
 
 ---
 
@@ -300,6 +303,7 @@ O acompanhamento dura alguns anos e inclui exames de sangue e de imagem.
     coverImage: cover("fimose-em-adultos-e-criancas-tratamento"),
     category: "Andrologia",
     date: DATE,
+    updatedAt: "2026-12-23",
     readTime: "6 min de leitura",
     author,
     content: `
@@ -401,6 +405,7 @@ Se houver **inflamações que voltam, dor, dificuldade para fazer xixi, sangrame
     coverImage: cover("prostatite-aguda-cronica-dor-pelvica"),
     category: "Próstata",
     date: DATE,
+    updatedAt: "2026-12-23",
     readTime: "7 min de leitura",
     author,
     content: `
@@ -492,10 +497,13 @@ O objetivo é **diminuir a dor e melhorar o dia a dia**, com retornos para ajust
     coverImage: cover("estenose-de-uretra-sintomas-tratamento"),
     category: "Tratamentos",
     date: DATE,
+    updatedAt: "2026-12-23",
     readTime: "6 min de leitura",
     author,
     content: `
-A **uretra** é o canal que leva a urina da bexiga para fora do corpo. **Estenose de uretra** é quando esse canal **fica estreito** por causa de uma cicatriz na parede dele.
+## O que é estenose de uretra?
+
+É o estreitamento do canal da urina por uma cicatriz na parede da uretra. Causa jato fraco e pode ser confundida com próstata aumentada.
 
 Pode acontecer em homens de qualquer idade. Como os sintomas parecem com os da próstata aumentada, muitas vezes o diagnóstico demora.
 
@@ -551,6 +559,12 @@ A **uretroplastia** é a cirurgia que **reconstrói a uretra**. Dependendo do ca
 
 ---
 
+## Estenose de uretra tem cura?
+
+Tem tratamento. Estreitamentos curtos podem ser dilatados ou cortados por dentro, mas costumam voltar. A uretroplastia reconstrói o canal.
+
+---
+
 ## Quando procurar o urologista?
 
 Se o **jato de urina enfraqueceu**, se você **precisa fazer força para urinar** ou tem **infecções que se repetem** — principalmente se já usou sonda, fez cirurgia urológica ou sofreu pancada na região. **Se não conseguir urinar, procure um pronto atendimento.**
@@ -571,6 +585,7 @@ Se o **jato de urina enfraqueceu**, se você **precisa fazer força para urinar*
     coverImage: cover("bexiga-hiperativa-urgencia-urinaria-tratamento"),
     category: "Tratamentos",
     date: DATE,
+    updatedAt: "2026-12-23",
     readTime: "6 min de leitura",
     author,
     content: `
@@ -588,7 +603,7 @@ Acontece em **homens e mulheres** e fica mais comum com a idade. Muita gente ach
 - **Diário da bexiga**: por pelo menos 3 dias, você anota a que horas urinou, quanto urinou e quanto bebeu
 - **Ultrassom** para ver se a bexiga esvazia bem, quando necessário
 
-No homem, também é importante avaliar a **próstata**, porque o aumento dela pode causar ou piorar esses sintomas.
+No homem, também é importante [avaliar a próstata](/saude-da-prostata), porque o aumento dela pode causar ou piorar esses sintomas.
 
 ---
 
@@ -736,6 +751,7 @@ Se aparecer **secreção, ardência para urinar, feridas, verrugas ou dor nos te
     coverImage: cover("preenchimento-peniano-4-perguntas-antes-de-fazer"),
     category: "Saúde Sexual",
     date: "11 de Novembro de 2026",
+    updatedAt: "2026-12-23",
     readTime: "6 min de leitura",
     author,
     content: `
@@ -820,7 +836,7 @@ Uma boa decisão começa com **informação, não com promessa**. Desconfie de q
 
 O efeito do ácido hialurônico é **temporário**: o corpo absorve o produto aos poucos, e a duração varia de pessoa para pessoa. Isso também precisa entrar na conta antes de decidir.
 
-Na avaliação, eu ouço o que você busca, examino e explico **as possibilidades, os riscos e os limites** no seu caso. A decisão é sua, sem pressa e com sigilo. Para entender melhor o procedimento, veja a [página sobre preenchimento peniano](/preenchimento-peniano).
+Na avaliação, eu ouço o que você busca, examino e explico **as possibilidades, os riscos e os limites** no seu caso. A decisão é sua, sem pressa e com sigilo. Para entender melhor o procedimento, veja a [página sobre preenchimento peniano](/preenchimento-peniano). Se você está na capital, veja onde é feita a [avaliação para preenchimento em São Paulo](/preenchimento-peniano-sao-paulo).
 
 ---
 

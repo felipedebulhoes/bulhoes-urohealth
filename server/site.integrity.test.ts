@@ -54,7 +54,7 @@ describe("Integridade das páginas públicas", () => {
   it("oferece um CTA rastreado para a agenda da Doctoralia sem iframe incorporado", () => {
     const page = readFileSync(resolve(projectRoot, "client/src/pages/Agendamento.tsx"), "utf8");
 
-    expect(page).toContain('href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=agendamento&utm_campaign=agendamento_page"');
+    expect(page).toContain('href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=agendamento&utm_campaign=agendamento_page"');
     expect(page).toContain('target="_blank"');
     expect(page).toContain('rel="noopener noreferrer"');
     expect(page).toContain('trackDoctoraliaClick("agendamento_page")');

@@ -55,7 +55,7 @@ const mensHealthContent: Array<{
   href: string;
   Icon: IconType;
 }> = [
-  { id: "prostate-screening", category: "prevention", categoryLabel: "Prevenção", title: "Próstata e rastreamento", description: "Entenda como idade, histórico familiar e preferências orientam uma decisão individualizada.", href: "/educativo/cancer-de-prostata", Icon: ShieldCheck },
+  { id: "prostate-screening", category: "prevention", categoryLabel: "Prevenção", title: "Próstata e rastreamento", description: "Entenda como idade, histórico familiar e preferências orientam uma decisão individualizada.", href: "/educativo/cancer-prostata", Icon: ShieldCheck },
   { id: "healthy-aging", category: "prevention", categoryLabel: "Prevenção", title: "Saúde integral ao longo da vida", description: "Organize fatores cardiovasculares, metabólicos, hábitos e prevenção em uma mesma avaliação.", href: `${PROTOTYPE_BASE}/agendamento`, Icon: HeartPulse },
   { id: "erectile-health", category: "sexual", categoryLabel: "Sexual e hormonal", title: "Disfunção erétil", description: "Conheça causas possíveis, sinais associados e etapas de uma investigação responsável.", href: "/educativo/disfuncao-eretil", Icon: Activity },
   { id: "male-performance", category: "sexual", categoryLabel: "Sexual e hormonal", title: "Performance masculina", description: "Diferencie energia, libido, função sexual e saúde hormonal sem promessas simplificadoras.", href: "/andrologia-performance-masculina", Icon: Sparkles },

@@ -10,12 +10,15 @@ import AreaLandingPageTemplate, {
 const config: AreaLandingPageConfig = {
   campaignSlug: "avaliacao-urodinamica",
   path: "/avaliacao-urodinamica",
-  pageTitle: "Exame de Urodinâmica e Incontinência Urinária em SP e Campinas | Dr. Felipe de Bulhões",
+  pageTitle: "Bexiga hiperativa e urodinâmica em São Paulo e Campinas",
   pageDescription:
-    "Estudo urodinâmico completo e tratamento de incontinência urinária, bexiga hiperativa e obstrução prostática em São Paulo e Campinas. Exame conduzido com conforto, privacidade e precisão.",
-  medicalCondition: "Incontinência Urinária, Bexiga Hiperativa e Disfunções Miccionais",
+    "Urologista para bexiga hiperativa, hiperatividade do detrusor e incontinência: estudo urodinâmico de 30 a 40 minutos e tratamento em São Paulo e Campinas.",
+  medicalProcedure: "Estudo urodinâmico",
   heroBadge: "Urologia Funcional · Diagnóstico Urodinâmico de Precisão",
   heroTitle: "Estudo Urodinâmico e Tratamento das Disfunções Miccionais",
+  answerQuestion: "Que médico trata bexiga hiperativa e hiperatividade do detrusor?",
+  answerLead:
+    "O urologista. O estudo urodinâmico mede as contrações involuntárias da bexiga e orienta o tratamento, com atendimento em São Paulo e Campinas.",
   heroSubtitleHtml: (
     <>
       Avaliação funcional completa do trato urinário inferior ("o eletrocardiograma da bexiga") para

@@ -13,7 +13,7 @@ const config: AreaLandingPageConfig = {
   pageTitle: "Cirurgia Robótica em Urologia em SP e Campinas | Dr. Felipe de Bulhões",
   pageDescription:
     "Cirurgia robótica e videolaparoscópica em urologia em São Paulo e Campinas. Prostatectomia robótica, nefrectomia parcial e reconstruções com visão 3D, precisão milimétrica e rápida recuperação.",
-  medicalCondition: "Cirurgia Urológica Minimamente Invasiva e Robótica",
+  medicalProcedure: "Cirurgia robótica urológica",
   heroBadge: "Tecnologia Cirúrgica · Visão 3D HD e Preservação Funcional",
   heroTitle: "Cirurgia Robótica e Minimamente Invasiva em Urologia",
   heroSubtitleHtml: (

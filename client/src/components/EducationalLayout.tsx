@@ -30,6 +30,7 @@ interface EducationalLayoutProps {
   metaTitle?: string;
   metaDescription?: string;
   medicalCondition?: string;
+  medicalProcedure?: string;
   /** Resumo direto (2 ou 3 frases) mostrado logo abaixo da descrição. */
   answerSummary?: string;
   /** Cápsula de resposta: pergunta (H2) e resposta de 120 a 150 caracteres, sem link. */
@@ -49,6 +50,7 @@ export default function EducationalLayout({
   metaTitle,
   metaDescription,
   medicalCondition,
+  medicalProcedure,
   answerSummary,
   answerQuestion,
   answerLead,
@@ -61,7 +63,7 @@ export default function EducationalLayout({
     ? window.location.pathname.replace(/^\//, "").replace(/\//g, "-") || "home"
     : "educational";
 
-  const doctoraliaUrl = `https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=${pageSlug}`;
+  const doctoraliaUrl = `https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=educational&utm_campaign=${pageSlug}`;
   const whatsappCtaUrl = getWhatsAppUrl({ page: pageSlug });
 
   useEffect(() => {
@@ -98,6 +100,7 @@ export default function EducationalLayout({
         description={metaDescription || description}
         path={currentPath}
         medicalCondition={medicalCondition || title}
+        medicalProcedure={medicalProcedure}
       />
 
       {/* Cabeçalho único das páginas internas (logotipo /brand/logo-site-fundo-claro.png, busca e Agendar).

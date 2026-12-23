@@ -49,12 +49,14 @@ export default function BlogPost() {
       "Maio": "05", "Junho": "06", "Julho": "07", "Agosto": "08",
       "Setembro": "09", "Outubro": "10", "Novembro": "11", "Dezembro": "12",
     };
-    const match = dateStr.match(/(\d+)\s+de\s+(\w+)\s+de\s+(\d{4})/);
+    if (/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr;
+    const match = dateStr.match(/(\d+)\s+de\s+(\S+)\s+de\s+(\d{4})/);
     if (match) {
       const [, day, month, year] = match;
-      return `${year}-${months[month] || "01"}-${day.padStart(2, "0")}`;
+      const mm = months[month.charAt(0).toUpperCase() + month.slice(1).toLowerCase()];
+      return mm ? `${year}-${mm}-${day.padStart(2, "0")}` : "";
     }
-    return "2026-04-01";
+    return "";
   };
 
   return (
@@ -65,9 +67,8 @@ export default function BlogPost() {
         description={post.excerpt}
         slug={params.slug || ""}
         datePublished={parseDate(post.date)}
+        dateModified={post.updatedAt}
         coverImage={post.coverImage}
-        authorName={post.author.name}
-        authorCredentials={post.author.credentials}
         readTime={post.readTime}
         category={post.category}
       />
@@ -75,7 +76,7 @@ export default function BlogPost() {
       {/* Cabeçalho único das páginas internas; a trilha na capa substitui o antigo botão "Blog" */}
       <InternalHeader
         className="blog-editorial-header"
-        ctaHref={`https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=blog&utm_campaign=blog-header`}
+        ctaHref={`https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=blog&utm_campaign=blog-header`}
         onCtaClick={() => trackDoctoraliaClick("blog_post_header")}
         loadingText="Abrindo agenda…"
       />
@@ -126,6 +127,8 @@ export default function BlogPost() {
                   decoding="async"
                   src={post.author.avatar}
                   alt={post.author.name}
+                  width={48}
+                  height={48}
                   className="w-12 h-12 rounded-full object-cover border-2 border-[#B87333]/20"
                 />
                 <div>
@@ -239,7 +242,7 @@ export default function BlogPost() {
                 {/* Buttons */}
                 <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
                   <CTAButtonWithAnimation
-                    href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=blog&utm_campaign=blog-post" onClick={() => trackDoctoraliaClick("blog_post")}
+                    href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=blog&utm_campaign=blog-post" onClick={() => trackDoctoraliaClick("blog_post")}
                     target="_blank"
                     rel="noopener noreferrer"
                     loadingText="Abrindo agenda…"

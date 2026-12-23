@@ -61,6 +61,7 @@ const vasectomiaFAQs = [
 export default function Vasectomia() {
   return (
     <EducationalLayout
+      medicalProcedure="Vasectomia"
       title="Vasectomia: Guia Completo"
       subtitle="Contracepção Masculina Definitiva"
       description="Tudo o que você precisa saber sobre a vasectomia: indicações, preparo, como é realizada, pós-operatório, complicações e perguntas frequentes. Informações baseadas no AUA Vasectomy Guideline 2026."

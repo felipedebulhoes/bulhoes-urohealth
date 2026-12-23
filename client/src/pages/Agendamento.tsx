@@ -76,7 +76,7 @@ export default function Agendamento() {
               Escolha dia e horário no calendário da Doctoralia. Atendimento presencial em São Paulo e Campinas, ou por teleconsulta.
             </p>
             <CTAButtonWithAnimation
-                href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=agendamento&utm_campaign=agendamento_page"
+                href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=agendamento&utm_campaign=agendamento_page"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackDoctoraliaClick("agendamento_page")}
@@ -148,7 +148,7 @@ export default function Agendamento() {
           <p className="text-sm text-[#64748B] mb-6 text-center">Contato apenas por WhatsApp ou agendamento pelo Doctoralia.</p>
           <div className="grid sm:grid-cols-2 gap-4">
             <a
-              href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=page&utm_campaign=agendamento_outras"
+              href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=page&utm_campaign=agendamento_outras"
               target="_blank"
               rel="noopener noreferrer"
               className="bg-white dark:bg-card rounded-xl p-5 border border-[#1C3D5A]/6 hover:shadow-md transition-all text-center"

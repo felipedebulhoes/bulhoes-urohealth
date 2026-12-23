@@ -91,6 +91,46 @@ describe("runtime público portátil", () => {
     expect(rootFile.headers.get("cache-control")).toBe("public, max-age=0");
   });
 
+  it("guarda o logotipo por 30 dias e os ícones por 1 dia, sem cache nos arquivos de texto", async () => {
+    mkdirSync(join(staticDirectory, "brand"));
+    writeFileSync(join(staticDirectory, "brand", "logo-site-fundo-claro.png"), "png");
+    writeFileSync(join(staticDirectory, "favicon-32.png"), "png");
+    writeFileSync(join(staticDirectory, "llms.txt"), "# Dr. Felipe de Bulhões");
+
+    const logo = await fetch(`${baseUrl}/brand/logo-site-fundo-claro.png`);
+    const icon = await fetch(`${baseUrl}/favicon-32.png`);
+    const llms = await fetch(`${baseUrl}/llms.txt`);
+
+    expect(logo.status).toBe(200);
+    expect(logo.headers.get("cache-control")).toBe("public, max-age=2592000");
+    expect(icon.status).toBe(200);
+    expect(icon.headers.get("cache-control")).toBe("public, max-age=86400");
+    expect(llms.status).toBe(200);
+    expect(llms.headers.get("cache-control")).toBe("public, max-age=0");
+  });
+
+  it.each([
+    ["/canetas-emagrecedoras", "/guia-glp1"],
+    ["/index.html", "/"],
+    ["/educativo/cancer-de-prostata", "/educativo/cancer-prostata"],
+    ["/local/clinovi-moema", "/local/cult-med-vila-olimpia"],
+  ])("redireciona %s para %s com 301", async (from, to) => {
+    const response = await fetch(`${baseUrl}${from}`, { redirect: "manual" });
+
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe(to);
+  });
+
+  it("leva o endereço antigo em domínio alternativo ao destino final em um salto só", async () => {
+    const response = await fetch(`${baseUrl}/local/clinovi-moema`, {
+      redirect: "manual",
+      headers: { "x-forwarded-host": "www.felipebulhoes.com" },
+    });
+
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://felipebulhoes.com/local/cult-med-vila-olimpia");
+  });
+
   it("inclui os patches exigidos pelo pnpm antes da instalação no container", () => {
     const dockerfile = readFileSync(new URL("../Dockerfile", import.meta.url), "utf8");
 

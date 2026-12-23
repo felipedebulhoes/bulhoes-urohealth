@@ -23,7 +23,7 @@ export default function MobileBottomBar({ source = "homepage", whatsappMessage }
   const tabRef = useRef<HTMLDivElement>(null);
 
   const whatsappUrl = getWhatsAppUrl({ page: source });
-  const doctoraliaUrl = `https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=mobile-bar&utm_campaign=${source}`;
+  const doctoraliaUrl = `https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=mobile-bar&utm_campaign=${source}`;
 
   useEffect(() => {
     const handleScroll = () => {

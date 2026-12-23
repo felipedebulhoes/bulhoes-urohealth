@@ -249,9 +249,12 @@ export default function CalculosRenais() {
 
   return (
     <EducationalLayout
+      medicalCondition="Cálculo renal"
       title="Cálculos Renais"
       subtitle="Prevenção, Tratamentos e Cateter Duplo J"
       description="Entenda como prevenir cálculos renais, conheça as técnicas minimamente invasivas de tratamento e saiba tudo sobre o cateter duplo J."
+      answerQuestion="Pedra no rim sai sozinha?"
+      answerLead="Pedras de até cerca de 5 mm costumam sair pela urina. Pedras maiores, ou com infecção ou bloqueio do rim, em geral precisam de procedimento."
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">

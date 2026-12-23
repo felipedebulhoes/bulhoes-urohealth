@@ -132,9 +132,9 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     breadcrumb: "Termos de Uso",
   },
   "/vasectomia-sem-bisturi": {
-    title: "Vasectomia Sem Bisturi em SP e Campinas | Dr. Felipe de Bulhões",
+    title: "Vasectomia sem bisturi (sem corte) em SP e Campinas",
     description:
-      "Informações sobre vasectomia sem bisturi, avaliação individual e recuperação, com atendimento em São Paulo e Campinas.",
+      "Vasectomia sem bisturi, sem corte: micropunção sob anestesia local, 20 a 30 minutos, recuperação e espermograma de controle. Em São Paulo e Campinas.",
     image: OG_IMAGE_VASECTOMIA,
     imageAlt: "Vasectomia sem bisturi — Dr. Felipe de Bulhões",
     type: "website",
@@ -222,9 +222,9 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     breadcrumb: "Cirurgia robótica em urologia",
   },
   "/avaliacao-urodinamica": {
-    title: "Urodinâmica e Incontinência em SP | Dr. Felipe de Bulhões",
+    title: "Bexiga hiperativa e urodinâmica em São Paulo e Campinas",
     description:
-      "Estudo urodinâmico e tratamento de incontinência urinária, bexiga hiperativa e obstrução prostática em São Paulo e Campinas, com conforto e privacidade.",
+      "Urologista para bexiga hiperativa, hiperatividade do detrusor e incontinência: estudo urodinâmico de 30 a 40 minutos e tratamento em São Paulo e Campinas.",
     image: DEFAULT_OG_IMAGE,
     imageAlt: "Exame de urodinâmica e incontinência urinária — Dr. Felipe de Bulhões",
     type: "website",
@@ -301,6 +301,21 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
     description:
       "Ejaculação precoce tem tratamento. Entenda os tipos, as causas e as opções que o urologista discute na consulta, em linguagem simples. Dr. Felipe de Bulhões.",
   },
+  "/blog/vasectomia-campinas-guia-completo": {
+    title: "Vasectomia em Campinas: como é feita e onde fazer",
+    description:
+      "Vasectomia em Campinas com urologista: anestesia local, cerca de 20 a 30 minutos, recuperação e espermograma de controle. No Campinas Day Hospital, Cambuí.",
+  },
+  "/blog/hiperplasia-prostatica-benigna-tratamentos-modernos": {
+    title: "Medicamentos para HPB e cirurgias: quando usar cada um",
+    description:
+      "Remédios para próstata aumentada (HPB): alfa-bloqueadores como a tansulosina, finasterida e dutasterida, e quando a cirurgia entra. Diretrizes EAU 2026 e AUA.",
+  },
+  "/blog/estenose-de-uretra-sintomas-tratamento": {
+    title: "Estenose de uretra: estreitamento, sintomas e cirurgia",
+    description:
+      "Estenose é o estreitamento da uretra por uma cicatriz. Causa jato fraco e se confunde com próstata aumentada. Veja causas, exames e quando operar.",
+  },
   "/educativo/tratamentos-hpb": {
     title: "Tratamentos para próstata aumentada (HPB): opções",
     description:
@@ -332,9 +347,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Como saber se tem hipogonadismo: sintomas, 2 dosagens de testosterona pela manhã e quando a reposição é indicada. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/sindrome-metabolica": {
-    title: "Síndrome metabólica e testosterona no homem",
+    title: "Testosterona acelera o metabolismo? Síndrome metabólica",
     description:
-      "A relação entre síndrome metabólica, peso, testosterona e exercício físico na saúde masculina. Guia do urologista Dr. Felipe de Bulhões.",
+      "Testosterona baixa reduz massa muscular e metabolismo basal e favorece gordura abdominal. A relação com a síndrome metabólica e quando a reposição é indicada.",
   },
   "/educativo/procedimentos-andrologicos": {
     title: "Postectomia, vasectomia e varicocele: como são feitas",
@@ -419,7 +434,7 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
   "/local/cult-med-vila-olimpia": {
     title: "Urologista na Vila Olímpia: CULT Clinic | Particular",
     description:
-      "Dr. Felipe de Bulhões atende na CULT Clinic: Rua do Rocio, 199, 8º andar, Vila Olímpia, São Paulo. Consulta particular às segundas e quartas.",
+      "Dr. Felipe de Bulhões atende na CULT Clinic: Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia, São Paulo. Consulta particular às segundas e quartas.",
   },
   "/local/cemed-sao-luiz-campinas": {
     title: "Urologista em Campinas: CEMED Rede D'Or São Luiz",

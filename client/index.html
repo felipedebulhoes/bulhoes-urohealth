@@ -15,7 +15,7 @@
       #root > .initial-page-loader:not(:only-child) { display: none; }
     </style>
     <meta name="description" content="Dr. Felipe de Bulhões — Urologista em São Paulo e Campinas. Cirurgia robótica, endourologia e saúde do homem. Agende sua consulta." />
-    <meta name="keywords" content="urologista São Paulo, urologista Campinas, cirurgia robótica urológica, endourologia, saúde do homem, Dr. Felipe Bulhões" />
+    <meta name="keywords" content="urologista São Paulo, urologista Campinas, cirurgia robótica urológica, endourologia, saúde do homem, Dr. Felipe de Bulhões" />
     <meta name="author" content="Dr. Felipe de Bulhões Ojeda - CRM-SP 202291" />
     <meta name="robots" content="index, follow" />
     <link rel="canonical" href="https://felipebulhoes.com/" />
@@ -38,6 +38,7 @@
       "@type": "Physician",
       "@id": "https://felipebulhoes.com/#medico",
       "name": "Dr. Felipe de Bulhões Ojeda",
+      "alternateName": ["Dr. Felipe de Bulhões", "Felipe de Bulhões", "Felipe de Bulhões Ojeda", "Felipe de Bulhoes Ojeda"],
       "identifier": [
         {"@type": "PropertyValue", "propertyID": "CRM-SP", "value": "202291"},
         {"@type": "PropertyValue", "propertyID": "RQE Urologia", "value": "146538"},
@@ -46,7 +47,7 @@
       "description": "Urologista e Cirurgião Geral (TCBC) em São Paulo e Campinas, com atuação em cirurgia minimamente invasiva, robótica e endourologia.",
       "url": "https://felipebulhoes.com",
       "telephone": "+5511981124455",
-      "image": "https://felipebulhoes.com/manus-storage/og-banner-homepage-marrom-neutro_0212adec.png",
+      "image": "https://felipebulhoes.com/manus-storage/felipe-portrait_0e0693e4_be070ac1.webp",
       "medicalSpecialty": "Urologic",
       "jobTitle": "Urologista e Cirurgião Geral",
       "hasCredential": [
@@ -76,6 +77,16 @@
           "@type": "EducationalOrganization",
           "name": "Instituto D'Or de Ensino e Pesquisa (IDOR)",
           "description": "Residência em Urologia"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Faculdade de Medicina do ABC (FMABC)",
+          "description": "Cirurgia Geral, 2019–2021"
+        },
+        {
+          "@type": "CollegeOrUniversity",
+          "name": "Universidade Federal Fluminense (UFF)",
+          "description": "Graduação em Medicina, 2011–2017"
         }
       ],
       "memberOf": [
@@ -116,6 +127,7 @@
         {"@type": "MedicalProcedure", "name": "Urodinâmica"},
         {"@type": "MedicalProcedure", "name": "Vasectomia"},
         {"@type": "MedicalProcedure", "name": "Litotripsia a Laser"},
+        {"@type": "MedicalProcedure", "name": "Preenchimento peniano com ácido hialurônico"},
         {"@type": "MedicalProcedure", "name": "Teleconsulta"}
       ],
       "address": [
@@ -149,6 +161,12 @@
         {"@type": "City", "name": "Campinas"},
         {"@type": "Country", "name": "Brasil"}
       ],
+      "location": [
+        {"@id": "https://felipebulhoes.com/local/cult-med-vila-olimpia#clinica"},
+        {"@id": "https://felipebulhoes.com/local/campinas-day-hospital#clinica"},
+        {"@id": "https://felipebulhoes.com/local/cemed-sao-luiz-campinas#clinica"}
+      ],
+      "knowsLanguage": "pt-BR",
       "sameAs": [
         "https://www.instagram.com/drfelipebulhoes/",
         "https://www.youtube.com/@drfelipebulhoes",
@@ -172,7 +190,8 @@
       "url": "https://felipebulhoes.com/local/campinas-day-hospital",
       "employee": {"@id": "https://felipebulhoes.com/#medico"},
       "telephone": "+5511981124455",
-      "image": "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/campinas-day-hospital_47df2b14.jpg",
+      "image": "https://felipebulhoes.com/manus-storage/campinas-day-hospital_47df2b14_d5a9cb24.webp",
+      "hasMap": "https://maps.google.com/?q=Campinas+Day+Hospital",
       "medicalSpecialty": "Urologic",
       "address": {
         "@type": "PostalAddress",
@@ -229,6 +248,11 @@
       "url": "https://felipebulhoes.com/local/cult-med-vila-olimpia",
       "employee": {"@id": "https://felipebulhoes.com/#medico"},
       "telephone": "+5511981124455",
+      "image": [
+        "https://felipebulhoes.com/manus-storage/cult-med-vila-olimpia-recepcao_11-12.webp",
+        "https://felipebulhoes.com/manus-storage/cult-med-vila-olimpia-sala-procedimento_11-12.webp"
+      ],
+      "hasMap": "https://maps.google.com/?q=Rua+do+Rocio,+199,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo",
       "medicalSpecialty": "Urologic",
       "address": {
         "@type": "PostalAddress",
@@ -253,7 +277,7 @@
         },
         {
           "@type": "MedicalProcedure",
-          "name": "Preenchimento peniano"
+          "name": "Preenchimento peniano com ácido hialurônico"
         }
       ],
       "sameAs": [
@@ -264,17 +288,57 @@
     <script type="application/ld+json">
     {
       "@context": "https://schema.org",
+      "@type": "MedicalClinic",
+      "name": "Dr. Felipe de Bulhões — CEMED Rede D'Or São Luiz Campinas",
+      "description": "Consultório de Urologia do Dr. Felipe de Bulhões no CEMED, centro médico do Hospital e Maternidade São Luiz Campinas, da Rede D'Or.",
+      "@id": "https://felipebulhoes.com/local/cemed-sao-luiz-campinas#clinica",
+      "url": "https://felipebulhoes.com/local/cemed-sao-luiz-campinas",
+      "employee": {"@id": "https://felipebulhoes.com/#medico"},
+      "telephone": "+5511981124455",
+      "image": "https://felipebulhoes.com/manus-storage/sao-luiz-campinas-fachada_a326a12f.webp",
+      "hasMap": "https://www.google.com/maps/place/Hospital+e+Maternidade+S%C3%A3o+Luiz+Campinas/@-22.9023,-47.0633,17z",
+      "medicalSpecialty": "Urologic",
+      "address": {
+        "@type": "PostalAddress",
+        "streetAddress": "Av. Andrade Neves, 863, 4º andar",
+        "addressLocality": "Campinas",
+        "addressRegion": "SP",
+        "postalCode": "13013-161",
+        "addressCountry": "BR"
+      },
+      "openingHoursSpecification": [
+        {
+          "@type": "OpeningHoursSpecification",
+          "dayOfWeek": ["Friday"],
+          "opens": "13:00",
+          "closes": "17:00"
+        }
+      ],
+      "availableService": [
+        {
+          "@type": "MedicalProcedure",
+          "name": "Consulta Urológica"
+        },
+        {
+          "@type": "MedicalProcedure",
+          "name": "Urodinâmica"
+        }
+      ],
+      "sameAs": [
+        "https://www.rededorsaoluiz.com.br/encontre-um-medico/perfil/felipe-de-bulhoes-ojeda"
+      ]
+    }
+    </script>
+    <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
       "@type": "WebSite",
+      "@id": "https://felipebulhoes.com/#website",
       "name": "Dr. Felipe de Bulhões | Urologista",
       "url": "https://felipebulhoes.com",
       "description": "Site oficial do Dr. Felipe de Bulhões — Urologista e Cirurgião Geral em São Paulo e Campinas. Informações sobre saúde urológica, consultórios e agendamento.",
       "inLanguage": "pt-BR",
-      "publisher": {
-        "@type": "Physician",
-        "@id": "https://felipebulhoes.com/#medico",
-        "name": "Dr. Felipe de Bulhões Ojeda",
-        "url": "https://felipebulhoes.com"
-      }
+      "publisher": {"@id": "https://felipebulhoes.com/#medico"}
     }
     </script>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
@@ -325,9 +389,6 @@
       });
       gtag('config', 'GT-WVC2PLC3');
     </script>
-    <!-- Preconnect: CDN de imagens -->
-    <link rel="preconnect" href="https://d2xsxph8kpxj0f.cloudfront.net" crossorigin />
-    <link rel="dns-prefetch" href="https://d2xsxph8kpxj0f.cloudfront.net" />
     <!-- Preconnect: Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -336,8 +397,6 @@
     <link rel="preconnect" href="https://p.typekit.net" crossorigin />
     <!-- Preconnect: Google Analytics -->
     <link rel="preconnect" href="https://www.googletagmanager.com" />
-    <!-- Preload: Hero portrait (LCP image) -->
-    <link rel="preload" href="/manus-storage/felipe-portrait_0e0693e4_be070ac1.webp" as="image" type="image/webp" />
     <!-- Fontes da marca: Trajan Pro 3 (Adobe Fonts), Montserrat e Cormorant Garamond (Google Fonts).
          Carregadas sem bloquear a primeira pintura: o texto aparece com a fonte
          de reserva e troca quando a fonte chega. -->

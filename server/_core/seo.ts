@@ -45,11 +45,14 @@ export function getRequestHostname(
 /**
  * Returns the one-step SEO redirect for alternate domains and known malformed
  * URLs. A relative target keeps local development on the current host, while
- * alternate production hosts are consolidated on the canonical origin.
+ * alternate production hosts are consolidated on the canonical origin. Old
+ * addresses listed in `pageRedirects` go straight to their final page when the
+ * request arrives on an alternate host, instead of adding a second hop.
  */
 export function getSeoRedirectTarget(
   host: string | undefined,
-  originalUrl: string
+  originalUrl: string,
+  pageRedirects: Record<string, string> = {}
 ): string | null {
   const hostname = normalizeHostname(host);
   const url = new URL(originalUrl || "/", "https://request.invalid");
@@ -85,6 +88,9 @@ export function getSeoRedirectTarget(
   }
 
   if (!isAlternateHost && !hasPathFix) return null;
+
+  const finalPath = isAlternateHost ? pageRedirects[normalizeSitePath(normalizedPath)] : undefined;
+  if (finalPath) return `${CANONICAL_ORIGIN}${finalPath}`;
 
   const target = `${normalizedPath}${normalizedSearch}`;
   return isAlternateHost ? `${CANONICAL_ORIGIN}${target}` : target;

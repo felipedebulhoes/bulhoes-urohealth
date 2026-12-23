@@ -6,6 +6,7 @@
 import { motion } from "framer-motion";
 import { useEffect, useState } from "react";
 import EducationalLayout from "@/components/EducationalLayout";
+import { Link } from "wouter";
 import { FAQSchema } from "@/components/SchemaMarkup";
 import {
   Droplets, Shield, Activity, Dumbbell, Wrench, AlertTriangle,
@@ -230,6 +231,7 @@ export default function IncontinenciaUrinaria() {
 
   return (
     <EducationalLayout
+      medicalCondition="Incontinência urinária"
       title="Incontinência Urinária Masculina"
       subtitle="Causas, Diagnóstico e Tratamentos Baseados em Evidências"
       description="Guia completo sobre incontinência urinária masculina: tipos, classificação de gravidade, exercícios do assoalho pélvico, sling masculino e esfíncter urinário artificial. Baseado nas guidelines AUA 2024 e EAU 2026."
@@ -283,7 +285,7 @@ export default function IncontinenciaUrinaria() {
               <p>
                 O impacto psicossocial é profundo: constrangimento, isolamento social, limitação de atividades físicas, disfunção sexual
                 e depressão são consequências frequentes. A boa notícia é que existem <strong>tratamentos eficazes</strong> para todos os
-                graus de incontinência, desde exercícios simples até dispositivos cirúrgicos com altas taxas de sucesso.
+                graus de incontinência, desde exercícios simples até dispositivos cirúrgicos, indicados conforme a causa e a intensidade.{" "}Veja como é a <Link href="/avaliacao-urodinamica" className="underline hover:text-[#B87333]">consulta para incontinência urinária</Link>.
               </p>
             </div>
           </motion.div>

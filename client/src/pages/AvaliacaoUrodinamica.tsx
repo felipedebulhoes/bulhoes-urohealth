@@ -304,6 +304,17 @@ const config: AreaLandingPageConfig = {
     "O Dr. Felipe de Bulhões possui ampla experiência na condução e interpretação de estudos urodinâmicos e no manejo clínico e cirúrgico das disfunções miccionais masculinas e femininas — integrando o diagnóstico funcional preciso às terapias mais modernas para restaurar a continência e o conforto urinário.",
   faqs: [
     {
+      id: "faq-onde-fazer-urodinamica",
+      category: "procedimento",
+      question: "Onde o Dr. Felipe de Bulhões faz o exame de urodinâmica?",
+      answer:
+        "No Hospital Brasil (Rede D'Or), em Santo André, às terças-feiras à tarde. O exame precisa de pedido médico e é marcado pelo agendamento de exames da Rede D'Or: o exame já vem selecionado e, na etapa de local, basta escolher \"Hospital Brasil Santo André\" e procurar um horário de terça à tarde.",
+      link: {
+        href: "https://www.rededorsaoluiz.com.br/paciente/marcar-exame/?examem=782",
+        label: "Agendar urodinâmica pela Rede D'Or",
+      },
+    },
+    {
       id: "faq-preparo-urodinamica",
       category: "recuperacao",
       question: "Qual é o preparo necessário para fazer o exame de urodinâmica?",

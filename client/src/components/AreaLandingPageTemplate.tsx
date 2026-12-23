@@ -76,6 +76,8 @@ export interface AreaLandingFaqItem {
   category: Exclude<FaqCategoryKey, "todos">;
   question: string;
   answer: string;
+  /** Link externo opcional mostrado abaixo da resposta. */
+  link?: { href: string; label: string };
 }
 
 export interface AreaComparisonRow {
@@ -1641,6 +1643,16 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                           <p className="text-sm text-[#334155] leading-relaxed">
                             {item.answer}
                           </p>
+                          {item.link && (
+                            <a
+                              href={item.link.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              className="mt-3 inline-block text-sm font-semibold text-[#4A3A30] underline underline-offset-4 hover:text-[#2E2520]"
+                            >
+                              {item.link.label}
+                            </a>
+                          )}
                         </div>
                       </div>
                     </div>

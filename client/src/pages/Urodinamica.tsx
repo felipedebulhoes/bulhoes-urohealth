@@ -156,6 +156,28 @@ export default function Urodinamica() {
             </div>
           </motion.div>
 
+          {/* Onde fazer */}
+          <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5} className="mb-14">
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Onde fazer o exame de urodinâmica?</h2>
+            <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm">
+              <p className="text-sm text-[#334155] leading-relaxed mb-3">
+                O Dr. Felipe de Bulhões realiza a urodinâmica no <strong>Hospital Brasil (Rede D'Or), em Santo André</strong>, às <strong>terças-feiras à tarde</strong>. O exame precisa de pedido médico e é marcado pelo agendamento de exames da Rede D'Or.
+              </p>
+              <p className="text-sm text-[#334155] leading-relaxed mb-5">
+                No link abaixo, o exame já vem selecionado. Na etapa de local, escolha "Hospital Brasil Santo André" e procure um horário de terça à tarde.
+              </p>
+              <a
+                href="https://www.rededorsaoluiz.com.br/paciente/marcar-exame/?examem=782"
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-2 rounded-lg bg-[#2E2520] px-5 py-3 text-sm font-semibold text-[#F7F5F2] hover:bg-[#4A3A30] transition-colors"
+              >
+                Agendar urodinâmica pela Rede D'Or
+                <ChevronRight className="w-4 h-4" />
+              </a>
+            </div>
+          </motion.div>
+
           {/* O que a urodinâmica avalia */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">O que a Urodinâmica Pode Diagnosticar?</h2>

@@ -320,9 +320,9 @@ export default function CalculosRenais() {
                 <p>
                   O cateter duplo J (ou stent ureteral) é um tubo flexível de silicone ou poliuretano com extremidades em formato de "J" que é posicionado internamente entre o rim e a bexiga. Sua função é <strong>garantir a drenagem da urina</strong> do rim para a bexiga, prevenindo obstrução por fragmentos de cálculo, edema ou coágulos após procedimentos urológicos.
                 </p>
-                <h3>Por que é necessário?</h3>
+                <h3>Para que serve?</h3>
                 <p>
-                  Após a ureteroscopia com laser, o ureter pode apresentar edema (inchaço) que dificulta a passagem da urina. O cateter duplo J mantém o ureter aberto, previne a obstrução e permite que fragmentos residuais sejam eliminados. Também é utilizado em situações de emergência para desobstruir o rim em casos de cólica renal com infecção (sepse urinária).
+                  Nem toda cirurgia de pedra precisa do cateter. Quando ele é usado, é porque, após a ureteroscopia com laser, o ureter pode apresentar edema (inchaço) que dificulta a passagem da urina. O cateter duplo J mantém o ureter aberto, previne a obstrução e permite que fragmentos residuais sejam eliminados. Também é utilizado em situações de emergência para desobstruir o rim em casos de cólica renal com infecção (sepse urinária).
                 </p>
                 <h3>Quanto tempo permanece?</h3>
                 <p>
@@ -330,7 +330,7 @@ export default function CalculosRenais() {
                 </p>
                 <h3>Como é retirado?</h3>
                 <p>
-                  A retirada é realizada no consultório por <strong>cistoscopia</strong> — um procedimento rápido (1-2 minutos) com anestesia local (gel de lidocaína). Um cistoscópio fino é introduzido pela uretra e uma pinça remove o cateter sob visão direta.
+                  A retirada é realizada no consultório por <strong>cistoscopia</strong>, um procedimento rápido (1-2 minutos) com anestesia local (gel de lidocaína). Um cistoscópio fino é introduzido pela uretra e uma pinça remove o cateter sob visão direta.
                 </p>
               </div>
             </div>
@@ -347,7 +347,7 @@ export default function CalculosRenais() {
                       <li>• Sangue na urina (hematúria leve)</li>
                       <li>• Desconforto na bexiga ao final da micção</li>
                     </ul>
-                    <p className="text-[10px] text-[#4A3A30] mt-2 font-medium">Estes sintomas são normais e desaparecem após a retirada.</p>
+                    <p className="text-[10px] text-[#4A3A30] mt-2 font-medium">Estes sintomas são comuns e costumam melhorar após a retirada.</p>
                   </div>
                 </div>
               </div>

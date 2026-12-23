@@ -40,8 +40,8 @@ const config: AreaLandingPageConfig = {
     },
     {
       icon: ShieldCheck,
-      title: "> 99,85% de Eficácia",
-      desc: "Entre os métodos contraceptivos mais eficazes",
+      title: "Cerca de 1 gravidez em 2.000",
+      desc: "Risco descrito pela AUA (2026) depois do espermograma de controle",
     },
     {
       icon: Heart,
@@ -97,9 +97,9 @@ const config: AreaLandingPageConfig = {
     ],
     metrics: [
       {
-        metric: "> 99,85%",
-        label: "Índice de eficácia",
-        detail: "Confirmado pelo espermograma de controle pós-procedimento",
+        metric: "≈ 1 em 2.000",
+        label: "Risco de gravidez após o controle",
+        detail: "Diretriz de vasectomia da AUA (2026), com azoospermia ou raros espermatozoides imóveis no espermograma",
       },
       {
         metric: "20 a 30 min",

@@ -62,6 +62,7 @@ const PreenchimentoPeniano = lazy(() => import("./pages/PreenchimentoPeniano"));
 const UrologistaSaoPaulo = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.UrologistaSaoPaulo })));
 const PreenchimentoPenianoSaoPaulo = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.PreenchimentoPenianoSaoPaulo })));
 const DisfuncaoEretilCampinas = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.DisfuncaoEretilCampinas })));
+const UrologistaCampinas = lazy(() => import("./pages/SaoPauloPages").then((m) => ({ default: m.UrologistaCampinas })));
 const SaudeProstata = lazy(() => import("./pages/SaudeProstata"));
 const LitotripsiaCalculoRenal = lazy(() => import("./pages/LitotripsiaCalculoRenal"));
 const CirurgiaRoboticaUrologia = lazy(() => import("./pages/CirurgiaRoboticaUrologia"));
@@ -209,6 +210,7 @@ function Router() {
         <Route path={"/preenchimento-peniano"} component={PreenchimentoPeniano} />
         <Route path={"/preenchimento-peniano-sao-paulo"} component={PreenchimentoPenianoSaoPaulo} />
         <Route path={"/urologista-sao-paulo"} component={UrologistaSaoPaulo} />
+        <Route path={"/urologista-campinas"} component={UrologistaCampinas} />
         <Route path={"/disfuncao-eretil-campinas"} component={DisfuncaoEretilCampinas} />
         <Route path={"/saude-da-prostata"} component={SaudeProstata} />
         <Route path={"/litotripsia-calculo-renal"} component={LitotripsiaCalculoRenal} />

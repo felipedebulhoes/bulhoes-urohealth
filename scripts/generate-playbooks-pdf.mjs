@@ -1303,7 +1303,7 @@ const GUIDES = [
       <div class="section-block">
         <h2 class="section-title">3. Vasectomia Sem Bisturi (No-Scalpel Vasectomy): Contracepção Definitiva</h2>
         <p class="section-p">
-          Para o homem ou casal que já definiu seu planejamento familiar e deseja encerrar o uso de anticoncepcionais hormonais femininos ou DIU, a <strong>Vasectomia Sem Bisturi</strong> é o método contraceptivo mais seguro e eficaz da medicina (eficácia <strong>&gt; 99,8%</strong> após confirmação pelo espermograma).
+          Para o homem ou casal que já definiu seu planejamento familiar e deseja encerrar o uso de anticoncepcionais hormonais femininos ou DIU, a <strong>Vasectomia Sem Bisturi</strong> é um dos métodos contraceptivos mais eficazes: depois do espermograma de controle, a diretriz da AUA (2026) descreve risco de gravidez de cerca de 1 em 2.000. Nenhum método é 100% seguro.
         </p>
         <div class="two-col">
           <div class="col-card">

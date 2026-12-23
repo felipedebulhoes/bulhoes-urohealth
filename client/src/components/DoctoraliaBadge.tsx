@@ -53,23 +53,16 @@ function toIsoMonth(date: string): string {
   return number && year ? `${year}-${number}` : date;
 }
 
-// Dados estruturados da nota da Doctoralia. Vieram da antiga seção de depoimentos
+// Dados estruturados das opiniões da Doctoralia. Vieram da antiga seção de depoimentos
 // (retirada em 21/12/2026); as opiniões marcadas são só as que aparecem neste quadro.
-// Só leva o que acrescenta ao Physician do client/index.html (mesmo @id): nota e opiniões.
+// Só leva o que acrescenta ao Physician do client/index.html (mesmo @id): as opiniões.
+// Sem aggregateRating: ele exige a contagem de avaliações, que envelhece.
 function ReviewSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Physician",
     "@id": "https://felipebulhoes.com/#medico",
     name: "Dr. Felipe de Bulhões Ojeda",
-    aggregateRating: {
-      "@type": "AggregateRating",
-      ratingValue: "5.0",
-      bestRating: "5",
-      worstRating: "1",
-      ratingCount: "45",
-      reviewCount: "45",
-    },
     review: reviews.map((r) => ({
       "@type": "Review",
       author: { "@type": "Person", name: r.name.split(" · ")[0] },
@@ -114,7 +107,7 @@ export default function DoctoraliaBadge() {
               ))}
             </span>
           </div>
-          <p className="editorial-score-note">Mais de 40 opiniões verificadas na Doctoralia</p>
+          <p className="editorial-score-note">Opiniões verificadas de pacientes na Doctoralia</p>
           <a
             href={DOCTORALIA_PROFILE}
             target="_blank"

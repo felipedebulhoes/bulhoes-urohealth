@@ -6,6 +6,7 @@ import { motion, useInView } from "framer-motion";
 import { useRef } from "react";
 import { Link } from "wouter";
 import { blogPosts } from "@/lib/blogData";
+import BlogCover from "@/components/BlogCover";
 import { Calendar, Clock, ArrowRight } from "lucide-react";
 import { Button } from "@/components/ui/button";
 
@@ -61,16 +62,13 @@ export default function BlogPreviewSection() {
             <div className="group card-hover grid lg:grid-cols-2 gap-0 bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/8 overflow-hidden">
               {/* Image */}
               <div className="relative overflow-hidden aspect-[16/9] lg:aspect-auto">
-                <img loading="lazy"
+                <BlogCover
+                  variant="preview"
                   src={featured.coverImage}
-                  alt={featured.title}
+                  title={featured.title}
+                  category={featured.category}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-700"
                 />
-                <div className="absolute top-4 left-4">
-                  <span className="bg-[#B87333] text-white text-xs font-semibold px-3 py-1.5 rounded-md">
-                    {featured.category}
-                  </span>
-                </div>
               </div>
 
               {/* Content */}

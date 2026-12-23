@@ -4,7 +4,7 @@
  * Mostra contador visual de tempo antes do redirecionamento automático
  */
 import { useEffect, useState, useRef } from "react";
-import { trackWhatsAppClick, trackEvent } from "@/lib/analytics";
+import { trackWhatsAppClick } from "@/lib/analytics";
 import { originViaLine, withOriginRef } from "@/lib/tracking";
 import { MessageCircle } from "lucide-react";
 
@@ -19,18 +19,8 @@ export default function AgendarWhatsApp() {
 
   useEffect(() => {
     // Disparar eventos de conversão: contact_whatsapp + lead_whatsapp
+    // Uma chamada só: trackWhatsAppClick já envia os dois eventos.
     trackWhatsAppClick("redirect_page");
-    // Garantir disparo explícito dos dois eventos nomeados
-    trackEvent("contact_whatsapp", {
-      event_category: "contact",
-      contact_method: "whatsapp",
-      event_label: "redirect_page",
-    });
-    trackEvent("lead_whatsapp", {
-      event_category: "conversion",
-      contact_method: "whatsapp",
-      event_label: "redirect_page",
-    });
 
     // Construir URL do WhatsApp com mensagem personalizada
     // Código "(Ref: AR-00 · ORIGEM)" e linha "[via: …]" com a origem da visita.

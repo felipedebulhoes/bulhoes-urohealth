@@ -1,8 +1,15 @@
 import { describe, expect, it } from "vitest";
 import { readFileSync, readdirSync, statSync } from "node:fs";
-import { resolve } from "node:path";
+import { relative, resolve } from "node:path";
 
 const projectRoot = resolve(import.meta.dirname, "..");
+
+function collectSourceFiles(directory: string): string[] {
+  return readdirSync(directory).flatMap(entry => {
+    const path = resolve(directory, entry);
+    return statSync(path).isDirectory() ? collectSourceFiles(path) : [path];
+  });
+}
 
 function collectTsxFiles(directory: string): string[] {
   return readdirSync(directory).flatMap(entry => {
@@ -134,12 +141,8 @@ describe("Integridade das páginas públicas", () => {
     const blog = readFileSync(resolve(projectRoot, "client/src/pages/Blog.tsx"), "utf8");
     const blogPost = readFileSync(resolve(projectRoot, "client/src/pages/BlogPost.tsx"), "utf8");
     const calculos = readFileSync(resolve(projectRoot, "client/src/pages/CalculosRenais.tsx"), "utf8");
-    const varicocele = readFileSync(resolve(projectRoot, "client/src/pages/Varicocele.tsx"), "utf8");
     const cirurgiaRobotica = readFileSync(resolve(projectRoot, "client/src/pages/CirurgiaRobotica.tsx"), "utf8");
-    const peyronie = readFileSync(resolve(projectRoot, "client/src/pages/DoencaPeyronie.tsx"), "utf8");
     const incontinencia = readFileSync(resolve(projectRoot, "client/src/pages/IncontinenciaUrinaria.tsx"), "utf8");
-    const infertilidade = readFileSync(resolve(projectRoot, "client/src/pages/InfertilidadeMasculina.tsx"), "utf8");
-    const sindromeMetabolica = readFileSync(resolve(projectRoot, "client/src/pages/SindromeMetabolica.tsx"), "utf8");
     const cta = readFileSync(resolve(projectRoot, "client/src/components/CTAButtonWithAnimation.tsx"), "utf8");
     const scheduleBanner = readFileSync(resolve(projectRoot, "client/src/components/ScheduleBanner.tsx"), "utf8");
     const mobileBar = readFileSync(resolve(projectRoot, "client/src/components/MobileBottomBar.tsx"), "utf8");
@@ -227,12 +230,8 @@ describe("Integridade das páginas públicas", () => {
     expect(blogPost).toContain("editorial-cover-overlay");
     expect(calculos).toContain("educational-image-frame");
     expect(calculos).toContain("educational-inline-image");
-    expect(varicocele).toContain("educational-inline-image");
     expect(cirurgiaRobotica).toContain("educational-image-frame");
-    expect(peyronie).toContain("educational-image-frame");
     expect(incontinencia).toContain("educational-image-frame");
-    expect(infertilidade).toContain("educational-image-frame");
-    expect(sindromeMetabolica).toContain("educational-inline-image");
     expect(cta).toContain("schedule-cta--${variant}");
     expect(cta).toContain("tabIndex={disabled || isLoading ? -1 : undefined}");
     expect(scheduleBanner).toContain("prefers-reduced-motion: reduce");
@@ -675,5 +674,14 @@ describe("Integridade das páginas públicas", () => {
       const page = readFileSync(resolve(projectRoot, `client/src/pages/${file}.tsx`), "utf8");
       expect(page, file).toContain(`<GuideFAQ {...GUIDE_FAQS.${key}} />`);
     }
+  });
+
+  it("não aponta para o CDN antigo (cloudfront.net), que responde 403", () => {
+    const sourceRoot = resolve(projectRoot, "client/src");
+    const offenders = collectSourceFiles(sourceRoot)
+      .filter(file => readFileSync(file, "utf8").includes("cloudfront.net"))
+      .map(file => relative(sourceRoot, file));
+
+    expect(offenders).toEqual([]);
   });
 });

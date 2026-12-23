@@ -66,6 +66,7 @@ export const PUBLIC_STATIC_PATHS = [
   "/preenchimento-peniano",
   "/preenchimento-peniano-sao-paulo",
   "/urologista-sao-paulo",
+  "/urologista-campinas",
   "/disfuncao-eretil-campinas",
   "/saude-da-prostata",
   "/litotripsia-calculo-renal",

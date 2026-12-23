@@ -11,10 +11,6 @@ import {
   Scale, Flame, Clock, Shield, Check, AlertTriangle, Brain, Zap
 } from "lucide-react";
 
-const IMG = {
-  exercise: "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/exercise-testosterone_9500c26e.webp",
-};
-
 const criterios = [
   { name: "Circunferência abdominal", value: "≥ 94 cm (homens)", icon: <Scale className="w-4 h-4" /> },
   { name: "Triglicerídeos", value: "≥ 150 mg/dL", icon: <Activity className="w-4 h-4" /> },
@@ -202,11 +198,6 @@ export default function SindromeMetabolica() {
           <p className="text-center text-sm text-[#1C3D5A] dark:text-foreground/50 mb-10 max-w-2xl mx-auto">
             O exercício é a intervenção com maior impacto na síndrome metabólica e nos níveis de testosterona. A combinação de exercícios aeróbicos e de resistência oferece o máximo benefício.
           </p>
-
-          <div className="mb-8">
-            <img loading="lazy" src={IMG.exercise} alt="Exercício e testosterona" className="educational-inline-image w-full max-w-2xl mx-auto rounded-xl shadow-sm" />
-            <p className="text-xs text-[#1C3D5A] dark:text-foreground/40 text-center mt-3">O exercício de resistência é fundamental para manutenção da massa muscular e dos níveis de testosterona</p>
-          </div>
 
           <div className="space-y-6">
             {exerciseTypes.map((ex, i) => (

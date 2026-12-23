@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { SiteSearchButton } from "@/components/SiteSearch";
 import { blogPosts } from "@/lib/blogData";
+import BlogCover from "@/components/BlogCover";
 import { BlogSchema } from "@/components/SchemaMarkup";
 import { Calendar, CalendarCheck, Clock, ArrowRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
@@ -139,19 +140,14 @@ export default function Blog() {
                   <div className="bg-white dark:bg-card rounded-xl border border-[#1C3D5A]/8 overflow-hidden hover:shadow-xl hover:shadow-[#1C3D5A]/5 transition-all duration-500 hover:-translate-y-1">
                     {/* Cover image */}
                     <div className="relative overflow-hidden aspect-[16/9] editorial-cover-frame">
-                      <img
-                        loading="lazy"
-                        decoding="async"
+                      <BlogCover
+                        variant="card"
                         src={post.coverImage}
-                        alt={post.title}
+                        title={post.title}
+                        category={post.category}
                         className="editorial-cover-image w-full h-full object-cover"
                       />
                       <div className="editorial-cover-overlay" aria-hidden="true" />
-                      <div className="absolute top-4 left-4 z-10">
-                        <span className="bg-[#B87333] text-white text-xs font-semibold px-3 py-1.5 rounded-md">
-                          {post.category}
-                        </span>
-                      </div>
                     </div>
 
                     {/* Content */}

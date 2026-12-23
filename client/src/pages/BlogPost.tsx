@@ -12,6 +12,8 @@ import { Calendar, Clock, ArrowLeft, CalendarCheck, MessageCircle, Star } from "
 import { buttonVariants } from "@/components/ui/button";
 import LightMarkdown from "@/components/LightMarkdown";
 import { ArticleSchema } from "@/components/SchemaMarkup";
+import BlogCover from "@/components/BlogCover";
+import { getPageMetadata } from "@shared/pageMetadata";
 import { getWhatsAppUrl } from "@/lib/tracking";
 import { CTAButtonWithAnimation } from "@/components/CTAButtonWithAnimation";
 import SocialShareButtons from "@/components/SocialShareButtons";
@@ -68,7 +70,7 @@ export default function BlogPost() {
         slug={params.slug || ""}
         datePublished={parseDate(post.date)}
         dateModified={post.updatedAt}
-        coverImage={post.coverImage}
+        coverImage={post.coverImage ?? getPageMetadata(`/blog/${post.slug}`).image}
         readTime={post.readTime}
         category={post.category}
       />
@@ -86,12 +88,12 @@ export default function BlogPost() {
         initial={false}
         className="relative h-[40vh] lg:h-[50vh] overflow-hidden editorial-cover-frame"
       >
-        <img
+        <BlogCover
+          variant="hero"
           loading="eager"
-          fetchPriority="high"
-          decoding="async"
           src={post.coverImage}
-          alt={post.title}
+          title={post.title}
+          category={post.category}
           className="editorial-cover-image w-full h-full object-cover"
         />
         <div className="editorial-cover-overlay" aria-hidden="true" />

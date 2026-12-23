@@ -25,7 +25,7 @@ import {
 
 
 import { hasAnalyticsConsent, hasMarketingConsent } from "./consent";
-import { shouldSendAdsConversion } from "./analytics";
+import { shouldSendAdsConversion, shouldSendGa4Event } from "./analytics";
 
 // ===== CONFIGURAÇÃO =====
 const GOOGLE_ADS_ID = "AW-18050357375";
@@ -428,7 +428,9 @@ declare global {
 
 function fireGA4Event(eventName: string, params: Record<string, string | number | boolean | undefined>) {
   if (typeof window === "undefined" || !window.gtag || !hasAnalyticsConsent()) return;
-  
+  // O mesmo clique também passa pelo onClick do botão: cada evento vai uma vez só.
+  if (!shouldSendGa4Event(eventName)) return;
+
   // Anexar dados de atribuição e métricas de engajamento ao evento
   const attribution = getAttribution();
   const engagementData = getEngagementMetrics();
@@ -575,10 +577,14 @@ export function sanitizeLinkUrl(href: string): string {
 /**
  * Inicializa listener global de cliques para captura automática de eventos de contato.
  * Funciona como fallback — captura cliques em links de contato mesmo sem onClick explícito.
- * Deve ser chamado uma vez no carregamento da página.
+ * Pode ser chamado mais de uma vez (o App chama a cada troca de rota): o ouvinte
+ * é registrado uma vez só.
  */
+let globalContactListenerReady = false;
+
 export function initGlobalContactListener(): void {
-  if (typeof window === "undefined") return;
+  if (typeof window === "undefined" || globalContactListenerReady) return;
+  globalContactListenerReady = true;
 
   const handleClick = (e: MouseEvent) => {
     // Encontrar o link mais próximo (pode ser o target ou um pai)
@@ -588,9 +594,8 @@ export function initGlobalContactListener(): void {
     const eventType = getContactEventType(target.href);
     if (!eventType) return;
 
-    // Verificar se já foi rastreado por onClick explícito (evitar duplicação)
-    if (target.dataset.tracked === "true") return;
-
+    // A repetição com o onClick do botão é barrada por clique, em
+    // shouldSendGa4Event (GA4) e shouldSendAdsConversion (Google Ads).
     fireGA4Event(eventType, {
       event_category: "conversion",
       event_label: `global_${window.location.pathname.replace(/\//g, "_")}`,
@@ -611,8 +616,8 @@ export function initGlobalContactListener(): void {
     }
   };
 
-  // Usar capture phase para pegar antes da navegação
-  document.addEventListener("click", handleClick, true);
+  // Fase de bolha: o onClick do botão (com a origem) dispara antes; este ouvinte só cobre links sem onClick.
+  document.addEventListener("click", handleClick);
 }
 
 // ===== WHATSAPP PARAMETRIZADO =====

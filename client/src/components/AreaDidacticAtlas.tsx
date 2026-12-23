@@ -868,7 +868,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
       },
       {
         tag: "Figura 2 · Tripla Barreira e Preservação Hormonal",
-        viewLabel: "Eficácia > 99,85%",
+        viewLabel: "Falha rara (AUA 2026)",
         title: "Oclusão Apenas do Ducto Deferente (Testosterona Livre no Sangue)",
         description: (
           <>
@@ -890,7 +890,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             {/* Barreira de Fáscia Interposta no centro */}
             <rect x="196" y="72" width="28" height="56" rx="8" fill="#B7C0A1" fillOpacity="0.3" stroke="#B7C0A1" strokeWidth="2" />
             <text x="210" y="56" textAnchor="middle" fill="#B7C0A1" fontSize="10" fontWeight="700">
-              Tripla Barreira: Cauterização + Interposição Fascial (&gt;99,85%)
+              Tripla Barreira: Cauterização + Interposição Fascial
             </text>
 
             {/* Vasos Sanguíneos Testiculares (Testosterona) Intactos Abaixo */}

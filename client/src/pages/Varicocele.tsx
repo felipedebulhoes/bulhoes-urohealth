@@ -281,8 +281,7 @@ export default function Varicocele() {
               </div>
               <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground">O que é Varicocele?</h2>
             </div>
-            <div className="grid md:grid-cols-2 gap-8 items-start">
-              <div className="space-y-4">
+            <div className="space-y-4">
                 <p className="text-gray-700 dark:text-foreground leading-relaxed">
                   A <strong>varicocele</strong> é a dilatação anormal das veias do <strong>plexo pampiniforme</strong> no escroto — a rede de veias que drena o sangue dos testículos. É semelhante às varizes que ocorrem nas pernas, mas localizada no escroto.
                 </p>
@@ -293,19 +292,6 @@ export default function Varicocele() {
                   A varicocele ocorre predominantemente do <strong>lado esquerdo</strong> (85-90% dos casos), devido à anatomia da veia espermática esquerda, que drena em ângulo reto na veia renal esquerda, criando maior pressão hidrostática. Pode ser bilateral em 10-15% dos casos.
                 </p>
               </div>
-              <div className="bg-gray-50 dark:bg-card rounded-2xl p-6 border border-gray-200 dark:border-border">
-                <img
-                  loading="lazy"
-                  decoding="async"
-                  src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/edu-varicocele-hero-599XQPQfjE7X8GrKiTmeJT.webp"
-                  alt="Ilustração anatômica da varicocele"
-                  className="educational-inline-image w-full rounded-xl"
-                />
-                <p className="text-sm text-gray-500 dark:text-muted-foreground mt-3 text-center">
-                  Comparação entre lado com varicocele (esquerdo) e lado normal (direito)
-                </p>
-              </div>
-            </div>
           </motion.div>
         </div>
       </section>

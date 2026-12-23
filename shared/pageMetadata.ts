@@ -176,6 +176,15 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
     type: "website",
     breadcrumb: "Urologista em São Paulo",
   },
+  "/urologista-campinas": {
+    title: "Urologista em Campinas: consulta no Cambuí e no Centro",
+    description:
+      "Dr. Felipe de Bulhões, urologista em Campinas: Campinas Day Hospital (Cambuí) e CEMED São Luiz (Centro), às sextas. Consulta de cerca de 1 hora e teleconsulta.",
+    image: DEFAULT_OG_IMAGE,
+    imageAlt: "Dr. Felipe de Bulhões, urologista em Campinas",
+    type: "website",
+    breadcrumb: "Urologista em Campinas",
+  },
   "/disfuncao-eretil-campinas": {
     title: "Disfunção erétil em Campinas: urologista no Cambuí",
     description:
@@ -437,7 +446,7 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Dr. Felipe de Bulhões atende na CULT Clinic: Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia, São Paulo. Consulta particular às segundas e quartas.",
   },
   "/local/cemed-sao-luiz-campinas": {
-    title: "Urologista em Campinas: CEMED Rede D'Or São Luiz",
+    title: "CEMED Rede D'Or São Luiz Campinas: urologista no Centro",
     description:
       "Dr. Felipe de Bulhões atende no CEMED Rede D'Or São Luiz: Av. Andrade Neves, 863, Centro, Campinas. Consultas, cirurgias e exames urológicos.",
   },
@@ -469,7 +478,7 @@ const BLOG_TITLES: Record<string, string> = {
   "pedra-no-rim-o-que-fazer": "Pedra no rim: o que fazer",
   "quando-procurar-urologista": "10 sinais de que você deve procurar um urologista",
   "cirurgia-robotica-urologica": "Cirurgia robótica urológica: o que você precisa saber",
-  "urologista-campinas-quando-procurar": "Urologista em Campinas: quando procurar",
+  "urologista-campinas-quando-procurar": "Quando procurar um urologista em Campinas",
   "vasectomia-campinas-guia-completo": "Vasectomia em Campinas: guia completo",
   "cirurgia-robotica-urologia-campinas": "Cirurgia robótica em urologia em Campinas",
   "incontinencia-urinaria-pos-prostatectomia": "Incontinência urinária pós-prostatectomia",

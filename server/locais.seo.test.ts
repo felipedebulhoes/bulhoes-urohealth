@@ -41,7 +41,7 @@ describe("Locais depois da troca de 10/12/2026 (Clinovi sai, CULT Clinic Vila Ol
     }
     const llms = read("client/public/llms.txt");
     expect(llms).toContain("CULT Clinic Vila Olímpia");
-    expect(llms).toContain("Segundas e quartas, 14h às 21h");
+    expect(llms).toContain("Segundas e quartas, 14h às 20h");
   });
 
   it("o guia em PDF não cita mais Av. Paulista nem Pinheiros como consultório", () => {

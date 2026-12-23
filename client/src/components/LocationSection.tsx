@@ -36,7 +36,7 @@ const locations = [
     neighborhood: "Vila Olímpia, São Paulo - SP",
     cep: "CEP 04552-000",
     phone: "(11) 98112-4455",
-    hours: "Segundas e quartas, 14h às 21h",
+    hours: "Segundas e quartas, 14h às 20h",
     highlight: "Consulta e preenchimento peniano",
     insurances: null,
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],

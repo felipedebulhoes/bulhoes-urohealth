@@ -261,7 +261,7 @@ export default function Contato() {
                   <div>
                     <p className="font-semibold text-[#1C3D5A] dark:text-foreground">Horário de atendimento</p>
                     <p>Campinas Day Hospital: Sextas, 18h às 20h</p>
-                    <p>CULT Clinic Vila Olímpia: Segundas e quartas, 14h às 21h</p>
+                    <p>CULT Clinic Vila Olímpia: Segundas e quartas, 14h às 20h</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">

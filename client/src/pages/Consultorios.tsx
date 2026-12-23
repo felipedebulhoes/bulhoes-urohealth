@@ -60,7 +60,7 @@ const locations = [
     neighborhood: "Vila Olímpia, São Paulo - SP",
     cep: "CEP 04552-000",
     phone: "(11) 98112-4455",
-    hours: "Segundas e quartas, 14h às 21h",
+    hours: "Segundas e quartas, 14h às 20h",
     highlight: "Consulta e preenchimento peniano",
     description: "Consultório particular na Vila Olímpia, em São Paulo, onde são feitas as consultas e procedimentos de consultório, como o preenchimento peniano.",
     insurances: null,

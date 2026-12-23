@@ -297,26 +297,6 @@ export default function InfertilidadeMasculina() {
     >
       <FAQSchema questions={faqs.map(item => ({ question: item.q, answer: item.a }))} />
 
-      {/* Imagem Ilustrativa */}
-      <section className="py-10 bg-gray-50 dark:bg-card">
-        <div className="max-w-4xl mx-auto px-4">
-          <motion.div
-            initial={{ opacity: 0, y: 20 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            className="educational-image-frame rounded-2xl"
-          >
-            <img
-              loading="lazy"
-              decoding="async"
-              src="https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/infertilidade-masculina-hero-EmAjCVccuojobY99U9Eo5t.webp"
-              alt="Infertilidade masculina — diagnóstico e tratamento"
-              className="educational-inline-image w-full h-auto"
-            />
-          </motion.div>
-        </div>
-      </section>
-
       {/* Introdução */}
       <section className="py-16 bg-white dark:bg-card">
         <div className="max-w-4xl mx-auto px-4">

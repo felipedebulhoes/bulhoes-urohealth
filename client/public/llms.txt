@@ -8,6 +8,7 @@ Texto completo de todas as páginas, em um só arquivo: [llms-full.txt](https://
 
 - [Sobre](https://felipebulhoes.com/sobre): formação e áreas de atuação
 - [Urologista em São Paulo](https://felipebulhoes.com/urologista-sao-paulo): atendimento na Vila Olímpia (CULT Clinic)
+- [Urologista em Campinas](https://felipebulhoes.com/urologista-campinas): atendimento às sextas no Campinas Day Hospital (Cambuí) e no CEMED Rede D'Or São Luiz Campinas (Centro)
 - [Consultórios](https://felipebulhoes.com/consultorios): endereços e locais de atendimento
 - [Consulta e teleconsulta](https://felipebulhoes.com/consulta): R$ 1.000, cerca de 1 hora, retorno em até 30 dias incluso; sinal de R$ 300 na presencial
 - [Primeira consulta](https://felipebulhoes.com/primeira-consulta): como funciona
@@ -89,7 +90,7 @@ Texto completo de todas as páginas, em um só arquivo: [llms-full.txt](https://
 - [Pedra no rim](https://felipebulhoes.com/blog/pedra-no-rim-o-que-fazer): o que fazer na cólica renal
 - [Quando procurar um urologista](https://felipebulhoes.com/blog/quando-procurar-urologista): sinais de alerta
 - [Cirurgia robótica urológica](https://felipebulhoes.com/blog/cirurgia-robotica-urologica): como funciona
-- [Urologista em Campinas](https://felipebulhoes.com/blog/urologista-campinas-quando-procurar): quando procurar
+- [Quando procurar um urologista em Campinas](https://felipebulhoes.com/blog/urologista-campinas-quando-procurar): sinais e sintomas
 - [Vasectomia em Campinas](https://felipebulhoes.com/blog/vasectomia-campinas-guia-completo): guia do procedimento
 - [Cirurgia robótica em Campinas](https://felipebulhoes.com/blog/cirurgia-robotica-urologia-campinas): indicações
 - [Incontinência pós-prostatectomia](https://felipebulhoes.com/blog/incontinencia-urinaria-pos-prostatectomia): causas e tratamento

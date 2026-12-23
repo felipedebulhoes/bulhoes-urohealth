@@ -66,7 +66,7 @@ export function trackEvent(
   eventName: string,
   params?: Record<string, string | number | boolean>
 ) {
-  if (typeof window !== "undefined" && window.gtag && hasAnalyticsConsent()) {
+  if (typeof window !== "undefined" && window.gtag && hasAnalyticsConsent() && shouldSendGa4Event(eventName)) {
     window.gtag("event", eventName, params);
   }
 }
@@ -85,6 +85,24 @@ export function shouldSendAdsConversion(_sendTo: string, currentEvent: Event | u
   if (!currentEvent) return true;
   if (adsSentForClick.has(currentEvent)) return false;
   adsSentForClick.add(currentEvent);
+  return true;
+}
+
+/**
+ * A mesma trava, para o GA4. O ouvinte global e o onClick do botão mandavam o
+ * mesmo evento (ex.: lead_whatsapp) no mesmo clique. Aqui o mesmo clique manda
+ * cada nome de evento uma vez só. Nomes diferentes no mesmo clique passam.
+ * Sem clique em andamento (página de redirecionamento, chat, temporizador),
+ * nada é bloqueado.
+ */
+const ga4SentForClick = new WeakMap<Event, Set<string>>();
+
+export function shouldSendGa4Event(eventName: string, currentEvent: Event | undefined = currentClickEvent()): boolean {
+  if (!currentEvent) return true;
+  const sent = ga4SentForClick.get(currentEvent) ?? new Set<string>();
+  if (sent.has(eventName)) return false;
+  sent.add(eventName);
+  ga4SentForClick.set(currentEvent, sent);
   return true;
 }
 

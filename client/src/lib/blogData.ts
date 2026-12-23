@@ -5,7 +5,8 @@ export interface BlogPost {
   slug: string;
   title: string;
   excerpt: string;
-  coverImage: string;
+  /** Sem capa própria, a interface mostra a capa de reserva da marca. */
+  coverImage?: string;
   category: string;
   date: string;
   /** Data (AAAA-MM-DD) da última alteração real do conteúdo; sem alteração, fica vazio. */
@@ -33,8 +34,6 @@ export const blogPosts: BlogPost[] = [
     title: "A Importância da Saúde Urológica Preventiva: Por Que Não Esperar os Sintomas",
     excerpt:
       "Com mais de 71 mil novos casos de câncer de próstata por ano no Brasil, a prevenção urológica nunca foi tão importante. Entenda quando procurar o urologista e quais exames são essenciais.",
-    coverImage:
-      "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-preventive-health-eERcqbP5UDxHnJ5CDuPzr6.webp",
     category: "Prevenção",
     date: "29 de Março de 2026",
     readTime: "8 min de leitura",
@@ -480,8 +479,6 @@ A consulta urológica costuma ser simples e ajuda a encontrar problemas cedo. Em
     title: "Cirurgia Robótica Urológica: O Que Você Precisa Saber Sobre a Tecnologia Que Está Transformando a Urologia",
     excerpt:
       "A cirurgia robótica urológica oferece mais precisão, menos dor e recuperação mais rápida. Entenda como funciona, quais procedimentos podem ser realizados e por que essa tecnologia já é realidade no Brasil.",
-    coverImage:
-      "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-robotic-surgery-cover-E6WUHbvNsLa775YuR9Rt6F.webp",
     category: "Cirurgia Robótica",
     date: "29 de Março de 2026",
     updatedAt: "2026-12-23",
@@ -623,7 +620,7 @@ Se você tem indicação cirúrgica urológica, converse com seu urologista sobr
   {
     id: "4",
     slug: "urologista-campinas-quando-procurar",
-    title: "Urologista em Campinas: Quando Procurar e Como Escolher o Especialista",
+    title: "Quando Procurar um Urologista em Campinas e Como Escolher o Especialista",
     excerpt:
       "Saiba quando procurar um urologista em Campinas, quais condições são tratadas, como funciona a primeira consulta e por que o acompanhamento regular é essencial para a saúde masculina.",
     coverImage:
@@ -771,6 +768,8 @@ Seu atendimento é baseado nas diretrizes mais atualizadas das principais socied
 Se você mora em Campinas ou região e precisa de acompanhamento urológico, não espere os sintomas aparecerem. A prevenção é sempre o melhor caminho.
 
 **Agende pelo Doctoralia** ou envie uma mensagem pelo WhatsApp: **(11) 98112-4455** (apenas mensagens).
+
+Os dois locais, os horários e o valor estão na página do [urologista em Campinas](/urologista-campinas).
 
 ---
 
@@ -1089,8 +1088,6 @@ Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, ve
     title: "Incontinência Urinária Pós-Prostatectomia: Causas, Recuperação e Tratamentos Atuais",
     excerpt:
       "A incontinência urinária após a prostatectomia radical é uma preocupação comum entre pacientes com câncer de próstata. Entenda por que ocorre, qual a evolução esperada e quais tratamentos estão disponíveis segundo as guidelines EAU 2026 e AUA 2024.",
-    coverImage:
-      "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-incontinencia-pos-prostatectomia-KjcAV6cZhjVNVnCoLtrhUq.webp",
     category: "Pós-Operatório",
     date: "31 de Março de 2026",
     updatedAt: "2026-12-23",
@@ -1303,8 +1300,6 @@ Sim, de forma gradual. Caminhadas leves são recomendadas desde a primeira seman
     title: "PSA e Rastreamento do Câncer de Próstata: O Que Mudou em 2026",
     excerpt:
       "A AUA/SUO atualizou suas diretrizes de rastreamento do câncer de próstata em 2026. Entenda as novas recomendações sobre PSA, quando iniciar o rastreamento, o papel da ressonância magnética e os biomarcadores disponíveis.",
-    coverImage:
-      "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-psa-rastreamento-prostata-agLu4YHQhYamRq3TyanvEp.webp",
     category: "Prevenção",
     date: "1 de Abril de 2026",
     updatedAt: "2026-12-23",
@@ -1476,8 +1471,6 @@ Além do rastreamento de rotina, procure avaliação urológica se apresentar:
     title: "Hiperplasia Prostática Benigna (HPB): Dos Medicamentos às Técnicas Cirúrgicas Mais Modernas",
     excerpt:
       "A HPB afeta mais de 50% dos homens acima de 60 anos. Conheça todas as opções de tratamento disponíveis em 2026 — desde medicamentos até as técnicas cirúrgicas minimamente invasivas mais recentes, como enucleação a laser e iTIND.",
-    coverImage:
-      "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-hpb-tratamento-moderno-mQ7cu73ouQGoVjsg6ysiRu.webp",
     category: "Tratamentos",
     date: "1 de Abril de 2026",
     updatedAt: "2026-12-23",

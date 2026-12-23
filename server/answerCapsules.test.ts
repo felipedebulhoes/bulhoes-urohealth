@@ -88,6 +88,7 @@ describe("cápsulas de resposta", () => {
     "/educativo/biopsia-prostata",
     "/educativo/litotripsia-laser",
     "/disfuncao-eretil-campinas",
+    "/urologista-campinas",
     "/litotripsia-calculo-renal",
     "/educativo/sindrome-metabolica",
     "/vasectomia-sem-bisturi",

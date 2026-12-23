@@ -149,6 +149,62 @@ describe("Google Ads: um clique conta uma vez só", () => {
   });
 });
 
+describe("GA4: o mesmo clique manda cada evento uma vez só", () => {
+  it("mesmo clique e mesmo nome: a segunda chamada é barrada", async () => {
+    const { shouldSendGa4Event } = await import("../client/src/lib/analytics");
+    const clique = { type: "click" } as Event;
+    expect(shouldSendGa4Event("lead_whatsapp", clique)).toBe(true);
+    expect(shouldSendGa4Event("lead_whatsapp", clique)).toBe(false);
+    expect(shouldSendGa4Event("lead_whatsapp", clique)).toBe(false);
+  });
+
+  it("mesmo clique e nomes diferentes: os dois passam", async () => {
+    const { shouldSendGa4Event } = await import("../client/src/lib/analytics");
+    const clique = { type: "click" } as Event;
+    expect(shouldSendGa4Event("contact_whatsapp", clique)).toBe(true);
+    expect(shouldSendGa4Event("lead_whatsapp", clique)).toBe(true);
+    expect(shouldSendGa4Event("contact_whatsapp", clique)).toBe(false);
+  });
+
+  it("sem clique em andamento, nada é barrado", async () => {
+    const { shouldSendGa4Event } = await import("../client/src/lib/analytics");
+    expect(shouldSendGa4Event("lead_whatsapp", undefined)).toBe(true);
+    expect(shouldSendGa4Event("lead_whatsapp", undefined)).toBe(true);
+  });
+
+  it("cliques diferentes contam cada um", async () => {
+    const { shouldSendGa4Event } = await import("../client/src/lib/analytics");
+    const primeiroClique = { type: "click" } as Event;
+    const segundoClique = { type: "click" } as Event;
+    expect(shouldSendGa4Event("lead_whatsapp", primeiroClique)).toBe(true);
+    expect(shouldSendGa4Event("lead_whatsapp", segundoClique)).toBe(true);
+  });
+
+  it("a trava do GA4 não gasta a trava do Google Ads no mesmo clique", async () => {
+    const { shouldSendGa4Event, shouldSendAdsConversion } = await import("../client/src/lib/analytics");
+    const clique = { type: "click" } as Event;
+    expect(shouldSendGa4Event("lead_whatsapp", clique)).toBe(true);
+    expect(shouldSendAdsConversion("AW-teste/rotulo-ga4", clique)).toBe(true);
+    expect(shouldSendAdsConversion("AW-teste/rotulo-ga4", clique)).toBe(false);
+  });
+});
+
+describe("GA4: o evento do botão vence o do ouvinte geral", () => {
+  it("o ouvinte geral de cliques fica na fase de bolha, depois do onClick do botão", async () => {
+    const fs = await import("node:fs");
+    const tracking = fs.readFileSync("client/src/lib/tracking.ts", "utf8");
+    expect(tracking).toContain('document.addEventListener("click", handleClick);');
+    expect(tracking).not.toContain('document.addEventListener("click", handleClick, true)');
+  });
+
+  it("a página de redirecionamento da Doctoralia não repete os eventos", async () => {
+    const fs = await import("node:fs");
+    const pagina = fs.readFileSync("client/src/pages/AgendarDoctoralia.tsx", "utf8");
+    expect(pagina).toContain('trackDoctoraliaClick("redirect_page")');
+    expect(pagina).not.toContain("trackEvent(");
+  });
+});
+
 describe("Google Ads: só o clique no WhatsApp vira conversão", () => {
   it("usa o rótulo novo e nenhum outro envio leva o rótulo removido", async () => {
     const fs = await import("node:fs");

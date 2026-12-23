@@ -196,7 +196,7 @@ const config: AreaLandingPageConfig = {
         title: "Retirada Rápida do Cateter Duplo J (Quando Utilizado)",
         duration: "Em minutos",
         description:
-          "Quando o stent protetor interno é necessário por poucos dias, sua retirada é rápida, simples e indolor.",
+          "Quando o stent protetor interno é necessário por poucos dias, sua retirada é feita pela uretra, em procedimento rápido.",
       },
       {
         step: "06",
@@ -328,7 +328,7 @@ const config: AreaLandingPageConfig = {
       category: "recuperacao",
       question: "Sempre é necessário colocar o cateter Duplo J após a cirurgia a laser?",
       answer:
-        "Em muitos procedimentos endoscópicos utilizamos um cateter ureteral temporário (Duplo J) por alguns dias para garantir que o inchaço natural do ureter não bloqueie a passagem da urina após o laser. Utilizamos cateteres modernos e prescrevemos medicações específicas para minimizar o desconforto, retirando-o rapidamente assim que a via urinária cicatriza.",
+        "Não, nem sempre. Em casos sem complicação, as diretrizes permitem dispensar o cateter Duplo J após a ureteroscopia a laser. Quando ele é usado, é temporário, e o tempo de permanência depende do caso. Enquanto o cateter está no lugar, há medicações que aliviam o desconforto.",
     },
     {
       id: "faq-laser-doi",
@@ -349,7 +349,7 @@ const config: AreaLandingPageConfig = {
     guideLinkHref: "/educativo/calculos-renais",
     guideLinkLabel: "Ler guia completo sobre Cálculos Renais",
     items: [
-      "European Association of Urology (EAU) Guidelines on Urolithiasis — Endourological Management and Metabolic Evaluation, 2025.",
+      "European Association of Urology (EAU) Guidelines on Urolithiasis: Endourological Management and Metabolic Evaluation, 2026.",
       "American Urological Association (AUA) / Endourological Society Guideline: Surgical Management of Stones.",
       "Sociedade Brasileira de Urologia (SBU) — Recomendações em Litíase Urinária e Ureterorrenololitotripsia Flexível.",
     ],

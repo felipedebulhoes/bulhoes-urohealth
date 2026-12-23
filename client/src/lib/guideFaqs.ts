@@ -58,8 +58,13 @@ export const GUIDE_FAQS = {
         answer:
           "Beber água para urinar cerca de 2,5 litros por dia, reduzir sal e excesso de proteína animal e manter o cálcio normal na alimentação. Quem já teve pedras repetidas deve fazer investigação metabólica, com exames de sangue e urina de 24 horas.",
       },
+      {
+        question: "O que é o cateter duplo J e quanto tempo ele fica?",
+        answer:
+          "O duplo J é um tubo fino entre o rim e a bexiga que mantém a urina drenando após a cirurgia de pedra. É temporário e nem sempre é necessário. Ele é flexível e fica dentro do ureter. Em ureteroscopia sem complicação, as diretrizes da EAU e da AUA de 2026 permitem dispensar o cateter. Quando ele é usado, o tempo depende do caso e é definido pelo cirurgião. Enquanto está no lugar, pode causar desconforto para urinar, e há remédios que aliviam, como os alfa-bloqueadores. A retirada é feita pela uretra, na data marcada, e o cateter não deve ficar além dela.",
+      },
     ],
-    sources: "EAU Guidelines on Urolithiasis 2025.",
+    sources: "EAU Guidelines on Urolithiasis 2026; AUA Guideline: Surgical Management of Kidney and Ureteral Stones 2026.",
   },
   hipogonadismo: {
     items: [

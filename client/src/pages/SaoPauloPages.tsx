@@ -3,6 +3,7 @@
  *  - /urologista-sao-paulo
  *  - /preenchimento-peniano-sao-paulo
  *  - /disfuncao-eretil-campinas
+ *  - /urologista-campinas
  *
  * As páginas gerais (/preenchimento-peniano, /local/...) explicam o assunto e
  * cada consultório; estas respondem "onde, como agendar e quanto custa a
@@ -130,12 +131,18 @@ function FaqList({ items }: { items: Faq[] }) {
   );
 }
 
-function DoctorCard({ text }: { text: string }) {
+function DoctorCard({
+  text,
+  alt = "Dr. Felipe de Bulhões, urologista em São Paulo",
+}: {
+  text: string;
+  alt?: string;
+}) {
   return (
     <div className="flex items-start gap-4 rounded-xl border border-[#2E2520]/10 bg-white dark:bg-card p-5">
       <img
         src="/manus-storage/instagram_profile_bc867e99_9d4bb2af.webp"
-        alt="Dr. Felipe de Bulhões, urologista em São Paulo"
+        alt={alt}
         width={64}
         height={64}
         loading="lazy"
@@ -227,6 +234,14 @@ const UROLOGY_TOPICS = [
   { label: "Fertilidade e varicocele", href: "/educativo/varicocele" },
 ];
 
+// Os mesmos fatos da consulta valem para São Paulo e Campinas.
+const CONSULT_FACTS = [
+  { icon: Clock, color: "#B7C0A1", text: "Cerca de 1 hora com o Dr. Felipe de Bulhões, sem pressa para ouvir a sua história." },
+  { icon: Stethoscope, color: "#AFC1D0", text: "Exame físico quando indicado e explicação clara das opções." },
+  { icon: CheckCircle2, color: "#D9C58A", text: "Retorno em até 30 dias incluso, para ver os exames pedidos." },
+  { icon: CreditCard, color: "#D5B18D", text: "R$ 1.000, com sinal de R$ 300 para reservar. Pix ou cartão." },
+];
+
 const UROLOGY_FAQ: Faq[] = [
   {
     question: "Onde o Dr. Felipe de Bulhões atende em São Paulo?",
@@ -311,12 +326,7 @@ export function UrologistaSaoPaulo() {
 
       <Section title="Como é a consulta com o urologista?">
         <div className="grid sm:grid-cols-2 gap-4 mb-6">
-          {[
-            { icon: Clock, color: "#B7C0A1", text: "Cerca de 1 hora com o Dr. Felipe de Bulhões, sem pressa para ouvir a sua história." },
-            { icon: Stethoscope, color: "#AFC1D0", text: "Exame físico quando indicado e explicação clara das opções." },
-            { icon: CheckCircle2, color: "#D9C58A", text: "Retorno em até 30 dias incluso, para ver os exames pedidos." },
-            { icon: CreditCard, color: "#D5B18D", text: "R$ 1.000, com sinal de R$ 300 para reservar. Pix ou cartão." },
-          ].map(({ icon: Icon, color, text }) => (
+          {CONSULT_FACTS.map(({ icon: Icon, color, text }) => (
             <div key={text} className="flex items-start gap-3">
               <IconBadge>
                 <Icon className="w-3.5 h-3.5" style={{ color }} />
@@ -350,7 +360,11 @@ export function UrologistaSaoPaulo() {
           <Link href="/local/cemed-sao-luiz-campinas" className="underline underline-offset-4">
             CEMED Rede D&apos;Or São Luiz Campinas
           </Link>
-          . Veja todos os{" "}
+          . Veja a página do{" "}
+          <Link href="/urologista-campinas" className="underline underline-offset-4">
+            urologista em Campinas
+          </Link>{" "}
+          e todos os{" "}
           <Link href="/consultorios" className="underline underline-offset-4">
             consultórios
           </Link>
@@ -543,7 +557,7 @@ const CAMPINAS_PLACES = [
   {
     name: "CEMED Rede D'Or São Luiz Campinas",
     address: "Av. Andrade Neves, 863, 4º andar · Centro, Campinas - SP",
-    access: "Centro médico do Hospital São Luiz Campinas, da Rede D'Or.",
+    access: "Consultas às sextas-feiras, das 13h às 17h.",
     href: "/local/cemed-sao-luiz-campinas",
     map: "https://maps.google.com/?q=Av.+Andrade+Neves,+863,+Campinas",
   },
@@ -661,7 +675,10 @@ export function DisfuncaoEretilCampinas() {
       </Section>
 
       <Section title="Quem é o urologista que atende?">
-        <DoctorCard text="Urologista e cirurgião geral, Membro Titular do Colégio Brasileiro de Cirurgiões e membro da Sociedade Brasileira de Urologia. Formação no Instituto D'Or de Ensino e Pesquisa." />
+        <DoctorCard
+          alt="Dr. Felipe de Bulhões, urologista em Campinas"
+          text="Urologista e cirurgião geral, Membro Titular do Colégio Brasileiro de Cirurgiões e membro da Sociedade Brasileira de Urologia. Formação no Instituto D'Or de Ensino e Pesquisa."
+        />
         <div className="mt-5 flex flex-wrap gap-x-6 text-sm font-medium">
           <Link href="/consulta" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">
             Valor e reserva da consulta
@@ -682,6 +699,166 @@ export function DisfuncaoEretilCampinas() {
       <Footer />
       <div className="h-16 bg-[#2E2520] md:hidden" aria-hidden="true" />
       <MobileBottomBar source="disfuncao-eretil-campinas" />
+    </div>
+  );
+}
+
+// ---------------------------------------------------------------------------
+// /urologista-campinas
+// ---------------------------------------------------------------------------
+
+const CAMPINAS_UROLOGY_TOPICS = [
+  { label: "Próstata: PSA, exame e próstata aumentada", href: "/saude-da-prostata" },
+  { label: "Pedra no rim e cólica renal", href: "/litotripsia-calculo-renal" },
+  { label: "Vasectomia sem bisturi", href: "/vasectomia-sem-bisturi" },
+  { label: "Ereção, ejaculação e testosterona", href: "/andrologia-performance-masculina" },
+  { label: "Estética íntima e preenchimento peniano", href: "/preenchimento-peniano" },
+  { label: "Infecção urinária", href: "/educativo/infeccao-urinaria" },
+  { label: "Incontinência e exame urodinâmico", href: "/avaliacao-urodinamica" },
+  { label: "Câncer de próstata, bexiga, rim e testículo", href: "/uro-oncologia" },
+  { label: "Cirurgia robótica e minimamente invasiva", href: "/cirurgia-robotica-urologia" },
+  { label: "Fertilidade e varicocele", href: "/educativo/varicocele" },
+];
+
+const CAMPINAS_UROLOGY_FAQ: Faq[] = [
+  {
+    question: "Onde o Dr. Felipe de Bulhões atende em Campinas?",
+    answer:
+      "Às sextas-feiras, em dois locais. No CEMED Rede D'Or São Luiz Campinas, na Av. Andrade Neves, 863, 4º andar, Centro, das 13h às 17h. No Campinas Day Hospital, na Av. Benjamin Constant, 1991, Cambuí, das 18h às 20h, em consulta particular. Também há teleconsulta por vídeo e atendimento em São Paulo.",
+  },
+  {
+    question: "Quanto custa a consulta com urologista particular em Campinas?",
+    answer:
+      "A consulta custa R$ 1.000, presencial ou por vídeo. Na presencial, o sinal de R$ 300 reserva o horário e os R$ 700 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso.",
+  },
+  {
+    question: "Atende convênio em Campinas?",
+    answer:
+      "No Campinas Day Hospital, o atendimento é particular. Você recebe recibo para pedir reembolso ao seu plano; vale perguntar antes ao plano quanto ele reembolsa por consulta com urologista. No CEMED, o agendamento é feito pelo site da Rede D'Or São Luiz.",
+  },
+  {
+    question: "Quanto tempo dura a consulta?",
+    answer:
+      "Cerca de 1 hora, com conversa detalhada, exame físico quando indicado e explicação das opções de tratamento, com pedido de exames se for preciso.",
+  },
+  {
+    question: "Com que idade o homem deve ir ao urologista?",
+    answer:
+      "Em qualquer idade, quando há dúvida ou sintoma. Dúvidas sobre ereção, ejaculação, fertilidade, vasectomia, dor ou alteração na urina são motivo de consulta. A partir dos 45 a 50 anos entra também a conversa sobre a próstata e o PSA.",
+  },
+  {
+    question: "Como agendar a consulta em Campinas?",
+    answer:
+      "Pelo WhatsApp (11) 98112-4455, só mensagens, ou pela página de consulta, onde é possível pagar o sinal e reservar o horário.",
+  },
+];
+
+export function UrologistaCampinas() {
+  const meta = getPageMetadata("/urologista-campinas");
+  usePageMeta({ title: meta.title, description: meta.description });
+  const whatsappUrl = getWhatsAppUrl({
+    page: "urologista-campinas",
+    customMessage: "Olá! Vi a página do urologista em Campinas e gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.",
+  });
+
+  return (
+    <div className="min-h-screen bg-white dark:bg-background">
+      <InternalHeader ctaHref="/consulta" />
+      <MedicalPageSchema title={meta.title} description={meta.description} path="/urologista-campinas" />
+      <FAQSchema questions={CAMPINAS_UROLOGY_FAQ} />
+      <Hero
+        eyebrow="Campinas · Cambuí e Centro"
+        title="Urologista em Campinas"
+        lead="O Dr. Felipe de Bulhões atende em Campinas às sextas-feiras, no Campinas Day Hospital, no Cambuí, e no CEMED Rede D'Or São Luiz Campinas, no Centro. No Campinas Day Hospital, a consulta é particular, dura cerca de 1 hora e inclui o retorno para ver os exames."
+        whatsappUrl={whatsappUrl}
+        whatsappLabel="Agendar pelo WhatsApp"
+        trackId="urologista_campinas"
+      />
+
+      <Section title="Onde fica o consultório em Campinas?">
+        <PlacesGrid places={CAMPINAS_PLACES} />
+        <div className="mt-4 flex items-center gap-2 text-sm text-[#64748B]">
+          <IconBadge>
+            <Video className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} />
+          </IconBadge>
+          Mora longe ou fora de Campinas? A consulta também pode ser feita por vídeo, para todo o Brasil.
+        </div>
+        <p className="mt-4 text-sm text-[#4A3A30] dark:text-foreground/80">
+          Quando há indicação de cirurgia, ela é feita em Campinas, no Campinas Day Hospital, no CEMED Rede D&apos;Or São
+          Luiz Campinas ou no Hospital Vera Cruz. O local depende do procedimento e da preferência do paciente.
+        </p>
+      </Section>
+
+      <Section title="O que o urologista trata na consulta?" muted>
+        <div className="grid sm:grid-cols-2 gap-3">
+          {CAMPINAS_UROLOGY_TOPICS.map((topic) => (
+            <Link
+              key={topic.href}
+              href={topic.href}
+              className="group flex items-center gap-3 rounded-lg border border-[#2E2520]/10 bg-white dark:bg-card p-4 hover:border-[#B87333]/40 transition-colors"
+            >
+              <div className="w-7 h-7 rounded-md bg-[#B87333]/15 group-hover:bg-[#B87333]/25 transition-colors flex items-center justify-center shrink-0">
+                <Stethoscope className="w-3.5 h-3.5" style={{ color: "#D9C58A" }} />
+              </div>
+              <span className="text-sm text-[#2E2520] dark:text-foreground">{topic.label}</span>
+            </Link>
+          ))}
+        </div>
+      </Section>
+
+      <Section title="Como é a consulta com o urologista em Campinas?">
+        <div className="grid sm:grid-cols-2 gap-4 mb-6">
+          {CONSULT_FACTS.map(({ icon: Icon, color, text }) => (
+            <div key={text} className="flex items-start gap-3">
+              <IconBadge>
+                <Icon className="w-3.5 h-3.5" style={{ color }} />
+              </IconBadge>
+              <p className="text-base leading-relaxed text-[#4A3A30] dark:text-foreground/80">{text}</p>
+            </div>
+          ))}
+        </div>
+        <DoctorCard
+          alt="Dr. Felipe de Bulhões, urologista em Campinas"
+          text="Membro Titular do Colégio Brasileiro de Cirurgiões e membro da Sociedade Brasileira de Urologia. Formação no Instituto D'Or de Ensino e Pesquisa, em São Paulo."
+        />
+        <div className="mt-5 flex flex-wrap gap-x-6 text-sm font-medium">
+          <Link href="/primeira-consulta" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">
+            O que levar na primeira consulta
+          </Link>
+          <Link href="/blog/urologista-campinas-quando-procurar" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">
+            Quando procurar um urologista em Campinas
+          </Link>
+          <Link href="/disfuncao-eretil-campinas" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">
+            Disfunção erétil em Campinas
+          </Link>
+        </div>
+      </Section>
+
+      <Section title="Perguntas frequentes" muted>
+        <FaqList items={CAMPINAS_UROLOGY_FAQ} />
+      </Section>
+
+      <Section title="Também atende em São Paulo">
+        <p className="text-base leading-relaxed text-[#4A3A30] dark:text-foreground/80">
+          Às segundas e quartas, na{" "}
+          <Link href="/local/cult-med-vila-olimpia" className="underline underline-offset-4">
+            CULT Clinic
+          </Link>
+          , na Vila Olímpia. Veja a página do{" "}
+          <Link href="/urologista-sao-paulo" className="underline underline-offset-4">
+            urologista em São Paulo
+          </Link>{" "}
+          e todos os{" "}
+          <Link href="/consultorios" className="underline underline-offset-4">
+            consultórios
+          </Link>
+          .
+        </p>
+      </Section>
+
+      <Footer />
+      <div className="h-16 bg-[#2E2520] md:hidden" aria-hidden="true" />
+      <MobileBottomBar source="urologista-campinas" />
     </div>
   );
 }

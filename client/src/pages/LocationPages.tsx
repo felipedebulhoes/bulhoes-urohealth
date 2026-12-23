@@ -76,7 +76,7 @@ const locations: Record<string, LocationData> = {
     mapEmbed: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3675.5!2d-47.06!3d-22.89!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x0%3A0x0!2zMjLCsDUzJzI0LjAiUyA0N8KwMDMnMzYuMCJX!5e0!3m2!1spt-BR!2sbr!4v1",
     hours: ["Sexta-feira: 18h às 20h"],
     services: ["Consultas", "Cirurgias", "Urodinâmica", "Exames", "Procedimentos ambulatoriais"],
-    parking: "Estacionamento próprio gratuito",
+    parking: "Estacionamento próprio e conveniado",
     description: "O Campinas Day Hospital é um centro cirúrgico moderno e completo, equipado com tecnologia de ponta para procedimentos urológicos. Localizado no Cambuí em Campinas, oferece atendimento particular com pagamento via PIX, cartão de crédito ou débito, com estrutura para cirurgias ambulatoriais e internação de curta permanência.",
     metaTitle: getPageMetadata("/local/campinas-day-hospital").title,
     metaDescription: getPageMetadata("/local/campinas-day-hospital").description,
@@ -245,6 +245,12 @@ function LocationPage({ slug }: { slug: string }) {
                     <Link href="/urologista-sao-paulo" className="text-[#4A3A30] dark:text-[#C9B6A3] underline underline-offset-4">consulta com urologista em São Paulo</Link>{" "}
                     e como funciona o{" "}
                     <Link href="/preenchimento-peniano-sao-paulo" className="text-[#4A3A30] dark:text-[#C9B6A3] underline underline-offset-4">preenchimento peniano em São Paulo</Link>.
+                  </p>
+                )}
+                {(slug === "campinas-day-hospital" || slug === "cemed-sao-luiz-campinas") && (
+                  <p className="mt-4 text-[#334155] leading-relaxed">
+                    Veja também como é a{" "}
+                    <Link href="/urologista-campinas" className="text-[#4A3A30] dark:text-[#C9B6A3] underline underline-offset-4">consulta com urologista em Campinas</Link>.
                   </p>
                 )}
                 {loc.photos && loc.photos.length > 0 && (

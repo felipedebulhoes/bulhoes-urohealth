@@ -43,7 +43,7 @@ const SP_PLACES = [
   {
     name: "CULT Clinic Vila Olímpia",
     address: "Rua do Rocio, 199, conjunto 81, 8º andar · Vila Olímpia, São Paulo - SP",
-    access: "Consultas às segundas e quartas, das 14h às 21h.",
+    access: "Consultas às segundas e quartas, das 14h às 20h.",
     href: "/local/cult-med-vila-olimpia",
     map: "https://maps.google.com/?q=Rua+do+Rocio,+199,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo",
   },

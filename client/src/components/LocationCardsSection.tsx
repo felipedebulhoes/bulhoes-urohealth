@@ -40,7 +40,7 @@ const locations: LocationData[] = [
     address: "Rua do Rocio, 199, conjunto 81, 8º andar",
     neighborhood: "Vila Olímpia, São Paulo - SP",
     phone: "(11) 98112-4455",
-    hours: "Segundas e quartas, 14h às 21h",
+    hours: "Segundas e quartas, 14h às 20h",
     highlight: "Consulta e preenchimento peniano no mesmo consultório",
     payment: ["PIX", "Cartão de Crédito", "Cartão de Débito"],
     bookingUrl: DOCTORALIA_PROFILE,

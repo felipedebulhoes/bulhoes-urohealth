@@ -86,7 +86,7 @@ if (failures.length > 0) {
 const llmsHeader = [
   "# Dr. Felipe de Bulhões — Urologista (texto completo do site)",
   "",
-  "> Dr. Felipe de Bulhões Ojeda, urologista. CRM-SP 202291, RQE 146538 (Urologia), RQE 114019 (Cirurgia Geral). Locais: CULT Clinic Vila Olímpia (Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia, São Paulo; segundas e quartas, 14h às 21h; particular), Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí, Campinas; particular), CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas (Av. Andrade Neves, 863, Centro, Campinas) e teleconsulta para todo o Brasil. Conteúdo educativo; não substitui a consulta médica.",
+  "> Dr. Felipe de Bulhões Ojeda, urologista. CRM-SP 202291, RQE 146538 (Urologia), RQE 114019 (Cirurgia Geral). Locais: CULT Clinic Vila Olímpia (Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia, São Paulo; segundas e quartas, 14h às 20h; particular), Campinas Day Hospital (Av. Benjamin Constant, 1991, Cambuí, Campinas; particular), CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas (Av. Andrade Neves, 863, Centro, Campinas) e teleconsulta para todo o Brasil. Conteúdo educativo; não substitui a consulta médica.",
   "",
   `Índice resumido: ${SITE}/llms.txt`,
   `Gerado em: ${new Date().toISOString().slice(0, 10)}`,

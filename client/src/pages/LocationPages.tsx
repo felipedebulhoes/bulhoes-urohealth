@@ -94,7 +94,7 @@ const locations: Record<string, LocationData> = {
     phone: "(11) 98112-4455",
     mapUrl: "https://maps.google.com/?q=Rua+do+Rocio,+199,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo",
     mapEmbed: "https://www.google.com/maps?q=Rua+do+Rocio,+199,+Vila+Ol%C3%ADmpia,+S%C3%A3o+Paulo&output=embed",
-    hours: ["Segunda e quarta: 14h às 21h"],
+    hours: ["Segunda e quarta: 14h às 20h"],
     services: ["Consultas", "Teleconsulta", "Preenchimento peniano", "Acompanhamento pós-operatório"],
     parking: "Pergunte pelo WhatsApp as opções de estacionamento perto do consultório",
     description: "A CULT Clinic (área médica, a CULT Méd) fica na Rua do Rocio, 199, conjunto 81, na Vila Olímpia, em São Paulo. É onde o Dr. Felipe de Bulhões faz as consultas particulares na capital e procedimentos de consultório, como o preenchimento peniano. Pagamento no local por PIX ou cartão de crédito ou débito.",

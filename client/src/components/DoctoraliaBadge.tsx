@@ -6,7 +6,7 @@ import { Star } from "lucide-react";
 import { trackDoctoraliaClick } from "@/lib/analytics";
 
 const DOCTORALIA_PROFILE =
-  "https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas";
+  "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes";
 
 // Avaliações públicas copiadas do perfil na Doctoralia (conferidas em 13/11/2026).
 // Use somente textos que existam lá, com as iniciais exibidas pela plataforma.
@@ -55,43 +55,13 @@ function toIsoMonth(date: string): string {
 
 // Dados estruturados da nota da Doctoralia. Vieram da antiga seção de depoimentos
 // (retirada em 21/12/2026); as opiniões marcadas são só as que aparecem neste quadro.
+// Só leva o que acrescenta ao Physician do client/index.html (mesmo @id): nota e opiniões.
 function ReviewSchema() {
   const schema = {
     "@context": "https://schema.org",
     "@type": "Physician",
     "@id": "https://felipebulhoes.com/#medico",
     name: "Dr. Felipe de Bulhões Ojeda",
-    image:
-      "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/dr-felipe-hero-portrait_a1e2b3c4.webp",
-    url: "https://felipebulhoes.com",
-    telephone: "+5511981124455",
-    address: [
-      {
-        "@type": "PostalAddress",
-        streetAddress: "Rua do Rocio, 199, conjunto 81, 8º andar",
-        addressLocality: "São Paulo",
-        addressRegion: "SP",
-        postalCode: "04552-000",
-        addressCountry: "BR",
-      },
-      {
-        "@type": "PostalAddress",
-        streetAddress: "Av. Benjamin Constant, 1991",
-        addressLocality: "Campinas",
-        addressRegion: "SP",
-        postalCode: "13025-005",
-        addressCountry: "BR",
-      },
-      {
-        "@type": "PostalAddress",
-        streetAddress: "Av. Andrade Neves, 863, 4º andar",
-        addressLocality: "Campinas",
-        addressRegion: "SP",
-        postalCode: "13013-161",
-        addressCountry: "BR",
-      },
-    ],
-    medicalSpecialty: "Urologic",
     aggregateRating: {
       "@type": "AggregateRating",
       ratingValue: "5.0",
@@ -110,6 +80,11 @@ function ReviewSchema() {
         ratingValue: String(r.rating),
         bestRating: "5",
         worstRating: "1",
+      },
+      publisher: {
+        "@type": "Organization",
+        name: "Doctoralia",
+        url: "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes",
       },
     })),
   };

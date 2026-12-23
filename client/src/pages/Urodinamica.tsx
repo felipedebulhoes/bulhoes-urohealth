@@ -17,6 +17,7 @@ import {
   Zap,
 } from "lucide-react";
 import EducationalLayout from "@/components/EducationalLayout";
+import { Link } from "wouter";
 import { getPageMetadata } from "@shared/pageMetadata";
 
 const fadeUp = {
@@ -31,6 +32,7 @@ const fadeUp = {
 export default function Urodinamica() {
   return (
     <EducationalLayout
+      medicalProcedure="Estudo urodinâmico"
       title="Urodinâmica: O Que É, Como Funciona e Quando É Indicada"
       subtitle="Exame Especializado"
       description="Guia completo sobre o estudo urodinâmico: indicações, como é realizado, preparo, resultados e importância para o diagnóstico de disfunções do trato urinário inferior."
@@ -45,7 +47,7 @@ export default function Urodinamica() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
             <div className="bg-[#FCFAF7] border-l border-[#C9B6A3] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
-                O <strong>estudo urodinâmico</strong> é o exame padrão-ouro para avaliar o funcionamento do trato urinário inferior — bexiga e uretra. Ele mede como a bexiga armazena e esvazia a urina, identificando com precisão a causa de sintomas como incontinência, jato fraco, urgência miccional e retenção urinária. Segundo a <strong>EAU Guidelines 2026</strong>, a urodinâmica é indicada antes de procedimentos invasivos em situações específicas, e não de rotina para todos, ajudando a confirmar o diagnóstico e a planejar o tratamento.
+                O <strong>estudo urodinâmico</strong> é o exame padrão-ouro para avaliar o funcionamento do trato urinário inferior (bexiga e uretra). Ele mede como a bexiga armazena e esvazia a urina e ajuda a identificar a causa de sintomas como incontinência, jato fraco, urgência miccional e retenção urinária. Segundo a <strong>EAU Guidelines 2026</strong>, a urodinâmica é indicada antes de procedimentos invasivos em situações específicas, e não de rotina para todos, ajudando a confirmar o diagnóstico e a planejar o tratamento.{" "}Veja como é a <Link href="/avaliacao-urodinamica" className="underline hover:text-[#B87333]">consulta com exame de urodinâmica em São Paulo e Campinas</Link>.
               </p>
             </div>
           </motion.div>

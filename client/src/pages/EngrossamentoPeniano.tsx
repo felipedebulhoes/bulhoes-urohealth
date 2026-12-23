@@ -1,6 +1,6 @@
 import { getPageMetadata } from "@shared/pageMetadata";
 import EducationalLayout from "@/components/EducationalLayout";
-import { Card, CardContent, CardHeader, CardTitle } from "@/components/ui/card";
+import { Card, CardContent, CardHeader } from "@/components/ui/card";
 import { AlertCircle, ArrowRight, Check, CheckCircle, Clock, MapPin, MessageCircle, Shield, Users, X } from "lucide-react";
 import { Alert, AlertDescription } from "@/components/ui/alert";
 import { FaviconInjector } from "@/components/FaviconInjector";
@@ -107,7 +107,7 @@ export default function EngrossamentoPeniano() {
       description="Guia completo sobre engrossamento peniano com ácido hialurônico: técnica, segurança, eficácia e resultados baseados em evidências científicas."
       metaTitle={getPageMetadata("/educativo/engrossamento-peniano").title}
       metaDescription={getPageMetadata("/educativo/engrossamento-peniano").description}
-      medicalCondition="Engrossamento Peniano"
+      medicalProcedure="Preenchimento peniano com ácido hialurônico"
       authorPortrait
       answerQuestion="Como é feito o engrossamento peniano?"
       answerLead="Com ácido hialurônico aplicado por cânula, sob anestesia local, em 30 a 45 minutos no consultório. Aumenta a espessura, não o comprimento."
@@ -161,10 +161,10 @@ export default function EngrossamentoPeniano() {
           {/* Introdução */}
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>
+              <h2 className={GUIDE_TITLE}>
                 <span className={ICON_BOX} aria-hidden="true"><Users className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
-                Introdução
-              </CardTitle>
+                O que é o engrossamento peniano com ácido hialurônico?
+              </h2>
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-left">
               <p>
@@ -210,10 +210,10 @@ export default function EngrossamentoPeniano() {
         <div className="container max-w-3xl">
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>
+              <h2 className={GUIDE_TITLE}>
                 <span className={ICON_BOX} aria-hidden="true"><Shield className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
-                Anatomia e Técnica de Injeção
-              </CardTitle>
+                Onde o ácido hialurônico é aplicado no pênis?
+              </h2>
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-left">
               <p>
@@ -252,10 +252,10 @@ export default function EngrossamentoPeniano() {
         <div className="container max-w-3xl">
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>
+              <h2 className={GUIDE_TITLE}>
                 <span className={ICON_BOX} aria-hidden="true"><CheckCircle className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
-                Eficácia Clínica Baseada em Evidências
-              </CardTitle>
+                Quanto aumenta a circunferência nos estudos?
+              </h2>
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-left">
               <div className={NOTE_BOX}>
@@ -301,10 +301,10 @@ export default function EngrossamentoPeniano() {
         <div className="container max-w-3xl">
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>
+              <h2 className={GUIDE_TITLE}>
                 <span className={ICON_BOX} aria-hidden="true"><Shield className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
-                Perfil de Segurança
-              </CardTitle>
+                Quais são os riscos e as complicações?
+              </h2>
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-left">
               <div className={`${NOTE_BOX} ${ALERT_MARK}`}>
@@ -341,7 +341,7 @@ export default function EngrossamentoPeniano() {
           <div className="grid md:grid-cols-2 gap-x-10 gap-y-12">
             <Card className={GUIDE_CARD}>
               <CardHeader className="px-0">
-                <CardTitle className={GUIDE_TITLE}>Vantagens</CardTitle>
+                <h2 className={GUIDE_TITLE}>Quais são as vantagens do ácido hialurônico?</h2>
               </CardHeader>
               <CardContent className="px-0 space-y-4">
                 <div className="flex gap-3">
@@ -384,7 +384,7 @@ export default function EngrossamentoPeniano() {
 
             <Card className={GUIDE_CARD}>
               <CardHeader className="px-0">
-                <CardTitle className={GUIDE_TITLE}>Limitações</CardTitle>
+                <h2 className={GUIDE_TITLE}>Quais são as limitações?</h2>
               </CardHeader>
               <CardContent className="px-0 space-y-4">
                 <div className="flex gap-3">
@@ -433,10 +433,10 @@ export default function EngrossamentoPeniano() {
         <div className="container max-w-3xl">
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>
+              <h2 className={GUIDE_TITLE}>
                 <span className={ICON_BOX} aria-hidden="true"><Users className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
-                Candidatos Ideais
-              </CardTitle>
+                Quem pode fazer engrossamento peniano?
+              </h2>
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-left">
               <p>
@@ -487,10 +487,10 @@ export default function EngrossamentoPeniano() {
         <div className="container max-w-3xl">
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>
+              <h2 className={GUIDE_TITLE}>
                 <span className={ICON_BOX} aria-hidden="true"><Clock className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
-                O Procedimento Passo a Passo
-              </CardTitle>
+                O que acontece no dia do procedimento?
+              </h2>
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-left">
               <div className="space-y-6">
@@ -544,7 +544,7 @@ export default function EngrossamentoPeniano() {
         <div className="container max-w-3xl">
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>Cuidados Pós-Procedimento</CardTitle>
+              <h2 className={GUIDE_TITLE}>Quais são os cuidados depois do procedimento?</h2>
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-left">
               <div className="grid md:grid-cols-2 gap-4">
@@ -587,14 +587,14 @@ export default function EngrossamentoPeniano() {
         <div className="container max-w-3xl">
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>Perguntas Frequentes</CardTitle>
+              <h2 className={GUIDE_TITLE}>Perguntas frequentes sobre engrossamento peniano</h2>
             </CardHeader>
             <CardContent className="px-0">
               <div className="border-b border-[#E7E1DA] dark:border-white/15">
                 {faqItems.map((item, index) => (
                   <details key={index} className="group border-t border-[#E7E1DA] py-4 dark:border-white/15">
                     <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-4 font-semibold text-[#2E2520] dark:text-[#F7F5F2]">
-                      {item.question}
+                      <h3 className="inline font-sans text-base font-semibold">{item.question}</h3>
                       <span className="ml-2 shrink-0 text-xs text-[#8D7B6B] transition-transform duration-200 group-open:rotate-180" aria-hidden="true">▼</span>
                     </summary>
                     <p className="mt-3 text-sm text-gray-700 dark:text-gray-300 text-left">{item.answer}</p>
@@ -624,7 +624,7 @@ export default function EngrossamentoPeniano() {
           {/* Referências */}
           <Card className={GUIDE_CARD}>
             <CardHeader className="px-0">
-              <CardTitle className={GUIDE_TITLE}>Referências Científicas</CardTitle>
+              <h2 className={GUIDE_TITLE}>Referências científicas</h2>
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-sm">
               <div className="border-l border-[#C9B6A3] pl-4">
@@ -666,8 +666,8 @@ export default function EngrossamentoPeniano() {
             <AlertDescription className="text-[#4A3A30] dark:text-[#E7E1DA] flex flex-col sm:flex-row sm:items-center justify-between gap-4">
               <span>
                 <strong>Tem dúvidas?</strong> Agende uma consulta com o Dr. Felipe de Bulhões para discussão personalizada sobre{" "}
-                <Link href="/preenchimento-peniano" className="underline font-semibold hover:text-[#B87333]">
-                  preenchimento peniano com ácido hialurônico
+                <Link href="/preenchimento-peniano-sao-paulo" className="underline font-semibold hover:text-[#B87333]">
+                  preenchimento peniano na Vila Olímpia, em São Paulo
                 </Link>
                 . Avaliação completa e consentimento informado são essenciais.
               </span>

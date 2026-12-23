@@ -44,7 +44,7 @@ const contactChannels = [
   {
     title: "Doctoralia",
     phone: "Agendamento online",
-    phoneLink: "https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=page&utm_campaign=contato_canais",
+    phoneLink: "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=page&utm_campaign=contato_canais",
     description: "São Paulo, Campinas e teleconsulta",
     icon: CalendarCheck,
   },
@@ -117,7 +117,7 @@ export default function Contato() {
               </Button>
             </Link>
             <CTAButtonWithAnimation
-              href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=page&utm_campaign=contato"
+              href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=page&utm_campaign=contato"
               target="_blank"
               rel="noopener noreferrer"
               className="max-sm:hidden"
@@ -288,7 +288,7 @@ export default function Contato() {
                     <Instagram className="w-5 h-5" />
                     <span className="text-sm">@drfelipebulhoes</span>
                   </a>
-                  <a href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#64748B] hover:text-[#B87333] transition-colors">
+                  <a href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes" target="_blank" rel="noopener noreferrer" className="flex items-center gap-2 text-[#64748B] hover:text-[#B87333] transition-colors">
                     <ExternalLink className="w-4 h-4" />
                     <span className="text-sm">Doctoralia</span>
                   </a>

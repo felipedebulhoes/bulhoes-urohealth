@@ -16,6 +16,7 @@ import {
   ChevronRight,
 } from "lucide-react";
 import EducationalLayout from "@/components/EducationalLayout";
+import { Link } from "wouter";
 
 const fadeUp = {
   hidden: { opacity: 0, y: 24 },
@@ -44,7 +45,7 @@ export default function ExameProstata() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
             <div className="bg-[#FCFAF7] border-l border-[#B87333] p-6 rounded-r-lg mb-10">
               <p className="text-[#1C3D5A] dark:text-foreground leading-relaxed">
-                O exame de próstata é um dos procedimentos mais importantes para a saúde do homem, mas também um dos mais cercados de mitos e tabus. Segundo a <strong>Sociedade Brasileira de Urologia (SBU)</strong>, o rastreamento deve começar aos <strong>50 anos</strong> para a população geral e aos <strong>45 anos</strong> para homens com fatores de risco (histórico familiar, raça negra). A <strong>European Association of Urology (EAU 2026)</strong> recomenda uma abordagem baseada em risco, iniciando com PSA a partir dos 50 anos (45 com história familiar ou ascendência africana; 40 em portadores de mutação BRCA2).
+                O exame de próstata é um dos procedimentos mais importantes para a saúde do homem, mas também um dos mais cercados de mitos e tabus. Segundo a <strong>Sociedade Brasileira de Urologia (SBU)</strong>, o rastreamento deve começar aos <strong>50 anos</strong> para a população geral e aos <strong>45 anos</strong> para homens com fatores de risco (histórico familiar, raça negra). A <strong>European Association of Urology (EAU 2026)</strong> recomenda uma abordagem baseada em risco, iniciando com PSA a partir dos 50 anos (45 com história familiar ou ascendência africana; 40 em portadores de mutação BRCA2).{" "}Saiba <Link href="/saude-da-prostata" className="underline hover:text-[#B87333]">onde fazer a avaliação da próstata em São Paulo e Campinas</Link>.
               </p>
             </div>
           </motion.div>
@@ -98,7 +99,7 @@ export default function ExameProstata() {
 
           {/* Quando fazer */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Quando Fazer o Exame?</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Com que idade fazer o exame da próstata?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               As recomendações variam entre as sociedades médicas, mas convergem na importância do rastreamento individualizado:
             </p>
@@ -159,7 +160,7 @@ export default function ExameProstata() {
 
           {/* Como é feito */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como É Feito o Exame?</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como é feito o exame da próstata, passo a passo?</h2>
 
             <h3 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-4">Toque Retal — Passo a Passo</h3>
             <div className="space-y-4 mb-8">
@@ -235,7 +236,7 @@ export default function ExameProstata() {
 
           {/* Exames complementares */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={6} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Exames Complementares</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Quais exames completam a avaliação da próstata?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               Quando os exames iniciais (PSA e toque retal) indicam necessidade de investigação adicional, o urologista pode solicitar:
             </p>

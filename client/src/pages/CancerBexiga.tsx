@@ -60,6 +60,7 @@ const cancerBexigaFAQs = [
 export default function CancerBexiga() {
   return (
     <EducationalLayout
+      medicalCondition="Câncer de bexiga"
       title="Câncer de Bexiga: Guia Completo"
       subtitle="Oncologia Urológica"
       description="Tudo o que você precisa saber sobre o câncer de bexiga: fatores de risco, sintomas, diagnóstico, estadiamento, tratamento e seguimento. Informações baseadas nas diretrizes da EAU 2026, AUA e SBU."
@@ -669,7 +670,7 @@ export default function CancerBexiga() {
           </div>
           <div className="flex flex-col sm:flex-row gap-3">
             <a
-              href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=educational&utm_campaign=cancer-bexiga" onClick={() => trackDoctoraliaClick("cancer_bexiga")}
+              href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=educational&utm_campaign=cancer-bexiga" onClick={() => trackDoctoraliaClick("cancer_bexiga")}
               target="_blank"
               rel="noopener noreferrer"
             >

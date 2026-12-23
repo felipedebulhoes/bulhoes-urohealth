@@ -186,9 +186,12 @@ export default function DisfuncaoEretil() {
 
   return (
     <EducationalLayout
+      medicalCondition="Disfunção erétil"
       title="Disfunção Erétil"
       subtitle="Causas, Diagnóstico e Tratamentos"
       description="Entenda a complexidade da disfunção erétil, suas múltiplas causas e as diversas opções de tratamento disponíveis em decisão compartilhada entre médico e paciente."
+      answerQuestion="Disfunção erétil tem tratamento?"
+      answerLead="Na maioria dos casos, sim. As opções vão de mudança de hábitos e comprimidos a injeção e prótese peniana. A escolha depende da causa."
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
@@ -203,7 +206,7 @@ export default function DisfuncaoEretil() {
             <p>
               O tratamento é <strong>individualizado e escalonado</strong>, baseado na decisão compartilhada entre médico e paciente. Existem opções para todos os graus de gravidade, desde mudanças de estilo de vida até a{" "}
               <Link href="/educativo/protese-peniana" className="underline hover:text-[#B87333]">prótese peniana</Link>, indicada quando os outros tratamentos não funcionam. Veja como é o{" "}
-              <Link href="/andrologia-performance-masculina" className="underline hover:text-[#B87333]">atendimento em andrologia em São Paulo</Link>.
+              <Link href="/andrologia-performance-masculina" className="underline hover:text-[#B87333]">atendimento em andrologia em São Paulo</Link>.{" "}Quem é de Campinas e região pode ver a{" "}<Link href="/disfuncao-eretil-campinas" className="underline hover:text-[#B87333]">consulta para disfunção erétil em Campinas</Link>.
             </p>
           </div>
         </div>
@@ -239,7 +242,7 @@ export default function DisfuncaoEretil() {
       {/* Causes */}
       <section className="py-12 lg:py-16">
         <div className="container max-w-4xl">
-          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-3 text-center font-serif">Causas da Disfunção Erétil</h2>
+          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-3 text-center font-serif">O que causa a disfunção erétil?</h2>
           <p className="text-center text-sm text-[#1C3D5A] dark:text-foreground/50 mb-8 max-w-2xl mx-auto">
             A DE é multifatorial — a maioria dos pacientes tem mais de uma causa contribuindo. Identificar todas as causas é essencial para um tratamento eficaz.
           </p>
@@ -254,7 +257,7 @@ export default function DisfuncaoEretil() {
       {/* Diagnosis */}
       <section className="py-12 lg:py-16 bg-[#F8FAFB]">
         <div className="container max-w-4xl">
-          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-8 text-center font-serif">Diagnóstico</h2>
+          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-8 text-center font-serif">Como é feito o diagnóstico da disfunção erétil?</h2>
           <div className="space-y-4">
             {[
               { step: "1", title: "Anamnese detalhada", detail: "Questionário IIEF-5 (International Index of Erectile Function), história sexual, início e progressão dos sintomas, fatores de risco cardiovascular, medicamentos em uso, saúde mental, qualidade do relacionamento. Diferenciar DE de outros distúrbios (ejaculação precoce, diminuição da libido, anorgasmia)." },

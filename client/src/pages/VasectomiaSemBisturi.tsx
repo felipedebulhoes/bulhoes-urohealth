@@ -10,12 +10,17 @@ import AreaLandingPageTemplate, {
 const config: AreaLandingPageConfig = {
   campaignSlug: "vasectomia-sem-bisturi",
   path: "/vasectomia-sem-bisturi",
-  pageTitle: "Vasectomia Sem Bisturi em SP e Campinas | Dr. Felipe de Bulhões",
+  pageTitle: "Vasectomia sem bisturi (sem corte) em SP e Campinas",
   pageDescription:
-    "Vasectomia sem bisturi (técnica no-scalpel) e postectomia com o Dr. Felipe de Bulhões em São Paulo e Campinas. Procedimento ambulatorial de 20–30 min, sem cortes, sem pontos e rápida recuperação.",
-  medicalCondition: "Planejamento Familiar Masculino e Vasectomia Sem Bisturi",
+    "Vasectomia sem bisturi, sem corte: micropunção sob anestesia local, 20 a 30 minutos, recuperação e espermograma de controle. Em São Paulo e Campinas.",
+  medicalProcedure: "Vasectomia",
   heroBadge: "Planejamento Familiar · Técnica No-Scalpel Sem Pontos",
-  heroTitle: "Vasectomia Sem Bisturi e Procedimentos Ambulatoriais",
+  heroTitle: "Vasectomia sem bisturi",
+  answerQuestion: "Como é feita a vasectomia sem bisturi?",
+  answerLead:
+    "Com anestesia local, em 20 a 30 minutos, por uma punção única na pele, sem bisturi. O efeito só vale depois do espermograma de controle.",
+  answerSummary:
+    "A vasectomia sem bisturi (no-scalpel) é um método contraceptivo masculino definitivo, feito com anestesia local em 20 a 30 minutos, por uma punção única na pele, sem bisturi. O efeito não é imediato: o casal mantém outro método até o espermograma de controle, colhido a partir de 8 semanas. Pela Lei 14.443/2022, pode fazer quem tem 21 anos ou 2 filhos vivos. O Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) atende em São Paulo e Campinas.",
   heroSubtitleHtml: (
     <>
       Método contraceptivo definitivo masculino com{" "}
@@ -36,7 +41,7 @@ const config: AreaLandingPageConfig = {
     {
       icon: ShieldCheck,
       title: "> 99,85% de Eficácia",
-      desc: "O método contraceptivo mais seguro da medicina",
+      desc: "Entre os métodos contraceptivos mais eficazes",
     },
     {
       icon: Heart,
@@ -76,7 +81,7 @@ const config: AreaLandingPageConfig = {
         title: "Interrupção Seletiva dos Ductos Deferentes",
         paragraphs: [
           "Após anestesia local indolor na pele escrotal, isolamos os dois pequenos canais (ductos deferentes) que transportam os espermatozoides dos testículos até a uretra.",
-          "Realizamos a secção, cauterização da mucosa luminal e interposição fascial — uma tripla barreira de segurança que garante eficácia superior a 99,85%.",
+          "Realizamos a secção, a cauterização da mucosa luminal e a interposição fascial. A diretriz de vasectomia da AUA descreve taxa de falha abaixo de 1% depois que o espermograma de controle confirma o resultado.",
         ],
         footer: "Técnica com interposição de fáscia recomendada pelo Guideline da AUA.",
       },
@@ -116,11 +121,11 @@ const config: AreaLandingPageConfig = {
   comparison: {
     navLabel: "Sem Bisturi vs. Clássica",
     eyebrow: "Comparativo de Técnicas",
-    title: "Vasectomia Sem Bisturi (No-Scalpel) vs. Vasectomia Convencional e Laqueadura",
+    title: "Qual a diferença entre vasectomia sem bisturi e vasectomia convencional?",
     intro:
       "Compare por que a técnica sem bisturi se tornou o padrão-ouro mundial para casais que decidiram encerrar o planejamento reprodutivo:",
     modernLabel: "Vasectomia Sem Bisturi (No-Scalpel)",
-    conventionalLabel: "Técnica Convencional com Bisturi / Laqueadura",
+    conventionalLabel: "Vasectomia convencional com bisturi",
     rows: [
       {
         criterion: "Acesso na Pele e Sutura",
@@ -136,21 +141,9 @@ const config: AreaLandingPageConfig = {
         conventionalApproach:
           "Maior manipulação de vasos subcutâneos da pele escrotal e maior inchaço nos primeiros dias.",
       },
-      {
-        criterion: "Comparação com a Laqueadura Tubária Feminina",
-        modernApproach:
-          "Procedimento superficial sob anestesia local em 25 minutos, sem invadir a cavidade abdominal e com custo/risco muito menor.",
-        conventionalApproach:
-          "A laqueadura feminina exige cirurgia abdominal (laparoscópica ou aberta), anestesia geral/raqui e internação hospitalar.",
-      },
-      {
-        criterion: "Impacto Hormonal no Casal",
-        modernApproach:
-          "Permite que a parceira suspenda pílulas anticoncepcionais ou DIU hormonal (após a alta do espermograma), sem nenhum efeito hormonal no homem.",
-        conventionalApproach:
-          "Uso contínuo por décadas de hormônios contraceptivos femininos que podem causar efeitos adversos vasculares e na libido.",
-      },
     ],
+    note:
+      "Em comparação com a laqueadura, a vasectomia é feita com anestesia local, em 20 a 30 minutos, sem entrar na cavidade abdominal; a laqueadura exige cirurgia abdominal, anestesia geral ou raqui e internação. Depois do espermograma de controle, a parceira pode suspender o anticoncepcional hormonal.",
     calloutTitle: "Deseja planejar sua Vasectomia ou Postectomia (Circuncisão) com segurança?",
     calloutDescription:
       "Fale com nossa equipe no WhatsApp para conhecer toda a documentação legal simples e agendar sua consulta.",
@@ -207,7 +200,7 @@ const config: AreaLandingPageConfig = {
   },
   indicationsAndLimits: {
     eyebrow: "Critérios Legais e Clínicos",
-    title: "Quem pode fazer a vasectomia — e o que saber antes",
+    title: "Quem pode fazer vasectomia e o que saber antes?",
     intro:
       "A atualização da Lei do Planejamento Familiar tornou o acesso à vasectomia muito mais simples e direto para homens adultos.",
     indicationsTitle: "Quem Tem Indicação (Lei Federal nº 14.443/2022)",

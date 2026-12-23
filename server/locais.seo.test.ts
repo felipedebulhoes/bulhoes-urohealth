@@ -9,7 +9,7 @@ describe("Locais depois da troca de 10/12/2026 (Clinovi sai, CULT Clinic Vila Ol
   it("um só emissor de MedicalClinic por @id: os locais fixos no index.html não saem de novo pelo componente", () => {
     const index = read("client/index.html");
     const schema = read("client/src/components/SchemaMarkup.tsx");
-    for (const slug of ["campinas-day-hospital", "cult-med-vila-olimpia"]) {
+    for (const slug of ["campinas-day-hospital", "cult-med-vila-olimpia", "cemed-sao-luiz-campinas"]) {
       expect(index).toContain(`https://felipebulhoes.com/local/${slug}#clinica`);
       expect(schema).toContain(`"${slug}"`);
     }

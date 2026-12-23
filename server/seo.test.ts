@@ -44,6 +44,31 @@ describe("SEO URL consolidation", () => {
     );
   });
 
+  it("sends an old address on an alternate host straight to its final page", () => {
+    const pageRedirects = { "/local/clinovi-moema": "/local/cult-med-vila-olimpia" };
+
+    expect(getSeoRedirectTarget("www.felipebulhoes.com", "/local/clinovi-moema", pageRedirects)).toBe(
+      "https://felipebulhoes.com/local/cult-med-vila-olimpia"
+    );
+    expect(getSeoRedirectTarget("felipebulhoes.com.br", "/local/clinovi-moema/", pageRedirects)).toBe(
+      "https://felipebulhoes.com/local/cult-med-vila-olimpia"
+    );
+    expect(getSeoRedirectTarget("felipebulhoes.com", "/local/clinovi-moema", pageRedirects)).toBeNull();
+    expect(getSeoRedirectTarget("www.felipebulhoes.com", "/sobre", pageRedirects)).toBe(
+      "https://felipebulhoes.com/sobre"
+    );
+  });
+
+  it("lists every sitemap page in llms.txt", () => {
+    const read = (file: string) => readFileSync(resolve(import.meta.dirname, "../client/public", file), "utf8");
+    const llms = read("llms.txt");
+    const missing = Array.from(read("sitemap.xml").matchAll(/<loc>(.*?)<\/loc>/g), match => match[1])
+      .filter(url => url.replace(/\/$/, "") !== "https://felipebulhoes.com")
+      .filter(url => !llms.includes(`(${url})`));
+
+    expect(missing).toEqual([]);
+  });
+
   it("does not redirect valid canonical-host requests", () => {
     expect(getSeoRedirectTarget("felipebulhoes.com", "/sobre")).toBeNull();
     expect(getSeoRedirectTarget("localhost:3000", "/sobre")).toBeNull();
@@ -110,7 +135,7 @@ describe("SEO URL consolidation", () => {
     const result = injectCanonicalMetadata(html, "/vasectomia-sem-bisturi");
 
     expect(result).toContain("og-banner-vasectomia-marrom-neutro");
-    expect(result).toContain("Vasectomia Sem Bisturi em SP e Campinas");
+    expect(result).toContain("Vasectomia sem bisturi (sem corte) em SP e Campinas");
     expect(result).toContain('<meta property="og:type" content="website" />');
   });
 
@@ -128,7 +153,7 @@ describe("SEO URL consolidation", () => {
       canonicalUrl: "https://felipebulhoes.com/vasectomia-sem-bisturi",
       metadata: {
         type: "website",
-        title: "Vasectomia Sem Bisturi em SP e Campinas | Dr. Felipe de Bulhões",
+        title: "Vasectomia sem bisturi (sem corte) em SP e Campinas",
       },
     });
     expect(getSocialPreviewData("/blog/quando-procurar-urologista")?.metadata.type).toBe("article");

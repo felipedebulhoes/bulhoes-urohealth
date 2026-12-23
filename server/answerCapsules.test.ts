@@ -16,6 +16,13 @@ const PAGES = [
   "client/src/pages/BiopsiaProstata.tsx",
   "client/src/pages/LitotripsieLaser.tsx",
   "client/src/pages/DoencaPeyronie.tsx",
+  "client/src/pages/InfeccaoUrinaria.tsx",
+  "client/src/pages/CalculosRenais.tsx",
+  "client/src/pages/DisfuncaoEretil.tsx",
+  "client/src/pages/CancerProstata.tsx",
+  "client/src/pages/SindromeMetabolica.tsx",
+  "client/src/pages/VasectomiaSemBisturi.tsx",
+  "client/src/pages/AvaliacaoUrodinamica.tsx",
 ];
 
 // Artigos do blog que começam pela pergunta e pela resposta curta.
@@ -23,6 +30,10 @@ const BLOG_CAPSULES: [string, string][] = [
   ["client/src/lib/blogPostsTemas.ts", "Fimose em adulto é normal?"],
   ["client/src/lib/blogData.ts", "Qual é o médico da saúde do homem?"],
   ["client/src/lib/blogPostsTemas.ts", "O que é prostatite?"],
+  ["client/src/lib/blogData.ts", "Como é feita a vasectomia em Campinas?"],
+  ["client/src/lib/blogData.ts", "Quais são os medicamentos para HPB?"],
+  ["client/src/lib/blogPostsTemas.ts", "O que é estenose de uretra?"],
+  ["client/src/lib/blogPostsTemas.ts", "Estenose de uretra tem cura?"],
 ];
 
 function leadsOf(file: string): string[] {
@@ -78,6 +89,12 @@ describe("cápsulas de resposta", () => {
     "/educativo/litotripsia-laser",
     "/disfuncao-eretil-campinas",
     "/litotripsia-calculo-renal",
+    "/educativo/sindrome-metabolica",
+    "/vasectomia-sem-bisturi",
+    "/avaliacao-urodinamica",
+    "/blog/vasectomia-campinas-guia-completo",
+    "/blog/hiperplasia-prostatica-benigna-tratamentos-modernos",
+    "/blog/estenose-de-uretra-sintomas-tratamento",
   ])("%s tem título e descrição dentro do limite do Google", (path) => {
     const meta = getPageMetadata(path);
     expect(meta.title.length).toBeLessThanOrEqual(65);

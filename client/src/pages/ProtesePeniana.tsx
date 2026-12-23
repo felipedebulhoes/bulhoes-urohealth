@@ -177,6 +177,7 @@ export default function ProtesePeniana() {
 
   return (
     <EducationalLayout
+      medicalProcedure="Implante de prótese peniana"
       title="Prótese Peniana"
       subtitle="Tipos, Indicação, Cirurgia e Recuperação"
       description="Guia sobre a prótese peniana para disfunção erétil: quando é indicada, diferenças entre prótese inflável e maleável, como é a cirurgia, recuperação e riscos. Baseado nas diretrizes EAU 2026 e AUA."

@@ -118,7 +118,7 @@ const config: AreaLandingPageConfig = {
   comparison: {
     navLabel: "Laser Flexível vs. Antigo",
     eyebrow: "Comparativo de Tratamentos para Pedra nos Rins",
-    title: "Litotripsia Endoscópica a Laser vs. Litotripsia Externa Antiga (LECO) ou Espera Prolongada",
+    title: "Laser, litotripsia externa (LECO) ou esperar: qual a diferença?",
     intro:
       "A escolha da técnica correta evita múltiplos procedimentos malsucedidos, idas repetidas ao pronto-socorro de madrugada e perda silenciosa da função de filtração do rim:",
     modernLabel: "Ureteroscopia Flexível a Laser (Padrão Atual)",
@@ -209,7 +209,7 @@ const config: AreaLandingPageConfig = {
   },
   indicationsAndLimits: {
     eyebrow: "Critérios Clínicos e Sinais de Alerta",
-    title: "Quando operar uma pedra no rim — e quando a urgência é imediata",
+    title: "Quando operar uma pedra no rim e quando é urgência?",
     intro:
       "Nem toda pedra exige cirurgia, mas saber exatamente quais cálculos não devem permanecer no rim evita emergências médicas e infecções graves.",
     indicationsTitle: "Quando a Litotripsia a Laser é Indicada",

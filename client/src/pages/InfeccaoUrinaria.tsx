@@ -30,9 +30,12 @@ const fadeUp = {
 export default function InfeccaoUrinaria() {
   return (
     <EducationalLayout
+      medicalCondition="Infecção urinária"
       title="Infecção Urinária no Homem: Causas, Tratamento e Quando Procurar o Urologista"
       subtitle="Urologia Geral"
       description="Entenda por que a infecção urinária no homem sempre merece atenção especial, suas causas, sintomas, diagnóstico e tratamento baseado em evidências."
+      answerQuestion="Como tratar infecção urinária no homem?"
+      answerLead="Com antibiótico escolhido pela cultura de urina, em geral por cerca de 7 dias. No homem, vale investigar a causa, como próstata aumentada ou pedra."
       metaTitle="Infecção Urinária no Homem: Causas e Tratamento | Dr. Felipe de Bulhões"
       metaDescription="Infecção urinária masculina: causas, sintomas, quando procurar o urologista e tratamento. Conteúdo baseado nas diretrizes da EAU e da IDSA."
     >
@@ -79,7 +82,7 @@ export default function InfeccaoUrinaria() {
 
           {/* Sintomas */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={2} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Sintomas</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Quais são os sintomas de infecção urinária no homem?</h2>
             <div className="grid md:grid-cols-2 gap-6">
               <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6">
                 <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-4">Cistite (Infecção Baixa)</h3>
@@ -113,7 +116,7 @@ export default function InfeccaoUrinaria() {
 
           {/* Diagnóstico */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={3} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Diagnóstico</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como é feito o diagnóstico da infecção urinária?</h2>
             <div className="space-y-4">
               {[
                 { icon: Microscope, title: "Urocultura com Antibiograma", desc: "Exame fundamental que identifica a bactéria causadora e os antibióticos eficazes. Deve ser coletada ANTES de iniciar antibiótico. Resultado em 48-72h." },
@@ -136,7 +139,7 @@ export default function InfeccaoUrinaria() {
 
           {/* Tratamento */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Tratamento</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como é o tratamento da infecção urinária no homem?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
               O tratamento da ITU masculina difere significativamente do tratamento feminino. Segundo a <strong>EAU Guidelines 2026</strong>:
             </p>
@@ -180,7 +183,7 @@ export default function InfeccaoUrinaria() {
 
           {/* Prevenção */}
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={5} className="mb-14">
-            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Prevenção</h2>
+            <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Como evitar infecção urinária?</h2>
             <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
               <ul className="space-y-3">
                 {[

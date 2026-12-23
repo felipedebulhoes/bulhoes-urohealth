@@ -6,6 +6,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import EducationalLayout from "@/components/EducationalLayout";
+import { Link } from "wouter";
 import {
   Pill, Zap, Flame, Droplets, Target, Wrench, Sparkles,
   Check, X, AlertTriangle, ChevronDown, ChevronUp,
@@ -735,7 +736,7 @@ export default function TratamentosHPB() {
               A <strong>Hiperplasia Prostática Benigna (HPB)</strong> é o aumento não canceroso da próstata que afeta mais de 50% dos homens acima de 60 anos e até 90% dos homens acima de 85 anos. À medida que a próstata cresce, pode comprimir a uretra e dificultar a passagem da urina, causando sintomas como jato fraco, necessidade de urinar com frequência (especialmente à noite), urgência e sensação de esvaziamento incompleto.
             </p>
             <p>
-              O tratamento é escalonado: inicia-se com <strong>medidas comportamentais e medicamentos</strong>, progredindo para <strong>procedimentos minimamente invasivos (MISTs)</strong> ou <strong>cirurgias</strong> quando o tratamento clínico falha ou há complicações. A escolha depende da intensidade dos sintomas, do tamanho da próstata, das complicações associadas e das prioridades do paciente — especialmente em relação à <strong>preservação da função sexual</strong>.
+              O tratamento é escalonado: inicia-se com <strong>medidas comportamentais e medicamentos</strong>, progredindo para <strong>procedimentos minimamente invasivos (MISTs)</strong> ou <strong>cirurgias</strong> quando o tratamento clínico falha ou há complicações. A escolha depende da intensidade dos sintomas, do tamanho da próstata, das complicações associadas e das prioridades do paciente, em especial a <strong>preservação da função sexual</strong>.{" "}Veja como é a <Link href="/saude-da-prostata" className="underline hover:text-[#B87333]">consulta para próstata aumentada</Link>.
             </p>
             <p>
               Abaixo, apresentamos <strong>todas as opções disponíveis</strong>, organizadas por categoria, com base nas diretrizes mais atualizadas da <strong>European Association of Urology (EAU 2026)</strong>, <strong>American Urological Association (AUA 2025)</strong> e do <strong>Campbell-Walsh-Wein Urology (12ª edição)</strong>.

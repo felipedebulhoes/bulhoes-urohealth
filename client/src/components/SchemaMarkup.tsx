@@ -8,11 +8,10 @@ import { getMedicalReviewDate } from "@shared/medicalReview";
 
 const SITE_URL = "https://felipebulhoes.com";
 const DOCTOR_NAME = "Dr. Felipe de Bulhões Ojeda";
-const DOCTOR_IMAGE = "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/og-image_318a8603.jpg";
 const LOGO_URL = `${SITE_URL}/brand/logo-site-fundo-claro.png`;
 
 // Locais que já têm MedicalClinic fixo no client/index.html (um só emissor por @id).
-export const CLINICS_IN_INDEX_HTML = new Set(["campinas-day-hospital", "cult-med-vila-olimpia"]);
+export const CLINICS_IN_INDEX_HTML = new Set(["campinas-day-hospital", "cult-med-vila-olimpia", "cemed-sao-luiz-campinas"]);
 
 function useJsonLd(id: string, data: Record<string, unknown> | null) {
   if (data) collectJsonLd(id, data);
@@ -47,8 +46,6 @@ interface ArticleSchemaProps {
   /** Data da última alteração real do conteúdo; sem ela, repete a publicação. */
   dateModified?: string;
   coverImage: string;
-  authorName?: string;
-  authorCredentials?: string;
   readTime?: string;
   category?: string;
 }
@@ -60,47 +57,31 @@ export function ArticleSchema({
   datePublished,
   dateModified,
   coverImage,
-  authorName = DOCTOR_NAME,
-  authorCredentials = "CRM-SP 202291 | Urologista | TCBC",
   readTime,
   category,
 }: ArticleSchemaProps) {
   const articleData: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "BlogPosting",
+    "@id": `${SITE_URL}/blog/${slug}#artigo`,
     "headline": title,
     "description": description,
     "url": `${SITE_URL}/blog/${slug}`,
     "image": coverImage,
-    "datePublished": datePublished,
-    "dateModified": dateModified ?? datePublished,
+    ...(datePublished ? { "datePublished": datePublished, "dateModified": dateModified ?? datePublished } : {}),
     "inLanguage": "pt-BR",
     "author": {
       "@type": "Physician",
       "@id": `${SITE_URL}/#medico`,
-      "name": authorName,
-      "description": authorCredentials,
+      "name": DOCTOR_NAME,
       "url": SITE_URL,
-      "image": DOCTOR_IMAGE,
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Dr. Felipe de Bulhões — Urologista",
-      "url": SITE_URL,
-      "logo": {
-        "@type": "ImageObject",
-        "url": LOGO_URL,
-      },
-    },
+    "publisher": { "@id": `${SITE_URL}/#medico` },
     "mainEntityOfPage": {
       "@type": "WebPage",
       "@id": `${SITE_URL}/blog/${slug}`,
     },
-    "isPartOf": {
-      "@type": "WebSite",
-      "name": "Dr. Felipe de Bulhões | Urologista",
-      "url": SITE_URL,
-    },
+    "isPartOf": { "@id": `${SITE_URL}/#website` },
   };
 
   if (readTime) {
@@ -181,6 +162,8 @@ interface MedicalPageSchemaProps {
   description: string;
   path: string;
   medicalCondition?: string;
+  /** Página sobre um procedimento (vasectomia, biópsia etc.); tem preferência sobre medicalCondition. */
+  medicalProcedure?: string;
 }
 
 export function MedicalPageSchema({
@@ -188,11 +171,13 @@ export function MedicalPageSchema({
   description,
   path,
   medicalCondition,
+  medicalProcedure,
 }: MedicalPageSchemaProps) {
   const lastReviewed = getMedicalReviewDate(path);
   const pageData: Record<string, unknown> = {
     "@context": "https://schema.org",
     "@type": "MedicalWebPage",
+    "@id": `${SITE_URL}${path}#pagina`,
     "name": title,
     "description": description,
     "url": `${SITE_URL}${path}`,
@@ -203,20 +188,17 @@ export function MedicalPageSchema({
       "@id": `${SITE_URL}/#medico`,
       "name": DOCTOR_NAME,
       "url": SITE_URL,
-      "jobTitle": "Urologista e Cirurgião Geral",
     },
-    "publisher": {
-      "@type": "Organization",
-      "name": "Dr. Felipe de Bulhões — Urologista",
-      "url": SITE_URL,
-      "logo": {
-        "@type": "ImageObject",
-        "url": LOGO_URL,
-      },
-    },
+    "publisher": { "@id": `${SITE_URL}/#medico` },
+    "isPartOf": { "@id": `${SITE_URL}/#website` },
   };
 
-  if (medicalCondition) {
+  if (medicalProcedure) {
+    pageData["about"] = {
+      "@type": "MedicalProcedure",
+      "name": medicalProcedure,
+    };
+  } else if (medicalCondition) {
     pageData["about"] = {
       "@type": "MedicalCondition",
       "name": medicalCondition,
@@ -280,15 +262,55 @@ export function MedicalClinicSchema({
       "name": s,
     })),
     "isAcceptingNewPatients": true,
-    "employee": {
-      "@type": "Physician",
-      "@id": `${SITE_URL}/#medico`,
-      "name": DOCTOR_NAME,
-      "url": SITE_URL,
-      "image": DOCTOR_IMAGE,
-    },
+    "employee": { "@id": `${SITE_URL}/#medico` },
   };
 
   useJsonLd(`schema-clinic-${slug}`, clinicData);
+  return null;
+}
+
+// --- Schema próprio de /sobre, /consulta e /blog ---
+// Os nós #medico e #website saem em todas as páginas pelo client/index.html.
+export function ProfilePageSchema({ path = "/sobre" }: { path?: string }) {
+  useJsonLd("schema-profile-page", {
+    "@context": "https://schema.org",
+    "@type": "ProfilePage",
+    "@id": `${SITE_URL}${path}#pagina`,
+    "url": `${SITE_URL}${path}`,
+    "inLanguage": "pt-BR",
+    "isPartOf": { "@id": `${SITE_URL}/#website` },
+    "mainEntity": { "@id": `${SITE_URL}/#medico` },
+  });
+  return null;
+}
+
+export function WebPageSchema({ path }: { path: string }) {
+  useJsonLd("schema-web-page", {
+    "@context": "https://schema.org",
+    "@type": "WebPage",
+    "@id": `${SITE_URL}${path}#pagina`,
+    "url": `${SITE_URL}${path}`,
+    "inLanguage": "pt-BR",
+    "isPartOf": { "@id": `${SITE_URL}/#website` },
+    "about": { "@id": `${SITE_URL}/#medico` },
+  });
+  return null;
+}
+
+export function BlogSchema({ posts }: { posts: { slug: string; title: string }[] }) {
+  useJsonLd("schema-blog", {
+    "@context": "https://schema.org",
+    "@type": "Blog",
+    "@id": `${SITE_URL}/blog#blog`,
+    "url": `${SITE_URL}/blog`,
+    "inLanguage": "pt-BR",
+    "publisher": { "@id": `${SITE_URL}/#medico` },
+    "blogPost": posts.map((p) => ({
+      "@type": "BlogPosting",
+      "@id": `${SITE_URL}/blog/${p.slug}#artigo`,
+      "headline": p.title,
+      "url": `${SITE_URL}/blog/${p.slug}`,
+    })),
+  });
   return null;
 }

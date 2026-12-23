@@ -282,7 +282,7 @@ export function UrologistaSaoPaulo() {
         trackId="urologista_sp"
       />
 
-      <Section title="Onde fica">
+      <Section title="Onde fica o consultório em São Paulo?">
         <PlacesGrid />
         <div className="mt-4 flex items-center gap-2 text-sm text-[#64748B]">
           <IconBadge>
@@ -292,7 +292,7 @@ export function UrologistaSaoPaulo() {
         </div>
       </Section>
 
-      <Section title="O que é tratado na consulta" muted>
+      <Section title="O que o urologista trata na consulta?" muted>
         <div className="grid sm:grid-cols-2 gap-3">
           {UROLOGY_TOPICS.map((topic) => (
             <Link
@@ -309,7 +309,7 @@ export function UrologistaSaoPaulo() {
         </div>
       </Section>
 
-      <Section title="Como é a consulta">
+      <Section title="Como é a consulta com o urologista?">
         <div className="grid sm:grid-cols-2 gap-4 mb-6">
           {[
             { icon: Clock, color: "#B7C0A1", text: "Cerca de 1 hora com o Dr. Felipe de Bulhões, sem pressa para ouvir a sua história." },
@@ -453,6 +453,7 @@ export function PreenchimentoPenianoSaoPaulo() {
         title={meta.title}
         description={meta.description}
         path="/preenchimento-peniano-sao-paulo"
+        medicalProcedure="Preenchimento peniano com ácido hialurônico"
       />
       <FAQSchema questions={FILLER_FAQ} />
       <Hero
@@ -504,7 +505,7 @@ export function PreenchimentoPenianoSaoPaulo() {
         </ol>
       </Section>
 
-      <Section title="Onde fica">
+      <Section title="Onde é feita a avaliação em São Paulo?">
         <PlacesGrid />
       </Section>
 
@@ -551,7 +552,7 @@ const CAMPINAS_PLACES = [
 const ED_STEPS = [
   {
     title: "Conversa e exame",
-    text: "Como e quando a ereção falha, remédios em uso, sono, álcool, cigarro e pressão. O exame físico procura sinais de causa hormonal ou de alteração no pênis.",
+    text: "Na consulta, o Dr. Felipe de Bulhões pergunta como e quando a ereção falha e revisa remédios em uso, sono, álcool, cigarro e pressão. O exame físico procura sinais de causa hormonal ou de alteração no pênis.",
   },
   {
     title: "Exames de sangue",
@@ -559,7 +560,7 @@ const ED_STEPS = [
   },
   {
     title: "Tratamento por etapas",
-    text: "Ajuste de hábitos e de remédios que atrapalham, comprimidos com receita médica e, quando eles não bastam, injeção no pênis. A prótese peniana fica para quem não teve resposta às outras opções.",
+    text: "O tratamento da disfunção erétil é feito por etapas: primeiro o ajuste de hábitos e de remédios que atrapalham a ereção, depois comprimidos com receita médica e, quando eles não bastam, injeção no pênis. A prótese peniana fica para quem não teve resposta às outras opções.",
   },
   {
     title: "Retorno",
@@ -616,7 +617,7 @@ export function DisfuncaoEretilCampinas() {
       <Hero
         eyebrow="Saúde sexual masculina · Campinas"
         title="Disfunção erétil em Campinas"
-        lead="Dificuldade de ter ou manter a ereção tem tratamento e merece investigação. O urologista Dr. Felipe de Bulhões atende em Campinas, no Cambuí, em consulta particular e com sigilo médico."
+        lead="Disfunção erétil é a dificuldade repetida de ter ou manter a ereção, a ponto de atrapalhar a relação. Uma falha isolada, com cansaço, álcool ou ansiedade, é comum. A disfunção erétil tem tratamento e pode ser o primeiro sinal de diabetes ou de problema nos vasos. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) atende em Campinas, em consulta particular e com sigilo médico, às sextas-feiras no Campinas Day Hospital."
         whatsappUrl={whatsappUrl}
         whatsappLabel="Agendar pelo WhatsApp"
         trackId="disfuncao_eretil_campinas"
@@ -649,7 +650,7 @@ export function DisfuncaoEretilCampinas() {
         </p>
       </Section>
 
-      <Section title="Onde fica" muted>
+      <Section title="Onde fica o consultório em Campinas?" muted>
         <PlacesGrid places={CAMPINAS_PLACES} />
         <div className="mt-4 flex items-center gap-2 text-sm text-[#64748B]">
           <IconBadge>
@@ -659,7 +660,7 @@ export function DisfuncaoEretilCampinas() {
         </div>
       </Section>
 
-      <Section title="Quem atende">
+      <Section title="Quem é o urologista que atende?">
         <DoctorCard text="Urologista e cirurgião geral, Membro Titular do Colégio Brasileiro de Cirurgiões e membro da Sociedade Brasileira de Urologia. Formação no Instituto D'Or de Ensino e Pesquisa." />
         <div className="mt-5 flex flex-wrap gap-x-6 text-sm font-medium">
           <Link href="/consulta" className="inline-block py-2 text-[#4A3A30] underline underline-offset-4">

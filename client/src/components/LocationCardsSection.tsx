@@ -28,7 +28,7 @@ interface LocationData {
 }
 
 const DOCTORALIA_PROFILE =
-  "https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas";
+  "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes";
 
 const locations: LocationData[] = [
   {

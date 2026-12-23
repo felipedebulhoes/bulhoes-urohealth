@@ -77,6 +77,19 @@ describe("SEO Redirects & Real Pages", () => {
       const location = res.headers.get("location");
       expect(location).toBe("/educativo/cancer-prostata");
     });
+
+    const aliasRedirects = [
+      { from: "/canetas-emagrecedoras", to: "/guia-glp1" },
+      { from: "/index.html", to: "/" },
+    ];
+
+    for (const { from, to } of aliasRedirects) {
+      it.skipIf(!serverReachable)(`redirects ${from} → ${to} with 301`, async () => {
+        const res = await fetch(`${BASE_URL}${from}`, { redirect: "manual" });
+        expect(res.status).toBe(301);
+        expect(res.headers.get("location")).toBe(to);
+      });
+    }
   });
 
   describe("Removed location and local-content page redirects", () => {
@@ -87,7 +100,7 @@ describe("SEO Redirects & Real Pages", () => {
       { from: "/local/clinovi-pinheiros", to: "/local/cult-med-vila-olimpia" },
       { from: "/blog/urologista-pinheiros-zona-oeste-sp", to: "/urologista-sao-paulo" },
       { from: "/local/clinovi-sbc", to: "/consultorios" },
-      { from: "/blog/urologista-sao-paulo-paulista-moema", to: "/consultorios" },
+      { from: "/blog/urologista-sao-paulo-paulista-moema", to: "/urologista-sao-paulo" },
       { from: "/blog/urologista-abc-sao-bernardo-santo-andre", to: "/consultorios" },
     ];
 

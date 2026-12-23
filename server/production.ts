@@ -27,6 +27,15 @@ const removedPageRedirects: Record<string, string> = {
   "/blog/urologista-abc-sao-bernardo-santo-andre": "/consultorios",
 };
 
+// Endereços com erro de digitação, apelidos e o arquivo da casca da aplicação.
+const correctedUrlRedirects: Record<string, string> = {
+  "/educativo/cancer-de-prostata": "/educativo/cancer-prostata",
+  "/canetas-emagrecedoras": "/guia-glp1",
+  "/index.html": "/",
+};
+
+const pageRedirects: Record<string, string> = { ...removedPageRedirects, ...correctedUrlRedirects };
+
 const anchorRedirects: Record<string, string> = {
   "/inicio": "/#inicio",
   "/especialidades": "/#especialidades",
@@ -203,7 +212,7 @@ export function createPortablePublicApp(options: PortablePublicAppOptions = {}) 
 
   app.use((req, res, next) => {
     const host = getRequestHostname(req.headers, req.hostname);
-    const target = getSeoRedirectTarget(host, req.originalUrl);
+    const target = getSeoRedirectTarget(host, req.originalUrl, pageRedirects);
     if (target) {
       res.redirect(301, target);
       return;
@@ -211,17 +220,14 @@ export function createPortablePublicApp(options: PortablePublicAppOptions = {}) 
     next();
   });
 
-  for (const [from, to] of Object.entries(removedPageRedirects)) {
+  // Fica antes do express.static, para /index.html não sair como arquivo.
+  for (const [from, to] of Object.entries(pageRedirects)) {
     app.get(from, (_req, res) => res.redirect(301, to));
   }
 
   for (const [from, to] of Object.entries(anchorRedirects)) {
     app.get(from, (_req, res) => res.redirect(301, to));
   }
-
-  app.get("/educativo/cancer-de-prostata", (_req, res) => {
-    res.redirect(301, "/educativo/cancer-prostata");
-  });
 
   registerOutboundRedirects(app);
   registerSiteSearchLog(app);
@@ -276,7 +282,28 @@ export function createPortablePublicApp(options: PortablePublicAppOptions = {}) 
     })
   );
 
-  app.use(express.static(staticDirectory, { index: false, fallthrough: true }));
+  // Logotipos: 30 dias. Para trocar um logotipo, use um nome de arquivo novo.
+  app.use(
+    "/brand",
+    express.static(resolve(staticDirectory, "brand"), {
+      index: false,
+      fallthrough: true,
+      maxAge: "30d",
+    })
+  );
+
+  // Ícones e manifesto: 1 dia. robots.txt, sitemap.xml e llms.txt continuam sem cache.
+  app.use(
+    express.static(staticDirectory, {
+      index: false,
+      fallthrough: true,
+      setHeaders: (res, filePath) => {
+        if (/\.(png|ico|svg|webmanifest)$/i.test(filePath)) {
+          res.setHeader("Cache-Control", "public, max-age=86400");
+        }
+      },
+    })
+  );
 
   app.use("*", async (req, res, next) => {
     try {

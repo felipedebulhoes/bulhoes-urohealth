@@ -6,6 +6,7 @@ import { motion } from "framer-motion";
 import { Link } from "wouter";
 import { SiteSearchButton } from "@/components/SiteSearch";
 import { blogPosts } from "@/lib/blogData";
+import { BlogSchema } from "@/components/SchemaMarkup";
 import { Calendar, CalendarCheck, Clock, ArrowRight, ArrowLeft } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { usePageMeta } from "@/hooks/usePageMeta";
@@ -17,7 +18,7 @@ import { trackDoctoraliaClick, trackWhatsAppClick } from "@/lib/analytics";
 import { getWhatsAppUrl } from "@/lib/tracking";
 
 const doctoraliaUrl =
-  "https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=blog&utm_campaign=blog-index";
+  "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=blog&utm_campaign=blog-index";
 
 export default function Blog() {
   usePageMeta({
@@ -28,6 +29,7 @@ export default function Blog() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-card">
+      <BlogSchema posts={blogPosts} />
       {/* Header bar */}
       <header className="blog-editorial-header bg-[#1C3D5A] py-4 sticky top-0 z-50">
         <div className="container flex items-center justify-between">

@@ -5,6 +5,7 @@
 import ResearchSection from "@/components/ResearchSection";
 import MediaSection from "@/components/MediaSection";
 import SectionFold from "@/components/SectionFold";
+import { ProfilePageSchema } from "@/components/SchemaMarkup";
 import { motion } from "framer-motion";
 import {
   GraduationCap,
@@ -51,6 +52,7 @@ export default function SobreDrFelipe() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-card">
+      <ProfilePageSchema />
       {/* Hero */}
       <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-28 pb-20">
         <div className="container max-w-6xl">
@@ -273,6 +275,33 @@ export default function SobreDrFelipe() {
         </div>
       </section>
 
+      {/* Registros e perfis oficiais: as mesmas URLs do sameAs do client/index.html */}
+      <section className="py-12 bg-white dark:bg-card border-t border-[#2E2520]/10">
+        <div className="container max-w-4xl">
+          <h2 className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground font-serif mb-5">Registros e perfis oficiais</h2>
+          <ul className="space-y-2 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/80">
+            <li>CRM-SP 202291</li>
+            <li>RQE 146538 (Urologia) e RQE 114019 (Cirurgia Geral)</li>
+            <li>
+              ORCID{" "}
+              <a href="https://orcid.org/0009-0008-4330-9530" className="underline underline-offset-4 hover:text-[#2E2520]" target="_blank" rel="noopener noreferrer">0009-0008-4330-9530</a>
+            </li>
+            <li>
+              <a href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes" className="underline underline-offset-4 hover:text-[#2E2520]" target="_blank" rel="noopener noreferrer">Doctoralia</a>
+            </li>
+            <li>
+              <a href="https://www.linkedin.com/in/felipe-de-bulh%C3%B5es-ojeda-85a45998/" className="underline underline-offset-4 hover:text-[#2E2520]" target="_blank" rel="noopener noreferrer">LinkedIn</a>
+            </li>
+            <li>
+              <a href="https://www.instagram.com/drfelipebulhoes/" className="underline underline-offset-4 hover:text-[#2E2520]" target="_blank" rel="noopener noreferrer">Instagram</a>
+              {" e "}
+              <a href="https://www.youtube.com/@drfelipebulhoes" className="underline underline-offset-4 hover:text-[#2E2520]" target="_blank" rel="noopener noreferrer">YouTube</a>
+              {" @drfelipebulhoes"}
+            </li>
+          </ul>
+        </div>
+      </section>
+
       <section className="border-t border-[#1C3D5A]/8 bg-[#F7F8F8] py-9 dark:bg-card">
         <div className="container max-w-4xl flex flex-col items-center justify-between gap-4 sm:flex-row">
           <div>
@@ -299,7 +328,7 @@ export default function SobreDrFelipe() {
             </p>
             <div className="flex flex-wrap justify-center gap-4">
               <CTAButtonWithAnimation
-                href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas?utm_source=site&utm_medium=sobre&utm_campaign=perfil_profissional"
+                href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=sobre&utm_campaign=perfil_profissional"
                 target="_blank"
                 rel="noopener noreferrer"
                 onClick={() => trackDoctoraliaClick("sobre")}

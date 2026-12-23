@@ -450,7 +450,7 @@ export default function SymptomChecker() {
                   <h3 className="text-xl font-bold text-white mb-6">Agende sua consulta para uma avaliação completa</h3>
                   <div className="flex flex-col sm:flex-row gap-4 justify-center">
                     <a
-                      href="https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas"
+                      href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes"
                       target="_blank"
                       rel="noopener noreferrer"
                       className="inline-flex items-center gap-2 px-6 py-3 bg-[#B87333] text-white rounded-lg font-semibold hover:bg-[#0B8278] transition-colors"

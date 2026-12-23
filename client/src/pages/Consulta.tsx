@@ -6,6 +6,7 @@
  * (InfinitePay) pelos links curtos /pagar/*, contados no servidor.
  */
 import { Link } from "wouter";
+import { WebPageSchema } from "@/components/SchemaMarkup";
 import { motion } from "framer-motion";
 import {
   ArrowLeft,
@@ -45,15 +46,15 @@ const places = [
 
 const faqs = [
   {
-    q: "Aceita convênio?",
+    q: "A consulta aceita convênio?",
     a: "A consulta é particular. Você recebe recibo com os dados para pedir reembolso ao seu plano. Vale perguntar antes ao plano quanto ele reembolsa por consulta com urologista.",
   },
   {
-    q: "Posso remarcar?",
+    q: "Posso remarcar a consulta?",
     a: "Sim. Remarcou ou cancelou até 24 horas antes, o sinal vale para a nova data ou é devolvido. Falta sem aviso ou cancelamento com menos de 24 horas não tem devolução do sinal.",
   },
   {
-    q: "Como pago o restante?",
+    q: "Como pago o restante da consulta presencial?",
     a: "Na consulta presencial, os R$ 700 restantes são pagos no dia, por Pix ou cartão. A teleconsulta é paga inteira antes.",
   },
   {
@@ -86,6 +87,7 @@ export default function Consulta() {
 
   return (
     <div className="min-h-screen bg-white dark:bg-card">
+      <WebPageSchema path="/consulta" />
       <header className="brand-campaign-header bg-[#F7F5F2] py-4 sticky top-0 z-50 border-b border-[#2E2520]/10">
         <div className="container flex items-center justify-between">
           <Link href="/">
@@ -111,7 +113,7 @@ export default function Consulta() {
             </div>
             <h1 className="text-3xl lg:text-5xl text-white leading-tight mb-4">Consulta particular com urologista</h1>
             <p className="text-white/70 text-base lg:text-lg leading-relaxed">
-              O valor, o que está incluído e como reservar o seu horário com o Dr. Felipe de Bulhões.
+              A consulta particular com o urologista Dr. Felipe de Bulhões custa R$ 1.000, presencial ou por teleconsulta, e dura cerca de 1 hora. Na presencial, um sinal de R$ 300 reserva o horário e os R$ 700 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso. O atendimento é na CULT Clinic Vila Olímpia, em São Paulo, e no Campinas Day Hospital, em Campinas.
             </p>
             <p className="mt-6 text-sm leading-relaxed text-white/75">
               <span className="font-semibold text-white">Dr. Felipe de Bulhões</span> · Urologista
@@ -125,7 +127,7 @@ export default function Consulta() {
       {/* Valores e pagamento */}
       <section className="py-12 lg:py-16 bg-[#F7F5F2]" aria-labelledby="valores">
         <div className="container max-w-5xl">
-          <h2 id="valores" className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground mb-8 text-center">Valor da consulta</h2>
+          <h2 id="valores" className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground mb-8 text-center">Quanto custa a consulta com o urologista?</h2>
           <div className="grid md:grid-cols-2 gap-5">
             <div className="rounded-2xl border border-[#2E2520]/10 bg-white dark:bg-card p-6 lg:p-8 flex flex-col">
               <div className="flex items-center gap-3 mb-4">
@@ -178,7 +180,7 @@ export default function Consulta() {
       {/* Como funciona */}
       <section className="py-12 lg:py-16" aria-labelledby="como-funciona">
         <div className="container max-w-4xl">
-          <h2 id="como-funciona" className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground mb-8 text-center">Como reservar</h2>
+          <h2 id="como-funciona" className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground mb-8 text-center">Como reservar a consulta?</h2>
           <ol className="grid sm:grid-cols-3 gap-4">
             {[
               "Pague o sinal ou a teleconsulta pelo botão acima.",
@@ -209,7 +211,7 @@ export default function Consulta() {
       {/* O que está incluído */}
       <section className="py-12 lg:py-16 bg-[#F7F5F2]" aria-labelledby="incluido">
         <div className="container max-w-4xl">
-          <h2 id="incluido" className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground mb-8 text-center">O que está incluído</h2>
+          <h2 id="incluido" className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground mb-8 text-center">O que está incluído na consulta?</h2>
           <ul className="grid sm:grid-cols-2 gap-4">
             {included.map(({ icon: Icon, text }) => (
               <li key={text} className="flex items-start gap-3 rounded-xl bg-white dark:bg-card border border-[#2E2520]/10 p-5">
@@ -230,7 +232,7 @@ export default function Consulta() {
       {/* Onde */}
       <section className="py-12 lg:py-16" aria-labelledby="onde">
         <div className="container max-w-4xl">
-          <h2 id="onde" className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground mb-8 text-center">Onde atendo no particular</h2>
+          <h2 id="onde" className="text-2xl lg:text-3xl text-[#2E2520] dark:text-foreground mb-8 text-center">Onde o Dr. Felipe de Bulhões atende?</h2>
           <div className="grid sm:grid-cols-3 gap-4">
             {places.map((p) => (
               <Link key={p.href} href={p.href} className="block rounded-xl border border-[#2E2520]/10 bg-[#F8FAFB] dark:bg-card p-5 hover:shadow-md transition-all">
@@ -255,7 +257,7 @@ export default function Consulta() {
             {faqs.map((f) => (
               <details key={f.q} className="group rounded-xl bg-white dark:bg-card border border-[#2E2520]/10 p-5">
                 <summary className="flex min-h-11 cursor-pointer items-center justify-between gap-3 text-sm font-semibold text-[#2E2520] dark:text-foreground">
-                  {f.q}
+                  <h3 style={{ font: "inherit", letterSpacing: "inherit", margin: 0 }}>{f.q}</h3>
                   <CheckCircle className="w-4 h-4 shrink-0 text-[#C9B6A3]" aria-hidden="true" />
                 </summary>
                 <p className="mt-3 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/75">{f.a}</p>

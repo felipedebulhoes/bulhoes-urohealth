@@ -18,6 +18,7 @@ import {
   Pill,
 } from "lucide-react";
 import EducationalLayout from "@/components/EducationalLayout";
+import { Link } from "wouter";
 import GuideFAQ from "@/components/GuideFAQ";
 import { GUIDE_FAQS } from "@/lib/guideFaqs";
 
@@ -33,9 +34,12 @@ const fadeUp = {
 export default function CancerProstata() {
   return (
     <EducationalLayout
+      medicalCondition="Câncer de próstata"
       title="Câncer de Próstata: Diagnóstico, Estadiamento e Opções de Tratamento"
       subtitle="Uro-Oncologia"
       description="Guia completo sobre o câncer de próstata: epidemiologia, fatores de risco, diagnóstico, classificação de Gleason/ISUP, estadiamento e todas as opções de tratamento disponíveis."
+      answerQuestion="Quando começar os exames de próstata?"
+      answerLead="A Sociedade Brasileira de Urologia recomenda avaliar a partir dos 50 anos, ou dos 45 para homens negros ou com histórico familiar."
       metaTitle="Câncer de Próstata: Diagnóstico e Tratamento | Dr. Felipe de Bulhões"
       metaDescription="Guia completo sobre câncer de próstata: diagnóstico, PSA, biópsia, Gleason, estadiamento e tratamento. Urologista em São Paulo e Campinas."
     >
@@ -174,7 +178,7 @@ export default function CancerProstata() {
                     O tratamento do câncer de próstata deve ser uma <strong>decisão conjunta entre o paciente e o urologista</strong>. Cada opção terapêutica tem benefícios e efeitos colaterais específicos que devem ser discutidos abertamente.
                   </p>
                   <p className="text-[#334155] leading-relaxed">
-                    Fatores como idade, expectativa de vida, comorbidades, preferências pessoais e impacto na qualidade de vida (continência urinária, função sexual) devem ser considerados. A decisão compartilhada entre médico e paciente é recomendada pela EAU 2026; em casos complexos, a discussão em equipe multidisciplinar (urologista, oncologista, radioterapeuta) é boa prática.
+                    Fatores como idade, expectativa de vida, comorbidades, preferências pessoais e impacto na qualidade de vida (continência urinária, função sexual) devem ser considerados. A decisão compartilhada entre médico e paciente é recomendada pela EAU 2026; em casos complexos, a discussão em equipe multidisciplinar (urologista, oncologista, radioterapeuta) é boa prática.{" "}Veja como é o <Link href="/uro-oncologia" className="underline hover:text-[#B87333]">acompanhamento do câncer de próstata no consultório</Link>.
                   </p>
                 </div>
               </div>

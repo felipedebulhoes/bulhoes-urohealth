@@ -8,6 +8,8 @@ export interface BlogPost {
   coverImage: string;
   category: string;
   date: string;
+  /** Data (AAAA-MM-DD) da última alteração real do conteúdo; sem alteração, fica vazio. */
+  updatedAt?: string;
   readTime: string;
   author: {
     name: string;
@@ -139,6 +141,7 @@ Como urologista formado pelo Instituto D'Or de Ensino e Pesquisa, com atuação 
       "https://images.unsplash.com/photo-1576091160550-2173dba999ef?w=800&q=80",
     category: "Saúde Masculina",
     date: "29 de Março de 2026",
+    updatedAt: "2026-12-23",
     readTime: "10 min de leitura",
     author: defaultAuthor,
     content: `
@@ -250,6 +253,8 @@ O urologista é o médico do homem. Não apenas o "médico da próstata", mas o 
 
 **O melhor momento para começar a cuidar da sua saúde foi ontem. O segundo melhor é hoje.**
 
+Para a primeira avaliação na capital, veja como é a [consulta urológica na Vila Olímpia](/urologista-sao-paulo).
+
 ---
 
 ### Referências
@@ -274,6 +279,7 @@ O urologista é o médico do homem. Não apenas o "médico da próstata", mas o 
       "https://images.unsplash.com/photo-1579684385127-1ef15d508118?w=800&q=80",
     category: "Cálculos Renais",
     date: "29 de Março de 2026",
+    updatedAt: "2026-12-23",
     readTime: "7 min de leitura",
     author: defaultAuthor,
     content: `
@@ -337,6 +343,8 @@ Para cálculos menores que 6-7mm, sem complicações:
 - Indicação: cálculos de até 20mm em qualquer localização
 - Alta hospitalar em 24 horas na maioria dos casos
 
+Veja como é o [tratamento a laser do cálculo renal](/litotripsia-calculo-renal) e o [passo a passo da litotripsia a laser](/educativo/litotripsia-laser).
+
 ### Nefrolitotripsia Percutânea (PCNL)
 - Acesso direto ao rim por uma pequena incisão nas costas (1cm)
 - Indicação: cálculos grandes (> 20mm) ou coraliformes
@@ -395,6 +403,7 @@ A taxa de recorrência é de **50% em 5-10 anos** sem medidas preventivas. A pre
       "https://images.unsplash.com/photo-1631815588090-d4bfec5b1ccb?w=800&q=80",
     category: "Prevenção",
     date: "29 de Março de 2026",
+    updatedAt: "2026-12-23",
     readTime: "6 min de leitura",
     author: defaultAuthor,
     content: `
@@ -452,7 +461,7 @@ Mesmo sem sintomas, todo homem acima de 40 anos (ou 35 com fatores de risco) dev
 
 ## Não espere. Cuide-se.
 
-A consulta urológica é simples, rápida e pode salvar sua vida. Quebre o tabu, agende sua consulta e invista na sua saúde.
+A consulta urológica costuma ser simples e ajuda a encontrar problemas cedo. Em São Paulo, o atendimento é na Vila Olímpia: veja a página do [urologista em São Paulo](/urologista-sao-paulo).
 
 ---
 
@@ -475,6 +484,7 @@ A consulta urológica é simples, rápida e pode salvar sua vida. Quebre o tabu,
       "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-robotic-surgery-cover-E6WUHbvNsLa775YuR9Rt6F.webp",
     category: "Cirurgia Robótica",
     date: "29 de Março de 2026",
+    updatedAt: "2026-12-23",
     readTime: "12 min de leitura",
     author: defaultAuthor,
     content: `
@@ -590,7 +600,7 @@ Estudos recentes demonstram que a integração de IA já é capaz de reduzir o t
 
 A cirurgia robótica urológica representa uma evolução significativa no tratamento de doenças urológicas, combinando precisão tecnológica com a experiência do cirurgião para oferecer melhores resultados aos pacientes. Com a expansão do acesso no Brasil, essa tecnologia está cada vez mais disponível.
 
-Se você tem indicação cirúrgica urológica, converse com seu urologista sobre a possibilidade da abordagem robótica. A decisão deve ser baseada em evidências, experiência do cirurgião e nas características individuais de cada caso.
+Se você tem indicação cirúrgica urológica, converse com seu urologista sobre a possibilidade da abordagem robótica. A decisão deve ser baseada em evidências, experiência do cirurgião e nas características individuais de cada caso. Veja [quando a cirurgia robótica é indicada](/cirurgia-robotica-urologia) e como é a avaliação.
 
 **Tem dúvidas sobre cirurgia robótica urológica? Agende uma consulta para uma avaliação personalizada.**
 
@@ -613,13 +623,14 @@ Se você tem indicação cirúrgica urológica, converse com seu urologista sobr
   {
     id: "4",
     slug: "urologista-campinas-quando-procurar",
-    title: "Urologista em Campinas: Quando Procurar e Como Escolher o Melhor Especialista",
+    title: "Urologista em Campinas: Quando Procurar e Como Escolher o Especialista",
     excerpt:
       "Saiba quando procurar um urologista em Campinas, quais condições são tratadas, como funciona a primeira consulta e por que o acompanhamento regular é essencial para a saúde masculina.",
     coverImage:
       "/manus-storage/blog-urologista-campinas-cover_ba932b43_ec3a9955.webp",
     category: "Saúde Masculina",
     date: "30 de Março de 2026",
+    updatedAt: "2026-12-23",
     readTime: "9 min de leitura",
     author: defaultAuthor,
     content: `
@@ -706,7 +717,7 @@ A consulta urológica é mais simples do que muitos imaginam. Veja o que esperar
 
 ## Atendimento urológico em Campinas: Campinas Day Hospital
 
-O **Campinas Day Hospital** é um centro cirúrgico moderno localizado no **Cambuí**, em Campinas, equipado com tecnologia de ponta para consultas, exames e procedimentos urológicos. O atendimento é exclusivamente particular.
+O [Campinas Day Hospital](/local/campinas-day-hospital) é um centro cirúrgico localizado no **Cambuí**, em Campinas, para consultas, exames e procedimentos urológicos. O atendimento é exclusivamente particular.
 
 **Endereço:** Av. Benjamin Constant, 1991 — Cambuí, Campinas/SP
 
@@ -721,7 +732,9 @@ O **Campinas Day Hospital** é um centro cirúrgico moderno localizado no **Camb
 - Cirurgias minimamente invasivas
 - Procedimentos ambulatoriais
 
-O Campinas Day Hospital oferece estacionamento próprio gratuito e estrutura completa para procedimentos ambulatoriais e cirurgias de curta permanência.
+O Campinas Day Hospital tem estrutura completa para procedimentos ambulatoriais e cirurgias de curta permanência.
+
+O Dr. Felipe de Bulhões também atende no Centro de Campinas, no [CEMED da Rede D'Or São Luiz](/local/cemed-sao-luiz-campinas), na Av. Andrade Neves, 863.
 
 ---
 
@@ -739,7 +752,7 @@ Alguns critérios importantes para escolher seu urologista:
 
 ## Sobre o Dr. Felipe de Bulhões
 
-O **Dr. Felipe de Bulhões** é urologista formado pelo **Instituto D'Or de Ensino e Pesquisa** em São Paulo, com atuação em São Paulo e Campinas. Cirurgião geral com título de TCBC (Titular do Colégio Brasileiro de Cirurgiões), atua com foco em:
+O **Dr. Felipe de Bulhões** é urologista formado pelo **Instituto D'Or de Ensino e Pesquisa** em São Paulo, com atuação em Campinas e em São Paulo ([consultório particular na Vila Olímpia](/urologista-sao-paulo)). Cirurgião geral com título de TCBC (Titular do Colégio Brasileiro de Cirurgiões), atua com foco em:
 
 - Urodinâmica e distúrbios miccionais
 - Cirurgias minimamente invasivas
@@ -749,7 +762,7 @@ O **Dr. Felipe de Bulhões** é urologista formado pelo **Instituto D'Or de Ensi
 
 Seu atendimento é baseado nas diretrizes mais atualizadas das principais sociedades urológicas do mundo (EAU, AUA e SBU), com compromisso com a medicina baseada em evidências e o atendimento humanizado.
 
-**CRM-SP 202291 | RQE 109018**
+**CRM-SP 202291 | RQE 146538 (Urologia) | RQE 114019 (Cirurgia Geral)**
 
 ---
 
@@ -780,11 +793,16 @@ Se você mora em Campinas ou região e precisa de acompanhamento urológico, nã
     coverImage:
       "/manus-storage/vasectomia-blog-cover_a51a156f_1918def0.webp",
     category: "Procedimentos",
-    date: "2026-03-28",
+    date: "28 de Março de 2026",
+    updatedAt: "2026-12-23",
     readTime: "12 min",
     author: defaultAuthor,
     content: `
-A **vasectomia** é o método contraceptivo definitivo masculino mais eficaz e seguro disponível atualmente. Segundo o **AUA Vasectomy Guideline 2026**, a taxa de falha é inferior a 1% quando realizada corretamente e confirmada pelo espermograma de controle. Se você está considerando realizar uma vasectomia em Campinas, este guia traz todas as informações que você precisa saber. Veja também [como é feita a vasectomia sem bisturi](/vasectomia-sem-bisturi) e [quanto custa a consulta pré-operatória](/consulta).
+## Como é feita a vasectomia em Campinas?
+
+Com anestesia local, em cerca de 20 a 30 minutos, em centro cirúrgico ambulatorial no Campinas Day Hospital. O espermograma confirma o efeito depois.
+
+A **vasectomia** é um método contraceptivo masculino definitivo. Segundo o **AUA Vasectomy Guideline 2026**, a taxa de falha é inferior a 1% quando realizada corretamente e confirmada pelo espermograma de controle. Se você está considerando realizar uma vasectomia em Campinas, este guia traz todas as informações que você precisa saber. Veja também [como é feita a vasectomia sem bisturi](/vasectomia-sem-bisturi) e [quanto custa a consulta pré-operatória](/consulta).
 
 ---
 
@@ -819,7 +837,7 @@ A técnica **No-Scalpel Vasectomy (NSV)**, ou vasectomia sem bisturi, é o padr�
 
 ---
 
-## Como é Realizada a Vasectomia?
+## Passo a passo do procedimento
 
 O procedimento é realizado em centro cirúrgico ambulatorial (day clinic), sob **anestesia local**, com duração de aproximadamente **20 a 30 minutos**. O passo a passo:
 
@@ -906,7 +924,7 @@ A vasectomia é um procedimento muito seguro, com taxa geral de complicações d
 
 ## Onde Realizar Vasectomia em Campinas
 
-O **Dr. Felipe de Bulhões** realiza vasectomias no **Campinas Day Hospital**, um centro cirúrgico moderno localizado no Cambuí, equipado para procedimentos ambulatoriais com segurança e conforto.
+O **Dr. Felipe de Bulhões** realiza vasectomias no [Campinas Day Hospital, no Cambuí](/local/campinas-day-hospital), em centro cirúrgico ambulatorial.
 
 **Campinas Day Hospital**
 - 📍 Av. Benjamin Constant, 1991 — Cambuí, Campinas/SP
@@ -914,7 +932,7 @@ O **Dr. Felipe de Bulhões** realiza vasectomias no **Campinas Day Hospital**, u
 - Agendamento pelo Doctoralia
 - ⏰ Sexta-feira: 18h às 20h
 
-[Agendar consulta pelo Doctoralia](https://www.doctoralia.com.br/felipe-de-bulhoes-ojeda-2/urologista/campinas)
+[Agendar consulta pelo Doctoralia](https://www.doctoralia.com.br/perfil/felipe-de-bulhoes)
 
 ---
 
@@ -950,7 +968,8 @@ Se você está considerando a vasectomia, agende uma consulta para discutir toda
     coverImage:
       "/manus-storage/cirurgia-robotica-blog_7b6f2d98_4694f840.webp",
     category: "Cirurgia Robótica",
-    date: "2026-03-31",
+    date: "31 de Março de 2026",
+    updatedAt: "2026-12-23",
     readTime: "10 min",
     author: defaultAuthor,
     content: `
@@ -1051,7 +1070,7 @@ A robótica oferece visão 3D (vs. 2D da laparoscopia), instrumentos articulados
 
 ## Agende sua Consulta
 
-Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, agende uma consulta para discutir se a cirurgia robótica é a melhor opção para o seu caso.
+Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, veja como é a [avaliação para cirurgia robótica](/cirurgia-robotica-urologia) e agende uma consulta para discutir se ela é indicada no seu caso.
 
 **Referências:**
 
@@ -1074,6 +1093,7 @@ Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, ag
       "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-incontinencia-pos-prostatectomia-KjcAV6cZhjVNVnCoLtrhUq.webp",
     category: "Pós-Operatório",
     date: "31 de Março de 2026",
+    updatedAt: "2026-12-23",
     readTime: "12 min de leitura",
     author: defaultAuthor,
     content: `
@@ -1287,6 +1307,7 @@ Sim, de forma gradual. Caminhadas leves são recomendadas desde a primeira seman
       "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-psa-rastreamento-prostata-agLu4YHQhYamRq3TyanvEp.webp",
     category: "Prevenção",
     date: "1 de Abril de 2026",
+    updatedAt: "2026-12-23",
     readTime: "14 min de leitura",
     author: defaultAuthor,
     content: `
@@ -1415,13 +1436,13 @@ A guideline revisou as recomendações para pacientes com resultado de **ASAP** 
 
 ## O que isso significa para você?
 
-Se você é homem e tem **45 anos ou mais** (ou 40 anos com fatores de risco), converse com seu urologista sobre o rastreamento do câncer de próstata. Os pontos-chave são:
+Se você é homem e tem **45 anos ou mais** (ou 40 anos com fatores de risco), converse com seu urologista sobre o rastreamento do câncer de próstata ([como é o check-up da próstata](/saude-da-prostata)). Os pontos-chave são:
 
 1. **O PSA é uma ferramenta valiosa** quando usado de forma inteligente e estratificada por risco
 2. **O rastreamento reduz a mortalidade** — o estudo ERSPC demonstrou redução de 20% na mortalidade por câncer de próstata com rastreamento baseado em PSA
 3. **A ressonância magnética** antes da biópsia é cada vez mais importante para evitar procedimentos desnecessários
 4. **Novos biomarcadores** podem ajudar a refinar a decisão de biópsia em casos duvidosos
-5. **A decisão deve ser compartilhada** entre médico e paciente, considerando riscos e benefícios individuais
+5. **A decisão deve ser compartilhada** entre médico e paciente, considerando riscos e benefícios individuais. Veja como é a [consulta de uro-oncologia em São Paulo e Campinas](/uro-oncologia)
 
 ---
 
@@ -1459,9 +1480,14 @@ Além do rastreamento de rotina, procure avaliação urológica se apresentar:
       "https://d2xsxph8kpxj0f.cloudfront.net/310419663028714945/a5L5opXZE55bTrHskCyAFy/blog-hpb-tratamento-moderno-mQ7cu73ouQGoVjsg6ysiRu.webp",
     category: "Tratamentos",
     date: "1 de Abril de 2026",
+    updatedAt: "2026-12-23",
     readTime: "16 min de leitura",
     author: defaultAuthor,
     content: `
+## Quais são os medicamentos para HPB?
+
+Os alfa-bloqueadores, como a tansulosina, são a primeira linha e aliviam os sintomas. Finasterida e dutasterida atuam no volume da próstata.
+
 A **Hiperplasia Prostática Benigna (HPB)** é o crescimento não-canceroso da próstata que ocorre naturalmente com o envelhecimento. Estima-se que **mais de 50% dos homens acima de 60 anos** e até **90% dos homens acima de 80 anos** apresentem algum grau de HPB. Quando esse crescimento causa obstrução ao fluxo urinário, surgem os chamados **Sintomas do Trato Urinário Inferior (LUTS)**, que podem impactar significativamente a qualidade de vida.
 
 Este artigo apresenta um panorama completo e atualizado das opções de tratamento para HPB — desde medidas comportamentais e medicamentos até as técnicas cirúrgicas mais modernas disponíveis em 2026, baseado nas **EAU Guidelines 2026** e na **AUA Guideline Amendment 2023**.
@@ -1659,7 +1685,7 @@ Procure avaliação urológica se apresentar:
 - Urgência urinária ou perda involuntária de urina
 - Sangue na urina
 
-O diagnóstico precoce permite iniciar o tratamento adequado e **prevenir complicações** como retenção urinária aguda, infecções e insuficiência renal.
+O diagnóstico precoce permite iniciar o tratamento adequado e **prevenir complicações** como retenção urinária aguda, infecções e insuficiência renal. Veja como é a [avaliação da próstata aumentada](/saude-da-prostata) no consultório.
 
 ---
 

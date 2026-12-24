@@ -16,6 +16,9 @@ const config: AreaLandingPageConfig = {
   medicalCondition: "Litíase Urinária (Cálculo Renal e Ureteral)",
   heroBadge: "Endourologia Avançada · Ureteroscopia Flexível e Laser",
   heroTitle: "Cálculos Renais e Litotripsia a Laser",
+  answerQuestion: "Como é a cirurgia de pedra no rim a laser?",
+  answerLead:
+    "Um aparelho fino entra pela uretra até o cálculo, e o laser quebra a pedra em fragmentos. É feita com anestesia, sem cortes na pele.",
   answerSummary:
     "A litotripsia a laser (ureteroscopia flexível) quebra o cálculo do rim ou do ureter com um laser levado por dentro das vias urinárias, sem cortes na pele. Observar, usar remédio, fazer laser ou outra técnica depende do tamanho e da posição do cálculo e dos sintomas, avaliados com tomografia. O urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538) faz a avaliação em São Paulo (Vila Olímpia) e em Campinas.",
   heroSubtitleHtml: (
@@ -33,7 +36,7 @@ const config: AreaLandingPageConfig = {
     {
       icon: Zap,
       title: "Pulverização a Laser",
-      desc: "Fragmentação completa em micropartículas (dusting) sem incisões",
+      desc: "Fragmentação do cálculo em micropartículas (dusting), sem incisões",
     },
     {
       icon: Clock,
@@ -43,7 +46,7 @@ const config: AreaLandingPageConfig = {
     {
       icon: ShieldCheck,
       title: "Prevenção de Recidiva",
-      desc: "Investigação metabólica para impedir a formação de novas pedras",
+      desc: "Investigação metabólica para reduzir o risco de novas pedras",
     },
   ],
   synthesisCard: {
@@ -72,13 +75,13 @@ const config: AreaLandingPageConfig = {
     eyebrow: "Tecnologia Endourológica",
     title: "Como funciona a cirurgia a laser para cálculo renal?",
     intro:
-      "Esqueça as grandes incisões cirúrgicas do passado. Hoje, mais de 95% dos cálculos renais e ureterais são resolvidos por via endoscópica (pelos orifícios naturais) ou por microacesso percutâneo guiado por imagem.",
+      "Esqueça as grandes incisões cirúrgicas do passado. Hoje, mais de 95% dos cálculos renais e ureterais são tratados por via endoscópica (pelos orifícios naturais) ou por microacesso percutâneo guiado por imagem.",
     cards: [
       {
         title: "Ureterorrenololitotripsia Flexível a Laser (RIRS)",
         paragraphs: [
           "Sob anestesia segura, introduzimos um aparelho ultrafino e flexível pela uretra, passando pela bexiga e pelo ureter até chegar diretamente ao rim — sem nenhum corte na pele.",
-          "Com visão direta em alta definição, acionamos a fibra de laser sobre o cálculo até pulverizá-lo completamente, preservando o tecido renal saudável ao redor.",
+          "Com visão direta em alta definição, acionamos a fibra de laser sobre o cálculo até fragmentá-lo em pó fino, preservando o tecido renal saudável ao redor.",
         ],
         footer:
           "Padrão-ouro internacional (EAU/AUA) para cálculos ureterais e renais de até 20 mm.",
@@ -86,7 +89,7 @@ const config: AreaLandingPageConfig = {
       {
         title: "Mini-Percutânea (Mini-ECIRS) e Investigação Metabólica",
         paragraphs: [
-          "Para cálculos renais muito volumosos (acima de 2 cm ou coraliformes), utilizamos a nefrolitotripsia percutânea miniaturizada combinada ao acesso flexível (ECIRS), garantindo altíssima taxa livre de cálculos em uma única abordagem.",
+          "Para cálculos renais muito volumosos (acima de 2 cm ou coraliformes), pode ser indicada a nefrolitotripsia percutânea miniaturizada combinada ao acesso flexível (ECIRS), que trata o cálculo pelas duas vias no mesmo procedimento. Alguns casos pedem mais de uma sessão.",
           "Após resolver a pedra, realizamos o estudo metabólico no sangue e na urina para identificar a causa (ácido úrico, cálcio, oxalato, baixo citrato) e reduzir a chance de novas crises.",
         ],
         footer: "Consulta na CULT Clinic, na Vila Olímpia. A cirurgia pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso.",
@@ -106,12 +109,12 @@ const config: AreaLandingPageConfig = {
       {
         metric: ">90%",
         label: "Taxa livre de cálculos",
-        detail: "Alta eficácia de resolução em sessão única com laser de alta potência",
+        detail: "Proporção de pacientes sem cálculo após o tratamento. Varia com o tamanho e a posição da pedra",
       },
       {
         metric: "-60% Recidiva",
         label: "Com prevenção metabólica",
-        detail: "Ajuste alimentar e medicamentoso reduz drasticamente a formação de novas pedras",
+        detail: "Ajuste alimentar e medicamentoso reduz a formação de novas pedras",
       },
     ],
   },
@@ -127,14 +130,14 @@ const config: AreaLandingPageConfig = {
       {
         criterion: "Visualização e Precisão na Fragmentação",
         modernApproach:
-          "Visão direta em alta definição: o urologista vê a pedra em tempo real e aplica o laser diretamente até pulverizá-la por completo.",
+          "Visão direta em alta definição: o urologista vê a pedra em tempo real e aplica o laser diretamente até fragmentá-la.",
         conventionalApproach:
           "Na litotripsia externa por ondas de choque (LECO), os disparos são externos e cálculos duros (como oxalato de cálcio monohidratado) frequentemente não quebram.",
       },
       {
         criterion: "Risco de Nova Cólica Renal Pós-Procedimento",
         modernApproach:
-          "Os fragmentos maiores são retirados com microcestas (dormia) e o restante vira pó fino, reduzindo drasticamente novas obstruções.",
+          "Os fragmentos maiores são retirados com microcestas (dormia) e o restante vira pó fino, o que reduz o risco de novas obstruções.",
         conventionalApproach:
           "Fragmentos grandes quebrados externamente podem descer juntos pelo ureter ('rua de cálculos'), provocando novas cólicas intensas.",
       },
@@ -159,7 +162,7 @@ const config: AreaLandingPageConfig = {
   },
   stepByStep: {
     eyebrow: "Do Diagnóstico à Prevenção",
-    title: "Passo a passo do atendimento para Cálculo Renal",
+    title: "Como é o passo a passo do tratamento da pedra no rim?",
     intro:
       "Seja para um cálculo descoberto em exame de rotina (antes de dar dor) ou após um episódio de cólica renal no pronto-socorro, organizamos sua jornada com agilidade:",
     steps: [
@@ -203,7 +206,7 @@ const config: AreaLandingPageConfig = {
         title: "Check-up Metabólico de Prevenção",
         duration: "30–60 dias",
         description:
-          "Investigação laboratorial completa para corrigir as alterações da urina e evitar que você volte a formar novas pedras no futuro.",
+          "Investigação laboratorial completa para corrigir as alterações da urina e reduzir o risco de novas pedras.",
       },
     ],
   },
@@ -228,7 +231,7 @@ const config: AreaLandingPageConfig = {
       "Piora da creatinina (função renal) no exame de sangue acompanhada de hidronefrose acentuada",
       "Náuseas e vômitos incoercíveis que impedem a hidratação e o uso de medicamentos por via oral",
     ],
-    timelineTitle: "Linha do Tempo de Recuperação Pós-Ureteroscopia a Laser",
+    timelineTitle: "Quanto tempo dura a recuperação da ureteroscopia a laser?",
     timeline: [
       {
         period: "Primeiras 24h",
@@ -247,8 +250,8 @@ const config: AreaLandingPageConfig = {
       },
       {
         period: "Dia 30–60",
-        title: "Blindagem metabólica",
-        desc: "Avaliação de controle por imagem e início do protocolo personalizado para impedir novas pedras.",
+        title: "Prevenção metabólica",
+        desc: "Avaliação de controle por imagem e início do protocolo personalizado para reduzir o risco de novas pedras.",
       },
     ],
   },
@@ -335,7 +338,14 @@ const config: AreaLandingPageConfig = {
       category: "seguranca",
       question: "O procedimento de litotripsia a laser dói?",
       answer:
-        "Não. O procedimento é realizado em ambiente hospitalar sob anestesia (geral ou sedação/raqui), de modo que o paciente dorme durante toda a cirurgia e não sente nenhuma dor. Como não há cortes na pele, a recuperação pós-operatória é muito tranquila.",
+        "O procedimento é feito em hospital, sob anestesia (geral ou raquianestesia com sedação), e o paciente não sente dor durante a cirurgia. Nos primeiros dias pode haver ardência ao urinar e desconforto nas costas, mais comuns em quem fica com o cateter duplo J. Há medicações que aliviam esses sintomas.",
+    },
+    {
+      id: "faq-ureterolitotripsia-riscos",
+      category: "seguranca",
+      question: "A ureterolitotripsia é perigosa? Quais são os riscos?",
+      answer:
+        "A ureterolitotripsia a laser é um tratamento recomendado nas diretrizes e, como toda cirurgia, tem riscos. A maior parte das complicações é leve: sangue na urina, ardência ao urinar e dor nas costas nos primeiros dias, além do desconforto do cateter duplo J quando ele é usado. Infecção urinária pode acontecer, e o antibiótico preventivo faz parte do preparo. Lesão grave do ureter é rara, e o estreitamento do ureter é uma complicação tardia possível. Em pedras grandes, pode ser preciso um segundo procedimento. Febre, calafrios ou dor forte depois da alta pedem contato imediato com a equipe. Fonte: diretriz de urolitíase da European Association of Urology (EAU), 2026.",
     },
     {
       id: "faq-voltar-trabalhar",

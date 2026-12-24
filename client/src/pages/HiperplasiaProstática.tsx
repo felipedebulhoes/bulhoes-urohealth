@@ -136,7 +136,7 @@ const perguntasFrequentes = [
   },
   {
     pergunta: "Preciso operar?",
-    resposta: "A maioria dos homens com HPB não precisa de cirurgia. O tratamento depende da intensidade dos sintomas e do quanto eles afetam sua qualidade de vida. Muitos pacientes melhoram com medicamentos. A cirurgia é indicada quando os medicamentos não funcionam, quando há complicações (retenção urinária, infecções de repetição, cálculos na bexiga) ou quando o paciente prefere uma solução definitiva.",
+    resposta: "A maioria dos homens com HPB não precisa de cirurgia. O tratamento depende da intensidade dos sintomas e do quanto eles afetam sua qualidade de vida. Muitos pacientes melhoram com medicamentos. A cirurgia é indicada quando os medicamentos não funcionam, quando há complicações (retenção urinária, infecções de repetição, cálculos na bexiga) ou quando o paciente, depois de conversar com o urologista, prefere operar a manter o remédio de uso contínuo.",
   },
   {
     pergunta: "Os medicamentos têm efeitos colaterais?",
@@ -296,7 +296,7 @@ export default function HiperplasiaProstática() {
                 <li>• Incapacidade total de urinar (retenção urinária aguda)</li>
                 <li>• Sangue na urina (hematúria)</li>
                 <li>• Dor intensa ao urinar com febre</li>
-                <li>• Infecções urinárias de repetição</li>
+                <li>• Infecções urinárias de repetição (veja o guia de <Link href="/educativo/infeccao-urinaria" className="underline hover:text-[#B87333]">infecção urinária no homem</Link>)</li>
               </ul>
             </div>
           </div>

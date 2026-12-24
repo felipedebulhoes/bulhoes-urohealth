@@ -58,7 +58,7 @@ const config: AreaLandingPageConfig = {
       },
       {
         title: "Liberdade dos Medicamentos Contínuos",
-        desc: "Procedimentos endoscópicos e a laser permitem desobstruir o fluxo urinário de forma definitiva, evitando efeitos colaterais de remédios de uso contínuo.",
+        desc: "Procedimentos endoscópicos e a laser podem desobstruir o fluxo urinário e, em casos selecionados, reduzir a necessidade de remédios de uso contínuo.",
       },
       {
         title: "Alta Hospitalar Precoce e Sem Incisões",
@@ -92,7 +92,7 @@ const config: AreaLandingPageConfig = {
     metrics: [
       {
         metric: "Sem Cortes",
-        label: "Acesso 100% endoscópico",
+        label: "Acesso endoscópico, pela uretra",
         detail: "Tratamento cirúrgico da HPB realizado integralmente pela via uretral natural",
       },
       {
@@ -102,11 +102,11 @@ const config: AreaLandingPageConfig = {
       },
       {
         metric: ">95%",
-        label: "Cura quando precoce",
+        label: "Controle com diagnóstico precoce",
         detail: "O diagnóstico precoce de neoplasias prostáticas permite taxas máximas de controle",
       },
       {
-        metric: "100% Individual",
+        metric: "Individual",
         label: "Escolha da técnica",
         detail: "Planejamento baseado no tamanho da próstata, idade e desejo de preservar ejaculação",
       },
@@ -115,7 +115,7 @@ const config: AreaLandingPageConfig = {
   comparison: {
     navLabel: "Laser vs. Convencional",
     eyebrow: "Evolução Tecnológica na Próstata",
-    title: "Abordagem Minimamente Invasiva vs. Cirurgia Aberta ou Medicamentos Eternos",
+    title: "Abordagem Minimamente Invasiva vs. Cirurgia Aberta ou Medicamentos de Uso Contínuo",
     intro:
       "Muitos homens convivem anos com jato urinário fraco ou efeitos colaterais de medicamentos (como tontura, queda de libido e ejaculação retrógrada) por desconhecerem a evolução das técnicas urológicas:",
     modernLabel: "Protocolo Moderno (Laser / Endoscópico / RMmp)",
@@ -124,7 +124,7 @@ const config: AreaLandingPageConfig = {
       {
         criterion: "Via de Acesso e Recuperação",
         modernApproach:
-          "Procedimentos 100% pelo canal da urina (HoLEP, RTU Bipolar, terapias ablativas), sem incisões na pele e com retorno rápido às atividades.",
+          "Procedimentos feitos pelo canal da urina (HoLEP, RTU Bipolar, terapias ablativas), sem incisões na pele e com retorno rápido às atividades.",
         conventionalApproach:
           "Cirurgia aberta transvesical com corte abdominal, maior sangramento e tempo prolongado de sonda vesical.",
       },
@@ -300,11 +300,11 @@ const config: AreaLandingPageConfig = {
     question2Options: [
       { id: "sem_tratamento", label: "Ainda não iniciei acompanhamento urológico" },
       { id: "usando_remedio", label: "Já uso medicação (ex: tansulosina/dutasterida)" },
-      { id: "buscando_cirurgia", label: "Busco alternativa definitiva / a laser sem remédios" },
+      { id: "buscando_cirurgia", label: "Busco alternativa a laser ou cirúrgica aos remédios" },
     ],
   },
   specialistFocusParagraph:
-    "No cuidado das doenças da próstata, o Dr. Felipe de Bulhões une o treinamento de alta complexidade no Instituto D'Or (IDOR) ao domínio de tecnologias endoscópicas a laser, cirurgia robótica e diagnóstico por imagem multiparamétrica — garantindo tratamentos seguros que priorizam a preservação da qualidade de vida urinária e sexual.",
+    "No cuidado das doenças da próstata, o Dr. Felipe de Bulhões une o treinamento de alta complexidade no Instituto D'Or (IDOR) ao domínio de tecnologias endoscópicas a laser, cirurgia robótica e diagnóstico por imagem multiparamétrica. O plano de tratamento prioriza a preservação da qualidade de vida urinária e sexual.",
   faqs: [
     {
       id: "faq-idade-checkup",
@@ -325,7 +325,7 @@ const config: AreaLandingPageConfig = {
       category: "procedimento",
       question: "Qual a diferença entre a cirurgia a laser (HoLEP) e a RTU Bipolar da próstata?",
       answer:
-        "Ambas são técnicas minimamente invasivas realizadas 100% pelo canal da urina (sem cortes na pele). A RTU Bipolar é excelente para próstatas de pequeno a médio volume (até 60–80g). Já a Enucleação a Laser (HoLEP) permite remover todo o adenoma obstrutivo em próstatas de qualquer tamanho (inclusive acima de 80–100g) com mínimo sangramento, menor tempo de sonda e resultado extremamente duradouro.",
+        "Ambas são técnicas minimamente invasivas realizadas inteiramente pelo canal da urina (sem cortes na pele). A RTU Bipolar é indicada para próstatas de pequeno a médio volume (até 60–80g). Já a Enucleação a Laser (HoLEP) permite remover o adenoma obstrutivo em próstatas de qualquer tamanho (inclusive acima de 80–100g), com menos sangramento, menor tempo de sonda e resultado duradouro.",
     },
     {
       id: "faq-funcao-sexual",

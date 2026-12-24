@@ -23,6 +23,10 @@ const PAGES = [
   "client/src/pages/SindromeMetabolica.tsx",
   "client/src/pages/VasectomiaSemBisturi.tsx",
   "client/src/pages/AvaliacaoUrodinamica.tsx",
+  "client/src/pages/OrientacoesPosOperatorias.tsx",
+  "client/src/pages/ProcedimentosAndrologicos.tsx",
+  "client/src/pages/LitotripsiaCalculoRenal.tsx",
+  "client/src/pages/CirurgiasMinimamenteInvasivas.tsx",
 ];
 
 // Artigos do blog que começam pela pergunta e pela resposta curta.
@@ -96,6 +100,13 @@ describe("cápsulas de resposta", () => {
     "/blog/vasectomia-campinas-guia-completo",
     "/blog/hiperplasia-prostatica-benigna-tratamentos-modernos",
     "/blog/estenose-de-uretra-sintomas-tratamento",
+    "/educativo/orientacoes-pos-operatorias",
+    "/educativo/cirurgias-minimamente-invasivas",
+    "/educativo/procedimentos-andrologicos",
+    "/educativo/calculos-renais",
+    "/blog/psa-rastreamento-cancer-prostata-2026",
+    "/blog/quando-procurar-urologista",
+    "/blog/incontinencia-urinaria-pos-prostatectomia",
   ])("%s tem título e descrição dentro do limite do Google", (path) => {
     const meta = getPageMetadata(path);
     expect(meta.title.length).toBeLessThanOrEqual(65);

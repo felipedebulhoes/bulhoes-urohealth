@@ -261,6 +261,11 @@ export default function CalculosRenais() {
         <div className="container max-w-4xl">
           <div className="guide-article">
             <p>
+              Além de explicar quando a pedra sai sozinha, este guia responde a duas dúvidas frequentes de quem tem pedra no rim. Para{" "}
+              <a href="#prevencao" className="underline hover:text-[#B87333]">evitar novas pedras</a>, a medida isolada mais eficaz é beber líquido suficiente para manter a urina sempre clara. Já o{" "}
+              <a href="#duplo-j" className="underline hover:text-[#B87333]">cateter duplo J</a> é um tubo fino e flexível que mantém a urina passando do rim para a bexiga depois de alguns procedimentos. Ele fica dentro do corpo por um período e é retirado pelo urologista.
+            </p>
+            <p>
               Os <strong>cálculos renais</strong> (pedras nos rins) afetam cerca de <strong>12% dos homens e 6% das mulheres</strong> ao longo da vida, com pico de incidência entre 30 e 60 anos. A prevalência vem aumentando globalmente, associada a mudanças dietéticas, obesidade e aquecimento climático. Sem medidas preventivas, a <strong>taxa de recorrência é de 50% em 5-10 anos</strong>.
             </p>
             <p>
@@ -272,11 +277,48 @@ export default function CalculosRenais() {
         </div>
       </section>
 
+      {/* Tabela por tamanho da pedra */}
+      <section className="py-12 lg:py-16">
+        <div className="container max-w-3xl">
+          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-3 text-center font-serif">
+            Qual o tratamento para cada tamanho de pedra?
+          </h2>
+          <p className="text-center text-sm text-[#1C3D5A] dark:text-foreground/50 mb-8 max-w-2xl mx-auto">
+            A escolha depende do tamanho, da localização e da composição da pedra, além das características de cada paciente. O quadro resume a conduta habitual.
+          </p>
+          <div className="overflow-x-auto rounded-xl border border-[#1C3D5A]/6">
+            <table className="w-full min-w-[520px] text-sm border-collapse">
+              <caption className="sr-only">Tratamento habitual do cálculo renal conforme o tamanho da pedra</caption>
+              <thead>
+                <tr className="bg-[#2E2520] text-[#F7F5F2]">
+                  <th scope="col" className="p-3 text-left font-semibold whitespace-nowrap">Tamanho da pedra</th>
+                  <th scope="col" className="p-3 text-left font-semibold">Conduta habitual</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  { size: "< 5mm", rec: "Tratamento conservador (expulsivo): hidratação + alfa-bloqueador. Eliminação espontânea em 68-98% dos casos." },
+                  { size: "5-10mm", rec: "URS (ureteroscopia) ou LECO, dependendo da localização. Alfa-bloqueador como terapia expulsiva pode ser tentado para cálculos ureterais distais de 5-10mm." },
+                  { size: "10-20mm", rec: "LECO ou endourologia (URS flexível ou mini-NLPC), conforme o caso. No polo inferior com fatores desfavoráveis à LECO, a endourologia é a primeira opção (EAU 2026)." },
+                  { size: "> 20mm", rec: "NLPC (primeira linha, EAU 2026). URS flexível (pode exigir mais de um tempo) ou LECO como alternativas quando a NLPC não for possível." },
+                  { size: "Coraliforme", rec: "NLPC (padrão-ouro). Pode necessitar de múltiplos acessos ou combinação com URS flexível (ECIRS, Endoscopic Combined Intrarenal Surgery)." },
+                ].map((item) => (
+                  <tr key={item.size} className="bg-white dark:bg-card border-t border-[#1C3D5A]/6">
+                    <th scope="row" className="p-3 text-left align-top font-semibold text-[#4A3A30] dark:text-foreground whitespace-nowrap">{item.size}</th>
+                    <td className="p-3 text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">{item.rec}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+
       {/* Illustration */}
       <section className="py-12 lg:py-16 bg-[#F8FAFB]">
         <div className="container max-w-5xl">
           <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-8 text-center font-serif">
-            Tratamentos Minimamente Invasivos
+            Como é feito o tratamento da pedra no rim?
           </h2>
           <div className="grid md:grid-cols-2 gap-6 mb-8">
             <div className="educational-image-frame bg-white dark:bg-card rounded-xl">
@@ -298,9 +340,12 @@ export default function CalculosRenais() {
       {/* Treatment cards */}
       <section className="py-12 lg:py-16">
         <div className="container max-w-4xl space-y-4">
-          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-8 text-center font-serif">
-            Opções de Tratamento
+          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-3 text-center font-serif">
+            Quais são as opções de tratamento?
           </h2>
+          <p className="text-center text-sm text-[#1C3D5A] dark:text-foreground/50 pb-4 max-w-2xl mx-auto">
+            Nos quadros abaixo, "stone free" quer dizer livre de cálculos: os exames de imagem feitos depois do tratamento não mostram pedra ou, conforme o critério de cada estudo, mostram só fragmentos muito pequenos.
+          </p>
           {treatments.map((t, i) => (
             <TreatmentCard key={t.id} treatment={t} index={i} />
           ))}
@@ -308,11 +353,14 @@ export default function CalculosRenais() {
       </section>
 
       {/* Double J section */}
-      <section className="py-12 lg:py-16 bg-[#F8FAFB]">
+      <section id="duplo-j" className="scroll-mt-24 py-12 lg:py-16 bg-[#F8FAFB]">
         <div className="container max-w-4xl">
-          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-8 text-center font-serif">
-            O Cateter Duplo J
+          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-3 text-center font-serif">
+            Para que serve o cateter duplo J?
           </h2>
+          <p className="text-center text-base text-[#1C3D5A] dark:text-foreground/70 mb-8 max-w-2xl mx-auto leading-relaxed">
+            O cateter duplo J serve para manter a urina passando do rim para a bexiga. Ele é usado quando o ureter está inchado depois de um procedimento ou bloqueado por uma pedra.
+          </p>
           <div className="grid md:grid-cols-5 gap-8 items-start">
             <div className="md:col-span-3 space-y-4">
               <div className="guide-article">
@@ -320,7 +368,7 @@ export default function CalculosRenais() {
                 <p>
                   O cateter duplo J (ou stent ureteral) é um tubo flexível de silicone ou poliuretano com extremidades em formato de "J" que é posicionado internamente entre o rim e a bexiga. Sua função é <strong>garantir a drenagem da urina</strong> do rim para a bexiga, prevenindo obstrução por fragmentos de cálculo, edema ou coágulos após procedimentos urológicos.
                 </p>
-                <h3>Para que serve?</h3>
+                <h3>Quando ele é usado?</h3>
                 <p>
                   Nem toda cirurgia de pedra precisa do cateter. Quando ele é usado, é porque, após a ureteroscopia com laser, o ureter pode apresentar edema (inchaço) que dificulta a passagem da urina. O cateter duplo J mantém o ureter aberto, previne a obstrução e permite que fragmentos residuais sejam eliminados. Também é utilizado em situações de emergência para desobstruir o rim em casos de cólica renal com infecção (sepse urinária).
                 </p>
@@ -357,10 +405,10 @@ export default function CalculosRenais() {
       </section>
 
       {/* Prevention */}
-      <section className="py-12 lg:py-16">
+      <section id="prevencao" className="scroll-mt-24 py-12 lg:py-16">
         <div className="container max-w-4xl">
           <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-3 text-center font-serif">
-            Prevenção de Cálculos Renais
+            Como evitar pedra nos rins?
           </h2>
           <p className="text-center text-sm text-[#1C3D5A] dark:text-foreground/50 mb-10 max-w-2xl mx-auto">
             A prevenção é fundamental para evitar recorrência. Medidas dietéticas e comportamentais simples podem reduzir o risco de novos cálculos em até 50%.
@@ -387,38 +435,6 @@ export default function CalculosRenais() {
           <div className="mt-8">
             <img loading="lazy" src={IMG.prevention} alt="Dieta para prevenção de cálculos renais" className="educational-inline-image w-full max-w-2xl mx-auto rounded-xl shadow-sm" />
             <p className="text-xs text-[#1C3D5A] dark:text-foreground/40 text-center mt-3">Medidas dietéticas para prevenção de cálculos renais</p>
-          </div>
-        </div>
-      </section>
-
-      {/* Decision flowchart */}
-      <section className="py-12 lg:py-16 bg-[#F8FAFB]">
-        <div className="container max-w-3xl">
-          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-8 text-center font-serif">
-            Como escolhemos o tratamento?
-          </h2>
-          <div className="space-y-4">
-            {[
-              { size: "< 5mm", rec: "Tratamento conservador (expulsivo) — hidratação + alfa-bloqueador. Eliminação espontânea em 68-98% dos casos.", color: "emerald" },
-              { size: "5-10mm", rec: "URS (ureteroscopia) ou LECO, dependendo da localização. Alfa-bloqueador como terapia expulsiva pode ser tentado para cálculos ureterais distais de 5-10mm.", color: "blue" },
-              { size: "10-20mm", rec: "LECO ou endourologia (URS flexível ou mini-NLPC), conforme o caso. No polo inferior com fatores desfavoráveis à LECO, a endourologia é a primeira opção (EAU 2026).", color: "amber" },
-              { size: "> 20mm", rec: "NLPC (primeira linha — EAU 2026). URS flexível (pode exigir mais de um tempo) ou LECO como alternativas quando a NLPC não for possível.", color: "red" },
-              { size: "Coraliforme", rec: "NLPC (padrão-ouro). Pode necessitar de múltiplos acessos ou combinação com URS flexível (ECIRS — Endoscopic Combined Intrarenal Surgery).", color: "purple" },
-            ].map((item, i) => (
-              <motion.div
-                key={i}
-                initial={{ opacity: 0, x: -20 }}
-                whileInView={{ opacity: 1, x: 0 }}
-                viewport={{ once: true }}
-                transition={{ delay: i * 0.1 }}
-                className="flex items-start gap-4 bg-white dark:bg-card rounded-xl p-5 border border-[#1C3D5A]/6"
-              >
-                <div className={`shrink-0 w-20 h-10 rounded-lg bg-${item.color}-50 flex items-center justify-center`}>
-                  <span className={`text-sm font-bold text-${item.color}-600`}>{item.size}</span>
-                </div>
-                <p className="text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">{item.rec}</p>
-              </motion.div>
-            ))}
           </div>
         </div>
       </section>

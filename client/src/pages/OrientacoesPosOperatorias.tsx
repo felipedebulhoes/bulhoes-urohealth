@@ -5,6 +5,7 @@
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
 import EducationalLayout from "@/components/EducationalLayout";
+import { Link } from "wouter";
 import {
   AlertTriangle, Check, ChevronDown, ChevronUp,
   Thermometer, Droplets, Activity, Clock,
@@ -345,6 +346,8 @@ export default function OrientacoesPosOperatorias() {
       title="Orientações Pós-Operatórias"
       subtitle="Cuidados e Sinais de Alerta"
       description="Saiba o que esperar após as cirurgias urológicas mais frequentes, quais sintomas são normais durante a recuperação e quando é necessário procurar atendimento médico."
+      answerQuestion="Quais são os cuidados depois de uma cirurgia urológica?"
+      answerLead="Beba água, tome os remédios nos horários, evite esforço e volte no retorno marcado. Febre, sangramento forte ou dor que não cede pedem atendimento."
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
@@ -356,6 +359,16 @@ export default function OrientacoesPosOperatorias() {
             <p>
               Abaixo, detalhamos as orientações para cada tipo de cirurgia, incluindo os sintomas esperados e sua duração, os sinais que indicam possíveis complicações, os cuidados gerais e o tempo estimado de retorno às atividades.
             </p>
+            <p>
+              Se você saiu da cirurgia de pedra no rim com cateter, veja mais abaixo{" "}
+              <a href="#cateter-duplo-j">os cuidados com o cateter duplo J</a>. Para quem ainda vai operar, há também o guia de{" "}
+              <Link href="/educativo/orientacoes-pre-operatorias">preparo para a cirurgia urológica</Link>.
+            </p>
+
+            <h2 id="sinais-de-alerta" className="scroll-mt-24">Quais são os sinais de alerta depois da cirurgia?</h2>
+            <p>
+              Febre e dor intensa estão entre os sinais de alerta de todas as cirurgias desta página. A tabela abaixo reúne os sinais de cada uma. Diante de qualquer um deles, procure atendimento médico.
+            </p>
           </div>
 
           {/* Emergency box */}
@@ -365,15 +378,99 @@ export default function OrientacoesPosOperatorias() {
               Em caso de emergência
             </h3>
             <p className="text-xs text-[#4A3A30] leading-relaxed">
-              Se apresentar <strong>febre alta, sangramento intenso, dor incontrolável ou ausência de urina</strong>, procure o pronto-socorro mais próximo imediatamente e entre em contato com o Dr. Felipe pelo WhatsApp: <a href="https://wa.me/5511981124455" className="underline font-semibold">(11) 98112-4455</a>.
+              Se apresentar <strong>febre alta, sangramento intenso, dor incontrolável ou ausência de urina</strong>, procure o pronto-socorro mais próximo imediatamente e entre em contato com o Dr. Felipe de Bulhões pelo WhatsApp: <a href="https://wa.me/5511981124455" className="underline font-semibold">(11) 98112-4455</a>.
+            </p>
+          </div>
+
+          {/* Tabela: sinais de alerta por cirurgia (mesmos dados dos cartões) */}
+          <div className="mt-8 overflow-x-auto">
+            <table className="w-full min-w-[560px] text-xs border-collapse bg-white dark:bg-card rounded-xl overflow-hidden shadow-sm">
+              <caption className="sr-only">
+                Sinais de alerta depois de cada cirurgia urológica: quando procurar atendimento médico
+              </caption>
+              <thead>
+                <tr className="bg-[#1C3D5A] text-white">
+                  <th scope="col" className="p-3 text-left font-semibold">Cirurgia</th>
+                  <th scope="col" className="p-3 text-left font-semibold">Sinais de alerta: procure atendimento médico</th>
+                </tr>
+              </thead>
+              <tbody>
+                {surgeries.map((s, i) => (
+                  <tr key={s.id} className={i % 2 === 0 ? "bg-white" : "bg-[#F8FAFB]"}>
+                    <th
+                      scope="row"
+                      className="p-3 align-top text-left font-semibold text-[#1C3D5A] dark:text-foreground border-t border-[#1C3D5A]/5"
+                    >
+                      <a href={`#${s.id}`} className="underline decoration-[#8D7B6B] underline-offset-2">
+                        {s.name}
+                      </a>
+                    </th>
+                    <td className="p-3 align-top text-[#1C3D5A] dark:text-foreground/60 border-t border-[#1C3D5A]/5">
+                      <ul className="list-disc pl-4 space-y-1">
+                        {s.warningSignals.map((signal, j) => (
+                          <li key={j}>{signal}</li>
+                        ))}
+                      </ul>
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+
+          <div className="guide-article mt-8">
+            <p>
+              Dúvidas que não são urgentes podem esperar o retorno marcado ou uma{" "}
+              <Link href="/consulta">consulta com o Dr. Felipe de Bulhões</Link>.
+            </p>
+          </div>
+        </div>
+      </section>
+
+      {/* Cateter duplo J */}
+      <section id="cateter-duplo-j" className="py-12 lg:py-16 border-b border-[#1C3D5A]/6 scroll-mt-24">
+        <div className="container max-w-4xl">
+          <div className="guide-article">
+            <h2>Quais os cuidados com o cateter duplo J?</h2>
+            <p>
+              O cateter duplo J é um tubo fino e flexível que fica dentro do corpo, entre o rim e a bexiga, para a urina escoar sem bloqueio por fragmentos de pedra ou inchaço. É comum depois da cirurgia de pedra no rim. Os cuidados do dia a dia são os mesmos da cirurgia: beber bastante água, tomar os remédios nos horários e voltar na data marcada para a retirada. O{" "}
+              <Link href="/educativo/calculos-renais">guia de cálculos renais e duplo J</Link> explica o cateter em detalhe.
+            </p>
+
+            <h3>O que é normal sentir com o cateter duplo J?</h3>
+            <p>
+              É esperado ter vontade de urinar a toda hora, urgência para chegar ao banheiro, um pouco de sangue na urina e desconforto na lateral das costas, que pode aparecer na hora de urinar. Alguns pacientes também têm escape de urina. Esses sintomas são frequentes, vêm do próprio cateter e duram enquanto ele estiver no lugar. Em parte dos pacientes, atrapalham o trabalho e a vida sexual nesse período. O médico pode receitar remédios para aliviar.
+            </p>
+
+            <h3>Posso dirigir, trabalhar e fazer exercício com o cateter duplo J?</h3>
+            <p>
+              Quem define é o cirurgião, caso a caso. A liberação para dirigir, trabalhar e se exercitar depende da cirurgia feita e de como está a sua recuperação. O mesmo vale para o tempo que o cateter fica no lugar e para o repouso depois da retirada. Pergunte esses prazos na alta e anote.
+            </p>
+
+            <h3>A retirada do cateter duplo J dói?</h3>
+            <p>
+              A retirada costuma ser feita no consultório por cistoscopia, um exame feito pela uretra com um aparelho fino. É um procedimento rápido, em geral sem anestesia geral, e pode causar desconforto. Alguns cateteres têm um fio preso à ponta, e nesses casos a retirada é feita pelo fio, sem cistoscopia. Compareça na data marcada: um cateter esquecido por muito tempo pode criar crostas de cálculo e causar infecção.
+            </p>
+
+            <h3>O cateter duplo J saiu sozinho: o que fazer?</h3>
+            <p>
+              Nos cateteres com fio, pode acontecer de o cateter sair por acidente antes da data. Se o cateter sair, inteiro ou em parte, entre em contato com a equipe que fez a cirurgia para saber o que fazer. Com febre, dor forte que não melhora com os remédios ou sem conseguir urinar, procure o pronto-socorro.
+            </p>
+
+            <h3>Quando procurar o médico com o cateter duplo J?</h3>
+            <p>
+              Procure atendimento se tiver febre, dor forte que não melhora com os remédios receitados, vômitos que não param, sangramento forte com coágulos ou se ficar sem urinar. Febre com cateter pode ser sinal de infecção urinária e precisa de avaliação rápida.
             </p>
           </div>
         </div>
       </section>
 
       {/* Quick nav */}
-      <section className="py-6 bg-[#F8FAFB] border-b border-[#1C3D5A]/6">
+      <section className="py-8 bg-[#F8FAFB] border-b border-[#1C3D5A]/6">
         <div className="container">
+          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-6 text-center font-serif">
+            O que esperar depois de cada cirurgia urológica?
+          </h2>
           <div className="flex flex-wrap gap-2 justify-center">
             {surgeries.map((s) => (
               <a
@@ -400,7 +497,7 @@ export default function OrientacoesPosOperatorias() {
       {/* References */}
       <section className="py-8 bg-[#F8FAFB]">
         <div className="container max-w-4xl">
-          <h3 className="text-xs font-semibold text-[#1C3D5A] dark:text-foreground/40 uppercase tracking-wider mb-3">Referências</h3>
+          <h2 className="text-xs font-semibold text-[#1C3D5A] dark:text-foreground/40 uppercase tracking-wider mb-3">Referências</h2>
           <ol className="text-[10px] text-[#1C3D5A] dark:text-foreground/35 space-y-1 list-decimal list-inside">
             <li>EAU Guidelines on Urolithiasis, 2026. European Association of Urology.</li>
             <li>EAU Guidelines on Non-neurogenic Male LUTS (BPH), 2026. European Association of Urology.</li>
@@ -409,6 +506,11 @@ export default function OrientacoesPosOperatorias() {
             <li>EAU Guidelines on Management of Non-Neurogenic Male LUTS. EAU Guidelines Office, Arnhem; 2026.</li>
             <li>Skolarikos A, et al. EAU Guidelines on Urolithiasis. EAU Guidelines Office, Arnhem; 2026.</li>
             <li>Cornford P, Tilki D, et al. EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer. EAU Guidelines Office, Arnhem; 2026.</li>
+            <li>Joshi HB, et al. Indwelling ureteral stents: evaluation of symptoms, quality of life and utility. J Urol. 2003;169(3):1065-9. doi:10.1097/01.ju.0000048980.33855.90</li>
+            <li>Bellos TC, et al. Ureteral Stent-Related Symptoms and Pharmacotherapy: A Brief Narrative Review. J Clin Pharmacol. 2023;63(10):1091-1100. doi:10.1002/jcph.2314</li>
+            <li>Rassweiler MC, et al. Magnetic Ureteral Stent Removal Without Cystoscopy: A Randomized Controlled Trial. J Endourol. 2017;31(8):762-766. doi:10.1089/end.2017.0051</li>
+            <li>Liu H, et al. Ureteral stent removal using an extraction string after uncomplicated ureteroscopy: a cost-benefit analysis. Urol J. 2018;15(6):329-332. doi:10.22037/uj.v0i0.4469</li>
+            <li>Wang X, et al. Forgotten ureteral stents: a systematic review of literature. BMC Urol. 2024;24(1):52. doi:10.1186/s12894-024-01440-9</li>
           </ol>
         </div>
       </section>

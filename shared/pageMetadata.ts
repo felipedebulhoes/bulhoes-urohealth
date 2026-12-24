@@ -325,20 +325,35 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
     description:
       "Estenose é o estreitamento da uretra por uma cicatriz. Causa jato fraco e se confunde com próstata aumentada. Veja causas, exames e quando operar.",
   },
+  "/blog/psa-rastreamento-cancer-prostata-2026": {
+    title: "PSA em 2026: o que mudou no rastreamento da próstata",
+    description:
+      "A AUA e a SUO atualizaram em 2026 a diretriz de detecção precoce do câncer de próstata. Veja quando começar o PSA, o intervalo e o papel da ressonância.",
+  },
+  "/blog/quando-procurar-urologista": {
+    title: "10 sinais de que você deve procurar um urologista",
+    description:
+      "Quando procurar um urologista: sangue na urina, jato fraco, acordar à noite para urinar, dor ou nódulo no testículo e outros sinais que pedem avaliação.",
+  },
+  "/blog/incontinencia-urinaria-pos-prostatectomia": {
+    title: "Incontinência urinária após prostatectomia: recuperação",
+    description:
+      "A perda de urina depois da retirada da próstata é temporária na maioria dos casos e melhora ao longo de 12 meses. Veja por que ocorre e os tratamentos.",
+  },
   "/educativo/tratamentos-hpb": {
     title: "Tratamentos para próstata aumentada (HPB): opções",
     description:
       "Remédios e cirurgias para a próstata aumentada (HPB), com base nas diretrizes EAU e AUA. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/cirurgias-minimamente-invasivas": {
-    title: "Cirurgias urológicas minimamente invasivas: diferenças",
+    title: "Cirurgia minimamente invasiva em urologia: técnicas",
     description:
-      "Endourologia, laparoscopia e robótica: como funcionam e quando cada técnica é usada. Guia do urologista Dr. Felipe de Bulhões.",
+      "O que é cirurgia minimamente invasiva em urologia e como diferem endourologia, LECO, laparoscopia e robótica. Guia do urologista Dr. Felipe de Bulhões.",
   },
   "/educativo/orientacoes-pos-operatorias": {
-    title: "Pós-operatório urológico: cuidados e sinais de alerta",
+    title: "Pós-operatório urológico e cateter duplo J: cuidados",
     description:
-      "O que é esperado depois das cirurgias urológicas e quando procurar atendimento médico. Guia do urologista Dr. Felipe de Bulhões.",
+      "O que é esperado depois das cirurgias urológicas, os cuidados com o cateter duplo J e quando procurar atendimento. Guia do Dr. Felipe de Bulhões.",
   },
   "/educativo/orientacoes-pre-operatorias": {
     title: "Preparo para cirurgia urológica: jejum, remédios e exames",
@@ -361,9 +376,9 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
       "Testosterona baixa reduz massa muscular e metabolismo basal e favorece gordura abdominal. A relação com a síndrome metabólica e quando a reposição é indicada.",
   },
   "/educativo/procedimentos-andrologicos": {
-    title: "Postectomia, vasectomia e varicocele: como são feitas",
+    title: "Postectomia e vasectomia juntas: como são feitas",
     description:
-      "Os procedimentos urológicos mais frequentes: como são realizados, recuperação e sinais de alerta. Guia do urologista Dr. Felipe de Bulhões.",
+      "Postectomia e vasectomia podem ser feitas no mesmo ato, conforme avaliação em consulta. Veja anestesia, recuperação e sinais de alerta de cada procedimento.",
   },
   "/educativo/disfuncao-eretil": {
     title: "Disfunção erétil: causas, diagnóstico e tratamentos",

@@ -12,10 +12,10 @@ const config: AreaLandingPageConfig = {
   path: "/cirurgia-robotica-urologia",
   pageTitle: "Cirurgia Robótica em Urologia em SP e Campinas | Dr. Felipe de Bulhões",
   pageDescription:
-    "Cirurgia robótica e videolaparoscópica em urologia em São Paulo e Campinas. Prostatectomia robótica, nefrectomia parcial e reconstruções com visão 3D, precisão milimétrica e rápida recuperação.",
+    "Cirurgia robótica e videolaparoscópica em urologia em São Paulo e Campinas. Prostatectomia robótica, nefrectomia parcial e reconstruções com visão 3D e pequenas incisões.",
   medicalProcedure: "Cirurgia robótica urológica",
   heroBadge: "Tecnologia Cirúrgica · Visão 3D HD e Preservação Funcional",
-  heroTitle: "Cirurgia Robótica e Minimamente Invasiva em Urologia",
+  heroTitle: "Cirurgia Robótica em Urologia",
   heroSubtitleHtml: (
     <>
       Procedimentos urológicos de alta precisão com{" "}
@@ -49,7 +49,7 @@ const config: AreaLandingPageConfig = {
     title: "Por que a cirurgia robótica transformou a urologia?",
     items: [
       {
-        title: "O Cirurgião 100% no Comando em Tempo Real",
+        title: "O Cirurgião no Comando em Tempo Real",
         desc: "O robô não opera sozinho: cada movimento das microinstrumentações reproduz com perfeição e sem tremores a mão do urologista no console.",
       },
       {
@@ -83,7 +83,7 @@ const config: AreaLandingPageConfig = {
       {
         title: "Nefrectomia Parcial Robótica e Pieloplastia",
         paragraphs: [
-          "Diante de um tumor renal, o objetivo moderno não é retirar o rim inteiro, mas realizar a Nefrectomia Parcial (cirurgia poupadora de néfrons).",
+          "Diante de um tumor renal, sempre que é tecnicamente seguro, a preferência é pela Nefrectomia Parcial (cirurgia poupadora de néfrons), que retira o tumor e preserva o restante do rim.",
           "A articulação robótica permite ressecar o tumor com margem segura e reconstruir o parênquima renal em poucos minutos (reduzindo o tempo de isquemia quente), além de ser o padrão-ouro para correção de estenose de JUP (pieloplastia) e cirurgias adrenais.",
         ],
         footer: "Preservação máxima da taxa de filtração glomerular e menor sangramento.",
@@ -158,7 +158,7 @@ const config: AreaLandingPageConfig = {
     eyebrow: "Planejamento Cirúrgico de Excelência",
     title: "Como funciona a jornada da Cirurgia Robótica com nossa equipe",
     intro:
-      "Uma cirurgia de alta complexidade exige preparação minuciosa antes, durante e depois do centro cirúrgico para garantir máxima segurança.",
+      "Uma cirurgia de alta complexidade exige preparação minuciosa antes, durante e depois do centro cirúrgico, com atenção à segurança em cada etapa.",
     steps: [
       {
         step: "01",
@@ -304,7 +304,7 @@ const config: AreaLandingPageConfig = {
       category: "procedimento",
       question: "Quem realiza a cirurgia durante o procedimento robótico?",
       answer:
-        "O próprio cirurgião urologista realiza 100% do procedimento no console robótico dentro da sala cirúrgica, acompanhado de um segundo cirurgião auxiliar ao lado do paciente e da equipe de anestesiologia. O sistema robótico traduz os movimentos das mãos do médico em movimentos submilimétricos nas micro-pinças internas, eliminando qualquer tremor.",
+        "O próprio cirurgião urologista realiza o procedimento no console robótico dentro da sala cirúrgica, acompanhado de um segundo cirurgião auxiliar ao lado do paciente e da equipe de anestesiologia. O sistema robótico traduz os movimentos das mãos do médico em movimentos submilimétricos nas micro-pinças internas e filtra o tremor natural das mãos.",
     },
     {
       id: "faq-vantagens-prostata",

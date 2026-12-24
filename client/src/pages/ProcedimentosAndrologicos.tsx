@@ -16,6 +16,8 @@ import {
 interface Procedure {
   id: string;
   name: string;
+  shortName: string;
+  question: string;
   icon: React.ReactNode;
   color: string;
   whatIs: string;
@@ -39,6 +41,8 @@ const procedures: Procedure[] = [
   {
     id: "postectomia",
     name: "Postectomia (Circuncisão)",
+    shortName: "Postectomia",
+    question: "Como é feita a postectomia (circuncisão)?",
     icon: <Scissors className="w-6 h-6" />,
     color: "blue",
     whatIs: "A postectomia (circuncisão) é a remoção cirúrgica do prepúcio — a pele que recobre a glande (cabeça do pênis). É um dos procedimentos cirúrgicos mais antigos e realizados no mundo, com indicações médicas bem estabelecidas. Pode ser realizada em qualquer idade, sendo mais frequente em adultos por indicações como fimose, parafimose, balanopostites de repetição e prevenção de infecções.",
@@ -76,7 +80,7 @@ const procedures: Procedure[] = [
     ],
     advantages: [
       "Procedimento ambulatorial — alta no mesmo dia",
-      "Resolve definitivamente a fimose",
+      "Trata a fimose ao retirar o prepúcio",
       "Reduz risco de infecções urinárias e ISTs",
       "Facilita a higiene",
       "Reduz risco de câncer de pênis",
@@ -91,6 +95,8 @@ const procedures: Procedure[] = [
   {
     id: "vasectomia",
     name: "Vasectomia",
+    shortName: "Vasectomia",
+    question: "Como é feita a vasectomia?",
     icon: <Shield className="w-6 h-6" />,
     color: "emerald",
     whatIs: "A vasectomia é um método contraceptivo cirúrgico masculino permanente que consiste na secção e oclusão dos ductos deferentes — os canais que transportam os espermatozoides dos testículos até a uretra. É o método contraceptivo mais eficaz disponível (taxa de falha <0,1%), mais seguro e menos invasivo que a laqueadura tubária feminina. Não altera a produção de hormônios (testosterona), a libido, a ereção ou o volume do ejaculado (os espermatozoides representam apenas 2-5% do volume seminal).",
@@ -141,6 +147,8 @@ const procedures: Procedure[] = [
   {
     id: "varicocele",
     name: "Varicocele",
+    shortName: "Varicocele",
+    question: "Como é feita a correção da varicocele?",
     icon: <Activity className="w-6 h-6" />,
     color: "violet",
     whatIs: "A varicocele é a dilatação anormal das veias do plexo pampiniforme — as veias que drenam o sangue dos testículos. É semelhante a varizes nas pernas, mas ocorre na bolsa escrotal. Afeta 15-20% dos homens na população geral e até 35-40% dos homens inférteis. É a causa tratável mais comum de infertilidade masculina. Predomina no lado esquerdo (80-90%) devido à anatomia da veia gonadal esquerda, que drena em ângulo reto na veia renal.",
@@ -188,7 +196,9 @@ const procedures: Procedure[] = [
   },
   {
     id: "hpv",
-    name: "HPV — Prevenção e Tratamento",
+    name: "HPV: prevenção e tratamento",
+    shortName: "HPV",
+    question: "Como é o tratamento do HPV no homem?",
     icon: <Thermometer className="w-6 h-6" />,
     color: "amber",
     whatIs: "O HPV (Papilomavírus Humano) é a infecção sexualmente transmissível mais comum no mundo — estima-se que 80% das pessoas sexualmente ativas terão contato com o vírus ao longo da vida. Existem mais de 200 subtipos, sendo os tipos 6 e 11 responsáveis por 90% das verrugas genitais (condilomas), e os tipos 16 e 18 responsáveis por 70% dos cânceres associados ao HPV (colo uterino, pênis, ânus, orofaringe). No homem, o HPV pode causar verrugas genitais, câncer de pênis e câncer anal.",
@@ -255,7 +265,7 @@ function ProcedureSection({ proc, index }: { proc: Procedure; index: number }) {
               {proc.icon}
             </div>
             <div>
-              <h2 className="text-xl lg:text-2xl font-serif text-[#1C3D5A] dark:text-foreground">{proc.name}</h2>
+              <h2 className="text-xl lg:text-2xl font-serif text-[#1C3D5A] dark:text-foreground">{proc.question}</h2>
               <div className="flex items-center gap-3 mt-1 text-xs text-[#1C3D5A] dark:text-foreground/40">
                 <span className="flex items-center gap-1"><Clock className="w-3 h-3" /> {proc.duration}</span>
                 <span className="flex items-center gap-1"><Stethoscope className="w-3 h-3" /> {proc.anesthesia}</span>
@@ -347,7 +357,7 @@ function ProcedureSection({ proc, index }: { proc: Procedure; index: number }) {
             </div>
             <div className="border border-[#C9B6A3] guide-alert-bg-amber-open rounded-lg p-4">
               <h3 className="text-sm font-semibold text-[#4A3A30] mb-3 flex items-center gap-2">
-                <AlertTriangle className="w-4 h-4" /> Sinais de Alerta — Procure o Médico
+                <AlertTriangle className="w-4 h-4" /> Sinais de alerta: procure o médico
               </h3>
               <div className="space-y-1.5">
                 {proc.warningSymptoms.map((s, i) => (
@@ -373,6 +383,8 @@ export default function ProcedimentosAndrologicos() {
       title="Procedimentos Urológicos"
       subtitle="Postectomia, Vasectomia, Varicocele e HPV"
       description="Conheça os procedimentos urológicos mais frequentes: o que são, como são realizados, a recuperação esperada e os sinais de alerta."
+      answerQuestion="Dá para fazer postectomia e vasectomia juntas?"
+      answerLead="Sim. As duas cirurgias podem ser feitas no mesmo ato, com um só preparo, a mesma anestesia e um só repouso inicial. A indicação é feita em consulta."
     >
       {/* Quick nav */}
       <section className="py-8 border-b border-[#1C3D5A]/6">
@@ -384,9 +396,53 @@ export default function ProcedimentosAndrologicos() {
                 href={`#${p.id}`}
                 className={`px-4 py-2 rounded-lg text-sm font-medium bg-${p.color}-50 text-${p.color}-700 hover:bg-${p.color}-100 transition-colors`}
               >
-                {p.name.split(" (")[0].split(" —")[0]}
+                {p.shortName}
               </a>
             ))}
+          </div>
+        </div>
+      </section>
+
+      {/* Resposta à busca principal e tabela comparativa */}
+      <section className="py-10 lg:py-12 border-b border-[#1C3D5A]/6">
+        <div className="container max-w-4xl">
+          <div className="space-y-3 text-sm text-[#1C3D5A] dark:text-foreground/70 leading-relaxed">
+            <p>
+              A postectomia (cirurgia da fimose) e a vasectomia podem ser feitas no mesmo ato. O paciente passa por um só preparo, uma só anestesia e um só período de repouso inicial. A postectomia retira o prepúcio, a pele que cobre a glande. A vasectomia interrompe os ductos deferentes, os canais que levam os espermatozoides. Cada cirurgia mantém os seus cuidados: a postectomia pede mais tempo de abstinência sexual, e a vasectomia exige outro método contraceptivo até o espermograma de controle liberar. Juntar as duas depende da avaliação em consulta.
+            </p>
+            <p>
+              <strong>E os pontos?</strong> Na postectomia, os pontos são absorvíveis e caem sozinhos em 2-4 semanas. Na vasectomia sem bisturi, na maioria dos casos não há pontos na pele.
+            </p>
+          </div>
+
+          <div className="mt-6 overflow-x-auto rounded-xl border border-gray-200 dark:border-border shadow-sm">
+            <table className="w-full min-w-[640px] text-sm">
+              <caption className="caption-top text-left p-3 text-sm font-semibold text-[#1C3D5A] dark:text-foreground">
+                Anestesia, duração e recuperação de cada procedimento
+              </caption>
+              <thead>
+                <tr className="bg-[#1C3D5A] text-white">
+                  <th scope="col" className="text-left p-3 font-semibold">Procedimento</th>
+                  <th scope="col" className="text-left p-3 font-semibold">Anestesia</th>
+                  <th scope="col" className="text-left p-3 font-semibold">Duração</th>
+                  <th scope="col" className="text-left p-3 font-semibold">Volta ao trabalho</th>
+                  <th scope="col" className="text-left p-3 font-semibold">Atividade sexual</th>
+                </tr>
+              </thead>
+              <tbody>
+                {procedures.map((p, i) => (
+                  <tr key={p.id} className={i % 2 === 0 ? "bg-white dark:bg-card" : "bg-gray-50 dark:bg-card"}>
+                    <th scope="row" className="p-3 text-left align-top font-medium text-[#1C3D5A] dark:text-foreground">
+                      <a href={`#${p.id}`} className="underline hover:text-[#B87333]">{p.shortName}</a>
+                    </th>
+                    <td className="p-3 align-top text-[#4A3A30] dark:text-foreground/70">{p.anesthesia}</td>
+                    <td className="p-3 align-top text-[#4A3A30] dark:text-foreground/70">{p.duration}</td>
+                    <td className="p-3 align-top text-[#4A3A30] dark:text-foreground/70">{p.recovery.work}</td>
+                    <td className="p-3 align-top text-[#4A3A30] dark:text-foreground/70">{p.recovery.sex}</td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
           </div>
         </div>
       </section>
@@ -436,7 +492,7 @@ export default function ProcedimentosAndrologicos() {
           <div className="bg-[#FCFAF7] guide-alert-bg-amber-open border border-[#C9B6A3] rounded-xl p-6 lg:p-8">
             <h3 className="text-lg font-semibold text-[#1C3D5A] dark:text-foreground mb-3 flex items-center gap-2">
               <Shield className="w-5 h-5" style={{ color: "#E1B58A" }} />
-              Vacinação contra HPV — A Melhor Prevenção
+              Quem deve tomar a vacina contra o HPV?
             </h3>
             <div className="space-y-3 text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">
               <p>

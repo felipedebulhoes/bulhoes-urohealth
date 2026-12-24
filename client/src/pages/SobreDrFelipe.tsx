@@ -258,7 +258,7 @@ export default function SobreDrFelipe() {
               {[
                 { name: "Campinas Day Hospital", address: "Av. Benjamin Constant, 1991 — Cambuí, Campinas/SP", type: "Particular", color: "bg-amber-50 border-amber-100" },
                 { name: "CULT Clinic Vila Olímpia", address: "Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia, São Paulo/SP", type: "Particular", color: "bg-amber-50 border-amber-100" },
-                { name: "CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas", address: "Av. Andrade Neves, 863, Centro, Campinas/SP", type: "Rede D'Or", color: "bg-amber-50 border-amber-100" },
+                { name: "CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas", address: "Av. Andrade Neves, 863, Centro, Campinas/SP", type: "Convênio", color: "bg-amber-50 border-amber-100" },
               ].map((loc, i) => (
                 <div key={i} className={`rounded-xl p-5 border ${loc.color}`}>
                   <MapPin className="w-5 h-5 text-[#B87333] mb-3" />

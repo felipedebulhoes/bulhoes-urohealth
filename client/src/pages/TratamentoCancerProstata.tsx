@@ -769,7 +769,7 @@ export default function TratamentoCancerProstata() {
             </div>
 
             <div className="bg-[#2E2520] guide-dark rounded-xl p-8 text-white mb-8">
-              <h3 className="text-xl font-bold mb-4">Dr. Felipe de Bulhões — Especialista em Cirurgia Robótica</h3>
+              <h3 className="text-xl font-bold mb-4">Dr. Felipe de Bulhões, urologista (CRM-SP 202291, RQE 146538)</h3>
               <p className="text-gray-300 mb-6 leading-relaxed">
                 Urologista formado pelo Instituto D'Or de Ensino e Pesquisa, com experiência em cirurgia minimamente invasiva e robótica. Membro da AUA, EAU e SBU. Atendimento em Campinas e São Paulo para avaliação individualizada e discussão das opções de tratamento do câncer de próstata.
               </p>
@@ -778,14 +778,14 @@ export default function TratamentoCancerProstata() {
                   <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} /></span>
                   <div>
                     <p className="font-semibold">Campinas Day Hospital</p>
-                    <p className="text-sm text-gray-400">R. Antônio Lapa, 1032 — Cambuí, Campinas/SP</p>
+                    <p className="text-sm text-gray-400">Av. Benjamin Constant, 1991, Cambuí, Campinas/SP</p>
                   </div>
                 </div>
                 <div className="flex items-start gap-3">
                   <span className="w-7 h-7 rounded-md bg-[#B87333]/15 inline-flex items-center justify-center shrink-0" aria-hidden="true"><MapPin className="w-3.5 h-3.5" style={{ color: "#AFC1D0" }} /></span>
                   <div>
-                    <p className="font-semibold">São Paulo</p>
-                    <p className="text-sm text-gray-400">Atendimento em centros de referência</p>
+                    <p className="font-semibold">CULT Clinic Vila Olímpia</p>
+                    <p className="text-sm text-gray-400">Rua do Rocio, 199, conjunto 81, Vila Olímpia, São Paulo/SP</p>
                   </div>
                 </div>
               </div>

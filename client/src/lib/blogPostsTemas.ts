@@ -706,13 +706,15 @@ São **pequenas elevações na pele**, da cor da pele ou mais escuras, no pênis
 O tratamento tira as verrugas, mas **elas podem voltar**, porque o vírus pode continuar no corpo. Por isso, o acompanhamento é importante.
 
 ### A vacina protege
-Estudos mostraram que a vacina **protege os homens** contra as verrugas e as lesões causadas pelos tipos de HPV que ela cobre. No **SUS**:
+Estudos mostraram que a vacina **protege os homens** contra as verrugas e as lesões causadas pelos tipos de HPV que ela cobre. No **SUS**, a vacina usada é a quadrivalente (tipos 6, 11, 16 e 18):
 
 - **Meninos e meninas de 9 a 14 anos** tomam a vacina em **dose única**
-- Algumas pessoas têm direito em idade maior, como **pessoas que vivem com HIV** e **transplantados**
-- Em 2025, houve uma ampliação temporária para jovens de 15 a 19 anos que não tinham se vacinado. **Confira no posto de saúde as regras atuais**
+- Alguns grupos têm direito até os 45 anos, em esquema de 3 doses: **pessoas que vivem com HIV, transplantados e pacientes em tratamento de câncer** (a partir dos 9 anos) e **usuários de PrEP** (a partir dos 15 anos)
+- **Vítimas de violência sexual** de 9 a 45 anos também têm direito, com 2 ou 3 doses conforme a idade
+- **Pessoas que vivem com HIV e usuários de PrEP com mais de 45 anos**, não vacinados ou com esquema incompleto, passaram a ter direito a 3 doses por nota técnica do Ministério da Saúde de novembro de 2026. Confirme no serviço onde você faz o acompanhamento
+- **Jovens de 15 a 19 anos** que nunca se vacinaram entraram num resgate do SUS, em dose única, com prazo divulgado até 31 de dezembro de 2026. O prazo já foi prorrogado outras vezes: **confira no posto de saúde se continua valendo**
 
-Fora dessas situações, a vacina pode ser conversada com o médico e aplicada na rede particular.
+Fora dessas situações, a vacina está disponível na rede particular. A versão nonavalente, que cobre nove tipos do vírus, tem indicação em bula para homens e mulheres de 9 a 45 anos. Para adultos a partir dos 20 anos, a Sociedade Brasileira de Imunizações recomenda três doses. Depois dos 45 anos, a decisão é tomada em conjunto com o médico.
 
 ---
 
@@ -739,7 +741,10 @@ Se aparecer **secreção, ardência para urinar, feridas, verrugas ou dor nos te
 3. Giuliano AR, Palefsky JM, Goldstone S, et al. Efficacy of quadrivalent HPV vaccine against HPV infection and disease in males. N Engl J Med. 2011;364(5):401-411. doi:10.1056/NEJMoa0909537
 4. Goldstone SE, Giuliano AR, Palefsky JM, et al. Efficacy, immunogenicity, and safety of a quadrivalent HPV vaccine in men: long-term extension of a randomised, placebo-controlled, phase 3 trial. Lancet Infect Dis. 2022;22(3):413-425. doi:10.1016/S1473-3099(21)00327-3
 5. Ministério da Saúde. Protocolo Clínico e Diretrizes Terapêuticas para Atenção Integral às Pessoas com Infecções Sexualmente Transmissíveis (PCDT-IST). Brasília, 2022.
-6. Ministério da Saúde. Nota técnica sobre a vacinação contra HPV em dose única. 2024.
+6. Ministério da Saúde. Nota Técnica nº 41/2024-CGICI/DPNI/SVSA/MS. Atualização das recomendações da vacinação contra HPV no Brasil. 2024.
+7. Ministério da Saúde. Nota Técnica Conjunta nº 10/2026-DATHI/DPNI/SVSA/MS. Ampliação da vacinação contra o HPV para pessoas vivendo com HIV e pessoas em uso de PrEP com idade superior a 45 anos. 2026.
+8. Ministério da Saúde. Jovens de 15 a 19 anos podem se vacinar contra o HPV até dezembro. Atualizado em 02/12/2026.
+9. Sociedade Brasileira de Imunizações (SBIm). Calendários de vacinação SBIm 2026/2027.
 `,
   },
   {

@@ -2,7 +2,7 @@ import { trackDoctoraliaClick } from "@/lib/analytics";
 /*
  * Design: Clinical Precision — Swiss Medical Design
  * Página: Litotripsia a Laser — Guia Completo
- * Referências: EAU Guidelines on Urolithiasis 2026, AUA Surgical Management of Stones 2024, Campbell-Walsh-Wein 13th Ed.
+ * Referências: EAU Guidelines on Urolithiasis 2026, AUA Surgical Management of Kidney and Ureteral Stones 2026, Campbell-Walsh-Wein 13th Ed.
  */
 import { getPageMetadata } from "@shared/pageMetadata";
 import { motion } from "framer-motion";
@@ -52,7 +52,7 @@ const litotripsieLaserFAQs = [
   { question: "Quanto tempo dura o procedimento?", answer: "A duração varia de 30 a 90 minutos, dependendo do tamanho, número e localização dos cálculos. Cálculos maiores ou em localizações difíceis podem exigir mais tempo." },
   { question: "Preciso ficar internado?", answer: "Na maioria dos casos, o procedimento é ambulatorial (day clinic), com alta no mesmo dia. Em casos mais complexos ou com complicações, pode ser necessária internação de 1-2 dias." },
   { question: "Quando posso voltar ao trabalho?", answer: "A maioria dos pacientes retorna às atividades leves em 2-3 dias. Atividades físicas intensas devem ser evitadas por 7-14 dias. O retorno ao trabalho depende do tipo de atividade profissional." },
-  { question: "O cálculo pode voltar depois do tratamento?", answer: "A litotripsia trata o cálculo existente, mas não previne a formação de novos cálculos. Cerca de 50% dos pacientes podem ter recorrência. A avaliação metabólica e medidas preventivas (hidratação, dieta, medicamentos) são fundamentais para reduzir o risco." },
+  { question: "O cálculo pode voltar depois do tratamento?", answer: "A litotripsia trata o cálculo existente, mas não previne a formação de novos cálculos. Cerca de 1 em cada 4 pessoas volta a ter cálculo em até 5 anos após o primeiro episódio. A avaliação metabólica e medidas preventivas (hidratação, dieta, medicamentos) são fundamentais para reduzir o risco." },
   { question: "Qual a diferença entre litotripsia a laser e LECO (ondas de choque)?", answer: "A LECO (litotripsia extracorpórea por ondas de choque) fragmenta o cálculo de fora do corpo, sem anestesia geral. A litotripsia a laser é realizada por via endoscópica, com visualização direta do cálculo. A laser tem maior taxa de sucesso em procedimento único, especialmente para cálculos maiores ou duros." },
   { question: "Todos os tipos de cálculo podem ser tratados com laser?", answer: "Sim. O laser Holmium:YAG e o Thulium Fiber Laser são eficazes contra todos os tipos de cálculo urinário, incluindo os mais duros (oxalato de cálcio monoidratado, brushita e cistina). Esta é uma vantagem sobre a LECO, que tem menor eficácia em cálculos muito duros." },
   { question: "O que é o cateter duplo J e quando é necessário?", answer: "O cateter duplo J é um tubo fino e flexível posicionado dentro do ureter para garantir a drenagem da urina. É utilizado quando há edema ureteral, fragmentos residuais, ou risco de obstrução. Nem todos os pacientes precisam de stent — em casos não complicados, pode ser dispensado." }
@@ -292,7 +292,7 @@ export default function LitotripsieLaser() {
                 },
                 {
                   title: "Cálculos renais até 2 cm",
-                  desc: "A RIRS (cirurgia retrógrada intrarenal) com laser é uma opção eficaz para cálculos renais de até 2 cm, com taxa de sucesso cumulativa de 91%. Para cálculos maiores, pode ser realizada em casos selecionados quando a nefrolitotripsia percutânea (PCNL) não é opção.",
+                  desc: "A RIRS (cirurgia retrógrada intrarenal) com laser é uma opção eficaz para cálculos renais de até 2 cm. Para cálculos maiores, pode ser realizada em casos selecionados quando a nefrolitotripsia percutânea (PCNL) não é opção; nesses casos a diretriz europeia relata taxa livre de cálculos cumulativa de 91%, com média de 1,45 procedimento por paciente.",
                   icon: Target,
                 },
                 {
@@ -350,8 +350,8 @@ export default function LitotripsieLaser() {
                     ["Cálculos ureterais", "★★★ Excelente", "★★ Boa", "Não indicada*"],
                     ["Cálculos renais < 2cm", "★★★ Excelente", "★★ Boa", "★★★ Excelente"],
                     ["Cálculos renais > 2cm", "★★ Possível (staged)", "★ Limitada", "★★★ Primeira linha"],
-                    ["Stone-free rate (ureter)", "85-95%", "70-85%", "—"],
-                    ["Stone-free rate (rim)", "~91% cumulativa", "60-90%", "90-95%"],
+                    ["Taxa livre de cálculos (ureter)", "Mais alta", "Menor que a da ureteroscopia", "Não se aplica"],
+                    ["Taxa livre de cálculos (rim)", "Alta em pedras de até 2 cm", "Menor em pedras acima de 1 cm", "A mais alta em pedras acima de 2 cm"],
                     ["Complicações gerais", "4-25%", "~20%", "20-25%"],
                     ["Anticoagulantes", "★★★ Preferida", "★ Contraindicada", "★ Contraindicada"],
                   ].map((row, i) => (
@@ -516,7 +516,7 @@ export default function LitotripsieLaser() {
                   Cateter Duplo J (quando utilizado)
                 </h3>
                 <p className="text-[#334155] text-sm leading-relaxed mb-4">
-                  Quando um cateter duplo J é posicionado, ele permanece por <strong>7 a 30 dias</strong> e é removido em consultório por cistoscopia. Sintomas relacionados ao stent incluem:
+                  Quando um cateter duplo J é posicionado, ele fica pelo <strong>tempo definido pelo cirurgião</strong> conforme a cirurgia e é removido em consultório, pelo fio ou por cistoscopia. Sintomas relacionados ao stent incluem:
                 </p>
                 <div className="grid sm:grid-cols-2 gap-3">
                   {[
@@ -737,7 +737,7 @@ export default function LitotripsieLaser() {
                 },
                 {
                   q: "O cálculo pode voltar depois do tratamento?",
-                  a: "A litotripsia trata o cálculo existente, mas não previne a formação de novos cálculos. Cerca de 50% dos pacientes podem ter recorrência. A avaliação metabólica e medidas preventivas (hidratação, dieta, medicamentos) são fundamentais para reduzir o risco.",
+                  a: "A litotripsia trata o cálculo existente, mas não previne a formação de novos cálculos. Cerca de 1 em cada 4 pessoas volta a ter cálculo em até 5 anos após o primeiro episódio. A avaliação metabólica e medidas preventivas (hidratação, dieta, medicamentos) são fundamentais para reduzir o risco.",
                 },
                 {
                   q: "Qual a diferença entre litotripsia a laser e LECO (ondas de choque)?",
@@ -765,9 +765,9 @@ export default function LitotripsieLaser() {
             <div className="bg-gray-50 dark:bg-card rounded-xl p-6 border border-gray-100">
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4">Referências</h3>
               <ol className="space-y-2 text-sm text-[#64748B]">
-                <li>1. EAU Guidelines on Urolithiasis — Disease Management (Section 3.4), 2025. European Association of Urology.</li>
-                <li>2. EAU Guidelines on Urolithiasis — Ureteroscopy: Retrograde and Antegrade (Section 3.4.6), 2025.</li>
-                <li>3. AUA/Endourology Society Guideline — Surgical Management of Stones, 2024. American Urological Association.</li>
+                <li>1. EAU Guidelines on Urolithiasis. Disease Management (Section 3.4), 2026. European Association of Urology.</li>
+                <li>2. EAU Guidelines on Urolithiasis. Ureteroscopy: Retrograde and Antegrade (Section 3.4.6), 2026.</li>
+                <li>3. Surgical Management of Kidney and Ureteral Stones: AUA Guideline, 2026. American Urological Association.</li>
                 <li>4. Traxer O, Keller EX. Thulium fiber laser: the new player for kidney stone treatment? A comparison with Holmium:YAG laser. World J Urol. 2020;38(8):1883-1894.</li>
                 <li>5. Ventimiglia E, et al. Thulium fiber laser versus Holmium:YAG for urinary stone treatment: a systematic review and meta-analysis. J Endourol. 2024;38(2):123-134.</li>
                 <li>6. Somani BK, et al. Outcomes of flexible ureteroscopy and laser lithotripsy for stones &gt; 2cm: a systematic review. J Endourol. 2017;31(3):222-230.</li>

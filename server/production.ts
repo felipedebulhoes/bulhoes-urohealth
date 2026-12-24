@@ -24,6 +24,7 @@ const removedPageRedirects: Record<string, string> = {
   "/blog/urologista-pinheiros-zona-oeste-sp": "/urologista-sao-paulo",
   "/local/clinovi-sbc": "/consultorios",
   "/blog/urologista-sao-paulo-paulista-moema": "/urologista-sao-paulo",
+  "/urologista-moema": "/urologista-sao-paulo",
   "/blog/urologista-abc-sao-bernardo-santo-andre": "/consultorios",
 };
 
@@ -73,9 +74,17 @@ function applyNoindexHeaders(res: Response) {
   res.setHeader("X-Robots-Tag", NOINDEX_VALUE);
 }
 
+// HTML público: o navegador sempre revalida; a CDN guarda por 5 minutos.
+// Cada publicação republica o Hosting, que limpa a CDN.
+const PUBLIC_HTML_CACHE_CONTROL = "public, max-age=0, s-maxage=300";
+
 function sendSpaHtml(res: Response, page: string, requestPath: string) {
   const status = getSpaResponseStatus(requestPath);
-  if (!isIndexableSitePath(requestPath)) applyNoindexHeaders(res);
+  const indexable = isIndexableSitePath(requestPath);
+  if (!indexable) applyNoindexHeaders(res);
+  if (status === 200 && indexable) res.setHeader("Cache-Control", PUBLIC_HTML_CACHE_CONTROL);
+  // Sem cabeçalho, a CDN guardaria o 404 de rota por conta própria.
+  if (status === 404) res.setHeader("Cache-Control", "no-store");
   res.status(status).type("html").send(page);
 }
 
@@ -271,7 +280,7 @@ export function createPortablePublicApp(options: PortablePublicAppOptions = {}) 
   });
 
   // Os arquivos de /assets têm o hash do conteúdo no nome, então podem ficar em
-  // cache por um ano. O HTML continua sem cache longo para publicar na hora.
+  // cache por um ano. O HTML fica só 5 minutos na CDN (ver PUBLIC_HTML_CACHE_CONTROL).
   app.use(
     "/assets",
     express.static(resolve(staticDirectory, "assets"), {
@@ -281,6 +290,12 @@ export function createPortablePublicApp(options: PortablePublicAppOptions = {}) 
       maxAge: "1y",
     })
   );
+
+  // Arquivo versionado que não existe nesta versão: 404 curto, sem cache e sem a casca da SPA.
+  app.use("/assets", (_req, res) => {
+    res.setHeader("Cache-Control", "no-store");
+    res.status(404).type("text/plain").send("Not found");
+  });
 
   // Logotipos: 30 dias. Para trocar um logotipo, use um nome de arquivo novo.
   app.use(

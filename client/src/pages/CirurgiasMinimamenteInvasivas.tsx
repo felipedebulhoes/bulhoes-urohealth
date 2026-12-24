@@ -282,7 +282,7 @@ export default function CirurgiasMinimamenteInvasivas() {
 
   return (
     <EducationalLayout
-      title="Cirurgias Minimamente Invasivas"
+      title="Cirurgia Minimamente Invasiva em Urologia"
       subtitle="Endourologia, Laparoscopia e Robótica"
       answerQuestion="O que é cirurgia minimamente invasiva em urologia?"
       answerLead="É a cirurgia feita por cortes pequenos ou pelos canais naturais do corpo, com câmera e instrumentos finos, em vez de um corte grande."

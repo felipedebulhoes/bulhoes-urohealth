@@ -305,7 +305,7 @@ const surgeryPreps: SurgeryPrep[] = [
       "Trazer exames de imagem recentes (tomografia, ultrassom) no dia da cirurgia",
     ],
     examesPreOp: ["Hemograma", "Coagulograma", "Creatinina", "Urocultura", "ECG (se > 40 anos)", "Tomografia de abdome recente"],
-    internacao: "Procedimento ambulatorial na maioria dos casos. Alta no mesmo dia ou no dia seguinte. Pode ser necessário cateter duplo J (stent ureteral) por 1-4 semanas.",
+    internacao: "Procedimento ambulatorial na maioria dos casos. Alta no mesmo dia ou no dia seguinte. Pode ser necessário cateter duplo J (stent ureteral) por um período definido pelo cirurgião conforme a cirurgia.",
     anestesia: "Anestesia geral é a mais comum. Raquianestesia pode ser utilizada em casos selecionados.",
   },
   {

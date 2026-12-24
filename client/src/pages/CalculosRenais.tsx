@@ -1,7 +1,7 @@
 /*
  * Design: Clinical Precision — Swiss Medical Design
  * Page: Cálculos Renais — prevenção, tratamentos minimamente invasivos e cateter duplo J
- * Referências: EAU Guidelines on Urolithiasis 2026, AUA Surgical Management of Stones 2025, Campbell-Walsh-Wein 13th Ed.
+ * Referências: EAU Guidelines on Urolithiasis 2026, AUA Surgical Management of Kidney and Ureteral Stones 2026, Campbell-Walsh-Wein 13th Ed.
  */
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
@@ -54,7 +54,7 @@ const treatments: Treatment[] = [
       "Recuperação rápida — retorno às atividades em 1-2 dias",
     ],
     disadvantages: [
-      "Taxa stone-free inferior à URS e NLPC para cálculos >10mm",
+      "Taxa livre de cálculos inferior à da URS e da NLPC para cálculos >10mm",
       "Pode necessitar de múltiplas sessões",
       "Fragmentos residuais podem causar cólica durante a eliminação",
       "Limitada por composição (cistina, brushita são resistentes), tamanho e localização",
@@ -73,7 +73,7 @@ const treatments: Treatment[] = [
     howItWorks: "Um ureteroscópio flexível (diâmetro ~7.5Fr, ~2.5mm) é introduzido pela uretra, passa pela bexiga e sobe pelo ureter até o rim. Uma fibra de laser holmium (ou thulium) é passada pelo canal de trabalho do aparelho e utilizada para fragmentar o cálculo em pó (técnica 'dusting') ou em fragmentos que são extraídos com basket (cesta). Todo o procedimento é visualizado em tempo real por câmera de alta definição.",
     indication: "Cálculos renais até 20mm (uma das opções de primeira linha, ao lado da LECO — EAU 2026). Cálculos ureterais de qualquer localização e tamanho. Alternativa à LECO quando esta falha ou é contraindicada. Pacientes em uso de anticoagulantes. Cálculos em rim transplantado ou anomalias anatômicas.",
     advantages: [
-      "Alta taxa stone-free (>85% para cálculos <20mm)",
+      "Alta taxa livre de cálculos em pedras de até 20 mm",
       "Trata cálculos em qualquer localização do rim e ureter",
       "Sem incisão — acesso totalmente endoscópico",
       "Segura em pacientes anticoagulados",
@@ -85,10 +85,10 @@ const treatments: Treatment[] = [
       "Frequentemente necessita de cateter duplo J pós-operatório",
       "Custo dos ureteroscópios flexíveis e fibras de laser",
       "Para cálculos >20mm pode necessitar de procedimento em dois tempos (staged)",
-      "Risco de lesão ureteral (<2%)",
+      "Risco de lesão do ureter (avulsão em menos de 1% e estreitamento em 3% a 4,9%)",
     ],
     recovery: "Atividades leves: 2-3 dias. Trabalho: 3-7 dias. Exercícios: 1-2 semanas.",
-    needsDoubleJ: "Sim, na maioria dos casos. Permanece 1-4 semanas. Retirado no consultório por cistoscopia.",
+    needsDoubleJ: "Depende do que o cirurgião encontra na cirurgia. Em cirurgia sem complicação pode ser dispensado ou ficar poucos dias. A retirada é feita pelo fio ou por cistoscopia no consultório.",
   },
   {
     id: "urs-semi",
@@ -99,7 +99,7 @@ const treatments: Treatment[] = [
     howItWorks: "Um ureteroscópio semirrígido (mais robusto que o flexível) é introduzido pela uretra e avançado pelo ureter até o nível do cálculo. O cálculo é visualizado diretamente e fragmentado com laser holmium ou litotriptor pneumático. Os fragmentos são extraídos com basket ou eliminados espontaneamente.",
     indication: "Cálculos do ureter distal (primeira linha acima de 10mm; abaixo de 10mm, opção equivalente à LECO — EAU 2026) e do ureter médio. Cálculos ureterais proximais quando a URS flexível não está disponível. Cálculos impactados no ureter.",
     advantages: [
-      "Excelente taxa stone-free para cálculos ureterais distais (>95%)",
+      "Alta taxa livre de cálculos no ureter distal, maior que a da LECO",
       "Instrumento robusto com boa visibilidade",
       "Custo menor que a URS flexível",
       "Procedimento geralmente mais rápido",
@@ -119,11 +119,11 @@ const treatments: Treatment[] = [
     name: "Nefrolitotripsia Percutânea (NLPC)",
     fullName: "Cirurgia Renal Percutânea — Standard, Mini-Perc e Micro-Perc",
     icon: <Shield className="w-6 h-6" />,
-    description: "Procedimento que acessa o rim através de um pequeno orifício na pele da região lombar para fragmentar e remover cálculos grandes (>20mm), coraliformes ou complexos. É o padrão-ouro para cálculos renais grandes e oferece a maior taxa stone-free em um único procedimento.",
+    description: "Procedimento que acessa o rim através de um pequeno orifício na pele da região lombar para fragmentar e remover cálculos grandes (>20mm), coraliformes ou complexos. É o padrão-ouro para cálculos renais grandes e oferece a maior taxa livre de cálculos em um único procedimento.",
     howItWorks: "Sob anestesia geral, uma punção percutânea é realizada na região lombar guiada por fluoroscopia e/ou ultrassom, criando um acesso direto ao sistema coletor renal. O trajeto é dilatado e um nefroscópio é introduzido. O cálculo é fragmentado com laser, ultrassom ou litotriptor pneumático e os fragmentos são aspirados ou extraídos. Variantes miniaturizadas (mini-NLPC com bainha de 14-20Fr, micro-NLPC com 4.8Fr) reduzem a morbidade para cálculos menores.",
     indication: "Cálculos renais >20mm (primeira linha — EAU 2026). Cálculos coraliformes (staghorn). Cálculos em divertículo calicinal de difícil acesso. Falha de URS ou LECO. Cálculos de cistina ou brushita (resistentes à LECO).",
     advantages: [
-      "Maior taxa stone-free em um único procedimento (>90% para cálculos >20mm)",
+      "Maior taxa livre de cálculos em um único procedimento para pedras acima de 20 mm",
       "Padrão-ouro para cálculos grandes e coraliformes",
       "Permite remoção completa de grandes volumes de cálculo",
       "Mini-NLPC: menor morbidade mantendo alta eficácia",
@@ -132,7 +132,7 @@ const treatments: Treatment[] = [
     disadvantages: [
       "Mais invasiva que URS e LECO — acesso percutâneo",
       "Necessita de anestesia geral",
-      "Risco de sangramento (transfusão: 2-5%)",
+      "Risco de sangramento (transfusão em cerca de 7% dos casos)",
       "Internação de 1-3 dias",
       "Risco de lesão de órgãos adjacentes (raro, <1%)",
       "Pode necessitar de nefrostomia pós-operatória",
@@ -143,7 +143,7 @@ const treatments: Treatment[] = [
 ];
 
 const preventionTips = [
-  { icon: <GlassWater className="w-5 h-5" />, title: "Hidratação", detail: "Ingerir 2,5 a 3 litros de líquidos por dia para manter débito urinário >2,5L/dia. A urina deve estar sempre clara (cor de palha). A hidratação é a medida isolada mais eficaz na prevenção de recorrência.", source: "EAU Guidelines 2026" },
+  { icon: <GlassWater className="w-5 h-5" />, title: "Hidratação", detail: "Ingerir 2,5 a 3 litros de líquidos por dia para manter um volume de urina de 2,0 a 2,5 litros por dia. A urina deve estar sempre clara (cor de palha). A hidratação é a medida isolada mais eficaz na prevenção de recorrência.", source: "EAU Guidelines 2026" },
   { icon: <Apple className="w-5 h-5" />, title: "Dieta balanceada", detail: "Reduzir sódio (<5g/dia de sal), proteína animal (0,8-1g/kg/dia) e açúcar refinado. Manter ingestão normal de cálcio (1000-1200mg/dia) — NÃO restringir cálcio, pois isso aumenta a absorção intestinal de oxalato. Aumentar frutas, verduras e fibras.", source: "EAU Guidelines 2026 / AUA" },
   { icon: <Sun className="w-5 h-5" />, title: "Citrato", detail: "Aumentar ingestão de citrato (limonada, suco de laranja natural) — o citrato é o principal inibidor da cristalização de cálcio. Em casos refratários, suplementação com citrato de potássio pode ser prescrita.", source: "EAU Guidelines 2026" },
   { icon: <Dumbbell className="w-5 h-5" />, title: "Peso e exercício", detail: "Manter IMC <25. Obesidade e síndrome metabólica aumentam o risco de cálculos de ácido úrico e oxalato de cálcio. Exercício regular moderado reduz o risco.", source: "Campbell-Walsh-Wein 13th Ed." },
@@ -266,7 +266,7 @@ export default function CalculosRenais() {
               <a href="#duplo-j" className="underline hover:text-[#B87333]">cateter duplo J</a> é um tubo fino e flexível que mantém a urina passando do rim para a bexiga depois de alguns procedimentos. Ele fica dentro do corpo por um período e é retirado pelo urologista.
             </p>
             <p>
-              Os <strong>cálculos renais</strong> (pedras nos rins) afetam cerca de <strong>12% dos homens e 6% das mulheres</strong> ao longo da vida, com pico de incidência entre 30 e 60 anos. A prevalência vem aumentando globalmente, associada a mudanças dietéticas, obesidade e aquecimento climático. Sem medidas preventivas, a <strong>taxa de recorrência é de 50% em 5-10 anos</strong>.
+              Os <strong>cálculos renais</strong> (pedras nos rins) atingem <strong>entre 1% e 13% da população</strong>, conforme a região do mundo, com pico de incidência entre 30 e 60 anos. A prevalência vem aumentando globalmente, associada a mudanças dietéticas, obesidade e aquecimento climático. Cerca de <strong>1 em cada 4 pessoas volta a ter cálculo em até 5 anos</strong> após o primeiro episódio.
             </p>
             <p>
               O tratamento moderno dos cálculos renais é predominantemente <strong>minimamente invasivo</strong>. A escolha da técnica depende do tamanho, localização, composição do cálculo e das características do paciente. As opções vão desde a litotripsia extracorpórea (LECO) até a nefrolitotripsia percutânea (NLPC) para cálculos grandes e complexos, passando pela ureteroscopia com laser — a técnica mais versátil e frequentemente utilizada. Veja como é o atendimento para{" "}
@@ -297,7 +297,7 @@ export default function CalculosRenais() {
               </thead>
               <tbody>
                 {[
-                  { size: "< 5mm", rec: "Tratamento conservador (expulsivo): hidratação + alfa-bloqueador. Eliminação espontânea em 68-98% dos casos." },
+                  { size: "< 5mm", rec: "Tratamento conservador (expulsivo): hidratação + alfa-bloqueador. Cerca de 75% dos cálculos menores que 5 mm saem sozinhos, em média em 17 dias." },
                   { size: "5-10mm", rec: "URS (ureteroscopia) ou LECO, dependendo da localização. Alfa-bloqueador como terapia expulsiva pode ser tentado para cálculos ureterais distais de 5-10mm." },
                   { size: "10-20mm", rec: "LECO ou endourologia (URS flexível ou mini-NLPC), conforme o caso. No polo inferior com fatores desfavoráveis à LECO, a endourologia é a primeira opção (EAU 2026)." },
                   { size: "> 20mm", rec: "NLPC (primeira linha, EAU 2026). URS flexível (pode exigir mais de um tempo) ou LECO como alternativas quando a NLPC não for possível." },
@@ -374,7 +374,7 @@ export default function CalculosRenais() {
                 </p>
                 <h3>Quanto tempo permanece?</h3>
                 <p>
-                  Geralmente <strong>1 a 4 semanas</strong>, dependendo do procedimento realizado e da complexidade do caso. É fundamental <strong>não ultrapassar o prazo de retirada</strong>, pois o cateter pode calcificar e tornar a remoção significativamente mais difícil.
+                  O tempo é definido pelo cirurgião conforme o que encontra na cirurgia. As diretrizes atuais não fixam um prazo ideal: em cirurgia sem complicação o cateter pode ser dispensado ou ficar <strong>poucos dias</strong>, e casos com inchaço, lesão do ureter ou fragmentos restantes pedem mais tempo. É fundamental <strong>não ultrapassar o prazo de retirada</strong>, pois o cateter pode calcificar e tornar a remoção significativamente mais difícil.
                 </p>
                 <h3>Como é retirado?</h3>
                 <p>
@@ -411,7 +411,7 @@ export default function CalculosRenais() {
             Como evitar pedra nos rins?
           </h2>
           <p className="text-center text-sm text-[#1C3D5A] dark:text-foreground/50 mb-10 max-w-2xl mx-auto">
-            A prevenção é fundamental para evitar recorrência. Medidas dietéticas e comportamentais simples podem reduzir o risco de novos cálculos em até 50%.
+            A prevenção é fundamental para evitar recorrência. Medidas simples de alimentação e de hábitos ajudam a reduzir o risco de novos cálculos.
           </p>
           <div className="grid sm:grid-cols-2 lg:grid-cols-3 gap-4">
             {preventionTips.map((tip, i) => (
@@ -444,8 +444,8 @@ export default function CalculosRenais() {
         <div className="container max-w-4xl">
           <h3 className="text-xs font-semibold text-[#1C3D5A] dark:text-foreground/40 uppercase tracking-wider mb-3">Referências</h3>
           <ol className="text-[10px] text-[#1C3D5A] dark:text-foreground/35 space-y-1 list-decimal list-inside">
-            <li>Türk C, et al. EAU Guidelines on Urolithiasis. European Association of Urology, 2025.</li>
-            <li>Assimos D, et al. AUA/Endourology Society Guideline: Surgical Management of Stones. American Urological Association, 2025.</li>
+            <li>Skolarikos A, et al. EAU Guidelines on Urolithiasis. European Association of Urology, 2026.</li>
+            <li>Pearle MS, Matlaga BR, et al. Surgical Management of Kidney and Ureteral Stones: AUA Guideline (2026). J Urol. 2026;215(2):113-141.</li>
             <li>Partin AW, et al. Campbell-Walsh-Wein Urology, 13th Edition. Elsevier, 2024. Chapters 90-100.</li>
             <li>Ziemba JB, Matlaga BR. Epidemiology and economics of nephrolithiasis. Investig Clin Urol. 2017;58(5):299-306.</li>
             <li>Pearle MS, et al. Medical management of kidney stones: AUA Guideline. J Urol. 2014;192(2):316-24.</li>

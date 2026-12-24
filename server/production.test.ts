@@ -109,11 +109,72 @@ describe("runtime público portátil", () => {
     expect(llms.headers.get("cache-control")).toBe("public, max-age=0");
   });
 
+  it("deixa a CDN guardar por 5 minutos o HTML das rotas indexáveis, sem cookie", async () => {
+    for (const path of ["/", "/sobre"]) {
+      const response = await fetch(`${baseUrl}${path}`);
+
+      expect(response.status).toBe(200);
+      expect(response.headers.get("cache-control")).toBe("public, max-age=0, s-maxage=300");
+      expect(response.headers.get("vary")).toContain("Accept-Encoding");
+      expect(response.headers.get("set-cookie")).toBeNull();
+    }
+  });
+
+  it("entrega o mesmo HTML e o mesmo cache com parâmetros de campanha", async () => {
+    const plain = await fetch(`${baseUrl}/sobre`);
+    const tagged = await fetch(`${baseUrl}/sobre?utm_source=x&fbclid=abc`);
+
+    expect(tagged.status).toBe(200);
+    expect(tagged.headers.get("cache-control")).toBe("public, max-age=0, s-maxage=300");
+    expect(await tagged.text()).toBe(await plain.text());
+  });
+
+  it("não deixa a CDN guardar por conta própria o 404 de rota nem as páginas não indexáveis", async () => {
+    const unknown = await fetch(`${baseUrl}/rota-que-nao-existe`);
+    const prototype = await fetch(`${baseUrl}/prototipo-jornada-paciente`);
+
+    expect(unknown.status).toBe(404);
+    expect(unknown.headers.get("cache-control")).toBe("no-store");
+    expect(prototype.headers.get("cache-control") ?? "").not.toContain("s-maxage");
+    expect(prototype.headers.get("x-robots-tag")).toContain("noindex");
+  });
+
+  it("responde 404 curto e sem cache para arquivo de /assets que não existe", async () => {
+    mkdirSync(join(staticDirectory, "assets"));
+    writeFileSync(join(staticDirectory, "assets", "index-abc123.js"), "console.log('ok');");
+
+    for (const path of ["/assets/nao-existe-abc123.js", "/assets/nao-existe-abc123.css", "/assets/"]) {
+      const response = await fetch(`${baseUrl}${path}`);
+      const body = await response.text();
+
+      expect(response.status).toBe(404);
+      expect(response.headers.get("cache-control")).toBe("no-store");
+      expect(response.headers.get("content-type")).toContain("text/plain");
+      expect(body).not.toContain("<html");
+    }
+
+    expect((await fetch(`${baseUrl}/assets/index-abc123.js`)).status).toBe(200);
+  });
+
+  it("não põe cache de CDN nos redirecionamentos", async () => {
+    for (const path of ["/index.html", "/local/clinovi-moema", "/urologista-moema"]) {
+      const response = await fetch(`${baseUrl}${path}`, { redirect: "manual" });
+
+      expect(response.status).toBe(301);
+      expect(response.headers.get("cache-control") ?? "").not.toContain("s-maxage");
+    }
+
+    const shortLink = await fetch(`${baseUrl}/instagram`, { redirect: "manual" });
+    expect(shortLink.status).toBe(302);
+    expect(shortLink.headers.get("cache-control")).toBe("no-store");
+  });
+
   it.each([
     ["/canetas-emagrecedoras", "/guia-glp1"],
     ["/index.html", "/"],
     ["/educativo/cancer-de-prostata", "/educativo/cancer-prostata"],
     ["/local/clinovi-moema", "/local/cult-med-vila-olimpia"],
+    ["/urologista-moema", "/urologista-sao-paulo"],
   ])("redireciona %s para %s com 301", async (from, to) => {
     const response = await fetch(`${baseUrl}${from}`, { redirect: "manual" });
 

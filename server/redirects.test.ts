@@ -102,6 +102,7 @@ describe("SEO Redirects & Real Pages", () => {
       { from: "/local/clinovi-sbc", to: "/consultorios" },
       { from: "/blog/urologista-sao-paulo-paulista-moema", to: "/urologista-sao-paulo" },
       { from: "/blog/urologista-abc-sao-bernardo-santo-andre", to: "/consultorios" },
+      { from: "/urologista-moema", to: "/urologista-sao-paulo" },
     ];
 
     for (const { from, to } of removedRedirects) {

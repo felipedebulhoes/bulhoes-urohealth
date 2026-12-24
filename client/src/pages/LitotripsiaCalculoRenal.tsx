@@ -75,7 +75,7 @@ const config: AreaLandingPageConfig = {
     eyebrow: "Tecnologia Endourológica",
     title: "Como funciona a cirurgia a laser para cálculo renal?",
     intro:
-      "Esqueça as grandes incisões cirúrgicas do passado. Hoje, mais de 95% dos cálculos renais e ureterais são tratados por via endoscópica (pelos orifícios naturais) ou por microacesso percutâneo guiado por imagem.",
+      "Hoje, a grande maioria dos cálculos renais e ureterais é tratada por via endoscópica (pelos orifícios naturais) ou por um pequeno acesso pela pele guiado por imagem, sem grandes cortes.",
     cards: [
       {
         title: "Ureterorrenololitotripsia Flexível a Laser (RIRS)",
@@ -84,7 +84,7 @@ const config: AreaLandingPageConfig = {
           "Com visão direta em alta definição, acionamos a fibra de laser sobre o cálculo até fragmentá-lo em pó fino, preservando o tecido renal saudável ao redor.",
         ],
         footer:
-          "Padrão-ouro internacional (EAU/AUA) para cálculos ureterais e renais de até 20 mm.",
+          "Uma das opções recomendadas pelas diretrizes EAU e AUA de 2026 para cálculos ureterais e renais de até 20 mm.",
       },
       {
         title: "Mini-Percutânea (Mini-ECIRS) e Investigação Metabólica",
@@ -92,7 +92,7 @@ const config: AreaLandingPageConfig = {
           "Para cálculos renais muito volumosos (acima de 2 cm ou coraliformes), pode ser indicada a nefrolitotripsia percutânea miniaturizada combinada ao acesso flexível (ECIRS), que trata o cálculo pelas duas vias no mesmo procedimento. Alguns casos pedem mais de uma sessão.",
           "Após resolver a pedra, realizamos o estudo metabólico no sangue e na urina para identificar a causa (ácido úrico, cálcio, oxalato, baixo citrato) e reduzir a chance de novas crises.",
         ],
-        footer: "Consulta na CULT Clinic, na Vila Olímpia. A cirurgia pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso.",
+        footer: "Consulta na CULT Clinic, na Vila Olímpia. A cirurgia é feita em hospital de São Paulo combinado com o paciente, com destaque para o Hospital São Luiz, da Rede D'Or.",
       },
     ],
     metrics: [
@@ -107,12 +107,12 @@ const config: AreaLandingPageConfig = {
         detail: "Procedimento de rápida recuperação com alta no mesmo dia ou na manhã seguinte",
       },
       {
-        metric: ">90%",
+        metric: "Alta",
         label: "Taxa livre de cálculos",
         detail: "Proporção de pacientes sem cálculo após o tratamento. Varia com o tamanho e a posição da pedra",
       },
       {
-        metric: "-60% Recidiva",
+        metric: "Menos recidiva",
         label: "Com prevenção metabólica",
         detail: "Ajuste alimentar e medicamentoso reduz a formação de novas pedras",
       },
@@ -310,7 +310,7 @@ const config: AreaLandingPageConfig = {
       category: "indicacoes",
       question: "Onde é feita a cirurgia de pedra no rim em São Paulo?",
       answer:
-        "A consulta é na CULT Clinic (Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia). A cirurgia a laser pode ser feita em hospital da Rede D'Or, como o São Luiz, ou em outro hospital, conforme o caso, sempre com o urologista Dr. Felipe de Bulhões.",
+        "A consulta é na CULT Clinic (Rua do Rocio, 199, conjunto 81, 8º andar, Vila Olímpia). A cirurgia a laser é feita em hospital de São Paulo combinado com o paciente, com destaque para o Hospital São Luiz, da Rede D'Or, sempre com o urologista Dr. Felipe de Bulhões.",
     },
     {
       id: "faq-tamanho-pedra",
@@ -360,7 +360,7 @@ const config: AreaLandingPageConfig = {
     guideLinkLabel: "Ler guia completo sobre Cálculos Renais",
     items: [
       "European Association of Urology (EAU) Guidelines on Urolithiasis: Endourological Management and Metabolic Evaluation, 2026.",
-      "American Urological Association (AUA) / Endourological Society Guideline: Surgical Management of Stones.",
+      "American Urological Association (AUA). Surgical Management of Kidney and Ureteral Stones: AUA Guideline, 2026.",
       "Sociedade Brasileira de Urologia (SBU) — Recomendações em Litíase Urinária e Ureterorrenololitotripsia Flexível.",
     ],
   },

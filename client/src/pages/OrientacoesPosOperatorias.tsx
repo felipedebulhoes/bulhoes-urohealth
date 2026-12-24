@@ -449,7 +449,7 @@ export default function OrientacoesPosOperatorias() {
 
             <h3>A retirada do cateter duplo J dói?</h3>
             <p>
-              A retirada costuma ser feita no consultório por cistoscopia, um exame feito pela uretra com um aparelho fino. É um procedimento rápido, em geral sem anestesia geral, e pode causar desconforto. Alguns cateteres têm um fio preso à ponta, e nesses casos a retirada é feita pelo fio, sem cistoscopia. Compareça na data marcada: um cateter esquecido por muito tempo pode criar crostas de cálculo e causar infecção.
+              A retirada costuma ser feita no consultório por cistoscopia, um exame feito pela uretra com um aparelho fino. É um procedimento rápido, em geral sem anestesia geral, e pode causar desconforto. Alguns cateteres têm um fio preso à ponta, e nesses casos a retirada é feita pelo fio, sem cistoscopia. A escolha entre o cateter com ou sem fio é feita durante a cirurgia, conforme o que o cirurgião encontra. Compareça na data marcada: um cateter esquecido por muito tempo pode criar crostas de cálculo e causar infecção.
             </p>
 
             <h3>O cateter duplo J saiu sozinho: o que fazer?</h3>

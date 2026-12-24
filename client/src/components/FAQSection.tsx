@@ -150,7 +150,7 @@ const faqs = [
       },
       {
         q: "O que é o cateter duplo J e por que é necessário?",
-        a: "O cateter duplo J é um tubo fino colocado dentro do ureter (canal entre rim e bexiga) para manter a drenagem urinária após cirurgias de cálculos ou em casos de obstrução. Pode causar desconforto, urgência urinária e sangue na urina — sintomas esperados e temporários. É removido ambulatorialmente após 2-4 semanas.",
+        a: "O cateter duplo J é um tubo fino colocado dentro do ureter (canal entre rim e bexiga) para manter a drenagem urinária após cirurgias de cálculos ou em casos de obstrução. Pode causar desconforto, urgência urinária e sangue na urina, sintomas esperados e temporários. É removido em consultório na data definida pelo cirurgião, que varia conforme o caso.",
       },
       {
         q: "Cólica renal é uma emergência?",

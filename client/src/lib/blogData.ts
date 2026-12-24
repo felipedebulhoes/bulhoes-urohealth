@@ -365,13 +365,13 @@ Após muitos procedimentos endoscópicos, é colocado um cateter duplo J (stent 
 - Urgência e frequência urinária aumentadas
 - Sangue na urina (especialmente após esforço físico)
 
-**Importante:** O duplo J é **temporário** — geralmente retirado em 1-4 semanas por cistoscopia ambulatorial (procedimento rápido de 2-3 minutos).
+**Importante:** O duplo J é **temporário**, retirado na data definida pelo cirurgião, pelo fio ou por cistoscopia ambulatorial, em procedimento rápido.
 
 ---
 
 ## Prevenção: como evitar novos cálculos
 
-A taxa de recorrência é de **50% em 5-10 anos** sem medidas preventivas. A prevenção é fundamental (veja [como prevenir novos cálculos renais](/educativo/calculos-renais)):
+Cerca de **1 em cada 4 pessoas** volta a ter cálculo em até 5 anos após o primeiro episódio. A prevenção é fundamental (veja [como prevenir novos cálculos renais](/educativo/calculos-renais)):
 
 1. **Hidratação** — mínimo de 2,5 litros de água por dia (objetivo: urina clara)
 2. **Redução do sódio** — máximo 2g/dia (evitar alimentos ultraprocessados)
@@ -386,8 +386,8 @@ A taxa de recorrência é de **50% em 5-10 anos** sem medidas preventivas. A pre
 
 ### Referências
 
-1. EAU Guidelines on Urolithiasis — European Association of Urology, 2025.
-2. AUA/Endourological Society Guideline on Surgical Management of Stones, 2024.
+1. EAU Guidelines on Urolithiasis. European Association of Urology, 2026.
+2. Surgical Management of Kidney and Ureteral Stones: AUA Guideline. American Urological Association, 2026.
 3. Campbell-Walsh-Wein Urology, 13th Edition — Chapters 52-55: Urinary Lithiasis.
 4. Türk C, et al. EAU Guidelines on Interventional Treatment for Urolithiasis. Eur Urol. 2025.
 `,

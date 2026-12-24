@@ -233,7 +233,7 @@ const procedures: Procedure[] = [
     advantages: [
       "Tratamento ambulatorial — sem internação",
       "Múltiplas opções terapêuticas adaptáveis ao caso",
-      "Vacinação previne 90% das verrugas e 70-90% dos cânceres por HPV",
+      "Vacinação protege contra os tipos de HPV ligados à maior parte das verrugas genitais e dos cânceres associados ao vírus",
       "Peniscopia permite detecção precoce de lesões subclínicas",
     ],
     risks: [
@@ -496,13 +496,13 @@ export default function ProcedimentosAndrologicos() {
             </h3>
             <div className="space-y-3 text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">
               <p>
-                A <strong>vacina nonavalente (Gardasil 9)</strong> protege contra 9 subtipos do HPV (6, 11, 16, 18, 31, 33, 45, 52, 58), prevenindo até <strong>90% das verrugas genitais</strong> e <strong>90% dos cânceres associados ao HPV</strong>.
+                A <strong>vacina nonavalente (Gardasil 9)</strong> protege contra 9 tipos do HPV (6, 11, 16, 18, 31, 33, 45, 52 e 58). Segundo a bula, os tipos 6 e 11 respondem por cerca de <strong>90% das verrugas genitais</strong>, e o conjunto dos 9 tipos está ligado à maior parte dos cânceres associados ao HPV, como os de ânus, pênis e garganta. No SUS, a vacina oferecida é a <strong>quadrivalente</strong> (tipos 6, 11, 16 e 18).
               </p>
               <p>
-                <strong>Quem deve se vacinar:</strong> Meninos e meninas a partir de 9 anos (ideal: antes do início da vida sexual). O SUS oferece gratuitamente para meninos de 11-14 anos. Adultos até 45 anos podem se vacinar na rede privada. Mesmo quem já teve HPV se beneficia da vacinação (proteção contra subtipos ainda não adquiridos).
+                <strong>Quem deve se vacinar:</strong> Meninos e meninas a partir de 9 anos, de preferência antes do início da vida sexual. O SUS oferece a vacina gratuitamente, em dose única, para meninos e meninas de 9 a 14 anos. Jovens de 15 a 19 anos que nunca se vacinaram entraram num resgate do SUS, em dose única, com prazo divulgado até 31 de dezembro de 2026; confirme no posto de saúde se continua valendo. Pessoas que vivem com HIV, transplantados, pacientes em tratamento de câncer, usuários de PrEP e vítimas de violência sexual têm regras próprias no SUS. Adultos até 45 anos podem se vacinar na rede privada, e acima dessa idade a indicação é decidida com o médico. Quem já teve HPV também pode se vacinar, porque a vacina protege contra tipos com os quais a pessoa ainda não teve contato.
               </p>
               <p>
-                <strong>Esquema:</strong> 2 doses (9-14 anos) ou 3 doses (≥15 anos ou imunossuprimidos).
+                <strong>Esquema:</strong> No SUS, dose única dos 9 aos 14 anos e 3 doses (0, 2 e 6 meses) para imunossuprimidos e usuários de PrEP. Na rede privada, adultos a partir dos 20 anos recebem a vacina nonavalente em 3 doses ao longo de 6 meses. Em crianças e adolescentes, o esquema é definido na consulta.
               </p>
             </div>
           </div>

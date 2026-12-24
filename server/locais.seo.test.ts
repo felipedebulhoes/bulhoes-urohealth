@@ -53,6 +53,7 @@ describe("Locais depois da troca de 10/12/2026 (Clinovi sai, CULT Clinic Vila Ol
     const prod = read("server/production.ts");
     expect(prod).toContain('"/blog/urologista-sao-paulo-paulista-moema": "/urologista-sao-paulo"');
     expect(prod).toContain('"/local/clinovi-paulista": "/local/cult-med-vila-olimpia"');
+    expect(prod).toContain('"/urologista-moema": "/urologista-sao-paulo"');
   });
   it("os PDFs antigos de marca, que citavam a Clinovi, saíram do site público", () => {
     for (const f of ["brand-card", "guia-paleta-de-cores", "guia-stories-destaques", "manual-identidade-visual"]) {

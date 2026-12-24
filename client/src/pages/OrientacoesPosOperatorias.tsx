@@ -99,7 +99,7 @@ const surgeries: Surgery[] = [
     subtitle: "Tratamento endoscópico de cálculos renais e ureterais",
     icon: <Activity className="w-6 h-6" />,
     description:
-      "A ureterorrenolitotripsia (URS) é o tratamento endoscópico de cálculos renais e ureterais com laser. Após o procedimento, é comum a colocação de um cateter duplo J (stent ureteral) que permanece por 1-4 semanas.",
+      "A ureterorrenolitotripsia (URS) é o tratamento endoscópico de cálculos renais e ureterais com laser. Após o procedimento, pode ser colocado um cateter duplo J (stent ureteral), que fica pelo tempo definido pelo cirurgião, em geral de poucos dias a algumas semanas conforme o caso.",
     expectedSymptoms: [
       { symptom: "Cólica leve a moderada", duration: "1 a 5 dias", detail: "Dor em flanco ou região lombar, geralmente controlada com analgésicos. Pode ocorrer pela passagem de fragmentos residuais." },
       { symptom: "Hematúria (sangue na urina)", duration: "2 a 7 dias", detail: "Urina rosada a avermelhada é normal nos primeiros dias. Aumente a ingestão hídrica." },
@@ -121,7 +121,7 @@ const surgeries: Surgery[] = [
       "Retornar na data agendada para retirada do cateter duplo J",
       "Evitar esforço físico intenso por 1-2 semanas",
     ],
-    catheterInfo: "O cateter duplo J é um tubo flexível posicionado entre o rim e a bexiga para garantir a drenagem da urina e prevenir obstrução por fragmentos ou edema. Permanece por 1-4 semanas e é retirado no consultório por cistoscopia (procedimento rápido, geralmente sem anestesia geral).",
+    catheterInfo: "O cateter duplo J é um tubo flexível posicionado entre o rim e a bexiga para garantir a drenagem da urina e prevenir obstrução por fragmentos ou edema. O tempo de permanência é definido pelo cirurgião conforme a cirurgia. A retirada é feita pelo fio ou por cistoscopia no consultório (procedimento rápido, geralmente sem anestesia geral).",
     returnToActivities: "Atividades leves: 2-3 dias. Trabalho: 3-7 dias. Exercícios: 1-2 semanas. Sem restrição após retirada do cateter duplo J.",
   },
   {

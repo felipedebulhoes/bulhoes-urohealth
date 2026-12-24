@@ -71,6 +71,9 @@ export default function SobreDrFelipe() {
               <h1 className="text-4xl lg:text-5xl font-serif font-bold mb-6 leading-tight">
                 Dr. Felipe de Bulhões Ojeda
               </h1>
+              <p className="text-lg text-white/80 leading-relaxed mb-4">
+                Dr. Felipe de Bulhões Ojeda é urologista (CRM-SP 202291, RQE 146538 em Urologia e RQE 114019 em Cirurgia Geral). Atende na CULT Clinic Vila Olímpia, em São Paulo, no Campinas Day Hospital e no CEMED Rede D'Or São Luiz, em Campinas, e por teleconsulta.
+              </p>
               <p className="text-lg text-white/80 leading-relaxed mb-6">
                 Urologista formado pelo <strong className="text-white">Instituto D'Or de Ensino e Pesquisa (IDOR)</strong> em São Paulo e Cirurgião Geral com título de especialista pelo Colégio Brasileiro de Cirurgiões (TCBC). Atua em cirurgias minimamente invasivas, endourologia, uro-oncologia, andrologia e urodinâmica.
               </p>
@@ -255,6 +258,7 @@ export default function SobreDrFelipe() {
               {[
                 { name: "Campinas Day Hospital", address: "Av. Benjamin Constant, 1991 — Cambuí, Campinas/SP", type: "Particular", color: "bg-amber-50 border-amber-100" },
                 { name: "CULT Clinic Vila Olímpia", address: "Rua do Rocio, 199, conjunto 81, 8º andar — Vila Olímpia, São Paulo/SP", type: "Particular", color: "bg-amber-50 border-amber-100" },
+                { name: "CEMED - Rede D'Or - Hospital e Maternidade São Luiz Campinas", address: "Av. Andrade Neves, 863, Centro, Campinas/SP", type: "Rede D'Or", color: "bg-amber-50 border-amber-100" },
               ].map((loc, i) => (
                 <div key={i} className={`rounded-xl p-5 border ${loc.color}`}>
                   <MapPin className="w-5 h-5 text-[#B87333] mb-3" />

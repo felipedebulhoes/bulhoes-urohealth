@@ -161,7 +161,7 @@ export default function Urodinamica() {
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Onde fazer o exame de urodinâmica?</h2>
             <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm">
               <p className="text-sm text-[#334155] leading-relaxed mb-3">
-                O Dr. Felipe de Bulhões realiza a urodinâmica no <strong>Hospital Brasil (Rede D'Or), em Santo André</strong>, às <strong>terças-feiras à tarde</strong>. O exame precisa de pedido médico e é marcado pelo agendamento de exames da Rede D'Or.
+                O Dr. Felipe de Bulhões realiza a urodinâmica no <strong>Hospital Brasil (Rede D'Or), em Santo André</strong>, às <strong>terças-feiras à tarde</strong>. O exame precisa de pedido médico e é marcado pelo agendamento de exames da Rede D'Or. No Hospital Brasil são feitos só os exames. As consultas são na Vila Olímpia, em Campinas ou por vídeo.
               </p>
               <p className="text-sm text-[#334155] leading-relaxed mb-5">
                 No link abaixo, o exame já vem selecionado. Na etapa de local, escolha "Hospital Brasil Santo André" e procure um horário de terça à tarde.

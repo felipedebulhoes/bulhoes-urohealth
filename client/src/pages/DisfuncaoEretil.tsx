@@ -136,9 +136,9 @@ const treatments: Treatment[] = [
     line: "3ª Linha",
     name: "Prótese Peniana",
     icon: <Shield className="w-5 h-5" />,
-    description: "Implante cirúrgico de prótese nos corpos cavernosos — tratamento definitivo para DE refratária.",
+    description: "Implante cirúrgico de prótese nos corpos cavernosos, indicado quando os outros tratamentos não funcionaram (DE refratária).",
     details: "Prótese inflável (3 peças): cilindros nos corpos cavernosos, reservatório no abdome e bomba no escroto. O paciente aciona a bomba para inflar os cilindros, produzindo ereção rígida. Desinflação é igualmente simples. Prótese maleável (semirrígida): mais simples, sem mecanismo hidráulico — o pênis é posicionado manualmente.",
-    efficacy: "Satisfação >90% (pacientes e parceiras) — maior taxa de satisfação entre todos os tratamentos de DE. Taxa de revisão: 5-10% em 10 anos. Durabilidade: 15-20 anos (inflável moderna).",
+    efficacy: "Satisfação >90% (pacientes e parceiras). Taxa de revisão: 5-10% em 10 anos. Durabilidade: 15-20 anos (inflável moderna).",
     considerations: "Cirurgia irreversível — destrói o tecido erétil natural. Riscos: infecção (1-3%), erosão, falha mecânica. Indicada quando todas as outras opções falharam ou são inaceitáveis. Pode ser indicada como primeira linha em casos selecionados (pós-prostatectomia, Peyronie grave).",
   },
 ];

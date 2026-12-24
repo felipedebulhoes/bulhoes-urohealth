@@ -118,7 +118,7 @@ const surgicalOptions = [
     indication: "IU leve a moderada",
     description: "Faixa sintética posicionada sob a uretra bulbar para fornecer suporte e compressão, restaurando o mecanismo de continência passiva. Procedimento menos invasivo que o AUS.",
     howItWorks: "O sling reposiciona e comprime a uretra bulbar, aumentando a resistência ao fluxo urinário durante esforços. Diferentes modelos: AdVance XP (retropúbico, reposicionamento), ATOMS (ajustável, com almofada de silicone) e Virtue (quadrática, fixação óssea).",
-    results: "Taxa de cura/melhora de 60-80% para IU leve a moderada. ATOMS tem vantagem de ajuste pós-operatório.",
+    results: "Boa parte dos casos de IU leve a moderada fica continente ou melhora. ATOMS tem vantagem de ajuste pós-operatório.",
     recommendation: "Recomendação Moderada (Grau B) — AUA 2024. NÃO implantar rotineiramente em IU grave (Grau C).",
     considerations: [
       "Melhor indicação: IU leve a moderada (1-4 absorventes/dia)",
@@ -619,6 +619,10 @@ export default function IncontinenciaUrinaria() {
               </motion.div>
             ))}
           </div>
+          <p className="mt-8 text-sm text-gray-600 dark:text-muted-foreground text-center">
+            Operou a próstata e ainda perde urina? Leia o artigo sobre{" "}
+            <Link href="/blog/incontinencia-urinaria-pos-prostatectomia" className="underline hover:text-[#B87333]">incontinência urinária depois da prostatectomia</Link>.
+          </p>
         </div>
       </section>
 

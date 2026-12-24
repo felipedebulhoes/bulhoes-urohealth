@@ -1,9 +1,10 @@
 /*
- * Design: Clinical Precision — Swiss Medical Design
+ * Design: Clinical Precision, Swiss Medical Design
  * Page: Cirurgias Minimamente Invasivas em Urologia
  */
 import { motion, useInView } from "framer-motion";
 import { useRef, useEffect, useState } from "react";
+import { Link } from "wouter";
 import EducationalLayout from "@/components/EducationalLayout";
 import {
   Microscope, MonitorSmartphone, Bot, Waves, Radio,
@@ -14,6 +15,7 @@ import {
 interface SurgeryCategory {
   id: string;
   name: string;
+  question: string;
   icon: React.ReactNode;
   color: string;
   bgColor: string;
@@ -29,6 +31,7 @@ const categories: SurgeryCategory[] = [
   {
     id: "endourologia",
     name: "Endourologia",
+    question: "O que é endourologia?",
     icon: <Microscope className="w-7 h-7" />,
     color: "#8D7B6B",
     bgColor: "bg-[#FCFAF7]",
@@ -36,21 +39,21 @@ const categories: SurgeryCategory[] = [
     overview:
       "A endourologia é a subespecialidade que realiza procedimentos cirúrgicos através dos orifícios naturais do corpo (uretra), sem necessidade de incisões externas. Utiliza instrumentos finos e câmeras miniaturizadas que navegam pelo trato urinário, permitindo o tratamento de diversas condições diretamente no local da doença.",
     howItWorks:
-      "O cirurgião introduz instrumentos endoscópicos (ureteroscópios, cistoscópios, nefroscópios) pela uretra, navegando até o local da doença — bexiga, ureter ou rim. Câmeras de alta definição transmitem imagens em tempo real, e instrumentos como laser, pinças e cestas permitem fragmentar cálculos, ressecar tumores ou tratar obstruções. Em procedimentos percutâneos, um pequeno orifício de 5-10mm é criado nas costas para acessar o rim diretamente.",
+      "O cirurgião introduz instrumentos endoscópicos (ureteroscópios, cistoscópios, nefroscópios) pela uretra, navegando até o local da doença: bexiga, ureter ou rim. Câmeras de alta definição transmitem imagens em tempo real, e instrumentos como laser, pinças e cestas permitem fragmentar cálculos, ressecar tumores ou tratar obstruções. Em procedimentos percutâneos, um pequeno orifício de 5-10mm é criado nas costas para acessar o rim diretamente.",
     procedures: [
-      "Ureterorrenolitotripsia (URS) — tratamento de cálculos renais e ureterais com laser",
-      "Ureterorrenolitotripsia flexível — acesso a cálculos em qualquer localização renal",
-      "Nefrolitotomia percutânea (PCNL) — remoção de cálculos renais grandes (>2cm)",
-      "Mini-PERC / Ultra-mini-PERC — versões miniaturizadas da percutânea",
-      "RTU de próstata (TURP) — ressecção do adenoma prostático",
-      "HoLEP — enucleação prostática com laser holmium",
-      "RTU de bexiga — ressecção de tumores vesicais",
-      "Ureterotomia interna — tratamento de estenoses ureterais",
-      "Cistolitotripsia — fragmentação de cálculos vesicais",
+      "Ureterorrenolitotripsia (URS): tratamento de cálculos renais e ureterais com laser",
+      "Ureterorrenolitotripsia flexível: acesso a cálculos em qualquer localização renal",
+      "Nefrolitotomia percutânea (PCNL): remoção de cálculos renais grandes (>2cm)",
+      "Mini-PERC / Ultra-mini-PERC: versões miniaturizadas da percutânea",
+      "RTU de próstata (TURP): ressecção do adenoma prostático",
+      "HoLEP: enucleação prostática com laser holmium",
+      "RTU de bexiga: ressecção de tumores vesicais",
+      "Ureterotomia interna: tratamento de estenoses ureterais",
+      "Cistolitotripsia: fragmentação de cálculos vesicais",
     ],
     advantages: [
-      "Sem incisões externas — acesso pelos orifícios naturais",
-      "Recuperação rápida — retorno às atividades em dias",
+      "Sem incisões externas: acesso pelos orifícios naturais",
+      "Recuperação rápida: retorno às atividades em dias",
       "Menor dor pós-operatória",
       "Internação curta (muitas vezes ambulatorial)",
       "Visualização direta da doença em alta definição",
@@ -66,6 +69,7 @@ const categories: SurgeryCategory[] = [
   {
     id: "leco",
     name: "LECO",
+    question: "Como funciona a LECO?",
     icon: <Waves className="w-7 h-7" />,
     color: "#E1B58A",
     bgColor: "bg-[#FCFAF7]",
@@ -79,10 +83,10 @@ const categories: SurgeryCategory[] = [
       "Litotripsia de cálculos ureterais proximais",
     ],
     advantages: [
-      "Totalmente não invasivo — sem incisões ou instrumentos internos",
-      "Ambulatorial — sem necessidade de internação",
+      "Totalmente não invasivo: sem incisões ou instrumentos internos",
+      "Ambulatorial: sem necessidade de internação",
       "Geralmente sem anestesia geral (sedação leve)",
-      "Recuperação imediata — retorno às atividades no mesmo dia",
+      "Recuperação rápida, com retorno gradual às atividades",
       "Pode ser repetida se necessário",
     ],
     characteristics: [
@@ -95,6 +99,7 @@ const categories: SurgeryCategory[] = [
   {
     id: "laparoscopia",
     name: "Videolaparoscopia",
+    question: "O que é videolaparoscopia?",
     icon: <MonitorSmartphone className="w-7 h-7" />,
     color: "#AFC1D0",
     bgColor: "bg-[#FCFAF7]",
@@ -104,17 +109,17 @@ const categories: SurgeryCategory[] = [
     howItWorks:
       "O abdome é insuflado com gás carbônico (CO₂) para criar espaço de trabalho. Através de pequenas incisões (portais de 5-12mm), são inseridos uma câmera de alta definição e instrumentos cirúrgicos longos. O cirurgião opera visualizando as imagens ampliadas em um monitor, com movimentos precisos dos instrumentos. Ao final, as peças cirúrgicas são removidas por uma das incisões, que são fechadas com pontos.",
     procedures: [
-      "Nefrectomia total — remoção completa do rim (tumores, rim não funcionante)",
-      "Nefrectomia parcial — remoção apenas do tumor, preservando o rim",
-      "Pieloplastia — correção de obstrução da junção ureteropélvica (JUP)",
-      "Adrenalectomia — remoção da glândula adrenal",
-      "Ureterolitotomia — remoção de cálculos ureterais impactados",
-      "Nefroureterectomia — remoção de rim e ureter (tumores uroteliais)",
+      "Nefrectomia total: remoção completa do rim (tumores, rim não funcionante)",
+      "Nefrectomia parcial: remoção apenas do tumor, preservando o rim",
+      "Pieloplastia: correção de obstrução da junção ureteropélvica (JUP)",
+      "Adrenalectomia: remoção da glândula adrenal",
+      "Ureterolitotomia: remoção de cálculos ureterais impactados",
+      "Nefroureterectomia: remoção de rim e ureter (tumores uroteliais)",
     ],
     advantages: [
-      "Incisões pequenas (5-12mm) — melhor resultado estético",
+      "Incisões pequenas (5-12mm): melhor resultado estético",
       "Menor dor pós-operatória que cirurgia aberta",
-      "Recuperação mais rápida — retorno às atividades em 2-3 semanas",
+      "Recuperação mais rápida: retorno às atividades em 2-3 semanas",
       "Menor perda sanguínea",
       "Internação mais curta (2-3 dias)",
       "Visão ampliada em alta definição",
@@ -129,6 +134,7 @@ const categories: SurgeryCategory[] = [
   {
     id: "robotica",
     name: "Cirurgia Robótica",
+    question: "O que é cirurgia robótica em urologia?",
     icon: <Bot className="w-7 h-7" />,
     color: "#C9B6A3",
     bgColor: "bg-[#FCFAF7]",
@@ -136,23 +142,23 @@ const categories: SurgeryCategory[] = [
     overview:
       "A cirurgia robótica (plataforma Da Vinci) representa a forma mais avançada de cirurgia minimamente invasiva. O cirurgião opera sentado em um console, controlando braços robóticos com movimentos naturais das mãos. O sistema oferece visão 3D com ampliação de 10x, filtro de tremor e instrumentos com 7 graus de liberdade (mais que o punho humano), permitindo precisão superior em espaços confinados.",
     howItWorks:
-      "O cirurgião senta-se em um console ergonômico e insere as mãos em controles que traduzem seus movimentos para os braços robóticos posicionados sobre o paciente. Uma câmera binocular fornece visão 3D estereoscópica com ampliação de 10-15x. Os instrumentos EndoWrist possuem 7 graus de liberdade, replicando os movimentos do punho humano em escala reduzida, com filtro de tremor fisiológico. O cirurgião mantém controle total — o robô não opera sozinho.",
+      "O cirurgião senta-se em um console ergonômico e insere as mãos em controles que traduzem seus movimentos para os braços robóticos posicionados sobre o paciente. Uma câmera binocular fornece visão 3D estereoscópica com ampliação de 10-15x. Os instrumentos EndoWrist possuem 7 graus de liberdade, replicando os movimentos do punho humano em escala reduzida, com filtro de tremor fisiológico. O cirurgião mantém o controle total. O robô não opera sozinho.",
     procedures: [
-      "Prostatectomia radical — tratamento do câncer de próstata (procedimento mais realizado)",
-      "Nefrectomia parcial — remoção de tumores renais preservando o rim",
-      "Pieloplastia — reconstrução da junção ureteropélvica",
-      "Cistectomia radical — remoção da bexiga (câncer de bexiga invasivo)",
-      "Reimplante ureteral — correção de refluxo ou estenoses",
-      "Adenomectomia prostática — para HPB em próstatas muito grandes",
-      "Sacrocolpopexia — correção de prolapso de órgãos pélvicos",
+      "Prostatectomia radical: tratamento do câncer de próstata (procedimento mais realizado)",
+      "Nefrectomia parcial: remoção de tumores renais preservando o rim",
+      "Pieloplastia: reconstrução da junção ureteropélvica",
+      "Cistectomia radical: remoção da bexiga (câncer de bexiga invasivo)",
+      "Reimplante ureteral: correção de refluxo ou estenoses",
+      "Adenomectomia prostática: para HPB em próstatas muito grandes",
+      "Sacrocolpopexia: correção de prolapso de órgãos pélvicos",
     ],
     advantages: [
       "Visão 3D estereoscópica com ampliação de 10-15x",
-      "7 graus de liberdade — mais que o punho humano",
-      "Filtro de tremor fisiológico — movimentos ultraprecisos",
+      "7 graus de liberdade, mais que o punho humano",
+      "Filtro de tremor fisiológico",
       "Melhor preservação dos nervos (função sexual e continência)",
       "Menor perda sanguínea que cirurgia aberta e laparoscópica",
-      "Recuperação mais rápida — retorno às atividades em 2-3 semanas",
+      "Recuperação mais rápida: retorno às atividades em 2-3 semanas",
       "Menor dor pós-operatória",
       "Ergonomia superior para o cirurgião",
     ],
@@ -191,7 +197,7 @@ function CategoryCard({ category, index }: { category: SurgeryCategory; index: n
             </div>
             <div className="flex-1">
               <h2 className="text-xl lg:text-2xl font-semibold text-[#1C3D5A] dark:text-foreground mb-1">
-                {category.name}
+                {category.question}
               </h2>
               <p className="text-sm text-[#1C3D5A] dark:text-foreground/40 mb-3">{category.subtitle}</p>
               <p className="text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">{category.overview}</p>
@@ -278,19 +284,84 @@ export default function CirurgiasMinimamenteInvasivas() {
     <EducationalLayout
       title="Cirurgias Minimamente Invasivas"
       subtitle="Endourologia, Laparoscopia e Robótica"
-      description="Entenda as diferenças entre as técnicas cirúrgicas minimamente invasivas em urologia — como funcionam, quais procedimentos são realizados com cada uma e suas vantagens."
+      answerQuestion="O que é cirurgia minimamente invasiva em urologia?"
+      answerLead="É a cirurgia feita por cortes pequenos ou pelos canais naturais do corpo, com câmera e instrumentos finos, em vez de um corte grande."
+      description="Entenda as diferenças entre as técnicas cirúrgicas minimamente invasivas em urologia: como funcionam, quais procedimentos são realizados com cada uma e suas vantagens."
     >
       {/* Intro */}
       <section className="py-12 lg:py-16 border-b border-[#1C3D5A]/6">
         <div className="container max-w-4xl">
           <div className="guide-article">
             <p>
-              A <strong>cirurgia minimamente invasiva</strong> transformou a urologia nas últimas décadas. Em vez de grandes incisões, os cirurgiões agora utilizam câmeras, instrumentos miniaturizados e até braços robóticos para realizar procedimentos complexos com menor trauma ao paciente. O resultado: menos dor, recuperação mais rápida, menor tempo de internação e melhor resultado estético.
+              Em urologia, <strong>cirurgia minimamente invasiva</strong> é o nome de um grupo de técnicas que tratam rim, ureter, bexiga e próstata sem um corte grande. O acesso é feito pela uretra, por pequenos cortes no abdome ou, na LECO, por ondas de choque aplicadas de fora do corpo. Comparadas à cirurgia aberta, essas técnicas costumam trazer menos dor depois da operação e internação mais curta. O resultado varia conforme a doença e o paciente.
             </p>
             <p>
-              Existem diferentes abordagens minimamente invasivas, cada uma com suas indicações e particularidades. Abaixo, explicamos as <strong>4 principais modalidades</strong> utilizadas na urologia moderna e os procedimentos realizados com cada técnica.
+              São <strong>4 modalidades principais</strong>: endourologia, LECO, videolaparoscopia e cirurgia robótica. Para cálculos, as principais opções são a endourologia e a LECO, explicadas no guia sobre o{" "}
+              <Link href="/educativo/calculos-renais">tratamento da pedra no rim</Link>. A laparoscopia e a robótica são usadas em cirurgias de rim, próstata e bexiga, e outro guia mostra{" "}
+              <Link href="/educativo/cirurgia-robotica">como funciona a cirurgia robótica</Link>. A tabela abaixo compara as quatro técnicas, e cada uma é detalhada em seguida.
             </p>
           </div>
+        </div>
+      </section>
+
+      {/* Comparison */}
+      <section className="py-12 lg:py-16 bg-[#F8FAFB] border-b border-[#1C3D5A]/6">
+        <div className="container">
+          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-8 text-center font-serif">
+            Qual a diferença entre as técnicas?
+          </h2>
+          <div className="overflow-x-auto">
+            <table className="w-full min-w-[640px] text-xs border-collapse bg-white dark:bg-card rounded-xl overflow-hidden shadow-sm">
+              <caption className="sr-only">
+                Endourologia, LECO, laparoscopia e cirurgia robótica: comparação de acesso, internação, recuperação e indicação
+              </caption>
+              <thead>
+                <tr className="bg-[#1C3D5A] text-white">
+                  <th scope="col" className="p-3 text-left font-semibold">Característica</th>
+                  <th scope="col" className="p-3 text-center font-semibold">Endourologia</th>
+                  <th scope="col" className="p-3 text-center font-semibold">LECO</th>
+                  <th scope="col" className="p-3 text-center font-semibold">Laparoscopia</th>
+                  <th scope="col" className="p-3 text-center font-semibold">Robótica</th>
+                </tr>
+              </thead>
+              <tbody>
+                {[
+                  ["Acesso", "Orifícios naturais", "Externo (ondas)", "3-5 portais (5-12mm)", "4-6 portais (8-12mm)"],
+                  ["Visão", "HD endoscópica", "US/Fluoroscopia", "2D HD (10x)", "3D estereoscópica (10-15x)"],
+                  ["Graus de liberdade", "Limitados", "N/A", "4 graus", "7 graus"],
+                  ["Filtro de tremor", "Não", "N/A", "Não", "Sim"],
+                  ["Internação típica", "0-2 dias", "Ambulatorial", "2-3 dias", "1-3 dias"],
+                  ["Recuperação", "1-7 dias", "Imediata", "2-3 semanas", "2-3 semanas"],
+                  ["Indicação principal", "Cálculos, HPB, tumores vesicais", "Cálculos renais <2cm", "Cirurgias renais e adrenais", "Câncer de próstata, rim, bexiga"],
+                  ["Custo relativo", "Moderado", "Baixo", "Moderado", "Alto"],
+                ].map((row, i) => (
+                  <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[#F8FAFB]"}>
+                    {row.map((cell, j) =>
+                      j === 0 ? (
+                        <th
+                          key={j}
+                          scope="row"
+                          className="p-3 text-left font-semibold text-[#1C3D5A] dark:text-foreground border-t border-[#1C3D5A]/5"
+                        >
+                          {cell}
+                        </th>
+                      ) : (
+                        <td
+                          key={j}
+                          className="p-3 text-center text-[#1C3D5A] dark:text-foreground/60 border-t border-[#1C3D5A]/5"
+                        >
+                          {cell}
+                        </td>
+                      )
+                    )}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <p className="mt-4 text-[10px] text-[#1C3D5A] dark:text-foreground/40 text-center">
+            Fontes: EAU Guidelines 2026, AUA Guidelines 2025, Einstein/SP, H9J/SP.
+          </p>
         </div>
       </section>
 
@@ -318,54 +389,6 @@ export default function CirurgiasMinimamenteInvasivas() {
           {categories.map((cat, i) => (
             <CategoryCard key={cat.id} category={cat} index={i} />
           ))}
-        </div>
-      </section>
-
-      {/* Comparison */}
-      <section className="py-12 lg:py-16 bg-[#F8FAFB]">
-        <div className="container">
-          <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground mb-8 text-center font-serif">
-            Comparação entre as Técnicas
-          </h2>
-          <div className="overflow-x-auto">
-            <table className="w-full text-xs border-collapse bg-white dark:bg-card rounded-xl overflow-hidden shadow-sm">
-              <thead>
-                <tr className="bg-[#1C3D5A] text-white">
-                  <th className="p-3 text-left font-semibold">Característica</th>
-                  <th className="p-3 text-center font-semibold">Endourologia</th>
-                  <th className="p-3 text-center font-semibold">LECO</th>
-                  <th className="p-3 text-center font-semibold">Laparoscopia</th>
-                  <th className="p-3 text-center font-semibold">Robótica</th>
-                </tr>
-              </thead>
-              <tbody>
-                {[
-                  ["Acesso", "Orifícios naturais", "Externo (ondas)", "3-5 portais (5-12mm)", "4-6 portais (8-12mm)"],
-                  ["Visão", "HD endoscópica", "US/Fluoroscopia", "2D HD (10x)", "3D estereoscópica (10-15x)"],
-                  ["Graus de liberdade", "Limitados", "N/A", "4 graus", "7 graus"],
-                  ["Filtro de tremor", "Não", "N/A", "Não", "Sim"],
-                  ["Internação típica", "0-2 dias", "Ambulatorial", "2-3 dias", "1-3 dias"],
-                  ["Recuperação", "1-7 dias", "Imediata", "2-3 semanas", "2-3 semanas"],
-                  ["Indicação principal", "Cálculos, HPB, tumores vesicais", "Cálculos renais <2cm", "Cirurgias renais e adrenais", "Câncer de próstata, rim, bexiga"],
-                  ["Custo relativo", "Moderado", "Baixo", "Moderado", "Alto"],
-                ].map((row, i) => (
-                  <tr key={i} className={i % 2 === 0 ? "bg-white" : "bg-[#F8FAFB]"}>
-                    {row.map((cell, j) => (
-                      <td
-                        key={j}
-                        className={`p-3 ${j === 0 ? "text-left font-semibold text-[#1C3D5A] dark:text-foreground" : "text-center text-[#1C3D5A] dark:text-foreground/60"} border-t border-[#1C3D5A]/5`}
-                      >
-                        {cell}
-                      </td>
-                    ))}
-                  </tr>
-                ))}
-              </tbody>
-            </table>
-          </div>
-          <p className="mt-4 text-[10px] text-[#1C3D5A] dark:text-foreground/40 text-center">
-            Fontes: EAU Guidelines 2026, AUA Guidelines 2025, Einstein/SP, H9J/SP.
-          </p>
         </div>
       </section>
 

@@ -86,7 +86,7 @@ export default function CirurgiaRobotica() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={1} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">O que é a Cirurgia Robótica?</h2>
             <p className="text-[#334155] leading-relaxed mb-4">
-              A cirurgia robótica — também chamada de <strong>cirurgia assistida por robô</strong> — é uma modalidade de cirurgia minimamente invasiva na qual o cirurgião opera sentado em um console, controlando braços robóticos que seguram instrumentos miniaturizados e uma câmera de alta definição 3D. O robô não opera sozinho: ele é um instrumento que amplifica as habilidades do cirurgião, filtrando tremores naturais das mãos e permitindo movimentos com até 7 graus de liberdade em espaços anatômicos reduzidos.
+              A cirurgia robótica — também chamada de <strong>cirurgia assistida por robô</strong> — é uma modalidade de cirurgia minimamente invasiva na qual o cirurgião opera sentado em um console, controlando braços robóticos que seguram instrumentos miniaturizados e uma câmera de alta definição 3D. O robô não opera sozinho: ele é um instrumento que amplifica as habilidades do cirurgião, filtrando tremores naturais das mãos e permitindo movimentos com até 7 graus de liberdade em espaços anatômicos reduzidos.{" "}Veja <Link href="/educativo/cirurgias-minimamente-invasivas" className="underline hover:text-[#B87333]">endourologia, laparoscopia e robótica comparadas</Link>.
             </p>
             <p className="text-[#334155] leading-relaxed mb-6">
               O sistema mais utilizado mundialmente é o <strong>Da Vinci</strong> (Intuitive Surgical), atualmente na geração <strong>Da Vinci Xi e Da Vinci 5</strong>. Novas plataformas como o <strong>Hugo RAS</strong> (Medtronic), <strong>Hinotori</strong> (Medicaroid) e <strong>Versius</strong> (CMR Surgical) também estão sendo adotadas em centros de referência.{" "}Veja como é a <Link href="/cirurgia-robotica-urologia" className="underline hover:text-[#B87333]">consulta sobre cirurgia robótica urológica</Link>.
@@ -177,7 +177,7 @@ export default function CirurgiaRobotica() {
                 },
                 {
                   icon: Shield,
-                  title: "Melhores resultados funcionais",
+                  title: "Recuperação funcional mais precoce",
                   desc: "Recuperação mais precoce da continência urinária e da função erétil, especialmente nos primeiros meses após a cirurgia.",
                   evidence: "Continência 3 meses: 80% robótica vs 65% aberta (p=0.002)",
                 },

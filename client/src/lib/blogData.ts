@@ -371,7 +371,7 @@ Após muitos procedimentos endoscópicos, é colocado um cateter duplo J (stent 
 
 ## Prevenção: como evitar novos cálculos
 
-A taxa de recorrência é de **50% em 5-10 anos** sem medidas preventivas. A prevenção é fundamental:
+A taxa de recorrência é de **50% em 5-10 anos** sem medidas preventivas. A prevenção é fundamental (veja [como prevenir novos cálculos renais](/educativo/calculos-renais)):
 
 1. **Hidratação** — mínimo de 2,5 litros de água por dia (objetivo: urina clara)
 2. **Redução do sódio** — máximo 2g/dia (evitar alimentos ultraprocessados)
@@ -428,7 +428,7 @@ Levantar mais de uma vez por noite para urinar (noctúria) afeta significativame
 
 ### 4. Dor ou nódulo nos testículos
 
-Qualquer dor persistente, inchaço ou nódulo testicular deve ser avaliado com urgência. O câncer de testículo é o tumor sólido mais comum em homens jovens (15-35 anos) e tem **taxa de cura superior a 95% quando detectado precocemente**. Torção testicular é uma emergência que exige cirurgia em até 6 horas.
+Qualquer dor persistente, inchaço ou nódulo testicular deve ser avaliado com urgência. O câncer de testículo é o tumor sólido mais comum em homens jovens (15-35 anos) e, quando o diagnóstico é precoce, **mais de 95% dos casos têm controle da doença com o tratamento**. Torção testicular é uma emergência que exige cirurgia em até 6 horas.
 
 ### 5. Disfunção erétil
 
@@ -454,7 +454,7 @@ Se o casal está tentando engravidar há mais de 12 meses sem sucesso, o homem d
 
 ### 10. Idade acima de 40 anos sem acompanhamento
 
-Mesmo sem sintomas, todo homem acima de 40 anos (ou 35 com fatores de risco) deve fazer check-up urológico anual. A prevenção é a melhor medicina.
+Mesmo sem sintomas, todo homem acima de 40 anos (ou 35 com fatores de risco) deve fazer check-up urológico anual.
 
 ---
 
@@ -1207,7 +1207,7 @@ Indicado para incontinência de esforço **leve a moderada** (perda de 100-400ml
 | **Tipos** | AdVance XP (reposicionamento), ATOMS (ajustável) |
 | **Anestesia** | Raquidiana ou geral |
 | **Internação** | 1 dia (ambulatorial em alguns centros) |
-| **Taxa de cura** | 60-75% (uso de 0-1 absorvente/dia) |
+| **Continência** | 60-75% (uso de 0-1 absorvente/dia) |
 | **Melhora** | 80-90% dos pacientes relatam melhora significativa |
 | **Vantagens** | Menos invasivo, preserva opção de esfíncter artificial futuro |
 
@@ -1252,7 +1252,7 @@ Procure avaliação urológica se:
 - Após 12 meses, ainda necessitar de **mais de 2 absorventes por dia**
 - Houver **urgência urinária** associada (vontade súbita e incontrolável de urinar)
 
-Nesses casos, uma avaliação urodinâmica pode ser necessária para diferenciar incontinência de esforço de urgência ou mista, orientando o tratamento mais adequado.
+Nesses casos, uma avaliação urodinâmica pode ser necessária para diferenciar incontinência de esforço de urgência ou mista, orientando o tratamento mais adequado. Veja os [tipos de incontinência urinária no homem](/educativo/incontinencia-urinaria).
 
 ---
 

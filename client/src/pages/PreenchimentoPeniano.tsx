@@ -78,7 +78,7 @@ const fadeUp = {
 const comparisonRows = [
   {
     criterion: "Biocompatibilidade e Absorção",
-    ha: "Gel biocompatível, naturalmente presente no organismo e absorvido de forma gradual ao longo de 12 a 18 meses.",
+    ha: "Gel biocompatível, naturalmente presente no organismo e absorvido de forma gradual, em média ao longo de 1 a 2 anos, conforme o produto.",
     pmma: "Microesferas plásticas definitivas (acrílico) que provocam reação inflamatória crônica de corpo estranho.",
     haPositive: true,
   },
@@ -95,8 +95,8 @@ const comparisonRows = [
     haPositive: true,
   },
   {
-    criterion: "Preservação da Ereção e Sensibilidade",
-    ha: "Não invade os corpos cavernosos nem o feixe vasculonervoso dorsal. Ereção e sensibilidade preservadas.",
+    criterion: "Ereção e Sensibilidade",
+    ha: "Não invade os corpos cavernosos nem o feixe vasculonervoso dorsal. A sensibilidade ao toque na haste pode diminuir um pouco.",
     pmma: "Reações granulomatosas severas podem comprimir estruturas adjacentes e causar dor crônica na ereção.",
     haPositive: true,
   },
@@ -180,7 +180,7 @@ const faqItems: Array<{
     category: "resultados",
     question: "Quanto tempo dura o resultado? O produto some de uma vez?",
     answer:
-      "A durabilidade média varia de 12 a 18 meses, podendo se estender conforme o metabolismo individual e a reticulação do gel utilizado. O ácido hialurônico não desaparece repentinamente: a reabsorção é lenta e gradual, e parte do efeito volumétrico é mantida pelo estímulo local de colágeno. Sessões de manutenção (retoque) costumam exigir volumes menores que a aplicação inicial.",
+      "A duração é, em média, de 1 a 2 anos e varia conforme o produto utilizado e o metabolismo de cada pessoa. O ácido hialurônico não desaparece repentinamente: a reabsorção é lenta e gradual, e parte do efeito volumétrico é mantida pelo estímulo local de colágeno. Sessões de manutenção (retoque) costumam exigir volumes menores que a aplicação inicial.",
   },
   {
     id: "faq-dor",
@@ -194,7 +194,7 @@ const faqItems: Array<{
     category: "seguranca",
     question: "O preenchimento pode prejudicar a ereção, a ejaculação ou a sensibilidade?",
     answer:
-      "Não. O preenchimento é depositado em um plano superficial específico — entre a fáscia de Dartos e a fáscia de Buck — totalmente separado dos corpos cavernosos (responsáveis pela ereção), da uretra (ejaculação/urina) e do feixe vasculonervoso dorsal (responsável pela sensibilidade). Em grandes séries clínicas, não houve registro de disfunção erétil ou perda de sensibilidade.",
+      "O preenchimento é depositado em um plano superficial, entre a fáscia de Dartos e a fáscia de Buck, separado dos corpos cavernosos (responsáveis pela ereção), da uretra (ejaculação e urina) e do feixe vasculonervoso dorsal. Em grandes séries clínicas, não houve registro de disfunção erétil. Quanto à sensibilidade, não há relato de perda importante no corpo do pênis, mas o gel pode diminuir um pouco a sensibilidade ao toque na haste (Kwak 2011).",
   },
   {
     id: "faq-toque",
@@ -276,8 +276,8 @@ const mythsAndFacts = [
     fact: "Quando aplicado com microcânula no plano correto (entre as fáscias de Dartos e Buck) e utilizando ácido hialurônico de reologia específica para a região genital, o gel se acomoda como um manto uniforme e elástico tanto em flacidez quanto em ereção.",
   },
   {
-    myth: "“O preenchimento pode atrapalhar a ereção ou diminuir a sensibilidade.”",
-    fact: "Os corpos cavernosos (responsáveis pela rigidez erétil) e o feixe vasculonervoso dorsal ficam protegidos abaixo da fáscia de Buck, em um compartimento mais profundo que não é invadido pela cânula.",
+    myth: "“O preenchimento atrapalha a ereção.”",
+    fact: "Os corpos cavernosos (responsáveis pela rigidez erétil) e o feixe vasculonervoso dorsal ficam abaixo da fáscia de Buck, em um compartimento mais profundo que não é invadido pela cânula. A sensibilidade ao toque na haste pode diminuir um pouco, sem relato de perda importante.",
   },
   {
     myth: "“É preciso internação hospitalar ou afastamento do trabalho.”",
@@ -498,12 +498,12 @@ export default function PreenchimentoPeniano() {
                     {
                       icon: RefreshCw,
                       title: "Reversível com hialuronidase",
-                      desc: "Gel absorvível (12–18 meses) e ajustável",
+                      desc: "Gel absorvível (1 a 2 anos, em média) e ajustável",
                     },
                     {
                       icon: ShieldCheck,
-                      title: "Função Preservada",
-                      desc: "Aplicado fora das estruturas da ereção e da sensibilidade",
+                      title: "Plano Superficial",
+                      desc: "Aplicado acima da fáscia de Buck, fora dos corpos cavernosos",
                     },
                   ].map((item, idx) => (
                     <li key={idx} className="flex items-start gap-3 py-3.5">
@@ -646,7 +646,7 @@ export default function PreenchimentoPeniano() {
                         <strong className="text-white block">Plano Anatômico Seguro</strong>
                         <span className="text-white/75 text-xs leading-relaxed">
                           Aplicação entre as fáscias de Dartos e Buck com microcânula romba, longe
-                          dos corpos cavernosos e nervos da sensibilidade.
+                          dos corpos cavernosos e do feixe vasculonervoso dorsal.
                         </span>
                       </div>
                     </li>
@@ -972,8 +972,8 @@ export default function PreenchimentoPeniano() {
                     </p>
                     <p className="text-sm text-[#334155] leading-relaxed">
                       Como a fáscia de Buck protege os corpos cavernosos, a uretra e o feixe
-                      vasculonervoso dorsal, <strong>não há interferência no mecanismo de ereção</strong>,
-                      na micção ou na sensibilidade erógena.
+                      vasculonervoso dorsal, <strong>não há interferência no mecanismo de ereção</strong>{" "}
+                      nem na micção. A sensibilidade ao toque na haste pode diminuir um pouco.
                     </p>
                   </div>
                   <div className="mt-6 pt-4 border-t border-[#2E2520]/10 text-xs text-[#64748B]">
@@ -1038,7 +1038,7 @@ export default function PreenchimentoPeniano() {
                   </div>
                   <span className="inline-flex items-center gap-2 text-xs font-medium text-[#4A3A30] self-start md:self-auto">
                     <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-                    Estruturas da ereção e sensibilidade 100% isoladas
+                    Gel acima da fáscia de Buck, fora dos corpos cavernosos
                   </span>
                 </div>
 
@@ -1057,8 +1057,8 @@ export default function PreenchimentoPeniano() {
                       </h4>
                       <p className="text-xs text-white/75 leading-relaxed mb-4">
                         O ácido hialurônico (em dourado) forma um manto uniforme na camada superficial,
-                        enquanto a <strong>Fáscia de Buck</strong> atua como uma barreira protetora natural
-                        sobre os nervos, vasos e corpos cavernosos.
+                        enquanto a <strong>Fáscia de Buck</strong> separa o gel dos corpos cavernosos,
+                        do feixe vasculonervoso dorsal e da uretra.
                       </p>
 
                       {/* SVG Corte Transversal */}
@@ -1285,7 +1285,7 @@ export default function PreenchimentoPeniano() {
                             Feixe Vasculonervoso
                           </text>
                           <text x="8" y="325" fill="#E7E1DA" fontSize="9">
-                            (Sensibilidade intacta)
+                            (abaixo da fáscia de Buck)
                           </text>
 
                           {/* Rótulo Direita Inferior: Zona Ventral Livre */}
@@ -1627,9 +1627,9 @@ export default function PreenchimentoPeniano() {
                     detail: "Boiko 2023 (132 homens) e Ahn 2021 (ensaio randomizado). É média de estudo, não previsão para cada caso: varia com o tecido, o produto e a evolução de cada um",
                   },
                   {
-                    metric: "12 a 18 meses",
-                    label: "Durabilidade média",
-                    detail: "Volume mantido em acompanhamentos de 48 semanas a 18 meses (Park 2026; Kwak 2010); reabsorção gradual, com opção de manutenção",
+                    metric: "1 a 2 anos",
+                    label: "Duração média",
+                    detail: "Varia conforme o produto. Nos estudos, o volume se manteve em acompanhamentos de 48 semanas a 18 meses (Park 2026; Kwak 2011); reabsorção gradual, com opção de manutenção",
                   },
                   {
                     metric: "Sem eventos graves",
@@ -2086,7 +2086,7 @@ export default function PreenchimentoPeniano() {
                     <div className="space-y-2">
                       {[
                         { id: "reversivel", label: "Material reversível com hialuronidase e sem cortes" },
-                        { id: "naturalidade", label: "Toque e aparência totalmente naturais" },
+                        { id: "naturalidade", label: "Toque e aparência naturais" },
                         { id: "recuperacao", label: "Retorno rápido sem afastamento" },
                       ].map((opt) => (
                         <button
@@ -2443,7 +2443,7 @@ export default function PreenchimentoPeniano() {
                   <li>
                     • <strong>Kwak, et al.</strong>{" "}
                     <em>The effects of penile girth enhancement using injectable hyaluronic acid gel, a filler.</em>{" "}
-                    Journal of Sexual Medicine, 2010.{" "}
+                    Journal of Sexual Medicine, 2011.{" "}
                     <a href="https://doi.org/10.1111/j.1743-6109.2010.01748.x" target="_blank" rel="noopener noreferrer" className="underline">DOI</a>
                   </li>
                   <li>

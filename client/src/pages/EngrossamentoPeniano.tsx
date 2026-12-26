@@ -38,12 +38,12 @@ export default function EngrossamentoPeniano() {
     {
       question: "Qual é a diferença entre ácido hialurônico e outros preenchimentos?",
       answer:
-        "O ácido hialurônico (AH) é reversível, biodegradável e tem excelente perfil de segurança. Diferentemente de preenchimentos permanentes como PMMA (polimetilmetacrilato), que foram banidos em vários países devido a complicações, o AH é reabsorvido naturalmente pelo corpo em 12-18 meses. Isso permite ajustes ou reversão se necessário.",
+        "O ácido hialurônico (AH) é reversível, biodegradável e tem excelente perfil de segurança. Diferentemente de preenchimentos permanentes como PMMA (polimetilmetacrilato), que foram banidos em vários países devido a complicações, o AH é reabsorvido naturalmente pelo corpo ao longo de 1 a 2 anos, em média. Isso permite ajustes ou reversão se necessário.",
     },
     {
       question: "Quanto tempo dura o resultado?",
       answer:
-        "Os resultados do ácido hialurônico duram aproximadamente 12-18 meses, dependendo da metabolização individual, estilo de vida e atividade física. Estudos clínicos mostram que a durabilidade pode variar conforme fatores como uso de dispositivos de vácuo ou atividade sexual intensa.",
+        "Os resultados do ácido hialurônico duram, em média, de 1 a 2 anos, dependendo do produto utilizado, da metabolização individual, do estilo de vida e da atividade física. Estudos clínicos mostram que a durabilidade pode variar conforme fatores como uso de dispositivos de vácuo ou atividade sexual intensa.",
     },
     {
       question: "Qual é o aumento de circunferência esperado?",
@@ -111,7 +111,7 @@ export default function EngrossamentoPeniano() {
       authorPortrait
       answerQuestion="Como é feito o engrossamento peniano?"
       answerLead="Com ácido hialurônico aplicado por cânula, sob anestesia local, em 30 a 45 minutos no consultório. Aumenta a espessura, não o comprimento."
-      answerSummary="O engrossamento peniano com ácido hialurônico aumenta a circunferência (a espessura) do pênis, não o comprimento. É feito em consultório, com anestesia local e cânula, em cerca de 30 a 45 minutos; o efeito dura em média 12 a 18 meses e pode ser revertido com hialuronidase. A indicação depende de consulta com o urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538), que atende em São Paulo (Vila Olímpia) e em Campinas."
+      answerSummary="O engrossamento peniano com ácido hialurônico aumenta a circunferência (a espessura) do pênis, não o comprimento. É feito em consultório, com anestesia local e cânula, em cerca de 30 a 45 minutos; o efeito dura em média de 1 a 2 anos, varia conforme o produto e pode ser revertido com hialuronidase. A indicação depende de consulta com o urologista Dr. Felipe de Bulhões (CRM-SP 202291, RQE 146538), que atende em São Paulo (Vila Olímpia) e em Campinas."
     >
       <FAQSchema questions={faqItems} />
       {/* Aviso Importante e acesso rápido à página do procedimento */}
@@ -265,7 +265,7 @@ export default function EngrossamentoPeniano() {
                     <strong>Aumento de Circunferência:</strong> 1,5 a 2,3 cm em média nos estudos (Boiko 2023, com 132 homens; Ahn 2021, ensaio randomizado). É média de estudo, não previsão para cada caso.
                   </li>
                   <li>
-                    <strong>Durabilidade:</strong> 12-18 meses; num estudo de 18 meses, a circunferência medida em 1 mês se manteve até o fim do acompanhamento (Kwak 2011)
+                    <strong>Durabilidade:</strong> num estudo de 18 meses, a circunferência medida em 1 mês se manteve até o fim do acompanhamento (Kwak 2011). Na prática, a duração é em média de 1 a 2 anos e varia conforme o produto
                   </li>
                   <li>
                     <strong>Satisfação do Paciente:</strong> 3,71 ± 0,46 (escala 0-4) em 1 mês; 3,34 ± 0,53 em 18 meses (Kwak 2011)
@@ -369,7 +369,7 @@ export default function EngrossamentoPeniano() {
                   <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
                   <div>
                     <p className="font-semibold">Resultados Naturais</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Aparência e sensação naturais</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Aparência natural quando aplicado no plano correto</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
@@ -391,7 +391,14 @@ export default function EngrossamentoPeniano() {
                   <span className={ICON_BOX} aria-hidden="true"><AlertCircle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
                   <div>
                     <p className="font-semibold">Temporário</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Dura 12-18 meses; requer manutenção</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Dura em média de 1 a 2 anos; requer manutenção</p>
+                  </div>
+                </div>
+                <div className="flex gap-3">
+                  <span className={ICON_BOX} aria-hidden="true"><AlertCircle className="w-3.5 h-3.5" style={{ color: "#D8A5A5" }} /></span>
+                  <div>
+                    <p className="font-semibold">Sensibilidade</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Não há relato de perda importante, mas a sensibilidade ao toque na haste pode diminuir um pouco (Kwak 2011)</p>
                   </div>
                 </div>
                 <div className="flex gap-3">

@@ -387,7 +387,7 @@ const FILLER_FACTS = [
   { icon: Stethoscope, color: "#D9C58A", text: "Injeções de ácido hialurônico feitas em consultório, com anestesia local e sem cortes." },
   { icon: Clock, color: "#B7C0A1", text: "O procedimento leva de 30 a 45 minutos e não precisa de internação." },
   { icon: CheckCircle2, color: "#AFC1D0", text: "Aumenta a espessura (circunferência). Não muda o comprimento em ereção." },
-  { icon: ShieldCheck, color: "#C7A9C8", text: "O efeito é temporário: o corpo reabsorve o gel aos poucos, em geral de 12 a 18 meses, e ele pode ser desfeito com hialuronidase." },
+  { icon: ShieldCheck, color: "#C7A9C8", text: "O efeito é temporário: o corpo reabsorve o gel aos poucos, ao longo de 1 a 2 anos em média, e o gel pode ser dissolvido com hialuronidase." },
 ];
 
 const FILLER_STEPS = [
@@ -423,7 +423,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Quanto tempo dura o resultado?",
     answer:
-      "Em geral de 12 a 18 meses, variando de pessoa para pessoa. O gel não some de uma vez: a reabsorção é lenta e gradual.",
+      "Em média de 1 a 2 anos, variando conforme o produto e de pessoa para pessoa. O gel não some de uma vez: a reabsorção é lenta e gradual.",
   },
   {
     question: "Dói?",

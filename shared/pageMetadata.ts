@@ -478,7 +478,7 @@ const SEARCH_SNIPPETS: Record<string, Pick<PageMetadata, "title" | "description"
   "/educativo/engrossamento-peniano": {
     title: "Engrossamento peniano com ácido hialurônico: como é feito",
     description:
-      "Como é feito o engrossamento peniano com ácido hialurônico: anestesia local, cânula, duração de 12 a 18 meses, riscos e reversão. Urologista em SP e Campinas.",
+      "Como é feito o engrossamento peniano com ácido hialurônico: anestesia local, cânula, dura em média 1 a 2 anos, riscos e reversão. Urologista em SP e Campinas.",
   },
   "/local/campinas-day-hospital": {
     title: "Urologista no Campinas Day Hospital, Cambuí | Particular",

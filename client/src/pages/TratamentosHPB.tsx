@@ -283,7 +283,7 @@ const treatments: Treatment[] = [
       "Melhora gradual — efeito completo em 3-6 meses",
       "Necessidade de cateter vesical por 3-7 dias após o procedimento",
       "Eficácia desobstrutiva inferior à RTU, HoLEP e ThuLEP",
-      "Taxa de retratamento: ~13% em 5 anos (WATER II trial)",
+      "Em 5 anos, cerca de 4% dos homens precisaram de um novo procedimento no ensaio clínico (McVary, 2021) e 14% em um grande levantamento da prática nos Estados Unidos (Carletti, 2026). Esses números não incluem quem voltou a usar remédio.",
       "Sintomas irritativos transitórios significativos nas primeiras semanas",
     ],
     preservesEjaculation: true,

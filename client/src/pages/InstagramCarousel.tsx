@@ -74,8 +74,8 @@ export default function InstagramCarousel() {
                 <p className="text-gray-300 text-xs">média nos estudos</p>
               </div>
               <div className="bg-[#B87333]/20 rounded-lg p-3">
-                <p className="text-[#B87333] font-bold text-lg">12-18 meses</p>
-                <p className="text-gray-300 text-xs">durabilidade</p>
+                <p className="text-[#B87333] font-bold text-lg">1 a 2 anos</p>
+                <p className="text-gray-300 text-xs">duração média</p>
               </div>
               <div className="bg-[#B87333]/20 rounded-lg p-3">
                 <p className="text-[#B87333] font-bold text-lg">Sem eventos graves</p>

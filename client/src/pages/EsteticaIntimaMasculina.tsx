@@ -261,8 +261,8 @@ const config: AreaLandingPageConfig = {
   },
   mythsAndFacts: [
     {
-      myth: "“Procedimentos de estética íntima masculina prejudicam a sensibilidade ou a ereção.”",
-      fact: "Quando realizados pelo urologista nos planos fasciais superficiais corretos (acima da fáscia de Buck), os nervos da sensibilidade e os corpos cavernosos da ereção ficam fora da área tratada.",
+      myth: "“Procedimentos de estética íntima masculina prejudicam a ereção.”",
+      fact: "Quando realizados pelo urologista nos planos fasciais superficiais corretos (acima da fáscia de Buck), os corpos cavernosos da ereção ficam fora da área tratada. No preenchimento, a sensibilidade ao toque na haste pode diminuir um pouco.",
     },
     {
       myth: "“Preenchimento peniano definitivo com PMMA é melhor porque dura para sempre.”",
@@ -321,7 +321,7 @@ const config: AreaLandingPageConfig = {
       category: "procedimento",
       question: "Como funciona o preenchimento peniano com ácido hialurônico?",
       answer:
-        "É um procedimento ambulatorial realizado no próprio consultório sob anestesia local, sem cortes, utilizando microcânula romba para depositar ácido hialurônico reticulado entre a fáscia de Dartos e a fáscia de Buck. Dura cerca de 30 a 45 minutos, proporciona ganho imediato de circunferência (espessura) e menor retração em repouso, com durabilidade média de 12 a 18 meses e total reversibilidade. Você pode ver todos os diagramas anatômicos em nossa página exclusiva: /preenchimento-peniano.",
+        "É um procedimento ambulatorial realizado no próprio consultório sob anestesia local, sem cortes, utilizando microcânula romba para depositar ácido hialurônico reticulado entre a fáscia de Dartos e a fáscia de Buck. O procedimento leva cerca de 30 a 45 minutos e aumenta a circunferência (espessura), com menor retração em repouso. O efeito dura em média de 1 a 2 anos, varia conforme o produto e pode ser revertido com hialuronidase. Você pode ver todos os diagramas anatômicos em nossa página exclusiva: /preenchimento-peniano.",
     },
     {
       id: "faq-escrotoplastia-webbing",

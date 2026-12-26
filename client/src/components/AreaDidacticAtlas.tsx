@@ -1041,7 +1041,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
   "estetica-intima-masculina": {
     eyebrow: "Atlas Anatômico Didático · Ilustração Esquematizada",
     title: "Onde atuam o Preenchimento com Ácido Hialurônico e o Botox Peniano?",
-    badgeText: "Corpos cavernosos, uretra e sensibilidade 100% preservados",
+    badgeText: "Corpos cavernosos e uretra fora do plano tratado",
     figures: [
       {
         tag: "Figura 1 · Preenchimento Peniano (Corte Transversal)",
@@ -1050,8 +1050,8 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
         description: (
           <>
             O ácido hialurônico (em dourado) forma uma camada uniforme no espaço superficial,
-            enquanto a <strong>Fáscia de Buck</strong> protege totalmente os corpos cavernosos (ereção),
-            os nervos da sensibilidade e a uretra.
+            enquanto a <strong>Fáscia de Buck</strong> separa o gel dos corpos cavernosos (ereção),
+            do feixe vasculonervoso dorsal e da uretra.
           </>
         ),
         svg: (

@@ -1943,7 +1943,7 @@ export default function PreenchimentoPeniano() {
                     {
                       period: "Dias 10 a 14",
                       title: "Estabilização tecidual",
-                      desc: "Revisão médica de 2 semanas. Liberação gradual para atividade sexual após avaliação da acomodação do gel.",
+                      desc: "Revisão médica de 2 semanas, para avaliar a acomodação do gel. Relações sexuais só a partir de 4 semanas.",
                     },
                     {
                       period: "Dia 30",

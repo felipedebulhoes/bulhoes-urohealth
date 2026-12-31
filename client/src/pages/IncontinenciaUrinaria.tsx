@@ -78,7 +78,7 @@ const conservativeTreatments = [
       "Biofeedback com eletromiografia para otimizar a contração muscular",
       "Eletroestimulação transcutânea do nervo tibial posterior (PTNS)",
       "Terapia comportamental com treinamento vesical",
-      "Pode ser iniciada antes da cirurgia (pré-habilitação) para melhores resultados",
+      "Começar antes da cirurgia é opcional: o benefício adicional não está comprovado",
     ],
   },
   {
@@ -161,7 +161,7 @@ const surgicalOptions = [
 ];
 
 const timeline = [
-  { period: "Pré-operatório", action: "Iniciar exercícios do assoalho pélvico (pré-habilitação)", icon: Dumbbell },
+  { period: "Pré-operatório", action: "Opcional: aprender os exercícios do assoalho pélvico. Alguns estudos mostram melhora aos 3 meses, sem diferença em 12 meses", icon: Dumbbell },
   { period: "0-6 meses", action: "Fisioterapia pélvica + exercícios de Kegel + modificações comportamentais", icon: Activity },
   { period: "6 meses", action: "Se não melhora: pode considerar cirurgia (Condicional, Grau C)", icon: Clock },
   { period: "12 meses", action: "Se IU persistente: oferecer tratamento cirúrgico (Forte, Grau B)", icon: Wrench },
@@ -170,7 +170,7 @@ const timeline = [
 const faqs = [
   {
     q: "A incontinência após prostatectomia é permanente?",
-    a: "Na maioria dos casos, não. Cerca de 80-90% dos pacientes recuperam a continência em até 12 meses após a prostatectomia radical. Exercícios do assoalho pélvico aceleram a recuperação. Apenas 5-20% mantêm incontinência significativa a longo prazo, e para esses existem tratamentos cirúrgicos eficazes.",
+    a: "Na maioria dos casos, não. A maioria melhora ao longo do primeiro ano. O número muda conforme o critério: em 12 meses, entre 8 e 9 em cada 10 homens usam no máximo um absorvente de segurança por dia, e entre 7 e 8 em cada 10 não usam nenhum. Escapes pequenos podem continuar mesmo em quem usa pouco absorvente. Quando a perda persiste e incomoda, existe tratamento cirúrgico.",
   },
   {
     q: "Qual a diferença entre sling masculino e esfíncter artificial?",
@@ -182,7 +182,7 @@ const faqs = [
   },
   {
     q: "Os exercícios de Kegel realmente funcionam?",
-    a: "Sim. Existe evidência de nível B (estudos randomizados) de que exercícios do assoalho pélvico melhoram a continência após prostatectomia. O ideal é iniciar antes da cirurgia (pré-habilitação) e manter no pós-operatório. A fisioterapia especializada com biofeedback potencializa os resultados.",
+    a: "Podem ajudar a recuperar a continência mais cedo. A EAU recomenda oferecer a fisioterapia do assoalho pélvico depois da cirurgia para acelerar a recuperação (recomendação fraca). O benefício depois de 12 meses é incerto. Aprender o exercício antes da cirurgia é opcional.",
   },
   {
     q: "Radioterapia prévia afeta as opções de tratamento?",
@@ -207,7 +207,7 @@ const references = [
   { num: 2, text: "Breyer BN et al. Incontinence after Prostate Treatment: AUA/GURS/SUFU Guideline Amendment. J Urol. 2024;211(4):531-537." },
   { num: 3, text: "EAU Guidelines on Non-neurogenic Male LUTS. European Association of Urology, 2025." },
   { num: 4, text: "EAU Guidelines on Male Urinary Incontinence. Eur Urol. 2022;82(6):e199-e200." },
-  { num: 5, text: "Constable L et al. Male synthetic sling vs artificial urinary sphincter trial (MASTER). Lancet. 2022;400(10349):389-399." },
+  { num: 5, text: "Abrams P et al. Outcomes of a Noninferiority Randomised Controlled Trial of Surgery for Men with Urodynamic Stress Incontinence After Prostate Surgery (MASTER). Eur Urol. 2021;79(6):812-823." },
   { num: 6, text: "Grigoryan B et al. Safety and efficacy of AUS vs male slings: systematic review and meta-analysis. BJUI. 2024." },
   { num: 7, text: "Averbeck MA et al. Management of post-prostatectomy incontinence: EAU Position Statement. Eur Urol Focus. 2023." },
   { num: 8, text: "Wein AJ, Kavoussi LR, Partin AW, Peters CA. Campbell-Walsh-Wein Urology. 13th ed. Elsevier; 2024." },
@@ -527,7 +527,7 @@ export default function IncontinenciaUrinaria() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Comparativo: Sling vs Esfíncter Artificial</h2>
             <p className="text-gray-600 dark:text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
-              Baseado no estudo MASTER (Lancet 2022) e meta-análise de Grigoryan et al. (2024)
+              Baseado no estudo MASTER (European Urology, 2021) e meta-análise de Grigoryan et al. (2024)
             </p>
           </motion.div>
           <div className="overflow-x-auto">

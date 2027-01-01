@@ -1,4 +1,9 @@
-import { describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import * as React from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import { Router } from "wouter";
+import SobreDrFelipe from "@/pages/SobreDrFelipe";
+import { ProfilePageSchema } from "@/components/SchemaMarkup";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import {
@@ -10,6 +15,47 @@ import {
 } from "./_core/seo";
 import { BLOG_SLUGS, isIndexableSitePath, PUBLIC_STATIC_PATHS } from "../shared/siteRoutes";
 import { getBreadcrumbItems, getPageMetadata, getSocialPreviewData } from "../shared/pageMetadata";
+
+vi.mock("react", async importOriginal => {
+  const react = await importOriginal<typeof React>();
+  return { ...react, useEffect: vi.fn(react.useEffect) };
+});
+
+describe("Página Sobre", () => {
+  afterEach(() => {
+    vi.unstubAllGlobals();
+    vi.clearAllMocks();
+  });
+
+  it("liga Agendar Consulta à seção com as opções de agendamento", () => {
+    vi.stubGlobal("React", React);
+    const html = renderToStaticMarkup(
+      React.createElement(Router, { ssrPath: "/sobre" }, React.createElement(SobreDrFelipe))
+    );
+    expect(html).toMatch(/<a [^>]*href="#agendamento"[^>]*>.*?Agendar Consulta<\/a>/);
+    expect(html.match(/id="agendamento"/g)).toHaveLength(1);
+    const section = html.match(/<section [^>]*id="agendamento"[^>]*>(.*?)<\/section>/s)?.[1];
+    expect(section).toContain("Agendar pelo Doctoralia");
+    expect(section).toContain("WhatsApp");
+  });
+
+  it.each([true, false])("remove o JSON-LD ao sair da página (pré-renderizado: %s)", prerendered => {
+    const script = { id: "schema-profile-page", textContent: "{}", setAttribute: vi.fn(), remove: vi.fn() };
+    let mounted = prerendered;
+    const appendChild = vi.fn(() => { mounted = true; });
+    vi.stubGlobal("document", {
+      getElementById: (id: string) => mounted && id === script.id ? script : null,
+      createElement: () => script,
+      head: { appendChild },
+    });
+    renderToStaticMarkup(React.createElement(ProfilePageSchema));
+    const cleanup = vi.mocked(React.useEffect).mock.calls[0][0]();
+    expect(JSON.parse(script.textContent).url).toBe("https://felipebulhoes.com/sobre");
+    expect(appendChild).toHaveBeenCalledTimes(prerendered ? 0 : 1);
+    cleanup?.();
+    expect(script.remove).toHaveBeenCalledOnce();
+  });
+});
 
 describe("SEO URL consolidation", () => {
   it("redirects the malformed /$ URL to the homepage", () => {

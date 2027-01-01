@@ -329,6 +329,37 @@ describe("runtime público portátil", () => {
     expect(response.headers.get("location")).toBe("/local/cult-med-vila-olimpia");
   });
 
+  it("preserva a atribuição no 301 e mantém a canonical do destino sem parâmetros", async () => {
+    const search = "?utm_source=teste&utm_medium=cpc&utm_campaign=site&utm_content=a%26b&utm_term=x%20y&gclid=123&fbclid=456";
+    const response = await fetch(`${baseUrl}/canetas-emagrecedoras${search}`, { redirect: "manual" });
+
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe(`/guia-glp1${search}`);
+    const page = await fetch(new URL(response.headers.get("location")!, baseUrl));
+    expect(page.status).toBe(200);
+    expect(await page.text()).toContain('<link rel="canonical" href="https://felipebulhoes.com/guia-glp1" />');
+  });
+
+  it.each([
+    ["/inicio?utm_source=teste", "/?utm_source=teste#inicio"],
+    ["/local/clinovi-moema?gbraid=abc", "/local/cult-med-vila-olimpia?gbraid=abc"],
+    ["/$?wbraid=abc", "/?wbraid=abc"],
+    ["/blog?q=%7Bsearch_term_string%7D&gclid=abc", "/blog?gclid=abc"],
+  ])("mantém a campanha ao redirecionar %s", async (from, to) => {
+    const response = await fetch(baseUrl + from, { redirect: "manual" });
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe(to);
+  });
+
+  it("consolida domínio e endereço antigo em um só 301 com a campanha", async () => {
+    const response = await fetch(`${baseUrl}/canetas-emagrecedoras/?utm_source=teste&fbclid=abc`, {
+      headers: { "x-forwarded-host": "www.felipebulhoes.com" },
+      redirect: "manual",
+    });
+    expect(response.status).toBe(301);
+    expect(response.headers.get("location")).toBe("https://felipebulhoes.com/guia-glp1?utm_source=teste&fbclid=abc");
+  });
+
   it("redireciona o link curto /instagram antes do fallback da SPA", async () => {
     const response = await fetch(`${baseUrl}/instagram?utm_source=taggo`, { redirect: "manual" });
 

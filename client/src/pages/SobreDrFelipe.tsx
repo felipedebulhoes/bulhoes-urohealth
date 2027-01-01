@@ -80,10 +80,6 @@ export default function SobreDrFelipe() {
               <div className="flex flex-wrap gap-3">
                 <a
                   href="#agendamento"
-                  onClick={(e) => {
-                    e.preventDefault();
-                    document.getElementById("agendamento")?.scrollIntoView({ behavior: "smooth" });
-                  }}
                   className="bg-[#B87333] hover:bg-[#4A3A30] text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center gap-2"
                 >
                   <Calendar className="w-4 h-4" />
@@ -322,7 +318,7 @@ export default function SobreDrFelipe() {
       </section>
 
       {/* CTA */}
-      <section className="py-16 bg-[#1C3D5A]">
+      <section id="agendamento" className="scroll-mt-24 py-16 bg-[#1C3D5A]">
         <div className="container max-w-4xl text-center">
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={0}>
             <img loading="lazy" src="/brand/logo-site-fundo-escuro.png" alt="Dr. Felipe de Bulhões" className="h-14 mx-auto mb-6" />

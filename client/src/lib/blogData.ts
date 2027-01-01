@@ -1090,7 +1090,7 @@ Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, ve
       "A incontinência urinária após a prostatectomia radical é uma preocupação comum entre pacientes com câncer de próstata. Entenda por que ocorre, qual a evolução esperada e quais tratamentos estão disponíveis segundo as guidelines EAU 2026 e AUA 2024.",
     category: "Pós-Operatório",
     date: "31 de Março de 2026",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     readTime: "12 min de leitura",
     author: defaultAuthor,
     content: `
@@ -1207,8 +1207,8 @@ Indicado para incontinência de esforço **leve a moderada** (perda de 100-400ml
 | **Tipos** | AdVance XP (reposicionamento), ATOMS (ajustável) |
 | **Anestesia** | Raquidiana ou geral |
 | **Internação** | 1 dia (ambulatorial em alguns centros) |
-| **Continência** | 60-75% (uso de 0-1 absorvente/dia) |
-| **Melhora** | 80-90% dos pacientes relatam melhora significativa |
+| **Resultado** | Cura em cerca de 60%, com critérios que variam entre os estudos (EAU 2026) |
+| **Satisfação** | 72% satisfeitos em 12 meses (estudo MASTER) |
 | **Vantagens** | Menos invasivo, preserva opção de esfíncter artificial futuro |
 
 ### Esfíncter urinário artificial (AMS 800)
@@ -1221,11 +1221,14 @@ Considerado o **tratamento padrão** para incontinência de esforço **moderada 
 | **Funcionamento** | O paciente aperta a bomba para esvaziar o manguito e urinar; ele se reinfla automaticamente em 3-5 minutos |
 | **Anestesia** | Raquidiana ou geral |
 | **Internação** | 1-2 dias |
-| **Taxa de continência social** | 79-90% |
-| **Durabilidade** | Média de 7-10 anos antes de necessitar revisão |
-| **Complicações** | Infecção (3-5%), erosão uretral (5-10%), falha mecânica (10-15% em 10 anos) |
+| **Até 1 absorvente por dia** | 55-77% (EAU 2026) |
+| **Satisfação** | 91% satisfeitos em 12 meses (estudo MASTER) |
+| **Durabilidade** | Sem nova cirurgia: cerca de 60% em 5 anos e 40% em 10 anos (EAU 2026) |
+| **Complicações** | Infecção, erosão da uretra e falha mecânica. A retirada por infecção ou erosão chega a 24% em algumas séries (EAU 2026) |
 
 > **Recomendação EAU 2026:** oferecer o esfíncter urinário artificial (AUS) a homens com incontinência de esforço moderada a grave (recomendação forte), em centros com experiência.
+
+O estudo **MASTER** sorteou 380 homens entre sling e esfíncter. Em 12 meses, mais de 8 em cada 10 ainda tinham algum escape nos dois grupos, porque o critério era não perder nenhuma gota. Mesmo assim, os sintomas e a qualidade de vida melhoraram com as duas cirurgias.
 
 ---
 
@@ -1271,7 +1274,7 @@ Na maioria dos casos, não. A maioria melhora ao longo do primeiro ano. O númer
 Podem ajudar a recuperar a continência mais cedo. A EAU recomenda oferecer a fisioterapia do assoalho pélvico para acelerar a recuperação (recomendação fraca). O benefício depois de 12 meses é incerto.
 
 ### Qual a diferença entre sling masculino e esfíncter artificial?
-O sling é indicado para incontinência leve a moderada e é menos invasivo. O esfíncter artificial (AMS 800) é o padrão-ouro para incontinência moderada a grave, com taxas de sucesso de 79-90%, mas é um dispositivo mecânico que pode necessitar revisão após 7-10 anos.
+O sling é indicado para incontinência leve a moderada e é menos invasivo. O esfíncter artificial (AMS 800) é o tratamento padrão para incontinência moderada a grave. As duas cirurgias reduzem os escapes, mas a maioria dos homens não fica totalmente seca. No estudo MASTER, a satisfação foi maior com o esfíncter (91% contra 72%). Por ser um dispositivo mecânico, cerca de 4 em cada 10 homens precisam de nova cirurgia em 5 anos.
 
 ### A cirurgia robótica reduz o risco de incontinência?
 Pode ajudar no começo, mas os estudos divergem. Uma revisão de 2026 encontrou vantagem do robô aos 3 meses, sem diferença clara em 12 meses. Entre os dois ensaios com sorteio, um brasileiro favoreceu o robô e um australiano não encontrou diferença. A idade, a anatomia, a função urinária antes da cirurgia e a experiência do cirurgião também influenciam.
@@ -1297,6 +1300,7 @@ Sim, de forma gradual. Caminhadas leves são recomendadas desde a primeira seman
 12. Nahas WC, et al. Perioperative, oncological, and functional outcomes between robot-assisted laparoscopic prostatectomy and open radical retropubic prostatectomy: a randomized clinical trial. J Urol. 2024;212(1):32-40.
 13. Suartz CV, et al. Comparative functional, perioperative and oncological outcomes of robot-assisted and open radical prostatectomy: a systematic review and meta-analysis. Int Urol Nephrol. 2026;58(11):4575-4593.
 14. Terzoni S, et al. Preoperative pelvic muscle training for continence recovery after prostatectomy: yet another meta-analysis? Neurourol Urodyn. 2026;45(1):127-136.
+15. Abrams P, et al. Outcomes of a noninferiority randomised controlled trial of surgery for men with urodynamic stress incontinence after prostate surgery (MASTER). Eur Urol. 2021;79(6):812-823.
 `,
   },
   {

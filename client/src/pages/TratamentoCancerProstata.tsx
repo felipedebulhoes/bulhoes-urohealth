@@ -308,13 +308,13 @@ export default function TratamentoCancerProstata() {
 
             <div className="guide-article mb-8">
               <p>
-                A prostatectomia radical é o <strong>tratamento cirúrgico padrão</strong> para o câncer de próstata localizado em pacientes com expectativa de vida superior a 10 anos. A técnica <strong>robótica (RARP — Robot-Assisted Radical Prostatectomy)</strong> é atualmente a abordagem mais utilizada mundialmente, oferecendo vantagens em termos de recuperação funcional precoce quando comparada à cirurgia aberta (RRP).
+                A prostatectomia radical é o <strong>tratamento cirúrgico padrão</strong> para o câncer de próstata localizado em pacientes com expectativa de vida superior a 10 anos. A técnica <strong>robótica (RARP — Robot-Assisted Radical Prostatectomy)</strong> é atualmente a abordagem mais utilizada mundialmente. Em comparação com a cirurgia aberta (RRP), tem menor sangramento e internação mais curta. Na recuperação da continência, os estudos divergem.
               </p>
             </div>
 
             <div className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm mb-8">
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4">Vantagens da RARP vs Cirurgia Aberta (RRP)</h3>
-              <p className="text-gray-600 dark:text-muted-foreground text-sm mb-4">Dados de ensaios randomizados citados na EAU Guidelines 2026 (seção 6.2.2.f):</p>
+              <p className="text-gray-600 dark:text-muted-foreground text-sm mb-4">Os dados vêm de estudos diferentes. Continência e complicações são de ensaios com sorteio (randomizados); a disfunção erétil é do LAPPRO, um estudo sem sorteio:</p>
               <div className="overflow-x-auto">
                 <table className="w-full border-collapse bg-white dark:bg-card rounded-lg overflow-hidden">
                   <thead>

@@ -481,7 +481,7 @@ A consulta urológica costuma ser simples e ajuda a encontrar problemas cedo. Em
       "A cirurgia robótica urológica oferece mais precisão, menos dor e recuperação mais rápida. Entenda como funciona, quais procedimentos podem ser realizados e por que essa tecnologia já é realidade no Brasil.",
     category: "Cirurgia Robótica",
     date: "29 de Março de 2026",
-    updatedAt: "2026-12-23",
+    updatedAt: "2027-01-01",
     readTime: "12 min de leitura",
     author: defaultAuthor,
     content: `
@@ -542,7 +542,7 @@ As principais vantagens incluem:
 
 **Recuperação mais rápida** — retorno a atividades leves em 7 a 10 dias e a atividades físicas em 4 a 6 semanas.
 
-**Melhor preservação funcional** — especialmente na prostatectomia radical, a visão ampliada permite preservação mais precisa dos feixes neurovasculares, resultando em melhores taxas de continência urinária e função erétil.
+**Melhor preservação funcional** — especialmente na prostatectomia radical, a visão ampliada permite preservação mais precisa dos feixes neurovasculares, o que pode ajudar a continência e a ereção a voltarem mais cedo. Os estudos divergem sobre essa vantagem.
 
 ---
 
@@ -1195,7 +1195,7 @@ Embora não existam medicamentos específicos aprovados para incontinência de e
 
 ## Tratamento cirúrgico: quando considerar?
 
-O tratamento cirúrgico é reservado para pacientes com **incontinência persistente após 12-24 meses** de tratamento conservador adequado. As principais opções são:
+A cirurgia pode ser considerada **a partir de 6 meses**, se a perda não melhora com o tratamento conservador, e deve ser oferecida quando persiste em 12 meses (AUA 2024). As principais opções são:
 
 ### Sling masculino
 
@@ -1207,7 +1207,7 @@ Indicado para incontinência de esforço **leve a moderada** (perda de 100-400ml
 | **Tipos** | AdVance XP (reposicionamento), ATOMS (ajustável) |
 | **Anestesia** | Raquidiana ou geral |
 | **Internação** | 1 dia (ambulatorial em alguns centros) |
-| **Resultado** | Cura em cerca de 60%, com critérios que variam entre os estudos (EAU 2026) |
+| **Resultado** | Os escapes diminuem na maioria, mas pouco mais de 1 em cada 10 fica sem nenhum (estudo MASTER) |
 | **Satisfação** | 72% satisfeitos em 12 meses (estudo MASTER) |
 | **Vantagens** | Menos invasivo, preserva opção de esfíncter artificial futuro |
 
@@ -1228,7 +1228,7 @@ Considerado o **tratamento padrão** para incontinência de esforço **moderada 
 
 > **Recomendação EAU 2026:** oferecer o esfíncter urinário artificial (AUS) a homens com incontinência de esforço moderada a grave (recomendação forte), em centros com experiência.
 
-O estudo **MASTER** sorteou 380 homens entre sling e esfíncter. Em 12 meses, mais de 8 em cada 10 ainda tinham algum escape nos dois grupos, porque o critério era não perder nenhuma gota. Mesmo assim, os sintomas e a qualidade de vida melhoraram com as duas cirurgias.
+O estudo **MASTER** sorteou 380 homens entre sling e esfíncter. Em 12 meses, mais de 8 em cada 10 ainda tinham algum escape nos dois grupos, porque o critério era não ter nenhum escape. Mesmo assim, os sintomas e a qualidade de vida melhoraram com as duas cirurgias.
 
 ---
 
@@ -1274,7 +1274,7 @@ Na maioria dos casos, não. A maioria melhora ao longo do primeiro ano. O númer
 Podem ajudar a recuperar a continência mais cedo. A EAU recomenda oferecer a fisioterapia do assoalho pélvico para acelerar a recuperação (recomendação fraca). O benefício depois de 12 meses é incerto.
 
 ### Qual a diferença entre sling masculino e esfíncter artificial?
-O sling é indicado para incontinência leve a moderada e é menos invasivo. O esfíncter artificial (AMS 800) é o tratamento padrão para incontinência moderada a grave. As duas cirurgias reduzem os escapes, mas a maioria dos homens não fica totalmente seca. No estudo MASTER, a satisfação foi maior com o esfíncter (91% contra 72%). Por ser um dispositivo mecânico, cerca de 4 em cada 10 homens precisam de nova cirurgia em 5 anos.
+O sling é indicado para incontinência leve a moderada e é menos invasivo. O esfíncter artificial (AMS 800) é o tratamento padrão para incontinência moderada a grave. As duas cirurgias reduzem os escapes, mas a maioria dos homens não fica totalmente seca. No estudo MASTER, a satisfação foi maior com o esfíncter (91% contra 72%). Com o tempo, cerca de 4 em cada 10 homens precisam de nova cirurgia em 5 anos, por problemas como erosão da uretra, infecção ou falha do aparelho.
 
 ### A cirurgia robótica reduz o risco de incontinência?
 Pode ajudar no começo, mas os estudos divergem. Uma revisão de 2026 encontrou vantagem do robô aos 3 meses, sem diferença clara em 12 meses. Entre os dois ensaios com sorteio, um brasileiro favoreceu o robô e um australiano não encontrou diferença. A idade, a anatomia, a função urinária antes da cirurgia e a experiência do cirurgião também influenciam.
@@ -1286,8 +1286,8 @@ Sim, de forma gradual. Caminhadas leves são recomendadas desde a primeira seman
 
 ### Referências
 
-1. EAU Guidelines on Urinary Incontinence — European Association of Urology, 2025.
-2. EAU Guidelines on Prostate Cancer — European Association of Urology, 2025.
+1. EAU Guidelines on Urinary Incontinence — European Association of Urology, 2026.
+2. EAU Guidelines on Prostate Cancer — European Association of Urology, 2026.
 3. AUA/SUFU Guideline on Incontinence after Prostate Treatment — American Urological Association, 2024.
 4. Haglind E, et al. Urinary incontinence and erectile dysfunction after robotic versus open radical prostatectomy: a prospective, controlled, nonrandomised trial (LAPPRO). Eur Urol. 2015;68(2):216-225.
 5. Yaxley JW, et al. Robot-assisted laparoscopic prostatectomy vs open radical retropubic prostatectomy: early outcomes from a randomised controlled phase 3 study. Lancet. 2016;388(10049):1057-1066.

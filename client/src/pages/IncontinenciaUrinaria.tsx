@@ -21,7 +21,7 @@ const types = [
     icon: Activity,
     description: "Perda involuntária de urina durante atividades que aumentam a pressão abdominal, como tossir, espirrar, rir, levantar peso ou praticar exercícios físicos.",
     causes: "Lesão do esfíncter uretral externo, geralmente após prostatectomia radical, cirurgia para HPB ou radioterapia pélvica.",
-    prevalence: "Tipo mais comum de IU após tratamento prostático. Em 12 meses, entre 2 e 3 em cada 10 homens operados da próstata por câncer ainda usam absorvente.",
+    prevalence: "Tipo mais comum de IU após tratamento prostático. Em 12 meses, entre 2 e 3 em cada 10 homens operados da próstata por câncer ainda usam absorvente, mesmo que só um de segurança.",
   },
   {
     name: "Incontinência de Urgência (IUU)",
@@ -118,7 +118,7 @@ const surgicalOptions = [
     indication: "IU leve a moderada",
     description: "Faixa sintética posicionada sob a uretra bulbar para fornecer suporte e compressão, restaurando o mecanismo de continência passiva. Procedimento menos invasivo que o AUS.",
     howItWorks: "O sling reposiciona e comprime a uretra bulbar, aumentando a resistência ao fluxo urinário durante esforços. Diferentes modelos: AdVance XP (transobturador, reposicionamento), ATOMS (ajustável, com almofada de silicone) e Virtue (quadrática, fixação óssea).",
-    results: "A maioria melhora, mas pode continuar com algum escape. No estudo MASTER, 72% estavam satisfeitos depois de 12 meses. O ATOMS permite ajuste depois da cirurgia, sem prova de que isso melhore o resultado (EAU 2026).",
+    results: "A maioria melhora, mas pode continuar com algum escape. No estudo MASTER, feito com sling fixo, 72% estavam satisfeitos depois de 12 meses. O ATOMS permite ajuste depois da cirurgia, sem prova de que isso melhore o resultado (EAU 2026).",
     recommendation: "Recomendação Moderada (Grau B) — AUA 2024. NÃO implantar rotineiramente em IU grave (Grau C).",
     considerations: [
       "Melhor indicação: IU leve a moderada (1-4 absorventes/dia)",
@@ -174,7 +174,7 @@ const faqs = [
   },
   {
     q: "Qual a diferença entre sling masculino e esfíncter artificial?",
-    a: "O sling é uma faixa que reposiciona/comprime a uretra, indicado para incontinência leve a moderada (1-4 absorventes/dia). O esfíncter artificial (AUS) é um dispositivo hidráulico que o paciente opera manualmente, indicado para incontinência moderada a grave. No estudo MASTER, a taxa de escape em 12 meses foi parecida com os dois, e a satisfação foi maior com o esfíncter (91% contra 72%). O esfíncter exige destreza manual e costuma precisar de nova cirurgia com os anos.",
+    a: "O sling é uma faixa que reposiciona/comprime a uretra, indicado para incontinência leve a moderada (1-4 absorventes/dia). O esfíncter artificial (AUS) é um dispositivo hidráulico que o paciente opera manualmente, indicado para incontinência moderada a grave. No estudo MASTER, a proporção de homens com algum escape em 12 meses foi parecida, mas os sintomas melhoraram mais e a satisfação foi maior com o esfíncter (91% contra 72%). O esfíncter exige destreza manual e costuma precisar de nova cirurgia com os anos.",
   },
   {
     q: "Quando devo procurar tratamento cirúrgico?",
@@ -280,7 +280,7 @@ export default function IncontinenciaUrinaria() {
               <p>
                 Estima-se que <strong>cerca de 1 em cada 10 homens</strong> apresenta algum grau de incontinência urinária, com taxas
                 que aumentam significativamente após os 60 anos. Após prostatectomia radical, a maioria melhora ao longo do primeiro ano,
-                mas entre 2 e 3 em cada 10 homens ainda usam absorvente em 12 meses.
+                mas entre 2 e 3 em cada 10 homens ainda usam absorvente em 12 meses, mesmo que só um de segurança.
               </p>
               <p>
                 O impacto psicossocial é profundo: constrangimento, isolamento social, limitação de atividades físicas, disfunção sexual
@@ -544,12 +544,11 @@ export default function IncontinenciaUrinaria() {
                   ["Indicação ideal", "IU leve a moderada (1-4 pads)", "IU moderada a grave (2+ pads)"],
                   ["Nenhum escape em 12 meses (MASTER)", "13%", "16%"],
                   ["Satisfeitos em 12 meses (MASTER)", "72%", "91%"],
-                  ["Taxa de cura, com critérios variados (EAU)", "60%", "56%"],
                   ["Invasividade", "Menor (ambulatorial possível)", "Maior (internação 1-2 dias)"],
                   ["Necessidade de operar manualmente", "Não", "Sim (bomba escrotal)"],
                   ["Ajuste pós-operatório", "ATOMS: sim / AdVance: não", "Não (revisão cirúrgica)"],
                   ["Pós-radioterapia", "Não recomendado como 1ª opção", "Opção preferencial (Grau C)"],
-                  ["Durabilidade", "58% curados após 5 anos em um estudo (AdVance XP)", "Sem nova cirurgia: cerca de 60% em 5 anos e 40% em 10 anos"],
+                  ["Nova cirurgia", "Nova cirurgia para incontinência no 1º ano: 7% (MASTER)", "Nova cirurgia para incontinência no 1º ano: 1% (MASTER). Em 5 anos, cerca de 40% precisam de nova cirurgia; em 10 anos, 60% (EAU)"],
                   ["Recuperação", "2-4 semanas", "4-6 semanas (ativação em 6 sem)"],
                   ["Custo relativo", "Menor", "Maior"],
                 ].map((row, i) => (
@@ -563,7 +562,7 @@ export default function IncontinenciaUrinaria() {
             </table>
           </div>
           <p className="mt-6 text-sm text-gray-600 dark:text-muted-foreground max-w-3xl mx-auto">
-            O MASTER só contou como continente quem não tinha nenhum escape. Por isso a taxa parece baixa: os sintomas e a
+            O MASTER testou o sling transobturador fixo e só contou como continente quem não tinha nenhum escape. Por isso a taxa parece baixa: os sintomas e a
             qualidade de vida melhoraram nos dois grupos, e a maioria dos homens ficou satisfeita com a cirurgia.
           </p>
         </div>

@@ -54,7 +54,7 @@ export default function SobreDrFelipe() {
     <div className="min-h-screen bg-white dark:bg-card">
       <ProfilePageSchema />
       {/* Hero */}
-      <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] text-white pt-28 pb-20">
+      <section className="bg-gradient-to-br from-[#1C3D5A] via-[#0F3460] to-[#1C3D5A] sobre-topo text-white pt-28 pb-20">
         <div className="container max-w-6xl">
           <PageBreadcrumbs className="mb-7" />
           <div className="grid lg:grid-cols-5 gap-12 items-center">
@@ -65,22 +65,23 @@ export default function SobreDrFelipe() {
               transition={{ duration: 0.6 }}
             >
               <div className="flex items-center gap-2 mb-4">
-                <Stethoscope className="w-5 h-5 text-[#B87333]" />
-                <span className="text-[#B87333] text-sm font-medium tracking-wider uppercase">Urologista | CRM-SP 202291 | RQE 146538 / RQE 114019</span>
+                <Stethoscope className="sobre-credencial w-5 h-5" />
+                <span className="sobre-credencial text-sm font-medium tracking-wider uppercase">Urologista | CRM-SP 202291 | RQE 146538 / RQE 114019</span>
               </div>
-              <h1 className="text-4xl lg:text-5xl font-serif font-bold mb-6 leading-tight">
-                Dr. Felipe de Bulhões Ojeda
+              <h1 className="sobre-nome font-serif">
+                <span className="sobre-nome-linha">Dr. Felipe de</span>{" "}
+                <span className="sobre-nome-destaque">Bulhões</span>
               </h1>
-              <p className="text-lg text-white/80 leading-relaxed mb-4">
-                Dr. Felipe de Bulhões Ojeda é urologista (CRM-SP 202291, RQE 146538 em Urologia e RQE 114019 em Cirurgia Geral). Atende na CULT Clinic Vila Olímpia, em São Paulo, no Campinas Day Hospital e no CEMED Rede D'Or São Luiz, em Campinas, e por teleconsulta.
+              <p className="sobre-texto text-lg leading-relaxed mb-4">
+                Dr. Felipe de Bulhões Ojeda é urologista e cirurgião geral. Atende na CULT Clinic Vila Olímpia, em São Paulo, no Campinas Day Hospital e no CEMED Rede D'Or São Luiz, em Campinas, e por teleconsulta.
               </p>
-              <p className="text-lg text-white/80 leading-relaxed mb-6">
-                Urologista formado pelo <strong className="text-white">Instituto D'Or de Ensino e Pesquisa (IDOR)</strong> em São Paulo e Cirurgião Geral com título de especialista pelo Colégio Brasileiro de Cirurgiões (TCBC). Atua em cirurgias minimamente invasivas, endourologia, uro-oncologia, andrologia e urodinâmica.
+              <p className="sobre-texto text-lg leading-relaxed mb-6">
+                Urologista formado pelo <strong className="font-semibold">Instituto D'Or de Ensino e Pesquisa (IDOR)</strong> em São Paulo e Cirurgião Geral com título de especialista pelo Colégio Brasileiro de Cirurgiões (TCBC). Atua em cirurgias minimamente invasivas, endourologia, uro-oncologia, andrologia e urodinâmica.
               </p>
               <div className="flex flex-wrap gap-3">
                 <a
                   href="#agendamento"
-                  className="bg-[#B87333] hover:bg-[#4A3A30] text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center gap-2"
+                  className="sobre-agendar px-6 py-3 rounded-lg font-semibold transition-colors flex items-center gap-2"
                 >
                   <Calendar className="w-4 h-4" />
                   Agendar Consulta
@@ -89,7 +90,7 @@ export default function SobreDrFelipe() {
                   href={getWhatsAppUrl({ page: "sobre" })}
                   target="_blank"
                   rel="noopener noreferrer"
-                  className="border border-white/30 hover:bg-white/10 text-white px-6 py-3 rounded-lg font-semibold transition-colors flex items-center gap-2"
+                  className="sobre-whatsapp border hover:bg-white/10 px-6 py-3 rounded-lg font-semibold transition-colors flex items-center gap-2"
                 >
                   <Phone className="w-4 h-4" />
                   WhatsApp
@@ -103,21 +104,21 @@ export default function SobreDrFelipe() {
               transition={{ duration: 0.6, delay: 0.2 }}
             >
               <div className="relative">
-                <div className="w-72 h-72 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border-4 border-white/20 shadow-2xl">
+                <div className="w-72 h-72 lg:w-80 lg:h-80 rounded-2xl overflow-hidden border border-[#8D7B6B] shadow-2xl">
                   <img loading="lazy"
                     src={PORTRAIT_URL}
                     alt="Dr. Felipe de Bulhões Ojeda - Urologista"
                     className="w-full h-full object-cover"
                   />
                 </div>
-                <div className="absolute -bottom-4 -right-4 bg-white dark:bg-card rounded-xl p-3 shadow-lg flex items-center gap-2">
+                <div className="absolute -bottom-4 -right-4 sobre-selo rounded-xl p-3 shadow-lg flex items-center gap-2">
                   <div className="flex">
                     {[...Array(5)].map((_, i) => (
-                      <Star key={i} className="w-4 h-4 text-yellow-400 fill-yellow-400" />
+                      <Star key={i} className="sobre-selo-estrela w-4 h-4" />
                     ))}
                   </div>
-                  <span className="text-sm font-bold text-[#1C3D5A] dark:text-foreground">5.0</span>
-                  <span className="text-xs text-[#64748B]">Doctoralia</span>
+                  <span className="text-sm font-bold">5.0</span>
+                  <span className="sobre-selo-fonte text-xs">Doctoralia</span>
                 </div>
               </div>
             </motion.div>
@@ -145,7 +146,7 @@ export default function SobreDrFelipe() {
                     <div className="absolute top-1 -left-1.5 w-3 h-3 bg-[#B87333] rounded-full" />
                   </div>
                   <div className="pb-6">
-                    <h3 className="font-bold text-[#1C3D5A] dark:text-foreground mb-1">{item.title}</h3>
+                    <h3 className="sobre-formacao-titulo text-[#1C3D5A] dark:text-foreground mb-1">{item.title}</h3>
                     <p className="text-sm text-[#B87333] font-medium mb-1">{item.inst}</p>
                     <p className="text-xs text-[#64748B] mb-2">{item.city}</p>
                     <p className="text-sm text-[#334155] leading-relaxed">{item.detail}</p>

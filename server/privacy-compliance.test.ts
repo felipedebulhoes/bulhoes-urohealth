@@ -1,9 +1,90 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
+import { runInNewContext } from "node:vm";
+import { CONSENT_STORAGE_KEY, CONSENT_VERSION, restoreConsent } from "@/lib/consent";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const readSource = (path: string) => readFileSync(resolve(projectRoot, path), "utf8");
+
+describe("restauração do consentimento no carregamento", () => {
+  const script = [...readSource("client/index.html").matchAll(/<script>([\s\S]*?)<\/script>/g)]
+    .find(([, source]) => source.includes("gtag('consent', 'default'"))![1];
+  const saved = (analytics: unknown, marketing: unknown, version = CONSENT_VERSION) =>
+    JSON.stringify({ version, analytics, marketing, timestamp: 123 });
+  const denied = {
+    analytics_storage: "denied",
+    ad_storage: "denied",
+    ad_user_data: "denied",
+    ad_personalization: "denied",
+  };
+
+  afterEach(() => vi.unstubAllGlobals());
+
+  function loadPage(raw: string | null, blocked = false) {
+    const browser = {
+      get localStorage() {
+        if (blocked) throw new Error("Armazenamento bloqueado");
+        return { getItem: (key: string) => key === CONSENT_STORAGE_KEY ? raw : null };
+      },
+      fbq: vi.fn(),
+      dataLayer: [] as IArguments[],
+    };
+    vi.stubGlobal("window", browser);
+    runInNewContext("window = this;\n" + script, browser);
+    return browser;
+  }
+
+  it.each([
+    ["visitante novo", null, false],
+    ["rejeição", saved(false, false), false],
+    ["versão antiga", saved(true, true, "1.0"), false],
+    ["JSON inválido", "{", false],
+    ["valores não booleanos", saved("true", 1), false],
+    ["armazenamento bloqueado", null, true],
+  ] as const)("mantém tudo negado em caso de %s", (_, raw, blocked) => {
+    const browser = loadPage(raw, blocked);
+    restoreConsent();
+    const commands = browser.dataLayer.map(args => Array.from(args));
+    expect(commands[0]).toEqual(["consent", "default", { ...denied, wait_for_update: 500 }]);
+    expect(commands.filter(([type]) => type === "consent")).toHaveLength(1);
+    expect(commands.some(([type]) => type === "config")).toBe(true);
+    expect(browser.fbq).toHaveBeenCalledWith("consent", "revoke");
+  });
+
+  it.each([[true, false], [false, true], [true, true]])(
+    "restaura antes da configuração do Google (analytics=%s, marketing=%s)",
+    (analytics, marketing) => {
+      const browser = loadPage(saved(analytics, marketing));
+      const commands = browser.dataLayer.map(args => Array.from(args));
+      expect(commands[0]).toEqual(["consent", "default", { ...denied, wait_for_update: 500 }]);
+      expect(commands[1]).toEqual(["consent", "update", {
+        ...denied,
+        analytics_storage: analytics ? "granted" : "denied",
+        ad_storage: marketing ? "granted" : "denied",
+      }]);
+      expect(commands.findIndex(([type]) => type === "config")).toBeGreaterThan(1);
+      restoreConsent();
+      expect(browser.dataLayer).toHaveLength(commands.length);
+      expect(browser.fbq).toHaveBeenCalledWith("consent", marketing ? "grant" : "revoke");
+    }
+  );
+
+  it("sincroniza o Google no bootstrap se a atualização inicial não ocorreu e o Pixel ainda não existe", () => {
+    const gtag = vi.fn();
+    vi.stubGlobal("window", { gtag, localStorage: { getItem: () => saved(true, false) } });
+    restoreConsent();
+    expect(gtag).toHaveBeenCalledWith("consent", "update", { ...denied, analytics_storage: "granted" });
+  });
+
+  it("honra a revogação entre a leitura inicial e a montagem do app", () => {
+    const browser = loadPage(saved(true, true));
+    vi.spyOn(browser, "localStorage", "get").mockReturnValue({ getItem: () => saved(false, false) });
+    restoreConsent();
+    expect(Array.from(browser.dataLayer.at(-1)!)).toEqual(["consent", "update", denied]);
+    expect(browser.fbq).toHaveBeenCalledWith("consent", "revoke");
+  });
+});
 
 describe("mensuração pública com privacidade", () => {
   beforeEach(() => {

@@ -3,7 +3,14 @@ import express, { type Request, type Response } from "express";
 import { Storage } from "@google-cloud/storage";
 import { existsSync, promises as fs } from "node:fs";
 import { resolve } from "node:path";
-import { getRequestHostname, getSeoRedirectTarget, getSpaResponseStatus, injectCanonicalMetadata } from "./_core/seo";
+import {
+  CANONICAL_ORIGIN,
+  getRequestHostname,
+  getSeoRedirectTarget,
+  getSpaResponseStatus,
+  injectCanonicalMetadata,
+  withRedirectSearch,
+} from "./_core/seo";
 import { isIndexableSitePath, normalizeSitePath } from "../shared/siteRoutes";
 import { registerOutboundRedirects } from "./outboundRedirects";
 import { registerSiteSearchLog } from "./siteSearchLog";
@@ -35,13 +42,13 @@ const correctedUrlRedirects: Record<string, string> = {
   "/index.html": "/",
 };
 
-const pageRedirects: Record<string, string> = { ...removedPageRedirects, ...correctedUrlRedirects };
-
 const anchorRedirects: Record<string, string> = {
   "/inicio": "/#inicio",
   "/especialidades": "/#especialidades",
   "/depoimentos": "/#depoimentos",
 };
+
+const pageRedirects: Record<string, string> = { ...removedPageRedirects, ...correctedUrlRedirects, ...anchorRedirects };
 
 export type PrivateAsset = {
   contentType: string;
@@ -231,11 +238,10 @@ export function createPortablePublicApp(options: PortablePublicAppOptions = {}) 
 
   // Fica antes do express.static, para /index.html não sair como arquivo.
   for (const [from, to] of Object.entries(pageRedirects)) {
-    app.get(from, (_req, res) => res.redirect(301, to));
-  }
-
-  for (const [from, to] of Object.entries(anchorRedirects)) {
-    app.get(from, (_req, res) => res.redirect(301, to));
+    app.get(from, (req, res) => {
+      const { search } = new URL(req.originalUrl, CANONICAL_ORIGIN);
+      res.redirect(301, withRedirectSearch(to, search));
+    });
   }
 
   registerOutboundRedirects(app);

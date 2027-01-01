@@ -354,7 +354,6 @@
          Não há fallback noscript porque ele impediria a aplicação dessa escolha. -->
     <link rel="manifest" href="/site.webmanifest" />
     <!-- Consent Mode precisa ser definido antes de qualquer configuração ou evento Google. -->
-    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJHFGVQPS6"></script>
     <script>
       window.dataLayer = window.dataLayer || [];
       function gtag(){dataLayer.push(arguments);}
@@ -365,6 +364,23 @@
         analytics_storage: 'denied',
         wait_for_update: 500
       });
+      // Restaurar antes do primeiro config, sem aguardar o React (ver lib/consent.ts).
+      try {
+        const saved = JSON.parse(window.localStorage.getItem('lgpd_consent'));
+        const analytics = saved?.analytics === true;
+        const marketing = saved?.marketing === true;
+        if (saved?.version === '2.0' && (analytics || marketing)) {
+          gtag('consent', 'update', {
+            analytics_storage: analytics ? 'granted' : 'denied',
+            ad_storage: marketing ? 'granted' : 'denied',
+            ad_user_data: 'denied',
+            ad_personalization: 'denied'
+          });
+          window.__initialGoogleConsent = { analytics, marketing };
+        }
+      } catch {
+        // Sem acesso ao armazenamento ou com JSON inválido, manter o padrão negado.
+      }
       gtag('js', new Date());
       gtag('config', 'G-PJHFGVQPS6', {
         send_page_view: true,
@@ -389,6 +405,7 @@
       });
       gtag('config', 'GT-WVC2PLC3');
     </script>
+    <script async src="https://www.googletagmanager.com/gtag/js?id=G-PJHFGVQPS6"></script>
     <!-- Preconnect: Google Fonts -->
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />

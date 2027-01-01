@@ -19,21 +19,15 @@ function useJsonLd(id: string, data: Record<string, unknown> | null) {
   useEffect(() => {
     if (!data) return;
     const existingScript = document.getElementById(id);
-    if (existingScript) {
-      existingScript.textContent = JSON.stringify(data);
-      return;
+    const script = existingScript ?? document.createElement("script");
+    script.textContent = JSON.stringify(data);
+    if (!existingScript) {
+      script.id = id;
+      script.setAttribute("type", "application/ld+json");
+      document.head.appendChild(script);
     }
 
-    const script = document.createElement("script");
-    script.id = id;
-    script.type = "application/ld+json";
-    script.textContent = JSON.stringify(data);
-    document.head.appendChild(script);
-
-    return () => {
-      const el = document.getElementById(id);
-      if (el) el.remove();
-    };
+    return () => script.remove();
   }, [id, JSON.stringify(data)]);
 }
 

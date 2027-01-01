@@ -58,13 +58,11 @@ export function getSeoRedirectTarget(
   const url = new URL(originalUrl || "/", "https://request.invalid");
   const isAlternateHost = ALTERNATE_HOSTNAMES.has(hostname);
   let normalizedPath = url.pathname;
-  let normalizedSearch = url.search;
   let hasPathFix = false;
 
   // URL discovered by Google and reported as a duplicate canonical conflict.
   if (normalizedPath === "/$") {
     normalizedPath = "/";
-    normalizedSearch = "";
     hasPathFix = true;
   }
 
@@ -73,7 +71,7 @@ export function getSeoRedirectTarget(
     normalizedPath === "/blog" &&
     url.searchParams.get("q") === "{search_term_string}"
   ) {
-    normalizedSearch = "";
+    url.searchParams.delete("q", "{search_term_string}");
     hasPathFix = true;
   }
 
@@ -90,10 +88,14 @@ export function getSeoRedirectTarget(
   if (!isAlternateHost && !hasPathFix) return null;
 
   const finalPath = isAlternateHost ? pageRedirects[normalizeSitePath(normalizedPath)] : undefined;
-  if (finalPath) return `${CANONICAL_ORIGIN}${finalPath}`;
-
-  const target = `${normalizedPath}${normalizedSearch}`;
+  const target = finalPath ? withRedirectSearch(finalPath, url.search) : `${normalizedPath}${url.search}`;
   return isAlternateHost ? `${CANONICAL_ORIGIN}${target}` : target;
+}
+
+// O navegador só envia a campanha ao servidor se ela vier antes da âncora.
+export function withRedirectSearch(destination: string, search: string): string {
+  const { pathname, hash } = new URL(destination, CANONICAL_ORIGIN);
+  return `${pathname}${search}${hash}`;
 }
 
 export function getCanonicalUrl(requestPath: string): string {

@@ -16,13 +16,13 @@ export default function CookieBanner() {
   const [marketing, setMarketing] = useState(false);
 
   useEffect(() => {
-    const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
-    if (!stored) {
-      // Mostrar banner após 1.5s para não competir com splash screen
-      const timer = setTimeout(() => setVisible(true), 1500);
-      return () => clearTimeout(timer);
-    }
     try {
+      const stored = localStorage.getItem(CONSENT_STORAGE_KEY);
+      if (!stored) {
+        // Mostrar banner após 1.5s para não competir com splash screen
+        const timer = setTimeout(() => setVisible(true), 1500);
+        return () => clearTimeout(timer);
+      }
       const data = JSON.parse(stored) as { version?: string };
       if (data.version !== CONSENT_VERSION) {
         setVisible(true);

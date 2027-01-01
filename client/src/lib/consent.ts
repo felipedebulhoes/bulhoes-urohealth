@@ -77,6 +77,19 @@ export function readConsent(): ConsentPreferences {
   }
 }
 
+export function restoreConsent() {
+  const browser = getWindow() as (Window & { __initialGoogleConsent?: ConsentPreferences }) | null;
+  if (!browser) return;
+
+  // O HTML já enfileirou o estado inicial. Reconciliar uma mudança sem duplicar o update.
+  const initial = browser.__initialGoogleConsent ?? defaultConsent;
+  const preferences = readConsent();
+  if (initial.analytics !== preferences.analytics || initial.marketing !== preferences.marketing) {
+    applyGoogleConsent(preferences);
+  }
+  applyMetaConsent(preferences);
+}
+
 export function hasAnalyticsConsent() {
   return readConsent().analytics;
 }

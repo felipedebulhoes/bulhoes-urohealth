@@ -542,7 +542,7 @@ As principais vantagens incluem:
 
 **Recuperação mais rápida** — retorno a atividades leves em 7 a 10 dias e a atividades físicas em 4 a 6 semanas.
 
-**Melhor preservação funcional** — especialmente na prostatectomia radical, a visão ampliada permite preservação mais precisa dos feixes neurovasculares, o que pode ajudar a continência e a ereção a voltarem mais cedo. Os estudos divergem sobre essa vantagem.
+**Preservação funcional** — especialmente na prostatectomia radical, a visão ampliada permite preservação mais precisa dos feixes neurovasculares, o que pode ajudar a continência e a ereção a voltarem mais cedo. Os estudos divergem sobre essa vantagem.
 
 ---
 
@@ -1207,7 +1207,7 @@ Indicado para incontinência de esforço **leve a moderada** (perda de 100-400ml
 | **Tipos** | AdVance XP (reposicionamento), ATOMS (ajustável) |
 | **Anestesia** | Raquidiana ou geral |
 | **Internação** | 1 dia (ambulatorial em alguns centros) |
-| **Resultado** | Os escapes diminuem na maioria, mas pouco mais de 1 em cada 10 fica sem nenhum (estudo MASTER) |
+| **Resultado** | Os escapes diminuem na maioria. Ficar sem nenhum é pouco comum com as duas cirurgias: 13% com sling e 16% com esfíncter (estudo MASTER) |
 | **Satisfação** | 72% satisfeitos em 12 meses (estudo MASTER) |
 | **Vantagens** | Menos invasivo, preserva opção de esfíncter artificial futuro |
 

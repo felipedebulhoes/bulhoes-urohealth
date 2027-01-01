@@ -156,7 +156,7 @@ const categories: SurgeryCategory[] = [
       "Visão 3D estereoscópica com ampliação de 10-15x",
       "7 graus de liberdade, mais que o punho humano",
       "Filtro de tremor fisiológico",
-      "Melhor preservação dos nervos (função sexual e continência)",
+      "Visão ampliada para preservar os nervos da ereção",
       "Menor perda sanguínea que cirurgia aberta e laparoscópica",
       "Recuperação mais rápida: retorno às atividades em 2-3 semanas",
       "Menor dor pós-operatória",

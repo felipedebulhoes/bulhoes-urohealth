@@ -266,7 +266,7 @@ export default function CirurgiaRobotica() {
                   </div>
                   <div className="bg-white dark:bg-card rounded-lg p-4 border border-gray-100">
                     <p className="text-sm text-[#334155] leading-relaxed">
-                      <strong>Meta-análise de 5 RCTs (1.205 pacientes, RARP vs LRP):</strong> Melhor continência aos 3 meses (OR 1,81) e 6 meses (OR 1,88) para RARP. Aos 12 meses, sem diferença significativa entre as técnicas.
+                      <strong>Meta-análise de RCTs (1.205 pacientes, RARP vs LRP):</strong> Melhor continência aos 3 meses (OR 1,81) e 6 meses (OR 1,88) para RARP. Aos 12 meses, sem diferença significativa entre as técnicas.
                     </p>
                     <p className="text-xs text-[#64748B] mt-2 italic">Fonte: Haney et al., Eur Urol Focus, 2023; EAU Guidelines 2026</p>
                   </div>
@@ -280,7 +280,7 @@ export default function CirurgiaRobotica() {
                 </h3>
                 <div className="bg-white dark:bg-card rounded-lg p-4 border border-gray-100">
                   <p className="text-sm text-[#334155] leading-relaxed">
-                    <strong>Meta-análise de 5 RCTs (RARP vs LRP):</strong> Recuperação da função erétil significativamente melhor em pacientes potentes submetidos à preservação neurovascular — <strong>OR 4,05 (p=0,003)</strong> a favor da robótica em 12 meses. Aos 10 anos, taxas comparáveis, mas com qualidade funcional superior no grupo robótico. Na comparação com a cirurgia aberta, o ensaio australiano não encontrou diferença na função sexual em 2 anos.
+                    <strong>Meta-análise de RCTs (RARP vs LRP):</strong> Recuperação da função erétil significativamente melhor em pacientes potentes submetidos à preservação neurovascular — <strong>OR 4,05 (p=0,003)</strong> a favor da robótica em 12 meses. Aos 10 anos, taxas comparáveis, mas com qualidade funcional superior no grupo robótico. Na comparação com a cirurgia aberta, o ensaio australiano não encontrou diferença na função sexual em 2 anos.
                   </p>
                   <p className="text-xs text-[#64748B] mt-2 italic">Fonte: Haney et al., Eur Urol Focus, 2023 (12 meses); EAU Guidelines 2026 (10 anos); Coughlin et al., Lancet Oncol, 2018</p>
                 </div>

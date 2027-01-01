@@ -160,7 +160,7 @@ export default function CirurgiaRobotica() {
                 {
                   icon: Minimize2,
                   title: "Incisões menores",
-                  desc: "Pequenas incisões de 8-12mm em vez do corte único e maior da cirurgia aberta, resultando em menor dor, melhor estética e recuperação mais rápida.",
+                  desc: "Pequenas incisões de 8-12mm em vez do corte único e maior da cirurgia aberta, com cicatrizes menores.",
                   evidence: "EAU 2026: menor sangramento intraoperatório",
                 },
                 {

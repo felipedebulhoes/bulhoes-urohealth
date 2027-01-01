@@ -320,7 +320,7 @@ const config: AreaLandingPageConfig = {
       category: "procedimento",
       question: "Como funciona a Varicocelectomia com Microscópio e quais suas vantagens?",
       answer:
-        "A Varicocelectomia Microcirúrgica Subinguinal é realizada através de uma mínima incisão de 2 a 3 cm abaixo da virilha, com auxílio de um microscópio óptico cirúrgico que amplia as estruturas em até 20 vezes. Isso permite identificar e ligar todas as veias varicosas responsáveis pelo superaquecimento e estresse oxidativo do testículo, preservando intactos a artéria testicular, os canais linfáticos e o ducto deferente. O paciente recebe alta no mesmo dia, com mínima dor pós-operatória, melhora significativa dos parâmetros do espermograma em 60% a 80% dos casos e estímulo à produção natural de testosterona.",
+        "A Varicocelectomia Microcirúrgica Subinguinal é realizada através de uma mínima incisão de 2 a 3 cm abaixo da virilha, com auxílio de um microscópio óptico cirúrgico que amplia as estruturas em até 20 vezes. Isso permite identificar e ligar todas as veias varicosas responsáveis pelo superaquecimento e estresse oxidativo do testículo, preservando intactos a artéria testicular, os canais linfáticos e o ducto deferente. O paciente recebe alta no mesmo dia, e a dor dos primeiros dias é tratada com analgésicos. A melhora dos parâmetros do espermograma costuma ser relatada em 60% a 80% dos casos, e a testosterona também pode subir.",
     },
     {
       id: "faq-quando-repor-testosterona",

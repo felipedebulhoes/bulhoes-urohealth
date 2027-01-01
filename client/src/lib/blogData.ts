@@ -478,7 +478,7 @@ A consulta urológica costuma ser simples e ajuda a encontrar problemas cedo. Em
     slug: "cirurgia-robotica-urologica",
     title: "Cirurgia Robótica Urológica: O Que Você Precisa Saber Sobre a Tecnologia Que Está Transformando a Urologia",
     excerpt:
-      "A cirurgia robótica urológica oferece mais precisão, menos dor e recuperação mais rápida. Entenda como funciona, quais procedimentos podem ser realizados e por que essa tecnologia já é realidade no Brasil.",
+      "A cirurgia robótica urológica oferece mais precisão, menos sangramento e internação mais curta. Entenda como funciona, quais procedimentos podem ser realizados e por que essa tecnologia já é realidade no Brasil.",
     category: "Cirurgia Robótica",
     date: "29 de Março de 2026",
     updatedAt: "2027-01-01",
@@ -536,7 +536,7 @@ As principais vantagens incluem:
 
 **Incisões menores** — enquanto a cirurgia aberta requer um corte único e maior, a robótica utiliza 4 a 6 portais de 8 a 12 milímetros.
 
-**Menos dor pós-operatória** — consequência direta das incisões menores e do menor trauma tecidual.
+**Dor depois da cirurgia**: depende da operação. Na retirada de tumor do rim, um ensaio com sorteio, com 50 pacientes, encontrou menos dor com o robô logo após a cirurgia; aos 3 meses, já não havia diferença. Na retirada da próstata, um estudo comparativo encontrou dor baixa nas duas técnicas, sem diferença importante.
 
 **Internação mais curta** — em geral 1 a 2 dias. Na retirada da próstata por câncer, em média 1 dia e meio a menos que na cirurgia aberta.
 
@@ -616,6 +616,8 @@ Se você tem indicação cirúrgica urológica, converse com seu urologista sobr
 9. SBU-SP — Os avanços da cirurgia robótica e tecnológica na urologia moderna. Outubro de 2025.
 10. Campbell-Walsh-Wein Urology, 13th Edition — Chapters on Minimally Invasive and Robotic Surgery.
 11. Suartz CV, et al. Comparative functional, perioperative and oncological outcomes of robot-assisted and open radical prostatectomy: a systematic review and meta-analysis. Int Urol Nephrol. 2026;58(11):4575-4593.
+12. Sidoti Abate MA, et al. Quality-of-life outcomes of the ROBOtic-assisted versus Conventional Open Partial nephrectomy (ROBOCOP) II trial. BJU Int. 2024;134(3):434-441.
+13. Webster TM, et al. Robotic assisted laparoscopic radical prostatectomy versus retropubic radical prostatectomy: a prospective assessment of postoperative pain. J Urol. 2005;174(3):912-914.
 `,
   },
   {

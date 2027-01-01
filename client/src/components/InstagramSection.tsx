@@ -13,7 +13,7 @@ const instaPosts = [
     type: "Saúde do Homem",
   },
   {
-    caption: "Cirurgia Robótica: menor tempo de recuperação, maior precisão e menos dor pós-operatória.",
+    caption: "Cirurgia Robótica: visão 3D, maior precisão e menor sangramento.",
     type: "Cirurgia Robótica",
   },
   {

@@ -553,7 +553,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
               Artéria Testicular
             </text>
             <text x="406" y="136" textAnchor="end" fill="#E7E1DA" fontSize="9">
-              100% Preservada
+              Preservada
             </text>
             <line x1="222" y1="128" x2="318" y2="128" stroke="#D8A5A5" strokeWidth="1.2" />
 
@@ -569,7 +569,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
         legends: [
           { color: "#7BA3C4", label: "Veias Dilatadas (Ocluídas)" },
           { color: "#D8A5A5", label: "Artéria Testicular Preservada" },
-          { color: "#B7C0A1", dashed: true, label: "Linfáticos Intactos (Sem Hidrocele)" },
+          { color: "#B7C0A1", dashed: true, label: "Linfáticos Preservados (Menor Risco de Hidrocele)" },
           { color: "#E5D4A1", label: "Ducto Deferente Protegido" },
         ],
       },
@@ -797,7 +797,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
   /* -------------------------------------------------------------------------- */
   "vasectomia-sem-bisturi": {
     eyebrow: "Atlas Anatômico Didático · Ilustração Esquematizada",
-    title: "Como funciona a Vasectomia Sem Bisturi e por que a potência fica 100% intacta?",
+    title: "Como funciona a Vasectomia Sem Bisturi e por que ela não mexe nos nervos da ereção?",
     badgeText: "Técnica No-Scalpel sem pontos externos",
     figures: [
       {
@@ -874,7 +874,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
           <>
             Interrompemos exclusivamente o microcanal que leva os espermatozoides. A{" "}
             <strong>testosterona continua indo direto para a corrente sanguínea</strong> e o
-            líquido seminal da próstata mantém o volume ejaculado inalterado.
+            volume ejaculado quase não muda.
           </>
         ),
         svg: (
@@ -899,10 +899,10 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
               <circle key={i} cx={x} cy={196} r="3.5" fill="#D9C58A" />
             ))}
             <text x="210" y="176" textAnchor="middle" fill="#D8A5A5" fontSize="10.5" fontWeight="700">
-              Corrente Sanguínea Testicular (100% Intacta)
+              Vasos da Testosterona (Não São Cortados)
             </text>
             <text x="210" y="222" textAnchor="middle" fill="#E7E1DA" fontSize="9.5">
-              Testosterona, Libido, Ereção e Volume do Sêmen (95%+) permanecem idênticos
+              A testosterona segue no sangue e o volume do sêmen quase não muda
             </text>
           </svg>
         ),

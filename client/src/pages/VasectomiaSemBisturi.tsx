@@ -45,7 +45,7 @@ const config: AreaLandingPageConfig = {
     },
     {
       icon: Heart,
-      title: "Função Sexual Intacta",
+      title: "Sem Tocar nos Nervos da Ereção",
       desc: "Sem alteração na ereção, no orgasmo ou na função sexual",
     },
   ],
@@ -80,7 +80,7 @@ const config: AreaLandingPageConfig = {
       {
         title: "Interrupção Seletiva dos Ductos Deferentes",
         paragraphs: [
-          "Após anestesia local indolor na pele escrotal, isolamos os dois pequenos canais (ductos deferentes) que transportam os espermatozoides dos testículos até a uretra.",
+          "Após anestesia local na pele escrotal, isolamos os dois pequenos canais (ductos deferentes) que transportam os espermatozoides dos testículos até a uretra.",
           "Realizamos a secção, a cauterização da mucosa luminal e a interposição fascial. A diretriz de vasectomia da AUA descreve taxa de falha abaixo de 1% depois que o espermograma de controle confirma o resultado.",
         ],
         footer: "Técnica com interposição de fáscia recomendada pelo Guideline da AUA.",
@@ -173,7 +173,7 @@ const config: AreaLandingPageConfig = {
         title: "Procedimento Sem Bisturi sob Anestesia Local",
         duration: "20–30 minutos",
         description:
-          "Realizado com anestesia local (com opção de sedação leve quando o paciente preferir total relaxamento). Rápido, seguro e indolor.",
+          "Realizado com anestesia local (com opção de sedação leve quando o paciente preferir total relaxamento). A picada da anestesia pode incomodar por alguns segundos; depois dela, o habitual é sentir só toque e pressão.",
       },
       {
         step: "04",

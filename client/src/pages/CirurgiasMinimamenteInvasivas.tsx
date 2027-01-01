@@ -159,7 +159,6 @@ const categories: SurgeryCategory[] = [
       "Visão ampliada para preservar os nervos da ereção",
       "Menor perda sanguínea que cirurgia aberta e laparoscópica",
       "Recuperação mais rápida: retorno às atividades em 2-3 semanas",
-      "Menor dor pós-operatória",
       "Ergonomia superior para o cirurgião",
     ],
     characteristics: [

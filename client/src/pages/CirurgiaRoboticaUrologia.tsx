@@ -41,7 +41,7 @@ const config: AreaLandingPageConfig = {
     {
       icon: Clock,
       title: "Alta em 24 a 48 Horas",
-      desc: "Microincisões com menos dor pós-operatória e retorno precoce à rotina",
+      desc: "Microincisões e retorno precoce à rotina",
     },
   ],
   synthesisCard: {
@@ -108,7 +108,7 @@ const config: AreaLandingPageConfig = {
       {
         metric: "8 mm",
         label: "Microincisões cirúrgicas",
-        detail: "Menor trauma na parede abdominal, menos dor e excelente cicatrização",
+        detail: "Menor trauma na parede abdominal e cicatrizes menores",
       },
     ],
   },
@@ -260,7 +260,7 @@ const config: AreaLandingPageConfig = {
     },
     {
       myth: "“Pacientes mais velhos não podem fazer cirurgia robótica.”",
-      fact: "Pacientes idosos estão entre os que mais se beneficiam da cirurgia minimamente invasiva, justamente por haver menor perda sanguínea, menor dor pós-operatória e mobilização muito mais rápida.",
+      fact: "Pacientes idosos estão entre os que mais se beneficiam da cirurgia minimamente invasiva, justamente por haver menor perda sanguínea e mobilização mais rápida.",
     },
     {
       myth: "“Todo tumor no rim exige a retirada completa do órgão.”",
@@ -311,7 +311,7 @@ const config: AreaLandingPageConfig = {
       category: "seguranca",
       question: "Quais as principais vantagens da prostatectomia robótica para o paciente?",
       answer:
-        "Os principais benefícios documentados incluem menor perda sanguínea, menor dor pós-operatória, menor tempo de internação (geralmente 24 a 48h), menor tempo de uso de sonda vesical e melhor visualização dos feixes neurovasculares e do esfíncter, favorecendo a recuperação mais precoce da continência urinária e da função erétil.",
+        "Os principais benefícios documentados incluem menor perda sanguínea, menor tempo de internação (geralmente 24 a 48h), menor tempo de uso de sonda vesical e melhor visualização dos feixes neurovasculares e do esfíncter, favorecendo a recuperação mais precoce da continência urinária e da função erétil.",
     },
     {
       id: "faq-nefrectomia-parcial",

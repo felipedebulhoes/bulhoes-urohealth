@@ -192,7 +192,7 @@ const faqs = [
       },
       {
         q: "Quais as vantagens da cirurgia robótica sobre a cirurgia aberta?",
-        a: "As principais vantagens incluem: visão 3D ampliada em até 10 vezes, maior precisão na dissecção e preservação de estruturas nobres (nervos e vasos), menor sangramento intraoperatório, incisões de apenas 8-12mm (versus 10-15cm na cirurgia aberta), menor dor pós-operatória, internação mais curta (1-2 dias versus 3-5 dias) e retorno mais rápido às atividades. Na prostatectomia radical, a continência e a ereção podem voltar mais cedo com o robô, mas os estudos divergem: um ensaio brasileiro com sorteio favoreceu o robô (Nahas et al., J Urol, 2024) e um australiano não encontrou diferença em 2 anos (Coughlin et al., Lancet Oncol, 2018).",
+        a: "As principais vantagens incluem: visão 3D ampliada em até 10 vezes, maior precisão na dissecção e preservação de estruturas nobres (nervos e vasos), menor sangramento intraoperatório, incisões de apenas 8-12mm (em vez do corte único e maior da cirurgia aberta), menor dor pós-operatória, internação mais curta (na retirada da próstata por câncer, em média 1 dia e meio a menos) e retorno mais rápido às atividades. Na prostatectomia radical, a continência e a ereção podem voltar mais cedo com o robô, mas os estudos divergem: um ensaio brasileiro com sorteio favoreceu o robô (Nahas et al., J Urol, 2024) e um australiano não encontrou diferença em 2 anos (Coughlin et al., Lancet Oncol, 2018).",
       },
       {
         q: "Quais procedimentos urológicos podem ser feitos por robótica?",

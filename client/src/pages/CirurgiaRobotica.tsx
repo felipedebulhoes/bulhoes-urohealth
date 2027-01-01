@@ -52,7 +52,7 @@ const cirurgiaRoboticaFAQs = [
   { question: "O robô opera sozinho?", answer: "Não. O robô é um instrumento controlado integralmente pelo cirurgião. Cada movimento dos braços robóticos é comandado em tempo real pelo médico, que opera sentado no console com visão 3D. O robô não toma decisões — ele amplifica a precisão e a destreza do cirurgião." },
   { question: "A cirurgia robótica é mais segura que a cirurgia aberta?", answer: "Sim, as evidências mostram que a cirurgia robótica apresenta menores taxas de complicações, menor sangramento e recuperação mais rápida. Na prostatectomia radical, por exemplo, a taxa de complicações Clavien II é de 3,9% na robótica vs 17,5% na aberta (EAU 2026)." },
   { question: "Qual o tempo de duração de uma cirurgia robótica?", answer: "Depende do procedimento. Uma prostatectomia radical robótica dura em média 2-3 horas. Uma nefrectomia parcial robótica, 2-4 horas. O tempo operatório é comparável ou ligeiramente maior que a cirurgia aberta, mas com benefícios significativos na recuperação." },
-  { question: "Quanto tempo de internação após cirurgia robótica?", answer: "Na maioria dos procedimentos, a internação é de 1-2 dias (vs 5-7 dias na cirurgia aberta). Em alguns casos selecionados, o paciente pode receber alta no mesmo dia." },
+  { question: "Quanto tempo de internação após cirurgia robótica?", answer: "Na maioria dos procedimentos, a internação é de 1-2 dias. Na retirada da próstata por câncer, ela é em média 1 dia e meio mais curta que na cirurgia aberta. Em alguns casos selecionados, o paciente pode receber alta no mesmo dia." },
   { question: "A cirurgia robótica deixa cicatriz?", answer: "As incisões são muito pequenas (8-12mm), resultando em cicatrizes mínimas que se tornam praticamente imperceptíveis com o tempo. Geralmente são 5-6 pequenas incisões no abdome." },
   { question: "Quanto custa a cirurgia robótica?", answer: "O valor varia conforme o procedimento e a indicação cirúrgica. Realizamos cirurgias robóticas no Centro Médico São Luiz Campinas (Rede D'Or) e no Campinas Day Hospital. Entre em contato para uma avaliação individualizada e informações sobre valores." },
   { question: "Quando posso voltar a trabalhar após a cirurgia?", answer: "Para atividades sedentárias, o retorno geralmente ocorre em 2-3 semanas. Para atividades que exigem esforço físico, recomenda-se aguardar 4-6 semanas. Cada caso é individualizado conforme o tipo de cirurgia e a evolução do paciente." },
@@ -160,7 +160,7 @@ export default function CirurgiaRobotica() {
                 {
                   icon: Minimize2,
                   title: "Incisões menores",
-                  desc: "Pequenas incisões de 8-12mm em vez de cortes de 15-20cm da cirurgia aberta, resultando em menor dor, melhor estética e recuperação mais rápida.",
+                  desc: "Pequenas incisões de 8-12mm em vez do corte único e maior da cirurgia aberta, resultando em menor dor, melhor estética e recuperação mais rápida.",
                   evidence: "EAU 2026: menor sangramento intraoperatório",
                 },
                 {
@@ -172,7 +172,7 @@ export default function CirurgiaRobotica() {
                 {
                   icon: TrendingUp,
                   title: "Recuperação mais rápida",
-                  desc: "Internação hospitalar mais curta (1-2 dias vs 5-7 dias na aberta), retorno mais precoce às atividades diárias e ao trabalho.",
+                  desc: "Internação hospitalar mais curta (na retirada da próstata por câncer, em média 1 dia e meio a menos que na aberta), retorno mais precoce às atividades diárias e ao trabalho.",
                   evidence: "RCT 327 pacientes: menor internação para RARP (p<0.05)",
                 },
                 {
@@ -525,7 +525,7 @@ export default function CirurgiaRobotica() {
                 </h3>
                 <ul className="space-y-2">
                   {[
-                    "Alta hospitalar em 1-2 dias (vs 5-7 dias na cirurgia aberta)",
+                    "Alta hospitalar em 1-2 dias na maioria dos procedimentos",
                     "Repouso relativo por 2-3 semanas (evitar esforço físico intenso)",
                     "Retorno às atividades leves em 1-2 semanas",
                     "Retorno ao trabalho (atividades sedentárias) em 2-3 semanas",
@@ -735,7 +735,7 @@ export default function CirurgiaRobotica() {
                 },
                 {
                   q: "Quanto tempo de internação após cirurgia robótica?",
-                  a: "Na maioria dos procedimentos, a internação é de 1-2 dias (vs 5-7 dias na cirurgia aberta). Em alguns casos selecionados, o paciente pode receber alta no mesmo dia.",
+                  a: "Na maioria dos procedimentos, a internação é de 1-2 dias. Na retirada da próstata por câncer, ela é em média 1 dia e meio mais curta que na cirurgia aberta. Em alguns casos selecionados, o paciente pode receber alta no mesmo dia.",
                 },
                 {
                   q: "A cirurgia robótica deixa cicatriz?",
@@ -779,6 +779,7 @@ export default function CirurgiaRobotica() {
                 <li>10. Campbell-Walsh-Wein Urology, 13th Edition — Chapters on Minimally Invasive and Robotic Surgery. Elsevier, 2024.</li>
                 <li>11. AUA Robotic Surgery (Urologic) Standard Operating Procedure. American Urological Association, 2024.</li>
                 <li>12. Nahas WC, et al. Perioperative, oncological, and functional outcomes between robot-assisted laparoscopic prostatectomy and open radical retropubic prostatectomy: a randomized clinical trial. J Urol. 2024;212(1):32-40.</li>
+                <li>13. Suartz CV, et al. Comparative functional, perioperative and oncological outcomes of robot-assisted and open radical prostatectomy: a systematic review and meta-analysis. Int Urol Nephrol. 2026;58(11):4575-4593.</li>
               </ol>
             </div>
           </motion.div>

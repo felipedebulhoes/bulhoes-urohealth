@@ -431,8 +431,8 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
         description: (
           <>
             Em vez do corte abdominal único e maior da cirurgia aberta, toda a cirurgia ocorre por{" "}
-            <strong>4 a 5 microportais de 8 mm</strong>, com menor sangramento, mínima dor e
-            retorno acelerado à rotina.
+            <strong>4 a 5 microportais de 8 mm</strong>, com menor sangramento e
+            internação mais curta.
           </>
         ),
         svg: (
@@ -835,7 +835,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
               Sem lâmina · Sem pontos externos
             </text>
             <text x="105" y="248" textAnchor="middle" fill="#B7C0A1" fontSize="9.5" fontWeight="600">
-              5x Menos Sangramento e Desconforto
+              Menos sangramento e menos dor
             </text>
 
             {/* Direita: Convencional */}

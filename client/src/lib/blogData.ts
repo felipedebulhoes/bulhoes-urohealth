@@ -589,7 +589,7 @@ A decisão sobre a melhor abordagem deve ser individualizada e discutida entre o
 
 O campo da cirurgia robótica continua em rápida evolução. As tendências mais promissoras incluem a integração de inteligência artificial para navegação intraoperatória, realidade aumentada sobreposta ao campo cirúrgico, plataformas de porta única (single-port) que reduzem ainda mais o número de incisões, e a possibilidade de telecirurgia — na qual o cirurgião opera à distância.
 
-Estudos recentes demonstram que a integração de IA já é capaz de reduzir o tempo operatório em até 25% e as complicações intraoperatórias em até 30%, sinalizando um futuro ainda mais promissor para essa tecnologia.
+Uma revisão publicada em 2025, que reuniu 25 estudos de várias especialidades, relatou cirurgias mais curtas e menos complicações com o apoio da IA. O próprio autor aponta que há poucos ensaios com sorteio, então ainda é cedo para esperar o mesmo ganho na urologia.
 
 ---
 
@@ -611,7 +611,7 @@ Se você tem indicação cirúrgica urológica, converse com seu urologista sobr
 4. Tian Z, et al. Meta-analysis of radical prostatectomy outcomes. Medicine. 2025;104(32).
 5. McGill S, et al. Comparing Robot-Assisted Surgery Outcomes in Urology. J Urol Open Plus. 2025.
 6. Katsimperis S, et al. Beyond Da Vinci: Comparative Review of Next-Generation Robotic Surgical Platforms in Urology. J Clin Med. 2025.
-7. Wah JNK, et al. The rise of robotics and AI-assisted surgery in modern healthcare. PMC. 2025.
+7. Wah JNK. The rise of robotics and AI-assisted surgery in modern healthcare. J Robot Surg. 2025;19(1):311.
 8. Orsini A, et al. Outpatient robotic urological surgery: an evidence-based analysis. Eur Urol Focus. 2024.
 9. SBU-SP — Os avanços da cirurgia robótica e tecnológica na urologia moderna. Outubro de 2025.
 10. Campbell-Walsh-Wein Urology, 13th Edition — Chapters on Minimally Invasive and Robotic Surgery.
@@ -989,7 +989,7 @@ O procedimento robótico mais realizado no mundo. Indicado para o **câncer de p
 
 - **Menor sangramento** — média de 230ml vs. 850ml na cirurgia aberta
 - **Menor tempo de internação** — em média 1 dia e meio a menos que na cirurgia aberta
-- **Recuperação mais rápida** — retorno às atividades em 2-3 semanas
+- **Volta ao trabalho**: varia de um paciente para outro, e os estudos divergem sobre o ganho com o robô
 - **Recuperação funcional** — recuperação mais precoce da continência em parte dos estudos
 
 No estudo sueco **LAPPRO** (European Urology, 2015), com 2.431 homens avaliados, a perda de urina em 12 meses foi parecida com robô (21%) e com cirurgia aberta (20%). A disfunção erétil foi um pouco menos frequente com robô (70% e 75%).
@@ -1000,7 +1000,7 @@ Para **tumores renais**, a nefrectomia parcial robótica remove apenas o tumor, 
 
 ### 3. Cistectomia Radical Robótica (RARC)
 
-Para o **câncer de bexiga músculo-invasivo**, a cistectomia robótica remove a bexiga e realiza a reconstrução do trato urinário (neobexiga ou conduto ileal). O estudo **RAZOR** (Lancet, 2018) demonstrou equivalência oncológica com a cirurgia aberta, com menor sangramento e recuperação mais rápida.
+Para o **câncer de bexiga músculo-invasivo**, a cistectomia robótica remove a bexiga e realiza a reconstrução do trato urinário (neobexiga ou conduto ileal). No estudo **RAZOR** (Lancet, 2018), o controle do câncer em 2 anos com o robô não foi inferior ao da cirurgia aberta: 72,3% e 71,6% dos pacientes estavam vivos e sem progressão da doença. Os eventos adversos foram parecidos (67% e 69%). Segundo a EAU 2026, a via robótica tem menos sangramento e menos transfusões, com cirurgia mais longa.
 
 ### 4. Pieloplastia Robótica
 
@@ -1017,14 +1017,14 @@ Para próstatas muito grandes (>80-100ml) com **hiperplasia prostática benigna 
 | **Incisões** | 5-6 furos de 8-12mm | Corte único e maior |
 | **Sangramento (retirada da próstata por câncer)** | Cerca de 230ml | Cerca de 850ml |
 | **Internação (retirada da próstata por câncer)** | Em média 1 dia e meio a menos | Mais longa |
-| **Retorno ao trabalho** | 2-3 semanas | 6-8 semanas |
-| **Dor pós-operatória** | Leve | Moderada a intensa |
 | **Visão cirúrgica** | 3D ampliada 10x | Visão direta |
 | **Precisão** | Filtragem de tremor | Manual |
 
+Na volta ao trabalho depois da retirada da próstata por câncer, os estudos divergem. Em um levantamento sueco com 2.571 homens, metade voltou em até 35 dias com o robô e em até 48 dias com a cirurgia aberta. Uma revisão de 2026 encontrou um único ensaio com sorteio, que não mostrou diferença.
+
 ## Como é a Recuperação?
 
-A recuperação após cirurgia robótica é significativamente mais rápida:
+A recuperação após a cirurgia robótica costuma seguir estas etapas:
 
 - **Dia da cirurgia**: repouso no quarto, dieta líquida, deambulação precoce
 - **1º dia**: alta hospitalar na maioria dos casos, dieta livre
@@ -1083,6 +1083,9 @@ Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, ve
 7. Campbell-Walsh-Wein Urology, 13th Edition. Elsevier, 2024.
 8. Suartz CV, et al. Comparative functional, perioperative and oncological outcomes of robot-assisted and open radical prostatectomy: a systematic review and meta-analysis. Int Urol Nephrol. 2026;58(11):4575-4593.
 9. Moretti TBC, et al. Surgical results and complications for open, laparoscopic, and robot-assisted radical prostatectomy: a reverse systematic review. Eur Urol Open Sci. 2022;44:150-161.
+10. EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer, 2026. European Association of Urology.
+11. Plym A, et al. Work disability after robot-assisted or open radical prostatectomy: a nationwide, population-based study. Eur Urol. 2016;70(1):64-71.
+12. Tomic D, et al. The impact of prostate cancer treatment on work participation: a systematic review. J Occup Rehabil. 2026.
 `,
   },
   {

@@ -430,7 +430,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
         title: "Articulação EndoWrist (540°) e Filtragem de Tremor",
         description: (
           <>
-            Em vez de uma grande incisão abdominal aberta de 15–20 cm, toda a cirurgia ocorre por{" "}
+            Em vez do corte abdominal único e maior da cirurgia aberta, toda a cirurgia ocorre por{" "}
             <strong>4 a 5 microportais de 8 mm</strong>, com menor sangramento, mínima dor e
             retorno acelerado à rotina.
           </>
@@ -448,7 +448,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             {/* Cicatriz Aberta Tradicional (Tracejada em Rosa para comparação) */}
             <line x1="210" y1="125" x2="210" y2="245" stroke="#D8A5A5" strokeWidth="3" strokeDasharray="6 4" />
             <text x="222" y="218" fill="#D8A5A5" fontSize="9" fontWeight="600">
-              Incisão aberta clássica (15–18 cm)
+              Incisão aberta clássica
             </text>
 
             {/* 5 Microportais Robóticos de 8 mm em Arco */}

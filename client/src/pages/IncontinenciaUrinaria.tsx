@@ -209,9 +209,9 @@ const references = [
   { num: 4, text: "Gacci M et al. European Association of Urology Guidelines on Male Urinary Incontinence. Eur Urol. 2022;82(4):387-398." },
   { num: 5, text: "Abrams P et al. Outcomes of a Noninferiority Randomised Controlled Trial of Surgery for Men with Urodynamic Stress Incontinence After Prostate Surgery (MASTER). Eur Urol. 2021;79(6):812-823." },
   { num: 6, text: "Grigoryan B et al. Safety and efficacy of artificial urinary sphincter versus male slings in treatment of male urinary incontinence: systematic review and meta-analysis. Continence Reports. 2024;12:100070." },
-  { num: 7, text: "Averbeck MA et al. Management of post-prostatectomy incontinence: EAU Position Statement. Eur Urol Focus. 2023." },
+  { num: 7, text: "Averbeck MA et al. Surgical treatment of post-prostatectomy stress urinary incontinence in adult men: Report from the 6th International Consultation on Incontinence. Neurourol Urodyn. 2019;38(1):398-406." },
   { num: 8, text: "Wein AJ, Kavoussi LR, Partin AW, Peters CA. Campbell-Walsh-Wein Urology. 13th ed. Elsevier; 2024." },
-  { num: 9, text: "Herschorn S et al. SIU/ICUD Consultation on Urinary Incontinence: Surgical Treatment of Male SUI. Neurourol Urodyn. 2022." },
+  { num: 9, text: "Herschorn S et al. Surgical treatment of stress incontinence in men. Neurourol Urodyn. 2010;29(1):179-190." },
   { num: 10, text: "NICE Guidelines. Urinary incontinence and pelvic organ prolapse in women: management. NICE guideline [NG123]. 2019, updated 2024." },
 ];
 

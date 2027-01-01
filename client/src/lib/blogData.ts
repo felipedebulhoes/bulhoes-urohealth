@@ -534,11 +534,11 @@ As principais vantagens incluem:
 
 **Menor sangramento** — a visão ampliada e a precisão dos instrumentos permitem hemostasia mais eficiente, com menor necessidade de transfusão sanguínea.
 
-**Incisões menores** — enquanto a cirurgia aberta requer incisões de 10 a 15 centímetros, a robótica utiliza 4 a 6 portais de 8 a 12 milímetros.
+**Incisões menores** — enquanto a cirurgia aberta requer um corte único e maior, a robótica utiliza 4 a 6 portais de 8 a 12 milímetros.
 
 **Menos dor pós-operatória** — consequência direta das incisões menores e do menor trauma tecidual.
 
-**Internação mais curta** — em média 1 a 2 dias, contra 3 a 5 dias na cirurgia aberta.
+**Internação mais curta** — em geral 1 a 2 dias. Na retirada da próstata por câncer, em média 1 dia e meio a menos que na cirurgia aberta.
 
 **Recuperação mais rápida** — retorno a atividades leves em 7 a 10 dias e a atividades físicas em 4 a 6 semanas.
 
@@ -615,6 +615,7 @@ Se você tem indicação cirúrgica urológica, converse com seu urologista sobr
 8. Orsini A, et al. Outpatient robotic urological surgery: an evidence-based analysis. Eur Urol Focus. 2024.
 9. SBU-SP — Os avanços da cirurgia robótica e tecnológica na urologia moderna. Outubro de 2025.
 10. Campbell-Walsh-Wein Urology, 13th Edition — Chapters on Minimally Invasive and Robotic Surgery.
+11. Suartz CV, et al. Comparative functional, perioperative and oncological outcomes of robot-assisted and open radical prostatectomy: a systematic review and meta-analysis. Int Urol Nephrol. 2026;58(11):4575-4593.
 `,
   },
   {
@@ -968,7 +969,7 @@ Se você está considerando a vasectomia, agende uma consulta para discutir toda
       "/manus-storage/cirurgia-robotica-blog_7b6f2d98_4694f840.webp",
     category: "Cirurgia Robótica",
     date: "31 de Março de 2026",
-    updatedAt: "2026-12-31",
+    updatedAt: "2027-01-01",
     readTime: "10 min",
     author: defaultAuthor,
     content: `
@@ -986,8 +987,8 @@ O cirurgião controla os braços robóticos através de joysticks e pedais, com 
 
 O procedimento robótico mais realizado no mundo. Indicado para o **câncer de próstata localizado**, a RARP remove toda a próstata e vesículas seminais por via minimamente invasiva. Segundo as **EAU Guidelines 2026**, a RARP está associada a menor sangramento e internação mais curta, com resultados oncológicos semelhantes aos da cirurgia aberta. Em séries publicadas, observa-se:
 
-- **Menor sangramento** — média de 150ml vs. 900ml na cirurgia aberta
-- **Menor tempo de internação** — 1-2 dias vs. 5-7 dias
+- **Menor sangramento** — média de 230ml vs. 850ml na cirurgia aberta
+- **Menor tempo de internação** — em média 1 dia e meio a menos que na cirurgia aberta
 - **Recuperação mais rápida** — retorno às atividades em 2-3 semanas
 - **Recuperação funcional** — recuperação mais precoce da continência em parte dos estudos
 
@@ -1013,9 +1014,9 @@ Para próstatas muito grandes (>80-100ml) com **hiperplasia prostática benigna 
 
 | Aspecto | Cirurgia Robótica | Cirurgia Aberta |
 |---|---|---|
-| **Incisões** | 5-6 furos de 8-12mm | Incisão de 15-20cm |
-| **Sangramento** | 150-200ml | 500-1000ml |
-| **Internação** | 1-2 dias | 5-7 dias |
+| **Incisões** | 5-6 furos de 8-12mm | Corte único e maior |
+| **Sangramento (retirada da próstata por câncer)** | Cerca de 230ml | Cerca de 850ml |
+| **Internação (retirada da próstata por câncer)** | Em média 1 dia e meio a menos | Mais longa |
 | **Retorno ao trabalho** | 2-3 semanas | 6-8 semanas |
 | **Dor pós-operatória** | Leve | Moderada a intensa |
 | **Visão cirúrgica** | 3D ampliada 10x | Visão direta |
@@ -1075,11 +1076,13 @@ Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, ve
 
 1. EAU Guidelines on Prostate Cancer, 2026. European Association of Urology.
 2. EAU Guidelines on Renal Cell Carcinoma, 2026. European Association of Urology.
-3. Catto JWF, et al. RAZOR Trial: Robot-assisted vs open radical cystectomy. Lancet. 2018;391(10139):2525-2536.
+3. Parekh DJ, et al. Robot-assisted radical cystectomy versus open radical cystectomy in patients with bladder cancer (RAZOR). Lancet. 2018;391(10139):2525-2536.
 4. Haglind E, et al. Urinary incontinence and erectile dysfunction after robotic versus open radical prostatectomy: a prospective, controlled, nonrandomised trial (LAPPRO). Eur Urol. 2015;68(2):216-225.
 5. Ficarra V, et al. Systematic review of RARP outcomes. Eur Urol. 2012;62(3):405-417.
 6. Yaxley JW, et al. RARP vs open: randomised clinical trial. Lancet. 2016;388(10049):1057-1066.
 7. Campbell-Walsh-Wein Urology, 13th Edition. Elsevier, 2024.
+8. Suartz CV, et al. Comparative functional, perioperative and oncological outcomes of robot-assisted and open radical prostatectomy: a systematic review and meta-analysis. Int Urol Nephrol. 2026;58(11):4575-4593.
+9. Moretti TBC, et al. Surgical results and complications for open, laparoscopic, and robot-assisted radical prostatectomy: a reverse systematic review. Eur Urol Open Sci. 2022;44:150-161.
 `,
   },
   {
@@ -1148,7 +1151,7 @@ A **prostatectomia radical robótica (RARP)** oferece recursos técnicos que pod
 - **Visão 3D ampliada em até 10x** permite identificação precisa do esfíncter e dos feixes neurovasculares
 - **Instrumentos articulados com 7 graus de liberdade** facilitam a dissecção delicada ao redor da uretra
 - **Filtragem de tremor** garante movimentos mais precisos durante a anastomose vesicouretral
-- **Menor sangramento** (média de 150ml vs. 900ml na cirurgia aberta) melhora a visualização do campo operatório
+- **Menor sangramento** (média de 230ml vs. 850ml na cirurgia aberta) melhora a visualização do campo operatório
 
 A meta-análise de **Ficarra et al.** (European Urology, 2012) encontrou, 12 meses depois da cirurgia robótica, perda de urina em 9% dos homens quando se aceita um absorvente de segurança e em 16% quando o critério é nenhum absorvente. O resultado foi melhor que o da cirurgia aberta, mas nem todos os estudos posteriores confirmaram essa diferença. Técnicas específicas como a **preservação do colo vesical**, a **reconstrução posterior (técnica de Rocco)** e a **preservação dos ligamentos puboprostáticos** também são usadas para tentar melhorar os resultados funcionais.
 
@@ -1301,6 +1304,7 @@ Sim, de forma gradual. Caminhadas leves são recomendadas desde a primeira seman
 13. Suartz CV, et al. Comparative functional, perioperative and oncological outcomes of robot-assisted and open radical prostatectomy: a systematic review and meta-analysis. Int Urol Nephrol. 2026;58(11):4575-4593.
 14. Terzoni S, et al. Preoperative pelvic muscle training for continence recovery after prostatectomy: yet another meta-analysis? Neurourol Urodyn. 2026;45(1):127-136.
 15. Abrams P, et al. Outcomes of a noninferiority randomised controlled trial of surgery for men with urodynamic stress incontinence after prostate surgery (MASTER). Eur Urol. 2021;79(6):812-823.
+16. Moretti TBC, et al. Surgical results and complications for open, laparoscopic, and robot-assisted radical prostatectomy: a reverse systematic review. Eur Urol Open Sci. 2022;44:150-161.
 `,
   },
   {

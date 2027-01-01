@@ -50,7 +50,7 @@ const fadeUp = {
 
 const cirurgiaRoboticaFAQs = [
   { question: "O robô opera sozinho?", answer: "Não. O robô é um instrumento controlado integralmente pelo cirurgião. Cada movimento dos braços robóticos é comandado em tempo real pelo médico, que opera sentado no console com visão 3D. O robô não toma decisões — ele amplifica a precisão e a destreza do cirurgião." },
-  { question: "A cirurgia robótica é mais segura que a cirurgia aberta?", answer: "Sim, as evidências mostram que a cirurgia robótica apresenta menores taxas de complicações, menor sangramento e recuperação mais rápida. Na prostatectomia radical, por exemplo, a taxa de complicações Clavien II é de 3,9% na robótica vs 17,5% na aberta (EAU 2026)." },
+  { question: "A cirurgia robótica é mais segura que a cirurgia aberta?", answer: "Depende da cirurgia e de cada caso. Na retirada da próstata por câncer, o robô tem menor sangramento e internação mais curta. Nas complicações, os resultados variam: as taxas reunidas pela EAU 2026 são menores com o robô, mas, em um ensaio brasileiro com sorteio, a diferença em 90 dias não foi significativa (11,1% com o robô e 17,3% na cirurgia aberta). A experiência do cirurgião também pesa no resultado." },
   { question: "Qual o tempo de duração de uma cirurgia robótica?", answer: "Depende do procedimento. Uma prostatectomia radical robótica dura em média 2-3 horas. Uma nefrectomia parcial robótica, 2-4 horas. O tempo operatório é comparável ou ligeiramente maior que a cirurgia aberta, mas com benefícios significativos na recuperação." },
   { question: "Quanto tempo de internação após cirurgia robótica?", answer: "Na maioria dos procedimentos, a internação é de 1-2 dias. Na retirada da próstata por câncer, ela é em média 1 dia e meio mais curta que na cirurgia aberta. Em alguns casos selecionados, o paciente pode receber alta no mesmo dia." },
   { question: "A cirurgia robótica deixa cicatriz?", answer: "As incisões são muito pequenas (8-12mm), resultando em cicatrizes mínimas que se tornam praticamente imperceptíveis com o tempo. Geralmente são 5-6 pequenas incisões no abdome." },
@@ -167,7 +167,7 @@ export default function CirurgiaRobotica() {
                   icon: HeartPulse,
                   title: "Menor sangramento",
                   desc: "Perda sanguínea significativamente menor em comparação à cirurgia aberta, reduzindo a necessidade de transfusões.",
-                  evidence: "RARP vs RRP: Clavien II 3.9% vs 17.5% (EAU 2026)",
+                  evidence: "Ensaio brasileiro: mediana de 250 ml vs 720 ml (Nahas, J Urol, 2024)",
                 },
                 {
                   icon: TrendingUp,
@@ -727,7 +727,7 @@ export default function CirurgiaRobotica() {
                 },
                 {
                   q: "A cirurgia robótica é mais segura que a cirurgia aberta?",
-                  a: "Sim, as evidências mostram que a cirurgia robótica apresenta menores taxas de complicações, menor sangramento e recuperação mais rápida. Na prostatectomia radical, por exemplo, a taxa de complicações Clavien II é de 3,9% na robótica vs 17,5% na aberta (EAU 2026).",
+                  a: "Depende da cirurgia e de cada caso. Na retirada da próstata por câncer, o robô tem menor sangramento e internação mais curta. Nas complicações, os resultados variam: as taxas reunidas pela EAU 2026 são menores com o robô, mas, em um ensaio brasileiro com sorteio, a diferença em 90 dias não foi significativa (11,1% com o robô e 17,3% na cirurgia aberta). A experiência do cirurgião também pesa no resultado.",
                 },
                 {
                   q: "Quanto tempo dura a cirurgia robótica?",

@@ -284,7 +284,7 @@ const surgeryPreps: SurgeryPrep[] = [
       "Preparo intestinal com fleet enema na véspera (conforme prescrição)",
       "Suspender anticoagulantes e antiagregantes conforme orientação",
       "Trazer meias de compressão elástica (antitrombótica) para uso no hospital",
-      "Iniciar exercícios de Kegel (assoalho pélvico) antes da cirurgia — a fisioterapia pré-operatória melhora a recuperação da continência",
+      "Opcional: aprender os exercícios de Kegel (assoalho pélvico) antes da cirurgia. Alguns estudos mostram melhora da continência aos 3 meses, sem diferença em 12 meses",
       "Reserva de sangue pode ser solicitada (tipagem sanguínea)",
     ],
     prepIntestinal: "Fleet enema na véspera à noite, conforme prescrição médica.",

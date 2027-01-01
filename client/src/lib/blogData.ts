@@ -968,7 +968,7 @@ Se você está considerando a vasectomia, agende uma consulta para discutir toda
       "/manus-storage/cirurgia-robotica-blog_7b6f2d98_4694f840.webp",
     category: "Cirurgia Robótica",
     date: "31 de Março de 2026",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-31",
     readTime: "10 min",
     author: defaultAuthor,
     content: `
@@ -991,7 +991,7 @@ O procedimento robótico mais realizado no mundo. Indicado para o **câncer de p
 - **Recuperação mais rápida** — retorno às atividades em 2-3 semanas
 - **Recuperação funcional** — recuperação mais precoce da continência em parte dos estudos
 
-O estudo **LAPPRO** (Lancet, 2024) com 4.003 pacientes demonstrou que a RARP apresenta taxa de continência de **95% em 12 meses** e preservação da ereção em **70-80%** dos pacientes com preservação nervosa bilateral.
+No estudo sueco **LAPPRO** (European Urology, 2015), com 2.431 homens avaliados, a perda de urina em 12 meses foi parecida com robô (21%) e com cirurgia aberta (20%). A disfunção erétil foi um pouco menos frequente com robô (70% e 75%).
 
 ### 2. Nefrectomia Parcial Robótica (RAPN)
 
@@ -1076,7 +1076,7 @@ Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, ve
 1. EAU Guidelines on Prostate Cancer, 2026. European Association of Urology.
 2. EAU Guidelines on Renal Cell Carcinoma, 2026. European Association of Urology.
 3. Catto JWF, et al. RAZOR Trial: Robot-assisted vs open radical cystectomy. Lancet. 2018;391(10139):2525-2536.
-4. Nyberg M, et al. LAPPRO Trial: Functional outcomes after RARP. Lancet. 2024.
+4. Haglind E, et al. Urinary incontinence and erectile dysfunction after robotic versus open radical prostatectomy: a prospective, controlled, nonrandomised trial (LAPPRO). Eur Urol. 2015;68(2):216-225.
 5. Ficarra V, et al. Systematic review of RARP outcomes. Eur Urol. 2012;62(3):405-417.
 6. Yaxley JW, et al. RARP vs open: randomised clinical trial. Lancet. 2016;388(10049):1057-1066.
 7. Campbell-Walsh-Wein Urology, 13th Edition. Elsevier, 2024.
@@ -1090,7 +1090,7 @@ Se você precisa de uma avaliação urológica ou foi indicado para cirurgia, ve
       "A incontinência urinária após a prostatectomia radical é uma preocupação comum entre pacientes com câncer de próstata. Entenda por que ocorre, qual a evolução esperada e quais tratamentos estão disponíveis segundo as guidelines EAU 2026 e AUA 2024.",
     category: "Pós-Operatório",
     date: "31 de Março de 2026",
-    updatedAt: "2026-12-23",
+    updatedAt: "2026-12-31",
     readTime: "12 min de leitura",
     author: defaultAuthor,
     content: `
@@ -1109,12 +1109,12 @@ Os fatores que influenciam a recuperação da continência incluem:
 | Fator | Impacto na Continência |
 |---|---|
 | **Técnica cirúrgica** | Preservação do esfíncter e dos feixes neurovasculares melhora os resultados |
-| **Via de acesso** | RARP (robótica) apresenta recuperação mais rápida que cirurgia aberta (RRP) |
+| **Via de acesso** | A robótica (RARP) pode ajudar nos primeiros meses, mas os estudos divergem |
 | **Idade do paciente** | Pacientes mais jovens (<65 anos) recuperam mais rapidamente |
 | **IMC** | Obesidade está associada a maior risco de incontinência prolongada |
 | **Volume prostático** | Próstatas maiores podem dificultar a preservação esfincteriana |
 | **Função urinária prévia** | Sintomas urinários pré-existentes (HPB) podem piorar o prognóstico |
-| **Exercícios de Kegel pré-operatórios** | Fisioterapia pélvica pré-cirúrgica pode acelerar a recuperação |
+| **Exercícios de Kegel pré-operatórios** | Opcionais: alguns estudos mostram melhora aos 3 meses, sem diferença em 12 meses |
 
 Segundo as **EAU Guidelines 2026**, a incontinência de esforço (perda ao tossir, espirrar ou fazer esforço) é o tipo mais comum após a prostatectomia.
 
@@ -1122,20 +1122,20 @@ Segundo as **EAU Guidelines 2026**, a incontinência de esforço (perda ao tossi
 
 ## Qual a evolução esperada da continência?
 
-A recuperação da continência segue um padrão progressivo e previsível na maioria dos pacientes:
+A maioria dos homens melhora ao longo do primeiro ano, em ritmos diferentes:
 
 ### Linha do tempo da recuperação
 
 | Período | Continência Esperada |
 |---|---|
 | **Retirada da sonda (7-14 dias)** | Maioria dos pacientes apresenta algum grau de incontinência |
-| **1 mês** | 30-40% já estão continentes |
-| **3 meses** | 50-60% continentes |
-| **6 meses** | 70-80% continentes |
-| **12 meses** | 90-95% continentes (uso de 0-1 absorvente/dia) |
+| **Primeiros meses** | Melhora progressiva, com ritmo que varia de um homem para outro |
+| **12 meses** | Entre 8 e 9 em cada 10 usam no máximo um absorvente de segurança por dia; entre 7 e 8 em cada 10 não usam nenhum |
 | **24 meses** | Resultado final; melhora adicional é rara após este período |
 
-O estudo **LAPPRO** (Lancet, 2024), com 4.003 pacientes, demonstrou que a RARP apresentou taxa de continência de **95% em 12 meses**, definida como uso de nenhum ou no máximo um absorvente de segurança por dia. O estudo randomizado de **Yaxley et al.** (Lancet, 2016) confirmou resultados semelhantes entre RARP e cirurgia aberta em 24 meses, embora a recuperação precoce (3-6 meses) seja mais rápida com a via robótica.
+O estudo sueco **LAPPRO** comparou as duas técnicas em 14 hospitais. Em 12 meses, com 2.431 homens avaliados, 21% dos operados com robô e 20% dos operados por cirurgia aberta ainda trocavam absorvente uma vez ou mais por dia, sem diferença significativa entre as técnicas (European Urology, 2015). Em 8 anos, a perda de urina era de 27% e 29% (European Urology, 2021).
+
+Dois ensaios com sorteio chegaram a resultados diferentes. O australiano, de **Yaxley e Coughlin**, encontrou função urinária semelhante entre robô e cirurgia aberta, das primeiras semanas até 24 meses (Lancet, 2016; Lancet Oncology, 2018). O brasileiro, de **Nahas**, encontrou mais homens continentes com robô: 80% e 65% em 3 meses, 95% e 79% em 18 meses (Journal of Urology, 2024).
 
 > **Continência nos estudos (EAU 2026):** nos estudos citados pela EAU, a "continência social" é medida pelo uso de nenhum ou, no máximo, um absorvente por dia ("safety pad").
 
@@ -1143,14 +1143,14 @@ O estudo **LAPPRO** (Lancet, 2024), com 4.003 pacientes, demonstrou que a RARP a
 
 ## Cirurgia robótica e continência: o que dizem as evidências?
 
-A **prostatectomia radical robótica (RARP)** oferece vantagens técnicas que favorecem a preservação da continência:
+A **prostatectomia radical robótica (RARP)** oferece recursos técnicos que podem ajudar o cirurgião a preservar a continência:
 
 - **Visão 3D ampliada em até 10x** permite identificação precisa do esfíncter e dos feixes neurovasculares
 - **Instrumentos articulados com 7 graus de liberdade** facilitam a dissecção delicada ao redor da uretra
 - **Filtragem de tremor** garante movimentos mais precisos durante a anastomose vesicouretral
 - **Menor sangramento** (média de 150ml vs. 900ml na cirurgia aberta) melhora a visualização do campo operatório
 
-A meta-análise de **Ficarra et al.** (European Urology, 2012) demonstrou que a RARP apresenta taxas de continência em 12 meses de **89-97%**, superiores às da cirurgia aberta convencional (80-93%). Técnicas específicas como a **preservação do colo vesical**, a **reconstrução posterior (técnica de Rocco)** e a **preservação dos ligamentos puboprostáticos** contribuem para melhores resultados funcionais.
+A meta-análise de **Ficarra et al.** (European Urology, 2012) encontrou, 12 meses depois da cirurgia robótica, perda de urina em 9% dos homens quando se aceita um absorvente de segurança e em 16% quando o critério é nenhum absorvente. O resultado foi melhor que o da cirurgia aberta, mas nem todos os estudos posteriores confirmaram essa diferença. Técnicas específicas como a **preservação do colo vesical**, a **reconstrução posterior (técnica de Rocco)** e a **preservação dos ligamentos puboprostáticos** também são usadas para tentar melhorar os resultados funcionais.
 
 ---
 
@@ -1168,11 +1168,11 @@ A **fisioterapia do assoalho pélvico** (exercícios de Kegel) é recomendada pe
 
 ### Quando iniciar?
 
-- **Pré-operatório:** Iniciar exercícios 2-4 semanas antes da cirurgia pode acelerar a recuperação ("prehabilitation")
+- **Antes da cirurgia:** aprender o exercício é opcional. Alguns estudos mostram melhora aos 3 meses, mas a diretriz europeia não vê benefício adicional comprovado
 - **Pós-operatório:** Retomar assim que a sonda vesical for retirada (geralmente 7-14 dias após a cirurgia)
 - **Duração:** Manter por pelo menos 3-6 meses, mesmo após recuperar a continência
 
-Uma revisão sistemática Cochrane demonstrou que a fisioterapia pélvica supervisionada por profissional especializado é **significativamente superior** aos exercícios realizados sem orientação, com recuperação mais rápida da continência nos primeiros 3-6 meses.
+As revisões **Cochrane** de 2015 e 2023 concluíram que o benefício ainda é incerto, principalmente depois de 6 meses. Outras revisões, citadas pela EAU, mostram recuperação mais rápida com o exercício. O papel da supervisão por fisioterapeuta ainda é discutido.
 
 ### Biofeedback e eletroestimulação
 
@@ -1258,23 +1258,23 @@ Nesses casos, uma avaliação urodinâmica pode ser necessária para diferenciar
 
 ## Conexão com a cirurgia robótica
 
-A escolha da **técnica cirúrgica** tem impacto direto na recuperação da continência. A [cirurgia robótica (RARP)](/educativo/cirurgia-robotica) oferece vantagens técnicas que favorecem a preservação esfincteriana, com taxas de continência precoce (3 meses) superiores à cirurgia aberta. Para saber mais sobre o [tratamento do câncer de próstata](/educativo/tratamento-cancer-prostata) e as opções disponíveis, consulte nossas páginas educativas.
+A [cirurgia robótica (RARP)](/educativo/cirurgia-robotica) pode ajudar na recuperação da continência nos primeiros meses, mas os estudos divergem. A experiência do cirurgião também influencia o resultado. Para saber mais sobre o [tratamento do câncer de próstata](/educativo/tratamento-cancer-prostata) e as opções disponíveis, consulte nossas páginas educativas.
 
 ---
 
 ## Perguntas Frequentes
 
 ### A incontinência pós-prostatectomia é permanente?
-Na grande maioria dos casos, não. Cerca de 90-95% dos pacientes recuperam a continência em 12 meses. Apenas 5-10% apresentam incontinência persistente que pode necessitar de tratamento cirúrgico.
+Na maioria dos casos, não. A maioria melhora ao longo do primeiro ano. O número muda conforme o critério: em 12 meses, entre 8 e 9 em cada 10 homens usam no máximo um absorvente de segurança por dia, e entre 7 e 8 em cada 10 não usam nenhum. Escapes pequenos podem continuar mesmo em quem usa pouco absorvente. Quando a perda persiste e incomoda, existe tratamento cirúrgico.
 
 ### Os exercícios de Kegel realmente funcionam?
-Sim. A fisioterapia do assoalho pélvico é recomendada pelas EAU Guidelines 2026 para acelerar a recuperação da continência (recomendação fraca). Pacientes que realizam exercícios supervisionados recuperam a continência mais rapidamente; o benefício após 12 meses é incerto.
+Podem ajudar a recuperar a continência mais cedo. A EAU recomenda oferecer a fisioterapia do assoalho pélvico para acelerar a recuperação (recomendação fraca). O benefício depois de 12 meses é incerto.
 
 ### Qual a diferença entre sling masculino e esfíncter artificial?
 O sling é indicado para incontinência leve a moderada e é menos invasivo. O esfíncter artificial (AMS 800) é o padrão-ouro para incontinência moderada a grave, com taxas de sucesso de 79-90%, mas é um dispositivo mecânico que pode necessitar revisão após 7-10 anos.
 
 ### A cirurgia robótica reduz o risco de incontinência?
-Sim. A visão 3D ampliada, os instrumentos articulados e a filtragem de tremor da RARP permitem preservação mais precisa do esfíncter e dos feixes neurovasculares, resultando em recuperação mais rápida da continência nos primeiros 3-6 meses.
+Pode ajudar no começo, mas os estudos divergem. Uma revisão de 2026 encontrou vantagem do robô aos 3 meses, sem diferença clara em 12 meses. Entre os dois ensaios com sorteio, um brasileiro favoreceu o robô e um australiano não encontrou diferença. A idade, a anatomia, a função urinária antes da cirurgia e a experiência do cirurgião também influenciam.
 
 ### Posso fazer exercícios físicos após a prostatectomia?
 Sim, de forma gradual. Caminhadas leves são recomendadas desde a primeira semana. Exercícios de impacto (corrida, musculação pesada) devem aguardar 6-8 semanas. Os exercícios de Kegel devem ser mantidos durante toda a recuperação.
@@ -1286,12 +1286,17 @@ Sim, de forma gradual. Caminhadas leves são recomendadas desde a primeira seman
 1. EAU Guidelines on Urinary Incontinence — European Association of Urology, 2025.
 2. EAU Guidelines on Prostate Cancer — European Association of Urology, 2025.
 3. AUA/SUFU Guideline on Incontinence after Prostate Treatment — American Urological Association, 2024.
-4. Nyberg M, et al. LAPPRO Trial: Functional outcomes after robot-assisted radical prostatectomy. Lancet. 2024.
+4. Haglind E, et al. Urinary incontinence and erectile dysfunction after robotic versus open radical prostatectomy: a prospective, controlled, nonrandomised trial (LAPPRO). Eur Urol. 2015;68(2):216-225.
 5. Yaxley JW, et al. Robot-assisted laparoscopic prostatectomy vs open radical retropubic prostatectomy: early outcomes from a randomised controlled phase 3 study. Lancet. 2016;388(10049):1057-1066.
 6. Ficarra V, et al. Systematic review and meta-analysis of studies reporting urinary continence recovery after robot-assisted radical prostatectomy. Eur Urol. 2012;62(3):405-417.
 7. Anderson CA, et al. Conservative management for postprostatectomy urinary incontinence. Cochrane Database Syst Rev. 2015.
-8. Van der Poel HG, et al."; Adjuvant interventions after radical prostatectomy. Eur Urol Focus. 2024.
+8. Johnson EE, et al. Conservative interventions for managing urinary incontinence after prostate surgery. Cochrane Database Syst Rev. 2023;4:CD014799.
 9. Campbell-Walsh-Wein Urology, 13th Edition — Chapter on Urinary Incontinence. Elsevier, 2024.
+10. Lantz A, et al. Functional and oncological outcomes after open versus robot-assisted laparoscopic radical prostatectomy for localised prostate cancer: 8-year follow-up (LAPPRO). Eur Urol. 2021;80(5):650-660.
+11. Coughlin GD, et al. Robot-assisted laparoscopic prostatectomy versus open radical retropubic prostatectomy: 24-month outcomes from a randomised controlled study. Lancet Oncol. 2018;19(8):1051-1060.
+12. Nahas WC, et al. Perioperative, oncological, and functional outcomes between robot-assisted laparoscopic prostatectomy and open radical retropubic prostatectomy: a randomized clinical trial. J Urol. 2024;212(1):32-40.
+13. Suartz CV, et al. Comparative functional, perioperative and oncological outcomes of robot-assisted and open radical prostatectomy: a systematic review and meta-analysis. Int Urol Nephrol. 2026;58(11):4575-4593.
+14. Terzoni S, et al. Preoperative pelvic muscle training for continence recovery after prostatectomy: yet another meta-analysis? Neurourol Urodyn. 2026;45(1):127-136.
 `,
   },
   {

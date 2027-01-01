@@ -49,7 +49,7 @@ const fadeUp = {
 
 const tratamentoCancerProstataFAQs = [
   { question: "Qual é o melhor tratamento para o câncer de próstata?", answer: "Não existe um tratamento único 'melhor'. A escolha depende do grupo de risco, expectativa de vida, preferências do paciente e efeitos colaterais aceitáveis. Para baixo risco, a vigilância ativa é o padrão. Para risco intermediário e alto, cirurgia robótica (RARP) e radioterapia são opções curativas equivalentes em termos de sobrevida." },
-  { question: "A cirurgia robótica é melhor que a cirurgia aberta?", answer: "A RARP oferece recuperação funcional mais rápida (continência e ereção), menor sangramento e menos complicações pós-operatórias. Em 10 anos, os resultados oncológicos são equivalentes. A meta-análise de 5 RCTs mostra OR 4,05 para recuperação erétil a favor da RARP (p = 0,003)." },
+  { question: "A cirurgia robótica é melhor que a cirurgia aberta?", answer: "A RARP tem menor sangramento e internação mais curta. Na recuperação da continência, os estudos divergem: um ensaio brasileiro favoreceu o robô e um australiano não encontrou diferença. Na ereção, o estudo sueco LAPPRO encontrou uma vantagem pequena do robô em 12 meses. Em 10 anos, os resultados oncológicos são equivalentes." },
   { question: "A vigilância ativa é segura?", answer: "Sim, para tumores de baixo risco. O estudo ProtecT (15 anos) mostrou sobrevida câncer-específica de 96,9% com monitoramento ativo. Porém, requer acompanhamento rigoroso com PSA, MRI e rebiópsias periódicas. Cerca de 1/3 dos pacientes eventualmente necessitam de tratamento curativo." },
   { question: "A radioterapia causa impotência?", answer: "A disfunção erétil pode ocorrer após radioterapia, mas geralmente de forma mais gradual que após cirurgia. Cerca de 30–50% dos pacientes apresentam algum grau de disfunção erétil após 2–5 anos. A braquiterapia tende a ter menores taxas de DE que a EBRT." },
   { question: "Quanto tempo dura o tratamento com radioterapia?", answer: "Depende do esquema: convencional (8 semanas), hipofracionamento moderado (4–6 semanas) ou SBRT/ultra-hipofracionamento (1–2 semanas, apenas 5–7 sessões). A SBRT é indicada para risco intermediário favorável." },
@@ -345,10 +345,10 @@ export default function TratamentoCancerProstata() {
                       <td className="px-3 py-2 text-center">p &lt; 0,001</td>
                     </tr>
                     <tr className="bg-gray-50 dark:bg-card">
-                      <td className="px-3 py-2 font-medium">Recuperação erétil</td>
-                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">OR 4,05</td>
-                      <td className="px-3 py-2 text-center">Referência</td>
-                      <td className="px-3 py-2 text-center">p = 0,003</td>
+                      <td className="px-3 py-2 font-medium">Disfunção erétil em 12 meses</td>
+                      <td className="px-3 py-2 text-center text-[#4A3A30] font-medium">70%</td>
+                      <td className="px-3 py-2 text-center">75%</td>
+                      <td className="px-3 py-2 text-center">OR 0,81 (IC 95%: 0,66 a 0,98)</td>
                     </tr>
                     <tr>
                       <td className="px-3 py-2 font-medium">Complicações pós-op</td>
@@ -366,7 +366,7 @@ export default function TratamentoCancerProstata() {
                 </table>
               </div>
               <p className="text-xs text-gray-500 dark:text-muted-foreground mt-3">
-                Fontes: Coughlin et al. Eur Urol 2018; Yaxley et al. Lancet 2016; EAU Guidelines 2026.
+                Fontes: continência, Nahas et al. J Urol 2024 (outro ensaio, de Yaxley e Coughlin, não encontrou diferença); disfunção erétil, Haglind et al. Eur Urol 2015 (LAPPRO); complicações, Yaxley et al. Lancet 2016; EAU Guidelines 2026.
               </p>
             </div>
 
@@ -820,7 +820,7 @@ export default function TratamentoCancerProstata() {
                 },
                 {
                   q: "A cirurgia robótica é melhor que a cirurgia aberta?",
-                  a: "A RARP oferece recuperação funcional mais rápida (continência e ereção), menor sangramento e menos complicações pós-operatórias. Em 10 anos, os resultados oncológicos são equivalentes. A meta-análise de 5 RCTs mostra OR 4,05 para recuperação erétil a favor da RARP (p = 0,003).",
+                  a: "A RARP tem menor sangramento e internação mais curta. Na recuperação da continência, os estudos divergem: um ensaio brasileiro favoreceu o robô e um australiano não encontrou diferença. Na ereção, o estudo sueco LAPPRO encontrou uma vantagem pequena do robô em 12 meses. Em 10 anos, os resultados oncológicos são equivalentes.",
                 },
                 {
                   q: "A vigilância ativa é segura?",
@@ -877,6 +877,8 @@ export default function TratamentoCancerProstata() {
               <p>9. Campbell-Walsh-Wein Urology, 13th Edition. Chapters 157-158: Treatment of Localized Prostate Cancer. Elsevier, 2024.</p>
               <p>10. AUA/ASTRO Guideline on Clinically Localized Prostate Cancer. American Urological Association, 2024.</p>
               <p>11. NCCN Clinical Practice Guidelines in Oncology: Prostate Cancer. Version 1.2025. National Comprehensive Cancer Network.</p>
+              <p>12. Nahas WC, et al. Perioperative, oncological, and functional outcomes between robot-assisted laparoscopic prostatectomy and open radical retropubic prostatectomy: a randomized clinical trial. J Urol. 2024;212(1):32-40.</p>
+              <p>13. Haglind E, et al. Urinary incontinence and erectile dysfunction after robotic versus open radical prostatectomy: a prospective, controlled, nonrandomised trial (LAPPRO). Eur Urol. 2015;68(2):216-225.</p>
             </div>
           </motion.div>
         </div>

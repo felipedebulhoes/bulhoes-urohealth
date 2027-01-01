@@ -2771,3 +2771,43 @@ html {
   .brand-site #numeros-compromisso .home-stat-value { font-size: 2rem; }
 }
 .brand-site .mobile-contact-action:hover { background: #E7E1DA; }
+
+/* ==========================================================================
+   /sobre · topo da página
+   Nome em Trajan regular, em duas linhas e num tom só. Champagne só como
+   acento (credenciais e botão principal); o resto fica em marfim e taupe.
+   O !important vence as regras globais de cor dos ícones e dos textos.
+   ========================================================================== */
+.brand-site .sobre-nome {
+  margin-bottom: 1.5rem;
+  color: #F7F5F2 !important;
+  font-weight: 400;
+  text-transform: uppercase;
+}
+.brand-site .sobre-nome-linha,
+.brand-site .sobre-nome-destaque { display: block; }
+.brand-site .sobre-nome-linha {
+  font-size: clamp(1.0625rem, 4.6vw, 1.4375rem);
+  letter-spacing: 0.2em;
+  line-height: 1.5;
+}
+.brand-site .sobre-nome-destaque {
+  font-size: clamp(2.375rem, 11vw, 3.875rem);
+  letter-spacing: 0.08em;
+  line-height: 1.15;
+}
+.brand-site .sobre-topo .sobre-credencial { color: #C9B6A3 !important; }
+.brand-site .sobre-topo .sobre-texto { color: #E7E1DA !important; }
+.brand-site .sobre-topo .sobre-texto strong { color: #F7F5F2 !important; }
+.brand-site .sobre-agendar,
+.brand-site .sobre-agendar svg { color: #2E2520 !important; }
+.brand-site .sobre-agendar { background: #C9B6A3; }
+.brand-site .sobre-agendar:hover { background: #E7E1DA; }
+.brand-site .sobre-whatsapp { border-color: #8D7B6B; }
+.brand-site .sobre-whatsapp,
+.brand-site .sobre-whatsapp svg { color: #F7F5F2 !important; }
+.brand-site .sobre-selo { border: 1px solid #8D7B6B; background: #2E2520; color: #F7F5F2; }
+.brand-site .sobre-selo-fonte { color: #C9B6A3; }
+.brand-site main .sobre-selo svg.sobre-selo-estrela,
+.brand-site .sobre-selo svg.sobre-selo-estrela { color: #C9B6A3 !important; fill: #C9B6A3; }
+.brand-site .sobre-formacao-titulo { font-weight: 400; letter-spacing: 0.02em; }

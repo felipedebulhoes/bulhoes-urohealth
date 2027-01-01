@@ -178,8 +178,8 @@ export default function CirurgiaRobotica() {
                 {
                   icon: Shield,
                   title: "Recuperação funcional mais precoce",
-                  desc: "Recuperação mais precoce da continência urinária e da função erétil, especialmente nos primeiros meses após a cirurgia.",
-                  evidence: "Continência 3 meses: 80% robótica vs 65% aberta (p=0.002)",
+                  desc: "A continência urinária e a função erétil podem voltar mais cedo, nos primeiros meses após a cirurgia. Os estudos divergem.",
+                  evidence: "Continência em 3 meses: 80% vs 65% em um ensaio brasileiro; sem diferença em um australiano",
                 },
               ].map((item, i) => (
                 <div key={i} className="bg-white dark:bg-card border border-gray-100 rounded-xl p-6 shadow-sm transition-shadow">
@@ -243,7 +243,7 @@ export default function CirurgiaRobotica() {
           <motion.div initial="hidden" whileInView="visible" viewport={{ once: true }} variants={fadeUp} custom={4} className="mb-14">
             <h2 className="text-2xl lg:text-3xl text-[#1C3D5A] dark:text-foreground font-serif mb-6">Resultados Funcionais: O que Dizem os Estudos?</h2>
             <p className="text-[#334155] leading-relaxed mb-6">
-              Os resultados funcionais — especialmente a <strong>continência urinária</strong> e a <strong>função erétil</strong> — são prioridades na prostatectomia radical. Ensaios clínicos randomizados (RCTs) demonstram vantagens significativas para a abordagem robótica:
+              Os resultados funcionais — especialmente a <strong>continência urinária</strong> e a <strong>função erétil</strong> — são prioridades na prostatectomia radical. Os ensaios com sorteio (RCTs) mostram recuperação mais rápida com o robô em alguns estudos e nenhuma diferença em outros:
             </p>
             <div className="space-y-5">
               <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-xl p-6">
@@ -256,13 +256,19 @@ export default function CirurgiaRobotica() {
                     <p className="text-sm text-[#334155] leading-relaxed">
                       <strong>RCT com 327 pacientes (RARP vs RRP):</strong> A continência urinária foi significativamente melhor no grupo robótico em todos os intervalos avaliados — <strong>3 meses: 80% vs 65% (p=0,002)</strong>, 6 meses: 90% vs 82% (p=0,04) e 18 meses: 95% vs 79% (p&lt;0,001).
                     </p>
-                    <p className="text-xs text-[#64748B] mt-2 italic">Fonte: EAU Guidelines 2026 — Prostate Cancer Treatment</p>
+                    <p className="text-xs text-[#64748B] mt-2 italic">Fonte: Nahas et al., J Urol, 2024; EAU Guidelines 2026</p>
                   </div>
                   <div className="bg-white dark:bg-card rounded-lg p-4 border border-gray-100">
                     <p className="text-sm text-[#334155] leading-relaxed">
-                      <strong>Meta-análise de 5 RCTs (1.205 pacientes, RARP vs LRP):</strong> Melhor continência aos 3 meses (OR 1,81) e 6 meses (OR 1,88) para RARP. Aos 12 meses, sem diferença significativa entre as técnicas.
+                      <strong>RCT australiano com 326 pacientes (RARP vs RRP):</strong> Sem diferença significativa na função urinária e na função sexual entre as duas técnicas, nos primeiros meses e em 2 anos.
                     </p>
-                    <p className="text-xs text-[#64748B] mt-2 italic">Fonte: EAU Guidelines 2026</p>
+                    <p className="text-xs text-[#64748B] mt-2 italic">Fonte: Yaxley et al., Lancet, 2016; Coughlin et al., Lancet Oncol, 2018</p>
+                  </div>
+                  <div className="bg-white dark:bg-card rounded-lg p-4 border border-gray-100">
+                    <p className="text-sm text-[#334155] leading-relaxed">
+                      <strong>Meta-análise de RCTs (1.205 pacientes, RARP vs LRP):</strong> Melhor continência aos 3 meses (OR 1,81) e 6 meses (OR 1,88) para RARP. Aos 12 meses, sem diferença significativa entre as técnicas.
+                    </p>
+                    <p className="text-xs text-[#64748B] mt-2 italic">Fonte: Haney et al., Eur Urol Focus, 2023; EAU Guidelines 2026</p>
                   </div>
                 </div>
               </div>
@@ -274,9 +280,9 @@ export default function CirurgiaRobotica() {
                 </h3>
                 <div className="bg-white dark:bg-card rounded-lg p-4 border border-gray-100">
                   <p className="text-sm text-[#334155] leading-relaxed">
-                    <strong>Meta-análise de 5 RCTs (RARP vs LRP):</strong> Recuperação da função erétil significativamente melhor em pacientes potentes submetidos à preservação neurovascular — <strong>OR 4,05 (p=0,003)</strong> a favor da robótica. Aos 10 anos, taxas comparáveis, mas com qualidade funcional superior no grupo robótico.
+                    <strong>Meta-análise de RCTs (RARP vs LRP):</strong> Recuperação da função erétil significativamente melhor em pacientes potentes submetidos à preservação neurovascular — <strong>OR 4,05 (p=0,003)</strong> a favor da robótica em 12 meses. Aos 10 anos, taxas comparáveis, mas com qualidade funcional superior no grupo robótico. Na comparação com a cirurgia aberta, o ensaio australiano não encontrou diferença na função sexual em 2 anos.
                   </p>
-                  <p className="text-xs text-[#64748B] mt-2 italic">Fonte: EAU Guidelines 2026</p>
+                  <p className="text-xs text-[#64748B] mt-2 italic">Fonte: Haney et al., Eur Urol Focus, 2023 (12 meses); EAU Guidelines 2026 (10 anos); Coughlin et al., Lancet Oncol, 2018</p>
                 </div>
               </div>
 
@@ -294,9 +300,9 @@ export default function CirurgiaRobotica() {
                   </div>
                   <div className="bg-white dark:bg-card rounded-lg p-4 border border-gray-100">
                     <p className="text-sm text-[#334155] leading-relaxed">
-                      <strong>Retzius-sparing (rsRARP):</strong> Técnica que preserva o espaço de Retzius, com melhora na recuperação precoce e global da continência. Deve-se considerar que pode haver taxas ligeiramente maiores de margens positivas (OR 0,45, p&lt;0,05), sem diferença na recorrência bioquímica.
+                      <strong>Retzius-sparing (rsRARP):</strong> Técnica que preserva o espaço de Retzius, com melhora na recuperação precoce e global da continência. Deve-se considerar que a taxa de margens positivas (tumor na borda da peça retirada) é maior: 24% vs 15% em uma revisão de estudos. Não há diferença relatada na volta do PSA depois da cirurgia.
                     </p>
-                    <p className="text-xs text-[#64748B] mt-2 italic">Fonte: EAU Guidelines 2026</p>
+                    <p className="text-xs text-[#64748B] mt-2 italic">Fonte: Checcucci et al., BJU Int, 2020; EAU Guidelines 2026</p>
                   </div>
                 </div>
               </div>
@@ -314,8 +320,8 @@ export default function CirurgiaRobotica() {
                 {
                   title: "Prostatectomia Radical Robótica (RARP)",
                   subtitle: "Câncer de Próstata",
-                  desc: "Remoção completa da próstata e vesículas seminais para tratamento do câncer de próstata localizado e localmente avançado. É o procedimento robótico mais realizado no mundo. A abordagem robótica permite preservação neurovascular com maior precisão, resultando em melhor recuperação da continência e função erétil.",
-                  evidence: "Indicação: câncer de próstata localizado (T1-T2) e localmente avançado selecionado (T3). EAU 2026: resultados oncológicos equivalentes, com vantagens funcionais.",
+                  desc: "Remoção completa da próstata e vesículas seminais para tratamento do câncer de próstata localizado e localmente avançado. É o procedimento robótico mais realizado no mundo. A visão ampliada ajuda a preservar os nervos da ereção. A continência e a ereção podem voltar mais cedo, mas os estudos divergem.",
+                  evidence: "Indicação: câncer de próstata localizado (T1-T2) e localmente avançado selecionado (T3). EAU 2026: resultados oncológicos equivalentes, com possível recuperação funcional mais precoce.",
                   icon: Target,
                   color: "#D9C58A",
                 },
@@ -330,8 +336,8 @@ export default function CirurgiaRobotica() {
                 {
                   title: "Cistectomia Radical Robótica (RARC)",
                   subtitle: "Câncer de Bexiga",
-                  desc: "Remoção da bexiga e reconstrução do trato urinário (derivação urinária) para tratamento do câncer de bexiga músculo-invasivo. A abordagem robótica permite menor sangramento, menos transfusões e internação mais curta, com resultados oncológicos comparáveis à cirurgia aberta.",
-                  evidence: "Meta-análise (Scuderi 2026): perioperative outcomes melhores com RARC. Menor perda sanguínea, menor internação e menos transfusões.",
+                  desc: "Remoção da bexiga e reconstrução do trato urinário (derivação urinária) para tratamento do câncer de bexiga músculo-invasivo. A abordagem robótica permite menor sangramento e menos transfusões, com internação possivelmente mais curta e resultados oncológicos comparáveis aos da cirurgia aberta.",
+                  evidence: "EAU 2026: menos sangramento e menos transfusões que na cirurgia aberta, com cirurgia mais longa. Complicações em 90 dias e resultado contra o câncer parecidos.",
                   icon: Activity,
                   color: "#AFC1D0",
                 },
@@ -761,17 +767,18 @@ export default function CirurgiaRobotica() {
             <div className="bg-gray-50 dark:bg-card rounded-xl p-6 border border-gray-100">
               <h3 className="text-lg font-bold text-[#1C3D5A] dark:text-foreground mb-4">Referências</h3>
               <ol className="space-y-2 text-sm text-[#64748B]">
-                <li>1. EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer — Treatment, 2025. European Association of Urology. Tabela 6.2.4.</li>
+                <li>1. EAU-EANM-ESTRO-ESUR-ISUP-SIOG Guidelines on Prostate Cancer — Treatment, 2026. European Association of Urology. Tabela 6.2.4.</li>
                 <li>2. EAU Guidelines on Renal Cell Carcinoma — Disease Management, 2026. European Association of Urology. Seções 7.2.2 e 7.2.3.</li>
-                <li>3. Yaxley JW, et al. A randomised trial of robot-assisted laparoscopic prostatectomy vs open radical retropubic prostatectomy. Eur Urol. 2016;70(6):1028-1035.</li>
+                <li>3. Yaxley JW, et al. Robot-assisted laparoscopic prostatectomy versus open radical retropubic prostatectomy: early outcomes from a randomised controlled phase 3 study. Lancet. 2016;388(10049):1057-1066.</li>
                 <li>4. Coughlin GD, et al. Robot-assisted laparoscopic prostatectomy versus open radical retropubic prostatectomy: 24-month outcomes from a randomised controlled study. Lancet Oncol. 2018;19(8):1051-1060.</li>
-                <li>5. Nyberg M, et al. Functional and oncological outcomes of robot-assisted vs laparoscopic radical prostatectomy: meta-analysis of 5 RCTs. BJU Int. 2023.</li>
-                <li>6. Galfano A, et al. Retzius-sparing robot-assisted radical prostatectomy: early results and literature review. Eur Urol. 2019;76(3):363-370.</li>
-                <li>7. Schlomm T, et al. NeuroSAFE PROOF: intraoperative frozen section during RARP. Lancet Oncol. 2021;22(10):1413-1422.</li>
-                <li>8. Scuderi S, et al. Surgical technique and perioperative outcomes of robot-assisted vs open radical cystectomy. Eur Urol. 2026.</li>
-                <li>9. Yang JW, et al. Application effect of different robotic surgery systems in urology: a network meta-analysis. PMC. 2025.</li>
+                <li>5. Haney CM, et al. Robot-assisted versus conventional laparoscopic radical prostatectomy: a systematic review and meta-analysis of randomised controlled trials. Eur Urol Focus. 2023;9(6):930-937.</li>
+                <li>6. Checcucci E, et al. Retzius-sparing robot-assisted radical prostatectomy vs the standard approach: a systematic review and analysis of comparative outcomes. BJU Int. 2020;125(1):8-16.</li>
+                <li>7. Dinneen E, et al. Effect of NeuroSAFE-guided RARP versus standard RARP on erectile function and urinary continence in patients with localised prostate cancer (NeuroSAFE PROOF). Lancet Oncol. 2025;26(4):447-458.</li>
+                <li>8. EAU Guidelines on Muscle-invasive and Metastatic Bladder Cancer — Disease Management, 2026. European Association of Urology. Seção 6.7.4.</li>
+                <li>9. Yang JW, et al. Application effect of different robotic surgery systems in radical prostatectomy: a comparative study based on a network meta-analysis. Eur Urol Open Sci. 2025;82:25-40.</li>
                 <li>10. Campbell-Walsh-Wein Urology, 13th Edition — Chapters on Minimally Invasive and Robotic Surgery. Elsevier, 2024.</li>
                 <li>11. AUA Robotic Surgery (Urologic) Standard Operating Procedure. American Urological Association, 2024.</li>
+                <li>12. Nahas WC, et al. Perioperative, oncological, and functional outcomes between robot-assisted laparoscopic prostatectomy and open radical retropubic prostatectomy: a randomized clinical trial. J Urol. 2024;212(1):32-40.</li>
               </ol>
             </div>
           </motion.div>

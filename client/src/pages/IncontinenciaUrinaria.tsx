@@ -21,7 +21,7 @@ const types = [
     icon: Activity,
     description: "Perda involuntária de urina durante atividades que aumentam a pressão abdominal, como tossir, espirrar, rir, levantar peso ou praticar exercícios físicos.",
     causes: "Lesão do esfíncter uretral externo, geralmente após prostatectomia radical, cirurgia para HPB ou radioterapia pélvica.",
-    prevalence: "Tipo mais comum de IU após tratamento prostático. Ocorre em 5-20% dos pacientes após prostatectomia radical a longo prazo.",
+    prevalence: "Tipo mais comum de IU após tratamento prostático. Em 12 meses, entre 2 e 3 em cada 10 homens operados da próstata por câncer ainda usam absorvente, mesmo que só um de segurança.",
   },
   {
     name: "Incontinência de Urgência (IUU)",
@@ -102,11 +102,11 @@ const surgicalOptions = [
     indication: "IU moderada a grave",
     description: "Considerado o padrão-ouro para incontinência urinária masculina moderada a grave. Dispositivo hidráulico implantado cirurgicamente que comprime a uretra, simulando a função do esfíncter natural.",
     howItWorks: "Composto por três componentes: um cuff (manguito) ao redor da uretra bulbar, uma bomba no escroto e um reservatório de pressão no espaço pré-vesical. O paciente pressiona a bomba para abrir o cuff e urinar; após 3-5 minutos, o cuff se fecha automaticamente.",
-    results: "Taxa de continência social de 61-100%. Satisfação do paciente em 80-90% dos casos.",
+    results: "A maioria melhora, mas pode continuar com algum escape. Com até 1 absorvente por dia ficam de 55% a 77% dos homens (EAU 2026). No estudo MASTER, 91% estavam satisfeitos depois de 12 meses.",
     recommendation: "Recomendação Forte (Grau B) — AUA 2024. Discutir com todos os pacientes com IU leve a grave.",
     considerations: [
       "Preferir abordagem perineal com cuff único (Recomendação Moderada, Grau C)",
-      "Eficácia pode diminuir com o tempo — reoperação em 26-37% em 10 anos",
+      "Nova cirurgia é comum: cerca de 4 em cada 10 homens precisam dela em 5 anos e 6 em cada 10 em 10 anos (EAU 2026)",
       "Opção preferencial para pacientes pós-radioterapia",
       "Contraindicado em infecções urinárias recorrentes não tratadas",
       "Requer destreza manual para operar a bomba",
@@ -117,8 +117,8 @@ const surgicalOptions = [
     icon: Target,
     indication: "IU leve a moderada",
     description: "Faixa sintética posicionada sob a uretra bulbar para fornecer suporte e compressão, restaurando o mecanismo de continência passiva. Procedimento menos invasivo que o AUS.",
-    howItWorks: "O sling reposiciona e comprime a uretra bulbar, aumentando a resistência ao fluxo urinário durante esforços. Diferentes modelos: AdVance XP (retropúbico, reposicionamento), ATOMS (ajustável, com almofada de silicone) e Virtue (quadrática, fixação óssea).",
-    results: "Boa parte dos casos de IU leve a moderada fica continente ou melhora. ATOMS tem vantagem de ajuste pós-operatório.",
+    howItWorks: "O sling reposiciona e comprime a uretra bulbar, aumentando a resistência ao fluxo urinário durante esforços. Diferentes modelos: AdVance XP (transobturador, reposicionamento), ATOMS (ajustável, com almofada de silicone) e Virtue (quadrática, fixação óssea).",
+    results: "A maioria melhora, mas pode continuar com algum escape. No estudo MASTER, feito com sling fixo, 72% estavam satisfeitos depois de 12 meses. O ATOMS permite ajuste depois da cirurgia, sem prova de que isso melhore o resultado (EAU 2026).",
     recommendation: "Recomendação Moderada (Grau B) — AUA 2024. NÃO implantar rotineiramente em IU grave (Grau C).",
     considerations: [
       "Melhor indicação: IU leve a moderada (1-4 absorventes/dia)",
@@ -174,7 +174,7 @@ const faqs = [
   },
   {
     q: "Qual a diferença entre sling masculino e esfíncter artificial?",
-    a: "O sling é uma faixa que reposiciona/comprime a uretra, indicado para incontinência leve a moderada (1-4 absorventes/dia). O esfíncter artificial (AUS) é um dispositivo hidráulico que o paciente opera manualmente, indicado para incontinência moderada a grave. O AUS tem taxas de sucesso mais altas para casos graves, mas requer destreza manual para operação.",
+    a: "O sling é uma faixa que reposiciona/comprime a uretra, indicado para incontinência leve a moderada (1-4 absorventes/dia). O esfíncter artificial (AUS) é um dispositivo hidráulico que o paciente opera manualmente, indicado para incontinência moderada a grave. No estudo MASTER, a proporção de homens com algum escape em 12 meses foi parecida, mas os sintomas melhoraram mais e a satisfação foi maior com o esfíncter (91% contra 72%). O esfíncter exige destreza manual e costuma precisar de nova cirurgia com os anos.",
   },
   {
     q: "Quando devo procurar tratamento cirúrgico?",
@@ -198,17 +198,17 @@ const faqs = [
   },
   {
     q: "O esfíncter artificial dura para sempre?",
-    a: "Não. A AUA 2024 recomenda informar que o AUS provavelmente perderá eficácia com o tempo e reoperações são comuns (Recomendação Forte, Grau B). A durabilidade média é de 7-10 anos, com taxa de revisão de 26-37% em 10 anos. Componentes mecânicos podem falhar e necessitar substituição.",
+    a: "Não. A AUA 2024 recomenda informar que o AUS provavelmente perderá eficácia com o tempo e reoperações são comuns (Recomendação Forte, Grau B). Segundo a EAU 2026, cerca de 4 em cada 10 homens precisam de nova cirurgia em 5 anos e 6 em cada 10 em 10 anos. Componentes mecânicos podem falhar e necessitar substituição.",
   },
 ];
 
 const references = [
   { num: 1, text: "Sandhu JS et al. Incontinence after Prostate Treatment: AUA/GURS/SUFU Guideline. J Urol. 2019;202(2):369-378." },
   { num: 2, text: "Breyer BN et al. Incontinence after Prostate Treatment: AUA/GURS/SUFU Guideline Amendment. J Urol. 2024;211(4):531-537." },
-  { num: 3, text: "EAU Guidelines on Non-neurogenic Male LUTS. European Association of Urology, 2025." },
-  { num: 4, text: "EAU Guidelines on Male Urinary Incontinence. Eur Urol. 2022;82(6):e199-e200." },
+  { num: 3, text: "EAU Guidelines on Non-neurogenic Male LUTS. European Association of Urology, 2026." },
+  { num: 4, text: "Gacci M et al. European Association of Urology Guidelines on Male Urinary Incontinence. Eur Urol. 2022;82(4):387-398." },
   { num: 5, text: "Abrams P et al. Outcomes of a Noninferiority Randomised Controlled Trial of Surgery for Men with Urodynamic Stress Incontinence After Prostate Surgery (MASTER). Eur Urol. 2021;79(6):812-823." },
-  { num: 6, text: "Grigoryan B et al. Safety and efficacy of AUS vs male slings: systematic review and meta-analysis. BJUI. 2024." },
+  { num: 6, text: "Grigoryan B et al. Safety and efficacy of artificial urinary sphincter versus male slings in treatment of male urinary incontinence: systematic review and meta-analysis. Continence Reports. 2024;12:100070." },
   { num: 7, text: "Averbeck MA et al. Management of post-prostatectomy incontinence: EAU Position Statement. Eur Urol Focus. 2023." },
   { num: 8, text: "Wein AJ, Kavoussi LR, Partin AW, Peters CA. Campbell-Walsh-Wein Urology. 13th ed. Elsevier; 2024." },
   { num: 9, text: "Herschorn S et al. SIU/ICUD Consultation on Urinary Incontinence: Surgical Treatment of Male SUI. Neurourol Urodyn. 2022." },
@@ -279,8 +279,8 @@ export default function IncontinenciaUrinaria() {
               </p>
               <p>
                 Estima-se que <strong>cerca de 1 em cada 10 homens</strong> apresenta algum grau de incontinência urinária, com taxas
-                que aumentam significativamente após os 60 anos. Após prostatectomia radical, 5-20% dos pacientes mantêm incontinência
-                significativa a longo prazo, embora a maioria recupere a continência em até 12 meses.
+                que aumentam significativamente após os 60 anos. Após prostatectomia radical, a maioria melhora ao longo do primeiro ano,
+                mas entre 2 e 3 em cada 10 homens ainda usam absorvente em 12 meses, mesmo que só um de segurança.
               </p>
               <p>
                 O impacto psicossocial é profundo: constrangimento, isolamento social, limitação de atividades físicas, disfunção sexual
@@ -527,7 +527,7 @@ export default function IncontinenciaUrinaria() {
           <motion.div initial={{ opacity: 0, y: 20 }} whileInView={{ opacity: 1, y: 0 }} viewport={{ once: true }}>
             <h2 className="text-3xl font-bold text-gray-900 dark:text-foreground mb-3 text-center">Comparativo: Sling vs Esfíncter Artificial</h2>
             <p className="text-gray-600 dark:text-muted-foreground text-center mb-10 max-w-2xl mx-auto">
-              Baseado no estudo MASTER (European Urology, 2021) e meta-análise de Grigoryan et al. (2024)
+              Resultados do estudo MASTER (European Urology, 2021) e da diretriz da EAU (2026)
             </p>
           </motion.div>
           <div className="overflow-x-auto">
@@ -542,12 +542,13 @@ export default function IncontinenciaUrinaria() {
               <tbody>
                 {[
                   ["Indicação ideal", "IU leve a moderada (1-4 pads)", "IU moderada a grave (2+ pads)"],
-                  ["Taxa de continência", "60-80%", "61-100%"],
+                  ["Nenhum escape em 12 meses (MASTER)", "13%", "16%"],
+                  ["Satisfeitos em 12 meses (MASTER)", "72%", "91%"],
                   ["Invasividade", "Menor (ambulatorial possível)", "Maior (internação 1-2 dias)"],
                   ["Necessidade de operar manualmente", "Não", "Sim (bomba escrotal)"],
                   ["Ajuste pós-operatório", "ATOMS: sim / AdVance: não", "Não (revisão cirúrgica)"],
                   ["Pós-radioterapia", "Não recomendado como 1ª opção", "Opção preferencial (Grau C)"],
-                  ["Durabilidade", "Longo prazo (sem partes mecânicas)", "7-10 anos (revisão 26-37%)"],
+                  ["Nova cirurgia", "Nova cirurgia para incontinência no 1º ano: 7% (MASTER)", "Nova cirurgia para incontinência no 1º ano: 1% (MASTER). Em 5 anos, cerca de 40% precisam de nova cirurgia; em 10 anos, 60% (EAU)"],
                   ["Recuperação", "2-4 semanas", "4-6 semanas (ativação em 6 sem)"],
                   ["Custo relativo", "Menor", "Maior"],
                 ].map((row, i) => (
@@ -560,6 +561,10 @@ export default function IncontinenciaUrinaria() {
               </tbody>
             </table>
           </div>
+          <p className="mt-6 text-sm text-gray-600 dark:text-muted-foreground max-w-3xl mx-auto">
+            O MASTER testou o sling transobturador fixo e só contou como continente quem não tinha nenhum escape. Por isso a taxa parece baixa: os sintomas e a
+            qualidade de vida melhoraram nos dois grupos, e a maioria dos homens ficou satisfeita com a cirurgia.
+          </p>
         </div>
       </section>
 

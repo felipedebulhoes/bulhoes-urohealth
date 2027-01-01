@@ -2,6 +2,7 @@ import {
   isIndexableSitePath,
   isKnownSitePath,
   normalizeSitePath,
+  stripTrailingSlashes,
 } from "../../shared/siteRoutes";
 import { getPageMetadata } from "../../shared/pageMetadata";
 
@@ -55,10 +56,13 @@ export function getSeoRedirectTarget(
   pageRedirects: Record<string, string> = {}
 ): string | null {
   const hostname = normalizeHostname(host);
-  const url = new URL(originalUrl || "/", "https://request.invalid");
+  // "//algo" seria lido como nome de domínio. Juntar as barras antes e depois da leitura:
+  // "/.//algo" só vira "//algo" depois dela, e não pode sair assim no redirecionamento.
+  const requestPath = (originalUrl || "/").replace(/^[/\\]{2,}/, "/");
+  const url = new URL(requestPath, "https://request.invalid");
   const isAlternateHost = ALTERNATE_HOSTNAMES.has(hostname);
-  let normalizedPath = url.pathname;
-  let hasPathFix = false;
+  let normalizedPath = url.pathname.replace(/^\/{2,}/, "/");
+  let hasPathFix = requestPath !== (originalUrl || "/") || normalizedPath !== url.pathname;
 
   // URL discovered by Google and reported as a duplicate canonical conflict.
   if (normalizedPath === "/$") {
@@ -100,13 +104,7 @@ export function withRedirectSearch(destination: string, search: string): string 
 
 export function getCanonicalUrl(requestPath: string): string {
   const url = new URL(requestPath || "/", CANONICAL_ORIGIN);
-  let pathname = url.pathname || "/";
-
-  if (pathname !== "/") {
-    pathname = pathname.replace(/\/+$/, "");
-  }
-
-  return `${CANONICAL_ORIGIN}${pathname}`;
+  return `${CANONICAL_ORIGIN}${stripTrailingSlashes(url.pathname)}`;
 }
 
 export function getSpaResponseStatus(requestPath: string): 200 | 404 {

@@ -24,6 +24,10 @@ const marketingStorageKeys = [
   "ads_utm_content",
 ];
 
+// Cookies que o Google e a Meta gravam. Negar o consentimento impede novos, mas não apaga os antigos.
+const analyticsCookies = /^(_ga($|_)|_gid$|_gat($|_)|_dc_gtm_)/;
+const marketingCookies = /^(_gcl_|_gac_|_fbp$|_fbc$)/;
+
 function getWindow(): Window | null {
   return typeof window === "undefined" ? null : window;
 }
@@ -38,6 +42,28 @@ function clearMarketingStorage(browser: Window) {
     if (typeof document !== "undefined") {
       document.cookie = `${key}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/; SameSite=Lax`;
     }
+  }
+}
+
+/** O cookie só sai com o mesmo domínio em que foi gravado, então tenta o endereço e cada domínio acima dele. */
+function expireCookies(pattern: RegExp) {
+  if (typeof document === "undefined" || !document.cookie) return;
+  const labels = window.location.hostname.split(".");
+  const domains = ["", ...labels.slice(0, -1).map((_, index) => `; domain=${labels.slice(index).join(".")}`)];
+  for (const entry of document.cookie.split(";")) {
+    const name = entry.split("=")[0].trim();
+    if (!pattern.test(name)) continue;
+    for (const domain of domains) {
+      document.cookie = `${name}=; expires=Thu, 01 Jan 1970 00:00:00 GMT; path=/${domain}`;
+    }
+  }
+}
+
+function clearDeniedStorage(browser: Window, preferences: ConsentPreferences) {
+  if (!preferences.analytics) expireCookies(analyticsCookies);
+  if (!preferences.marketing) {
+    clearMarketingStorage(browser);
+    expireCookies(marketingCookies);
   }
 }
 
@@ -88,6 +114,28 @@ export function restoreConsent() {
     applyGoogleConsent(preferences);
   }
   applyMetaConsent(preferences);
+  clearDeniedStorage(browser, preferences);
+}
+
+/** Aplica nesta página a escolha feita em outra aba, ou enquanto ela estava guardada pelo "voltar" do navegador. */
+export function watchConsentFromOtherTabs() {
+  const browser = getWindow();
+  if (!browser) return;
+  const sync = () => {
+    const preferences = readConsent();
+    applyGoogleConsent(preferences);
+    applyMetaConsent(preferences);
+    clearDeniedStorage(browser, preferences);
+    // O aviso faz o MetaPixel contar uma visita. Aceitar em uma aba não conta visita nas outras.
+    if (!preferences.marketing) browser.dispatchEvent(new Event("cookie_consent_updated"));
+  };
+  browser.addEventListener("storage", event => {
+    // key nulo: o armazenamento inteiro foi apagado.
+    if (event.key === CONSENT_STORAGE_KEY || event.key === null) sync();
+  });
+  browser.addEventListener("pageshow", event => {
+    if (event.persisted) sync();
+  });
 }
 
 export function hasAnalyticsConsent() {
@@ -120,6 +168,6 @@ export function saveConsent(preferences: ConsentPreferences) {
 
   applyGoogleConsent(normalized);
   applyMetaConsent(normalized);
-  if (!normalized.marketing) clearMarketingStorage(browser);
+  clearDeniedStorage(browser, normalized);
   browser.dispatchEvent(new Event("cookie_consent_updated"));
 }

@@ -45,8 +45,17 @@ export default function CookieBanner() {
       setVisible(true);
     };
 
+    // Escolha feita em outra aba: fechar, para este aviso não salvar por cima os valores antigos.
+    const closeWhenAnsweredElsewhere = (event: StorageEvent) => {
+      if (event.key === CONSENT_STORAGE_KEY && event.newValue) setVisible(false);
+    };
+
     window.addEventListener("open_cookie_preferences", openPreferences);
-    return () => window.removeEventListener("open_cookie_preferences", openPreferences);
+    window.addEventListener("storage", closeWhenAnsweredElsewhere);
+    return () => {
+      window.removeEventListener("open_cookie_preferences", openPreferences);
+      window.removeEventListener("storage", closeWhenAnsweredElsewhere);
+    };
   }, []);
 
   const savePreferences = (preferences: { analytics: boolean; marketing: boolean }) => {

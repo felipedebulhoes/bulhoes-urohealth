@@ -2,7 +2,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import { runInNewContext } from "node:vm";
-import { CONSENT_STORAGE_KEY, CONSENT_VERSION, restoreConsent } from "@/lib/consent";
+import {
+  CONSENT_STORAGE_KEY,
+  CONSENT_VERSION,
+  restoreConsent,
+  saveConsent,
+  watchConsentFromOtherTabs,
+} from "@/lib/consent";
 
 const projectRoot = resolve(import.meta.dirname, "..");
 const readSource = (path: string) => readFileSync(resolve(projectRoot, path), "utf8");
@@ -83,6 +89,131 @@ describe("restauração do consentimento no carregamento", () => {
     restoreConsent();
     expect(Array.from(browser.dataLayer.at(-1)!)).toEqual(["consent", "update", denied]);
     expect(browser.fbq).toHaveBeenCalledWith("consent", "revoke");
+  });
+});
+
+describe("revogação do consentimento", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const thirdParty = ["_ga", "_ga_PJHFGVQPS6", "_gid", "_gcl_au", "_gcl_aw", "_fbp", "_fbc"];
+
+  /** Navegador mínimo: o cookie só sai quando o domínio informado é o mesmo da gravação. */
+  function openTab(choice: { analytics: boolean; marketing: boolean } | null, hostname = "www.felipebulhoes.com") {
+    const jar = new Map<string, string>([["sidebar_state", ""], ["_gatilho", ""]]);
+    for (const name of thirdParty) jar.set(name, "felipebulhoes.com");
+    const stored = new Map<string, string>();
+    const write = (value: typeof choice) =>
+      value && stored.set(CONSENT_STORAGE_KEY, JSON.stringify({ version: CONSENT_VERSION, timestamp: 1, ...value }));
+    write(choice);
+    const tab = Object.assign(new EventTarget(), {
+      gtag: vi.fn(),
+      fbq: vi.fn(),
+      location: { hostname },
+      localStorage: {
+        getItem: (key: string) => stored.get(key) ?? null,
+        setItem: (key: string, value: string) => stored.set(key, value),
+        removeItem: (key: string) => stored.delete(key),
+      },
+    });
+    vi.stubGlobal("window", tab);
+    vi.stubGlobal("document", {
+      get cookie() {
+        return [...jar.keys()].map(name => `${name}=1`).join("; ");
+      },
+      set cookie(text: string) {
+        expect(text).toContain("expires=Thu, 01 Jan 1970");
+        const name = text.split("=")[0];
+        if (jar.get(name) === (text.match(/domain=([^;]+)/)?.[1] ?? "")) jar.delete(name);
+      },
+    });
+    return { tab, write, cookies: () => [...jar.keys()].filter(name => thirdParty.includes(name)), jar };
+  }
+
+  it("apaga os cookies do Google e da Meta só da categoria negada", () => {
+    const { cookies, jar } = openTab({ analytics: true, marketing: true });
+    restoreConsent();
+    expect(cookies()).toEqual(thirdParty);
+
+    saveConsent({ analytics: true, marketing: false });
+    expect(cookies()).toEqual(["_ga", "_ga_PJHFGVQPS6", "_gid"]);
+
+    saveConsent({ analytics: false, marketing: false });
+    expect(cookies()).toEqual([]);
+    expect([...jar.keys()]).toEqual(["sidebar_state", "_gatilho"]);
+  });
+
+  it("apaga, na visita seguinte, o que sobrou de uma revogação antiga", () => {
+    const { cookies } = openTab({ analytics: false, marketing: false }, "felipebulhoes.com");
+    restoreConsent();
+    expect(cookies()).toEqual([]);
+  });
+
+  it("aplica nesta aba a revogação feita em outra", () => {
+    const { tab, write, cookies } = openTab({ analytics: true, marketing: true });
+    const updated = vi.fn();
+    tab.addEventListener("cookie_consent_updated", updated);
+    watchConsentFromOtherTabs();
+    const storage = (key: string | null) => tab.dispatchEvent(Object.assign(new Event("storage"), { key }));
+
+    storage("outra_chave");
+    expect(tab.gtag).not.toHaveBeenCalled();
+
+    write({ analytics: false, marketing: false });
+    storage(CONSENT_STORAGE_KEY);
+    expect(tab.gtag).toHaveBeenLastCalledWith("consent", "update", {
+      analytics_storage: "denied",
+      ad_storage: "denied",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    expect(tab.fbq).toHaveBeenLastCalledWith("consent", "revoke");
+    expect(updated).toHaveBeenCalledTimes(1);
+    expect(cookies()).toEqual([]);
+  });
+
+  it("nega tudo quando o armazenamento inteiro é apagado em outra aba", () => {
+    const { tab } = openTab(null);
+    watchConsentFromOtherTabs();
+    tab.dispatchEvent(Object.assign(new Event("storage"), { key: null }));
+    expect(tab.fbq).toHaveBeenLastCalledWith("consent", "revoke");
+  });
+
+  it("leva o aceite às outras abas sem contar visita nelas", () => {
+    const { tab, write, cookies } = openTab(null);
+    const updated = vi.fn();
+    tab.addEventListener("cookie_consent_updated", updated);
+    watchConsentFromOtherTabs();
+    write({ analytics: true, marketing: true });
+    tab.dispatchEvent(Object.assign(new Event("storage"), { key: CONSENT_STORAGE_KEY }));
+    expect(tab.gtag).toHaveBeenLastCalledWith("consent", "update", {
+      analytics_storage: "granted",
+      ad_storage: "granted",
+      ad_user_data: "denied",
+      ad_personalization: "denied",
+    });
+    expect(updated).not.toHaveBeenCalled();
+    expect(cookies()).toEqual(thirdParty);
+  });
+
+  it("relê a escolha na página reaberta pelo voltar do navegador", () => {
+    const { tab, write, cookies } = openTab({ analytics: true, marketing: true });
+    watchConsentFromOtherTabs();
+    write({ analytics: false, marketing: false });
+    const pageshow = (persisted: boolean) => tab.dispatchEvent(Object.assign(new Event("pageshow"), { persisted }));
+    pageshow(false);
+    expect(tab.gtag).not.toHaveBeenCalled();
+    pageshow(true);
+    expect(tab.fbq).toHaveBeenLastCalledWith("consent", "revoke");
+    expect(cookies()).toEqual([]);
+  });
+
+  it("liga as duas rotinas antes de montar o site", () => {
+    const main = readSource("client/src/main.tsx");
+    const mount = main.indexOf("createRoot(");
+    for (const call of ["\nrestoreConsent();", "\nwatchConsentFromOtherTabs();"]) {
+      expect(main.indexOf(call)).toBeGreaterThan(-1);
+      expect(main.indexOf(call)).toBeLessThan(mount);
+    }
   });
 });
 

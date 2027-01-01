@@ -95,10 +95,15 @@ const publicStaticPaths = new Set<string>(PUBLIC_STATIC_PATHS);
 const noindexStaticPaths = new Set<string>(NOINDEX_STATIC_PATHS);
 const blogPaths = new Set<string>(BLOG_SLUGS.map(slug => `/blog/${slug}`));
 
+/** Tira as barras finais em uma passada só. */
+export function stripTrailingSlashes(pathname: string): string {
+  let end = pathname.length;
+  while (end > 1 && pathname[end - 1] === "/") end -= 1;
+  return pathname.slice(0, end);
+}
+
 export function normalizeSitePath(input: string): string {
-  const pathname = new URL(input || "/", "https://request.invalid").pathname;
-  if (pathname === "/") return pathname;
-  return pathname.replace(/\/+$/, "");
+  return stripTrailingSlashes(new URL(input || "/", "https://request.invalid").pathname);
 }
 
 export function isPrototypePath(input: string): boolean {

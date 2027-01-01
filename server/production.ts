@@ -228,7 +228,15 @@ export function createPortablePublicApp(options: PortablePublicAppOptions = {}) 
 
   app.use((req, res, next) => {
     const host = getRequestHostname(req.headers, req.hostname);
-    const target = getSeoRedirectTarget(host, req.originalUrl, pageRedirects);
+    let target: string | null;
+    try {
+      target = getSeoRedirectTarget(host, req.originalUrl, pageRedirects);
+    } catch {
+      // Endereço que não dá para interpretar: erro de quem pediu, não do servidor.
+      res.setHeader("Cache-Control", "no-store");
+      res.status(400).type("text/plain").send("Bad request");
+      return;
+    }
     if (target) {
       res.redirect(301, target);
       return;

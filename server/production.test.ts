@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
-import { createServer, type Server } from "node:http";
+import { createServer, get, type Server } from "node:http";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { Readable } from "node:stream";
@@ -31,6 +31,15 @@ describe("runtime público portátil", () => {
     if (!address || typeof address === "string") throw new Error("Servidor de teste sem porta");
     baseUrl = `http://127.0.0.1:${address.port}`;
   });
+
+  // O fetch arruma o endereço antes de enviar; aqui ele precisa chegar torto ao servidor.
+  const rawGet = (path: string) =>
+    new Promise<{ status?: number; location?: string }>((resolve, reject) => {
+      get({ host: "127.0.0.1", port: new URL(baseUrl).port, path, agent: false }, res => {
+        res.resume();
+        resolve({ status: res.statusCode, location: res.headers.location });
+      }).on("error", reject);
+    });
 
   afterEach(async () => {
     await new Promise<void>((resolve, reject) => server.close(error => (error ? reject(error) : resolve())));
@@ -358,6 +367,32 @@ describe("runtime público portátil", () => {
     });
     expect(response.status).toBe(301);
     expect(response.headers.get("location")).toBe("https://felipebulhoes.com/guia-glp1?utm_source=teste&fbclid=abc");
+  });
+
+  it.each([
+    ["//", "/"],
+    ["///", "/"],
+    ["//[", "/["],
+    ["//sobre?gclid=abc", "/sobre?gclid=abc"],
+    ["//sobre/", "/sobre"],
+    ["//evil.com/x", "/evil.com/x"],
+    ["/.//evil.com", "/evil.com"],
+    ["//.//evil.com", "/evil.com"],
+    ["/\\evil.com", "/evil.com"],
+  ])("junta as barras iniciais de %s sem erro e sem sair do site", async (path, to) => {
+    const { status, location } = await rawGet(path);
+    expect(status).toBe(301);
+    expect(location).toBe(to);
+  });
+
+  it("normaliza um endereço longo em uma passada só", async () => {
+    const start = performance.now();
+    expect((await rawGet(`/a${"/".repeat(15_000)}b`)).status).toBe(404);
+    expect(performance.now() - start).toBeLessThan(500);
+  });
+
+  it("responde 400, e não 500, a um endereço impossível de interpretar", async () => {
+    expect((await rawGet("http://a%zz/")).status).toBe(400);
   });
 
   it("redireciona o link curto /instagram antes do fallback da SPA", async () => {

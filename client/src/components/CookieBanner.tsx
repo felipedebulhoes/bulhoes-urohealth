@@ -3,8 +3,8 @@
  * Conformidade com Lei Geral de Proteção de Dados (Lei nº 13.709/2018)
  * Exibe apenas na primeira visita, salva consentimento em localStorage
  */
-import { useState, useEffect } from "react";
-import { X, Cookie, Shield } from "lucide-react";
+import { useState, useEffect, useRef } from "react";
+import { Cookie } from "lucide-react";
 import { Button } from "@/components/ui/button";
 import { motion, AnimatePresence } from "framer-motion";
 import { CONSENT_STORAGE_KEY, CONSENT_VERSION, readConsent, saveConsent } from "@/lib/consent";
@@ -14,6 +14,7 @@ export default function CookieBanner() {
   const [showDetails, setShowDetails] = useState(false);
   const [analytics, setAnalytics] = useState(false);
   const [marketing, setMarketing] = useState(false);
+  const bannerRef = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
     try {
@@ -58,6 +59,21 @@ export default function CookieBanner() {
     };
   }, []);
 
+  // Publica a altura da faixa para o botão flutuante do WhatsApp subir e não ficar escondido atrás dela.
+  useEffect(() => {
+    const element = bannerRef.current;
+    if (!visible || !element) return;
+    const root = document.documentElement;
+    const publish = () => root.style.setProperty("--cookie-banner-offset", `${element.offsetHeight}px`);
+    publish();
+    const observer = new ResizeObserver(publish);
+    observer.observe(element);
+    return () => {
+      observer.disconnect();
+      root.style.removeProperty("--cookie-banner-offset");
+    };
+  }, [visible]);
+
   const savePreferences = (preferences: { analytics: boolean; marketing: boolean }) => {
     saveConsent(preferences);
     setVisible(false);
@@ -83,37 +99,27 @@ export default function CookieBanner() {
     <AnimatePresence>
       {visible && (
         <motion.div
+          ref={bannerRef}
           initial={{ y: 100, opacity: 0 }}
           animate={{ y: 0, opacity: 1 }}
           exit={{ y: 100, opacity: 0 }}
           transition={{ type: "spring", damping: 25, stiffness: 300 }}
           // No celular fica logo acima da MobileBottomBar (a barra publica a própria altura em
           // --mobile-bottom-bar-offset); sem barra, o valor é 0 e o aviso encosta no rodapé da tela.
-          className="fixed left-0 right-0 z-[9998] bottom-[var(--mobile-bottom-bar-offset,0px)] md:bottom-0 p-0 sm:p-3 md:p-6"
+          className="fixed left-0 right-0 z-[9998] bottom-[var(--mobile-bottom-bar-offset,0px)] md:bottom-0"
         >
-          <div className="max-w-4xl mx-auto max-h-[85vh] overflow-y-auto bg-[#F7F5F2] dark:bg-card border-t sm:border border-[#E7E1DA] dark:border-border sm:rounded-2xl shadow-[0_-2px_8px_rgba(46,37,32,0.08)] sm:shadow-[0_4px_16px_rgba(46,37,32,0.08)]">
+          {/* Faixa baixa em toda a largura: não pode cobrir os botões da primeira tela. */}
+          <div className="max-h-[85vh] overflow-y-auto bg-[#F7F5F2] dark:bg-card border-t border-[#E7E1DA] dark:border-border shadow-[0_-2px_8px_rgba(46,37,32,0.08)]">
             {/* Header */}
-            <div className="p-3 sm:p-4 md:p-6">
-              <div className="flex items-start gap-4">
-                <div className="hidden sm:flex flex-shrink-0 w-10 h-10 rounded-full bg-[#B87333]/10 items-center justify-center">
-                  <Shield className="w-5 h-5 text-[#4A3A30] dark:text-foreground" />
-                </div>
+            <div className="p-3 md:py-2.5 md:px-8 lg:flex lg:items-center lg:gap-8">
+              <div className="flex items-start gap-4 lg:flex-1 lg:min-w-0">
                 <div className="flex-1 min-w-0">
-                  <h3 className="sr-only sm:not-sr-only text-base font-semibold text-[#2E2520] dark:text-foreground sm:mb-1">
+                  <h3 className="sr-only">
                     Sua privacidade é importante para nós
                   </h3>
-                  <p className="sm:hidden text-[13px] text-[#4A3A30] dark:text-muted-foreground leading-snug">
+                  <p className="text-[13px] text-[#4A3A30] dark:text-muted-foreground leading-snug">
                     Usamos cookies para o site funcionar e, se você permitir, para medir o uso e os anúncios, conforme a LGPD.{" "}
                     <a href="/privacidade" className="text-[#4A3A30] dark:text-foreground underline font-medium">Política de Privacidade</a>.
-                  </p>
-                  <p className="hidden sm:block text-sm text-gray-600 dark:text-muted-foreground leading-relaxed">
-                    Utilizamos cookies e tecnologias semelhantes para melhorar sua experiência de navegação, 
-                    personalizar conteúdo e analisar o tráfego do site, em conformidade com a{" "}
-                    <span className="font-medium text-[#1C3D5A] dark:text-foreground">
-                      Lei Geral de Proteção de Dados (LGPD - Lei nº 13.709/2018)
-                    </span>
-                    . Você pode gerenciar suas preferências a qualquer momento.{" "}
-                    <a href="/privacidade" className="text-[#4A3A30] dark:text-foreground underline hover:no-underline font-medium">Política de Privacidade completa</a>.
                   </p>
 
                   {/* Detalhes expandíveis */}
@@ -152,7 +158,7 @@ export default function CookieBanner() {
                                 Nos ajudam a entender como você usa o site para melhorá-lo.
                               </p>
                             </div>
-                            <label className="relative inline-flex items-center cursor-pointer">
+                            <label className="relative inline-flex items-center cursor-pointer min-h-11 px-1">
                               <input
                                 type="checkbox"
                                 checked={analytics}
@@ -160,7 +166,7 @@ export default function CookieBanner() {
                                 className="sr-only peer"
                                 aria-label="Permitir cookies de análise"
                               />
-                              <div className="w-9 h-5 bg-[#E7E1DA] dark:bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#4A3A30]"></div>
+                              <div className="relative w-9 h-5 bg-[#E7E1DA] dark:bg-muted peer-focus-visible:ring-2 peer-focus-visible:ring-[#4A3A30] peer-focus-visible:ring-offset-2 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#4A3A30]"></div>
                             </label>
                           </div>
 
@@ -174,7 +180,7 @@ export default function CookieBanner() {
                                 Usados para exibir anúncios relevantes e medir campanhas.
                               </p>
                             </div>
-                            <label className="relative inline-flex items-center cursor-pointer">
+                            <label className="relative inline-flex items-center cursor-pointer min-h-11 px-1">
                               <input
                                 type="checkbox"
                                 checked={marketing}
@@ -182,7 +188,7 @@ export default function CookieBanner() {
                                 className="sr-only peer"
                                 aria-label="Permitir cookies de marketing"
                               />
-                              <div className="w-9 h-5 bg-[#E7E1DA] dark:bg-muted peer-focus:outline-none rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#4A3A30]"></div>
+                              <div className="relative w-9 h-5 bg-[#E7E1DA] dark:bg-muted peer-focus-visible:ring-2 peer-focus-visible:ring-[#4A3A30] peer-focus-visible:ring-offset-2 rounded-full peer peer-checked:after:translate-x-full peer-checked:after:border-white after:content-[''] after:absolute after:top-[2px] after:left-[2px] after:bg-white after:border-gray-300 after:border after:rounded-full after:h-4 after:w-4 after:transition-all peer-checked:bg-[#4A3A30]"></div>
                             </label>
                           </div>
                         </div>
@@ -190,20 +196,11 @@ export default function CookieBanner() {
                     )}
                   </AnimatePresence>
                 </div>
-
-                {/* Close button */}
-                <button
-                  onClick={rejectAll}
-                  className="hidden sm:inline-flex flex-shrink-0 p-1.5 rounded-md hover:bg-[#E7E1DA] dark:hover:bg-muted transition-colors text-[#8D7B6B] hover:text-[#4A3A30] dark:text-muted-foreground"
-                  aria-label="Fechar"
-                >
-                  <X className="w-4 h-4" />
-                </button>
               </div>
 
               {/* Actions */}
               {/* Aceitar e Rejeitar com o mesmo peso (LGPD); "Gerenciar" é um link de texto. */}
-              <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2 mt-2 sm:flex sm:flex-row sm:items-center sm:mt-4 sm:ml-14">
+              <div className="grid grid-cols-[1fr_1fr_auto] items-center gap-2 mt-2 sm:flex sm:flex-row sm:items-center lg:mt-0 lg:shrink-0">
                 <Button
                   onClick={acceptAll}
                   className="text-sm font-medium px-3 sm:px-5 h-11 sm:h-9 bg-[#4A3A30] hover:bg-[#2E2520] text-[#F7F5F2] shadow-none"

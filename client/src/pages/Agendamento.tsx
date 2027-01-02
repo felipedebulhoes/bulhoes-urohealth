@@ -145,7 +145,7 @@ export default function Agendamento() {
       <section className="py-12 bg-[#F8FAFB]">
         <div className="container max-w-4xl">
           <h2 className="text-xl font-bold text-[#1C3D5A] dark:text-foreground mb-2 text-center">Outras formas de agendar</h2>
-          <p className="text-sm text-[#64748B] mb-6 text-center">Contato apenas por WhatsApp ou agendamento pelo Doctoralia.</p>
+          <p className="text-sm text-[#64748B] mb-6 text-center">Por mensagem no WhatsApp ou pela Doctoralia. Você também pode <Link href="/consulta" className="underline underline-offset-4">ver o valor e reservar pelo site</Link>.</p>
           <div className="grid sm:grid-cols-2 gap-4">
             <a
               href="https://www.doctoralia.com.br/perfil/felipe-de-bulhoes?utm_source=site&utm_medium=page&utm_campaign=agendamento_outras"

@@ -48,7 +48,7 @@ export default function WhatsAppButton({ message, source }: WhatsAppButtonProps 
       initial={shouldReduceMotion ? false : { opacity: 0, y: 12 }}
       animate={{ opacity: 1, y: 0 }}
       transition={shouldReduceMotion ? { duration: 0 } : { delay: 0.45, duration: 0.24, ease: [0.23, 1, 0.32, 1] }}
-      className="whatsapp-floating-cta hidden md:flex fixed bottom-6 right-6 z-50 w-14 h-14 bg-[#147A3F] hover:bg-[#116637] rounded-full items-center justify-center shadow-lg shadow-green-900/30 cursor-pointer focus-visible:outline-none"
+      className="whatsapp-floating-cta hidden md:flex fixed bottom-[calc(1.5rem+var(--cookie-banner-offset,0px))] right-6 z-50 w-14 h-14 bg-[#147A3F] hover:bg-[#116637] rounded-full items-center justify-center shadow-lg shadow-green-900/30 cursor-pointer focus-visible:outline-none"
       aria-label={isOpening ? "Abrindo WhatsApp" : "Contato via WhatsApp"}
     >
       {isOpening ? (

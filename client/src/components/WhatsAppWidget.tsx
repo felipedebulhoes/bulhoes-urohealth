@@ -36,7 +36,7 @@ export default function WhatsAppWidget() {
   };
 
   return (
-    <div className="hidden md:block fixed bottom-6 right-6 z-50">
+    <div className="hidden md:block fixed bottom-[calc(1.5rem+var(--cookie-banner-offset,0px))] right-6 z-50">
       <AnimatePresence>
         {isOpen && (
           <motion.div

@@ -1045,7 +1045,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
     figures: [
       {
         tag: "Figura 1 · Preenchimento Peniano (Corte Transversal)",
-        viewLabel: "Plano Interfascial Seguro",
+        viewLabel: "Plano Interfascial",
         title: "Ácido Hialurônico entre as Fáscias de Dartos e Buck",
         description: (
           <>
@@ -1104,7 +1104,7 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
             {/* Rótulo Superior */}
             <rect x="94" y="10" width="232" height="22" rx="6" fill="#D9C58A" />
             <text x="210" y="24" textAnchor="middle" fill="#221A17" fontSize="9.5" fontWeight="700">
-              Ácido Hialurônico (Plano Subdérmico Seguro)
+              Ácido Hialurônico (Plano Subdérmico)
             </text>
           </svg>
         ),
@@ -1123,8 +1123,8 @@ const ATLAS_BY_SLUG: Record<string, AtlasDefinition> = {
           <>
             O reflexo de retração peniana (frio, estresse, esporte) ocorre pela contração do músculo
             liso superficial (<em>dartos</em>). A{" "}
-            <strong>Toxina Botulínica (Botox Peniano)</strong> relaxa essas fibras, mantendo maior
-            projeção e conforto em repouso.
+            <strong>Toxina Botulínica (Botox Peniano)</strong> relaxa essas fibras e diminui
+            a retração em repouso. Não aumenta o tamanho do pênis.
           </>
         ),
         svg: (

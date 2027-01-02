@@ -9,7 +9,7 @@ import InternalHeader from "@/components/InternalHeader";
 import WhatsAppButton from "./WhatsAppButton";
 import MobileBottomBar from "./MobileBottomBar";
 import { trackEducationalPageView, trackDoctoraliaClick, trackWhatsAppClick } from "@/lib/analytics";
-import { getWhatsAppUrl } from "@/lib/tracking";
+import { getWhatsAppUrl, isIntimateTopic, NEUTRAL_WHATSAPP_MESSAGE } from "@/lib/tracking";
 import { MedicalPageSchema } from "@/components/SchemaMarkup";
 import { useLocation } from "wouter";
 import { getIndexedDocumentMeta } from "@shared/pageMetadata";
@@ -264,7 +264,11 @@ export default function EducationalLayout({
 
       <MobileBottomBar source={pageSlug} />
       <WhatsAppButton
-        message={`Olá! Vi a página sobre ${title} e gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.`}
+        message={
+          isIntimateTopic(pageSlug)
+            ? NEUTRAL_WHATSAPP_MESSAGE
+            : `Olá! Vi a página sobre ${title} e gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.`
+        }
         source={`educational_${pageSlug}`}
       />
     </div>

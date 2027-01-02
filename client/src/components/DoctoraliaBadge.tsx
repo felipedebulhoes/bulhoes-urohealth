@@ -31,69 +31,11 @@ const reviews = [
   },
 ];
 
-const MONTH_NUMBERS: Record<string, string> = {
-  Janeiro: "01",
-  Fevereiro: "02",
-  Março: "03",
-  Abril: "04",
-  Maio: "05",
-  Junho: "06",
-  Julho: "07",
-  Agosto: "08",
-  Setembro: "09",
-  Outubro: "10",
-  Novembro: "11",
-  Dezembro: "12",
-};
-
-/** "Junho 2026" → "2026-06" */
-function toIsoMonth(date: string): string {
-  const [month, year] = date.split(" ");
-  const number = MONTH_NUMBERS[month];
-  return number && year ? `${year}-${number}` : date;
-}
-
-// Dados estruturados das opiniões da Doctoralia. Vieram da antiga seção de depoimentos
-// (retirada em 21/12/2026); as opiniões marcadas são só as que aparecem neste quadro.
-// Só leva o que acrescenta ao Physician do client/index.html (mesmo @id): as opiniões.
-// Sem aggregateRating: ele exige a contagem de avaliações, que envelhece.
-function ReviewSchema() {
-  const schema = {
-    "@context": "https://schema.org",
-    "@type": "Physician",
-    "@id": "https://felipebulhoes.com/#medico",
-    name: "Dr. Felipe de Bulhões Ojeda",
-    review: reviews.map((r) => ({
-      "@type": "Review",
-      author: { "@type": "Person", name: r.name.split(" · ")[0] },
-      datePublished: toIsoMonth(r.date),
-      reviewBody: r.text,
-      reviewRating: {
-        "@type": "Rating",
-        ratingValue: String(r.rating),
-        bestRating: "5",
-        worstRating: "1",
-      },
-      publisher: {
-        "@type": "Organization",
-        name: "Doctoralia",
-        url: "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes",
-      },
-    })),
-  };
-
-  return (
-    <script
-      type="application/ld+json"
-      dangerouslySetInnerHTML={{ __html: JSON.stringify(schema) }}
-    />
-  );
-}
-
+// Sem dados estruturados de avaliação: o Google não mostra estrelas de avaliações que o próprio
+// profissional publica no site dele, e as opiniões sem nota agregada geravam erro no Search Console.
 export default function DoctoraliaBadge() {
   return (
     <section id="avaliacoes" className="editorial-section editorial-reviews">
-      <ReviewSchema />
       {/* id="depoimentos": o endereço antigo /depoimentos redireciona para /#depoimentos. */}
       <div id="depoimentos" className="editorial-wrap editorial-reviews-grid">
         <div className="editorial-reviews-score">

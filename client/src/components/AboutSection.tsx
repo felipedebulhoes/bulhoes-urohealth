@@ -90,7 +90,7 @@ export default function AboutSection() {
           >
             <p className="text-base lg:text-lg text-[#1C3D5A] dark:text-foreground/70 leading-relaxed mb-6">
               Sou o Dr. Felipe de Bulhões, médico especialista em Urologia e Cirurgia Geral.
-              Acredito que a excelência médica exige duas coisas: domínio técnico absoluto e a
+              Acredito que a excelência médica exige duas coisas: preparo técnico e a
               capacidade de ouvir o paciente de verdade.
             </p>
             <p className="text-base lg:text-lg text-[#1C3D5A] dark:text-foreground/70 leading-relaxed mb-6">

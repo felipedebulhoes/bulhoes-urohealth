@@ -195,17 +195,28 @@ export default function Consultorios() {
                       </div>
                     </div>
 
-                    <a
-                      href={`https://wa.me/55${loc.phone.replace(/[^0-9]/g, "")}`}
-                      target="_blank"
-                      rel="noopener noreferrer"
-                      onClick={() => trackWhatsAppClick("consultorios")}
-                      className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
-                    >
-                      <Phone className="w-4 h-4 text-[#B87333] shrink-0" />
-                      <span className="text-sm text-[#1C3D5A] dark:text-foreground/70 font-sans underline decoration-[#C9B6A3] underline-offset-4">WhatsApp {loc.phone} · só mensagens</span>
-                    </a>
-
+                    {loc.slug === "cemed-sao-luiz-campinas" ? (
+                      <a
+                        href="https://www.rededorsaoluiz.com.br/encontre-um-medico/perfil/felipe-de-bulhoes-ojeda"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
+                      >
+                        <Calendar className="w-4 h-4 text-[#B87333] shrink-0" />
+                        <span className="text-sm text-[#1C3D5A] dark:text-foreground/70 font-sans underline decoration-[#C9B6A3] underline-offset-4">Agendar pelo site da Rede D'Or</span>
+                      </a>
+                    ) : (
+                      <a
+                        href={`https://wa.me/55${loc.phone.replace(/[^0-9]/g, "")}`}
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        onClick={() => trackWhatsAppClick("consultorios")}
+                        className="flex items-center gap-2.5 hover:opacity-80 transition-opacity"
+                      >
+                        <Phone className="w-4 h-4 text-[#B87333] shrink-0" />
+                        <span className="text-sm text-[#1C3D5A] dark:text-foreground/70 font-sans underline decoration-[#C9B6A3] underline-offset-4">WhatsApp {loc.phone} · só mensagens</span>
+                      </a>
+                    )}
 
                     <div className="flex items-center gap-2.5">
                       <Clock className="w-4 h-4 text-[#B87333] shrink-0" />

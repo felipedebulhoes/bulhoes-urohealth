@@ -5,7 +5,6 @@ import { getWhatsAppUrl } from "@/lib/tracking";
 
 interface MobileBottomBarProps {
   source?: string;
-  whatsappMessage?: string;
 }
 
 /**
@@ -14,7 +13,7 @@ interface MobileBottomBarProps {
  */
 const BAR_OFFSET_VAR = "--mobile-bottom-bar-offset";
 
-export default function MobileBottomBar({ source = "homepage", whatsappMessage }: MobileBottomBarProps) {
+export default function MobileBottomBar({ source = "homepage" }: MobileBottomBarProps) {
   const [manualHide, setManualHide] = useState(false);
   const [scrollHidden, setScrollHidden] = useState(false);
   const lastScrollY = useRef(0);

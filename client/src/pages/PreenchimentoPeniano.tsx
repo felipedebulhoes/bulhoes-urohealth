@@ -62,7 +62,7 @@ import { getWhatsAppUrl } from "@/lib/tracking";
 const CAMPAIGN_SLUG = "preenchimento-peniano";
 const PAGE_TITLE = "Preenchimento Peniano com Ácido Hialurônico em SP e Campinas | Dr. Felipe de Bulhões";
 const PAGE_DESCRIPTION =
-  "Preenchimento peniano com ácido hialurônico realizado por urologista em São Paulo e Campinas. Procedimento ambulatorial sem cortes, reversível, seguro e com sigilo absoluto.";
+  "Preenchimento peniano com ácido hialurônico realizado por urologista em São Paulo e Campinas. Procedimento ambulatorial, sem cortes, com gel que pode ser dissolvido e sigilo médico.";
 const OG_IMAGE = "https://felipebulhoes.com/manus-storage/og-banner-estetica-intima-marrom-neutro_2f27a7fa.png";
 const PORTRAIT_URL = "/manus-storage/felipe-portrait_0e0693e4_be070ac1.webp";
 
@@ -121,7 +121,7 @@ const stepByStep = [
     title: "Preparo e Anestesia Local em Consultório",
     duration: "10–15 minutos",
     description:
-      "Realizado em ambiente ambulatorial estéril, sem necessidade de internação hospitalar ou cortes. O bloqueio anestésico local na base torna o procedimento praticamente indolor.",
+      "Realizado em ambiente ambulatorial estéril, sem necessidade de internação hospitalar ou cortes. A anestesia local na base controla a dor; o desconforto varia de pessoa para pessoa.",
   },
   {
     step: "03",
@@ -135,21 +135,21 @@ const stepByStep = [
     title: "Moldagem Anatômica de Precisão",
     duration: "Imediato",
     description:
-      "Após a deposição em leque, o urologista realiza a escultura manual do preenchedor para garantir distribuição homogênea, transição suave junto à glande e simetria circunferencial.",
+      "Após a deposição em leque, o urologista modela o preenchedor com as mãos para buscar distribuição homogênea, transição suave junto à glande e simetria circunferencial.",
   },
   {
     step: "05",
-    title: "Alta Imediata e Curativo Compressivo Leve",
+    title: "Alta no Mesmo Dia e Orientações",
     duration: "Mesmo dia",
     description:
-      "O paciente sai caminhando normalmente após o procedimento, com bandagem elástica discreta para estabilizar o gel nos primeiros dias e minimizar o inchaço transitório.",
+      "O paciente sai caminhando normalmente após o procedimento, com as orientações por escrito. O curativo leve, quando indicado, e a massagem de modelagem suave são definidos pelo médico para cada caso.",
   },
   {
     step: "06",
     title: "Revisão Médica e Acompanhamento",
     duration: "14 e 30 dias",
     description:
-      "Retorno programado para avaliar a acomodação tecidual, orientar eventuais massagens de modelagem e planejar, se desejado pelo paciente, sessões complementares progressivas.",
+      "Retorno programado para avaliar a acomodação tecidual, ajustar a massagem de modelagem (em geral, por cerca de um mês, conforme o caso) e planejar, se desejado pelo paciente, sessões complementares progressivas.",
   },
 ];
 
@@ -166,7 +166,7 @@ const faqItems: Array<{
     category: "resultados",
     question: "Quanto aumenta a circunferência (espessura) com o ácido hialurônico?",
     answer:
-      "O ganho depende da anatomia inicial, da elasticidade da pele e do volume de ácido hialurônico indicado na avaliação médica. Estudos clínicos publicados (como séries avaliadas na AUANews e PRS Global Open) descrevem aumentos médios de 1,5 cm a 2,5 cm de circunferência, com variação entre os pacientes e sem garantia de resultado, muitas vezes construído de maneira gradual para priorizar a simetria e a naturalidade.",
+      "O ganho depende da anatomia inicial, da elasticidade da pele e do volume de ácido hialurônico indicado na avaliação médica. Estudos clínicos publicados (Boiko 2023; Ahn 2021) descrevem aumentos médios de 1,5 a 2,3 cm de circunferência, com variação entre os pacientes e sem garantia de resultado, muitas vezes construído de maneira gradual para priorizar a simetria e a naturalidade.",
   },
   {
     id: "faq-comprimento",
@@ -187,7 +187,7 @@ const faqItems: Array<{
     category: "procedimento",
     question: "O procedimento dói? Precisa de internação ou centro cirúrgico?",
     answer:
-      "Não requer internação nem cortes. É realizado no próprio consultório médico sob anestesia local (creme anestésico prévio seguido de bloqueio anestésico local na base). Após o bloqueio, o paciente sente apenas a manipulação tátil, sem dor aguda. Todo o processo leva cerca de 30 a 45 minutos.",
+      "Não requer internação nem cortes. É realizado no próprio consultório médico sob anestesia local (creme anestésico prévio seguido de bloqueio anestésico local na base). Após o bloqueio, em geral o paciente sente apenas o toque; o desconforto varia de pessoa para pessoa. Todo o processo leva cerca de 30 a 45 minutos.",
   },
   {
     id: "faq-erecao",
@@ -239,7 +239,7 @@ const discreetMessageOptions: Record<
   }
 > = {
   discreta: {
-    label: "100% Discreta (Código Reservado)",
+    label: "Discreta (Código Reservado)",
     badge: "Mais discreta",
     description:
       "Não menciona o nome do procedimento na conversa inicial. Ideal para total privacidade na tela do celular e na recepção.",
@@ -643,7 +643,7 @@ export default function PreenchimentoPeniano() {
                     <li className="flex items-start gap-3">
                       <CheckCircle2 className="w-4 h-4 text-[#C9B6A3] mt-1 shrink-0" />
                       <div>
-                        <strong className="text-white block">Plano Anatômico Seguro</strong>
+                        <strong className="text-white block">Plano Anatômico Superficial</strong>
                         <span className="text-white/75 text-xs leading-relaxed">
                           Aplicação entre as fáscias de Dartos e Buck com microcânula romba, longe
                           dos corpos cavernosos e do feixe vasculonervoso dorsal.
@@ -657,7 +657,7 @@ export default function PreenchimentoPeniano() {
                           Aumento de circunferência (flácido e ereto)
                         </strong>
                         <span className="text-white/75 text-xs leading-relaxed">
-                          Aumento imediato de circunferência e menor retração no estado flácido,
+                          Aumento de circunferência e menor retração no estado flácido,
                           respeitando a proporção e elasticidade individual.
                         </span>
                       </div>
@@ -1005,7 +1005,7 @@ export default function PreenchimentoPeniano() {
                     <p className="text-sm text-[#334155] leading-relaxed">
                       O protocolo prioriza uma distribuição uniforme ao longo da haste peniana,
                       permitindo avaliação precisa em 14–30 dias e, quando desejado, sessões
-                      complementares para atingir o calibre almejado com total simetria.
+                      complementares para buscar mais circunferência, dentro do limite de cada anatomia.
                     </p>
                   </div>
                   <div className="mt-6 pt-4 border-t border-[#2E2520]/10 text-xs text-[#64748B]">
@@ -1053,7 +1053,7 @@ export default function PreenchimentoPeniano() {
                         <span className="text-xs text-white/65">Visão em Camadas</span>
                       </div>
                       <h4 className="text-base sm:text-lg font-serif text-white mb-2">
-                        Plano Interfascial Seguro (Entre Dartos e Buck)
+                        Plano Interfascial (Entre Dartos e Buck)
                       </h4>
                       <p className="text-xs text-white/75 leading-relaxed mb-4">
                         O ácido hialurônico (em dourado) forma um manto uniforme na camada superficial,
@@ -1258,7 +1258,7 @@ export default function PreenchimentoPeniano() {
                             fontSize="10"
                             fontWeight="700"
                           >
-                            Ácido Hialurônico (Plano Seguro)
+                            Ácido Hialurônico (Plano Superficial)
                           </text>
 
                           {/* Rótulo Esquerda Superior: Pele + Fáscia de Dartos */}
@@ -1933,7 +1933,7 @@ export default function PreenchimentoPeniano() {
                     {
                       period: "Primeiras 48h",
                       title: "Retorno à rotina leve",
-                      desc: "Retorno imediato ao trabalho administrativo. Manter curativo compressivo leve conforme orientação.",
+                      desc: "Retorno imediato ao trabalho administrativo. Curativo e massagem de modelagem suave conforme a orientação do médico.",
                     },
                     {
                       period: "Dias 3 a 7",
@@ -2171,7 +2171,7 @@ export default function PreenchimentoPeniano() {
                 </div>
               </motion.div>
 
-              {/* Grid Duplo: Garantia de Sigilo em 4 Camadas + Fluxo Paciente de Fora */}
+              {/* Grid Duplo: Sigilo em 4 Camadas + Fluxo Paciente de Fora */}
               <div className="grid lg:grid-cols-2 gap-8 items-stretch">
                 {/* Card 1: Protocolo de Privacidade em 4 Camadas */}
                 <motion.div
@@ -2192,7 +2192,7 @@ export default function PreenchimentoPeniano() {
                           Privacidade Médica Estruturada
                         </span>
                         <h3 className="text-xl font-serif text-[#2E2520] dark:text-foreground">
-                          Garantia de Sigilo em 4 Camadas
+                          Sigilo em 4 Camadas
                         </h3>
                       </div>
                     </div>
@@ -2220,7 +2220,7 @@ export default function PreenchimentoPeniano() {
                         {
                           step: "4",
                           title: "Prontuário Criptografado (CFM & LGPD)",
-                          desc: "Seus dados clínicos são protegidos por sigilo médico legal absoluto, sem fotos de divulgação.",
+                          desc: "Seus dados clínicos são protegidos por sigilo médico, sem fotos de divulgação.",
                         },
                       ].map((layer) => (
                         <div key={layer.step} className="flex items-start gap-3">

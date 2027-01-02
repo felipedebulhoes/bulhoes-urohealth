@@ -625,6 +625,16 @@ export function initGlobalContactListener(): void {
 // ===== WHATSAPP PARAMETRIZADO =====
 
 /**
+ * Assunto íntimo: a mensagem pronta não diz o motivo. Quem atende sabe pelo código "(Ref: AR-xx)".
+ */
+export const NEUTRAL_WHATSAPP_MESSAGE =
+  "Olá! Gostaria de agendar uma consulta particular com o Dr. Felipe de Bulhões.";
+
+/** Páginas educativas de assunto íntimo: o botão flutuante não cita o nome da página. */
+export const isIntimateTopic = (page: string) =>
+  /engrossamento-peniano|disfuncao-eretil|peyronie|protese-peniana|procedimentos-andrologicos|hipogonadismo|infertilidade/.test(page);
+
+/**
  * Gera URL do WhatsApp com mensagem personalizada por página/campanha.
  * Inclui UTM/gclid tracking na mensagem quando disponível.
  */
@@ -641,10 +651,10 @@ export function getWhatsAppUrl(options: {
     "vasectomia-sem-bisturi": "Olá! Gostaria de agendar uma consulta sobre vasectomia sem bisturi com o Dr. Felipe de Bulhões.",
     "andrologia": "Olá! Gostaria de agendar uma consulta de andrologia com o Dr. Felipe de Bulhões.",
     "andrologia-performance-masculina": "Olá! Gostaria de agendar uma consulta sobre saúde e performance masculina com o Dr. Felipe de Bulhões.",
-    "estetica-intima": "Olá! Gostaria de agendar uma consulta sobre estética íntima masculina com o Dr. Felipe de Bulhões.",
-    "estetica-intima-masculina": "Olá! Gostaria de agendar uma consulta sobre estética íntima masculina com o Dr. Felipe de Bulhões.",
-    "preenchimento-peniano": "Olá! Vi a página sobre preenchimento peniano com ácido hialurônico e gostaria de agendar uma avaliação com o Dr. Felipe de Bulhões.",
-    "engrossamento-peniano": "Olá! Vi a página sobre preenchimento peniano com ácido hialurônico e gostaria de agendar uma avaliação com o Dr. Felipe de Bulhões.",
+    "estetica-intima": NEUTRAL_WHATSAPP_MESSAGE,
+    "estetica-intima-masculina": NEUTRAL_WHATSAPP_MESSAGE,
+    "preenchimento-peniano": NEUTRAL_WHATSAPP_MESSAGE,
+    "engrossamento-peniano": NEUTRAL_WHATSAPP_MESSAGE,
     "campinas": "Olá! Gostaria de agendar uma consulta com o Dr. Felipe de Bulhões em Campinas.",
     "homepage": "Olá! Gostaria de agendar uma consulta com o Dr. Felipe de Bulhões.",
     "guia-glp1": "Olá! Gostaria de agendar uma consulta sobre canetas GLP-1 e saúde masculina com o Dr. Felipe de Bulhões.",

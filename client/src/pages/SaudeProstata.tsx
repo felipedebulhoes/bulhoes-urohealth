@@ -70,7 +70,7 @@ const config: AreaLandingPageConfig = {
     eyebrow: "Fisiologia e Precisão Terapêutica",
     title: "Como cuidamos da saúde da próstata em cada fase da vida?",
     intro:
-      "A partir dos 40–45 anos, a próstata passa por transformações naturais que exigem acompanhamento especializado: tanto o rastreio preventivo assintomático quanto o tratamento da obstrução urinária causada pela Hiperplasia Prostática Benigna (HPB).",
+      "A partir dos 45 a 50 anos, a próstata passa por transformações naturais que exigem acompanhamento especializado: tanto o rastreio preventivo assintomático quanto o tratamento da obstrução urinária causada pela Hiperplasia Prostática Benigna (HPB).",
     cards: [
       {
         title: "Check-up Prostático Moderno e Estratificado",
@@ -218,7 +218,7 @@ const config: AreaLandingPageConfig = {
       "Identificar precocemente os sintomas obstrutivos ou realizar o check-up no momento recomendado pelas sociedades médicas evita complicações na bexiga e nos rins.",
     indicationsTitle: "Principais Indicações de Consulta",
     indications: [
-      "Homens a partir de 45 anos (ou 40 anos se houver histórico familiar de câncer de próstata ou ascendência negra)",
+      "Homens a partir de 50 anos (ou 45 anos se houver histórico familiar de câncer de próstata ou ascendência negra)",
       "Jato urinário fraco, lento, espalhado ou que interrompe e recomeça",
       "Necessidade de levantar 2 ou mais vezes à noite para urinar (noctúria), prejudicando o sono",
       "Sensação de que a bexiga não esvaziou totalmente após urinar ou necessidade de fazer força",

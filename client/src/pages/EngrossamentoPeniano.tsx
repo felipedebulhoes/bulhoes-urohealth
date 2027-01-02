@@ -38,7 +38,7 @@ export default function EngrossamentoPeniano() {
     {
       question: "Qual é a diferença entre ácido hialurônico e outros preenchimentos?",
       answer:
-        "O ácido hialurônico (AH) é reversível, biodegradável e tem excelente perfil de segurança. Diferentemente de preenchimentos permanentes como PMMA (polimetilmetacrilato), que foram banidos em vários países devido a complicações, o AH é reabsorvido naturalmente pelo corpo ao longo de 1 a 2 anos, em média. Isso permite ajustes ou reversão se necessário.",
+        "O ácido hialurônico (AH) é biodegradável e pode ser dissolvido com hialuronidase. Diferentemente de preenchimentos permanentes como PMMA (polimetilmetacrilato), que foram banidos em vários países devido a complicações, o AH é reabsorvido naturalmente pelo corpo ao longo de 1 a 2 anos, em média. Isso permite ajustes ou reversão se necessário.",
     },
     {
       question: "Quanto tempo dura o resultado?",
@@ -168,7 +168,7 @@ export default function EngrossamentoPeniano() {
             </CardHeader>
             <CardContent className="px-0 space-y-4 text-left">
               <p>
-                O engrossamento peniano com ácido hialurônico (AH) é um procedimento minimamente invasivo que surgiu como alternativa segura e reversível para homens que desejam aumentar a circunferência peniana. Diferentemente de técnicas cirúrgicas tradicionais, que envolvem enxertos de pele ou transferência de gordura com riscos significativos, o <Link href="/preenchimento-peniano" className="underline hover:text-[#B87333]">preenchimento peniano com AH</Link> oferece recuperação rápida, resultados previsíveis e possibilidade de reversão.
+                O engrossamento peniano com ácido hialurônico (AH) é um procedimento minimamente invasivo que surgiu como alternativa reversível para homens que desejam aumentar a circunferência peniana. Diferentemente de técnicas cirúrgicas tradicionais, que envolvem enxertos de pele ou transferência de gordura com riscos significativos, o <Link href="/preenchimento-peniano" className="underline hover:text-[#B87333]">preenchimento peniano com AH</Link> permite voltar logo à rotina e pode ser revertido. O resultado varia conforme a anatomia e o produto.
               </p>
               <p>
                 A demanda por procedimentos de aumento peniano tem crescido, impulsionada por pressões sociais, padrões estéticos em evolução e maior conscientização sobre tratamentos disponíveis. A insatisfação com o tamanho do pênis pode afetar a autoconfiança, a vida sexual e a qualidade de vida, mesmo quando as medidas estão dentro do normal.
@@ -237,10 +237,10 @@ export default function EngrossamentoPeniano() {
                 </li>
               </ul>
               <p>
-                O ácido hialurônico é injetado no plano entre a fáscia de Dartos e a fáscia de Buck, evitando estruturas críticas. A técnica utiliza cânula de 22G com guia ultrassonográfica para garantir colocação precisa. Duas pontas de entrada são criadas na base do pênis (posições 10h e 2h), permitindo distribuição uniforme do preenchimento através de técnica de leque.
+                O ácido hialurônico é injetado no plano entre a fáscia de Dartos e a fáscia de Buck, evitando estruturas críticas. O Dr. Felipe de Bulhões usa cânula e ultrassom para avaliar o plano onde o gel é colocado. Duas pontas de entrada são criadas na base do pênis (posições 10h e 2h), permitindo distribuição uniforme do preenchimento através de técnica de leque.
               </p>
               <p>
-                Após a injeção, moldagem manual é realizada para otimizar contorno e distribuição. Protocolos pós-procedimento padronizados (como o PhalloFILL) incluem uso de roupa de compressão especial para minimizar edema e garantir resultados naturais.
+                Após a injeção, o médico modela o gel com as mãos para distribuir o produto. Depois, orienta uma massagem de modelagem suave, em geral por cerca de um mês. O tempo e a forma variam de paciente para paciente.
               </p>
             </CardContent>
           </Card>
@@ -328,7 +328,7 @@ export default function EngrossamentoPeniano() {
                 <strong>Importante:</strong> as taxas variam bastante de um estudo para outro, conforme a técnica, o volume e o tempo de acompanhamento. Os problemas mais descritos com o ácido hialurônico são deslocamento do produto, nódulos e infecção, e o tratamento inclui massagem, compressas, antibiótico quando há infecção e hialuronidase, a enzima que dissolve o preenchimento (Pignanelli 2025).
               </p>
               <p>
-                Diferentemente de preenchimentos permanentes como PMMA, que foram banidos em vários países, o AH oferece biocompatibilidade superior, risco mínimo de reações inflamatórias crônicas e possibilidade de ajuste ou remoção.
+                Diferentemente de preenchimentos permanentes como PMMA, que foram banidos em vários países, o AH oferece biocompatibilidade superior, menor risco de reações inflamatórias crônicas e possibilidade de ajuste ou remoção.
               </p>
             </CardContent>
           </Card>
@@ -354,8 +354,8 @@ export default function EngrossamentoPeniano() {
                 <div className="flex gap-3">
                   <span className={ICON_BOX} aria-hidden="true"><Check className="w-3.5 h-3.5" style={{ color: "#B7C0A1" }} /></span>
                   <div>
-                    <p className="font-semibold">Seguro</p>
-                    <p className="text-sm text-gray-600 dark:text-gray-400">Perfil de complicações muito baixo</p>
+                    <p className="font-semibold">Eventos graves foram raros nos estudos</p>
+                    <p className="text-sm text-gray-600 dark:text-gray-400">Inchaço, nódulo e deslocamento do produto podem acontecer</p>
                   </div>
                 </div>
                 <div className="flex gap-3">
@@ -522,7 +522,7 @@ export default function EngrossamentoPeniano() {
                 <div className="border-l border-[#C9B6A3] pl-4">
                   <h4 className="font-semibold mb-2">4. Injeção de Ácido Hialurônico</h4>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Injeção de 4-5 mL de AH através de cânula de 22G em dois pontos de entrada (10h e 2h). Técnica de leque para distribuição uniforme. Guia ultrassonográfica para colocação precisa entre fáscias.
+                    Aplicação do ácido hialurônico por cânula, em dois pontos de entrada (10h e 2h), com técnica de leque e ultrassom para avaliar o plano entre as fáscias. O volume é definido na avaliação.
                   </p>
                 </div>
                 <div className="border-l border-[#C9B6A3] pl-4">
@@ -534,7 +534,7 @@ export default function EngrossamentoPeniano() {
                 <div className="border-l border-[#C9B6A3] pl-4">
                   <h4 className="font-semibold mb-2">6. Protocolo Pós-Procedimento</h4>
                   <p className="text-sm text-gray-600 dark:text-gray-400">
-                    Uso de roupa de compressão especial por 7 dias. Monitoramento de edema e complicações. Seguimento em 2 semanas e 1 mês.
+                    Massagem de modelagem suave, orientada pelo médico, em geral por cerca de um mês. Monitoramento de edema e complicações. Seguimento em 2 semanas e 1 mês.
                   </p>
                 </div>
               </div>
@@ -561,7 +561,7 @@ export default function EngrossamentoPeniano() {
                     Recomendações
                   </h4>
                   <ul className="space-y-2 text-sm">
-                    <li>• Usar roupa de compressão por 7 dias</li>
+                    <li>• Fazer a massagem de modelagem suave como o médico orientou, em geral por cerca de um mês</li>
                     <li>• Aplicar gelo nos primeiros 2-3 dias</li>
                     <li>• Manter higiene adequada</li>
                     <li>• Monitorar sinais de infecção</li>
@@ -579,7 +579,7 @@ export default function EngrossamentoPeniano() {
                     <li>• Atividade física intensa por 7 dias</li>
                     <li>• Banhos quentes nos primeiros 3 dias</li>
                     <li>• Uso de sauna ou piscina por 1 semana</li>
-                    <li>• Manipulação excessiva da área</li>
+                    <li>• Manipular a área além da massagem orientada</li>
                     <li>• Dispositivos de vácuo por 2 semanas</li>
                   </ul>
                 </div>

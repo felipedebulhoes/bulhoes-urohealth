@@ -215,7 +215,7 @@ const faqItems: Array<{
     category: "recuperacao",
     question: "Quanto tempo depois posso voltar a trabalhar, treinar e ter relações?",
     answer:
-      "Atividades cotidianas e trabalho de escritório podem ser retomados no mesmo dia ou no dia seguinte. Exercícios físicos moderados são liberados após 3 a 5 dias, e atividades intensas após 7 dias. Para relações sexuais, recomenda-se aguardar 4 semanas para garantir a completa estabilização do gel no plano anatômico.",
+      "Atividades cotidianas e trabalho de escritório podem ser retomados no mesmo dia ou no dia seguinte. Exercícios físicos moderados são liberados após 3 a 5 dias, e atividades intensas após 7 dias. Para relações sexuais, recomenda-se aguardar 4 semanas, para o gel se acomodar no plano anatômico.",
   },
   {
     id: "faq-valores",

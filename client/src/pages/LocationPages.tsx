@@ -409,15 +409,17 @@ function LocationPage({ slug }: { slug: string }) {
                   <Calendar className="w-4 h-4" />
                   {loc.bookingLabel || "Agendar Consulta"}
                 </a>
-                <a
-                  href={getWhatsAppUrl({ page: "local" })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full border border-[#8D7B6B] text-[#4A3A30] dark:text-[#C9B6A3] hover:bg-[#2E2520]/5 py-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2"
-                >
-                  <Phone className="w-4 h-4" />
-                  WhatsApp {loc.whatsapp ? loc.whatsapp : "(11) 98112-4455"}
-                </a>
+                {!bookingOnly && (
+                  <a
+                    href={getWhatsAppUrl({ page: "local" })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full border border-[#8D7B6B] text-[#4A3A30] dark:text-[#C9B6A3] hover:bg-[#2E2520]/5 py-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-4 h-4" />
+                    WhatsApp {loc.whatsapp ? loc.whatsapp : "(11) 98112-4455"}
+                  </a>
+                )}
               </div>
             </div>
           </div>

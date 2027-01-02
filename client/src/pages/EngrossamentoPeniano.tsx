@@ -174,7 +174,7 @@ export default function EngrossamentoPeniano() {
                 A demanda por procedimentos de aumento peniano tem crescido, impulsionada por pressões sociais, padrões estéticos em evolução e maior conscientização sobre tratamentos disponíveis. A insatisfação com o tamanho do pênis pode afetar a autoconfiança, a vida sexual e a qualidade de vida, mesmo quando as medidas estão dentro do normal.
               </p>
               <p>
-                Sociedades científicas como a Sexual Medicine Society of North America (SMSNA) e a European Association of Urology (EAU) reconhecem o ácido hialurônico como opção segura e eficaz quando aplicado por profissionais qualificados com protocolos adequados.
+                Os estudos com ácido hialurônico no pênis ainda reúnem poucos pacientes e têm acompanhamento curto. Por isso a indicação é individual, feita depois do exame e de uma conversa sobre benefícios, riscos e limites.
               </p>
             </CardContent>
           </Card>

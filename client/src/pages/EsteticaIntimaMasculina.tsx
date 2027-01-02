@@ -50,7 +50,7 @@ const config: AreaLandingPageConfig = {
     {
       icon: UserCheck,
       title: "Protocolos Reversíveis",
-      desc: "Ácido Hialurônico e Toxina Botulínica seguros, sem uso de PMMA",
+      desc: "Ácido hialurônico e toxina botulínica, sem uso de PMMA",
     },
   ],
   synthesisCard: {
@@ -302,7 +302,7 @@ const config: AreaLandingPageConfig = {
     question2Label: "Sua Prioridade",
     question2Prompt: "O que é mais importante para você no atendimento?",
     question2Options: [
-      { id: "sigilo_total", label: "Discrição absoluta desde o agendamento até a consulta" },
+      { id: "sigilo_total", label: "Discrição desde o agendamento até a consulta" },
       { id: "naturalidade", label: "Resultado natural ao toque e segurança anatômica" },
       { id: "recuperacao_rapida", label: "Procedimento sem afastamento prolongado do trabalho" },
     ],

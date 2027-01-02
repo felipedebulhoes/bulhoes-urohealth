@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { withTopicRef } from "../shared/topicCodes";
-import { originCode, originFromUrl, referrerHostOf, viaText } from "../shared/trafficOrigin";
+import { originCode, originForPage, originFromUrl, referrerHostOf, viaText } from "../shared/trafficOrigin";
 
 describe("origem da visita no código do WhatsApp", () => {
   it.each([
@@ -42,6 +42,15 @@ describe("origem da visita no código do WhatsApp", () => {
     expect(viaText(originFromUrl("?utm_source=instagram&utm_medium=bio&utm_campaign=preenchimento&utm_content=reel-mitos")))
       .toBe("instagram/bio/preenchimento/reel-mitos");
     expect(viaText(originFromUrl("", "https://l.instagram.com/"))).toBe("instagram");
+  });
+
+  it("marca IG-GUIA só para quem veio do Instagram e está no guia do preenchimento", () => {
+    expect(originForPage("IG-BIO", "/preenchimento-peniano")).toBe("IG-GUIA");
+    expect(originForPage("IG-BIO", "/preenchimento-peniano/")).toBe("IG-GUIA");
+    expect(originForPage("IG-BIO", "/preenchimento-peniano-sao-paulo")).toBe("IG-BIO");
+    expect(originForPage("IG-BIO", "/vasectomia-sem-bisturi")).toBe("IG-BIO");
+    expect(originForPage("GOOGLE", "/preenchimento-peniano")).toBe("GOOGLE");
+    expect(originForPage("META-ANUNCIO", "/preenchimento-peniano")).toBe("META-ANUNCIO");
   });
 
   it("encaixa a origem no código do assunto", () => {

@@ -33,6 +33,7 @@ O código pode vir com uma segunda parte, por exemplo **(Ref: AR-04 · IG-BIO)**
 |---|---|
 | IG-BIO | Link da bio do Instagram |
 | IG-LINK | Linktree do Instagram |
+| IG-GUIA | Veio do Instagram e chamou pela página do guia do preenchimento (vem sempre com AR-01) |
 | META-ANUNCIO | Anúncio do Instagram ou do Facebook que leva ao site |
 | GOOGLE | Pesquisa no Google |
 | GOOGLE-ADS | Anúncio do Google |

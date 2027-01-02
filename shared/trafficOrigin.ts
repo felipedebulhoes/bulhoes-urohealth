@@ -12,6 +12,7 @@
 export const ORIGIN_CODES = [
   "IG-BIO",
   "IG-LINK",
+  "IG-GUIA",
   "META-ANUNCIO",
   "GOOGLE",
   "GOOGLE-ADS",
@@ -108,6 +109,17 @@ export function originCode(origin: TrafficOrigin | null | undefined): OriginCode
   if (origin.metaAd && !s) return "META-ANUNCIO";
   if (s === "google" || (!s && r === "google")) return "GOOGLE";
   return "SITE";
+}
+
+/** Página do guia do preenchimento, primeiro link da bio do Instagram desde 01/01/2027. */
+const GUIDE_PATH = "/preenchimento-peniano";
+
+/**
+ * Quem veio da bio do Instagram e chama a partir do guia recebe IG-GUIA no lugar de IG-BIO.
+ * As outras origens (Google, anúncio, etc.) não mudam, para não perder de onde a pessoa veio.
+ */
+export function originForPage(code: OriginCode, pathname: string): OriginCode {
+  return code === "IG-BIO" && pathname.replace(/\/+$/, "") === GUIDE_PATH ? "IG-GUIA" : code;
 }
 
 /** Texto da linha "[via: …]": etiquetas do link, ou só o nome do lugar de origem. */

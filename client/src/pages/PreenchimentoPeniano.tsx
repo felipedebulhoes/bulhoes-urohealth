@@ -2314,6 +2314,15 @@ export default function PreenchimentoPeniano() {
 
           </div>
 
+          {/* Chamada do meio: fica fora das seções recolhidas, sempre visível. */}
+          <div className="pt-10" data-cta="guia-meio">
+            <InlineConsultCTA
+              title="Ficou com alguma dúvida? Fale com a equipe."
+              href={whatsappSpUrl}
+              onClick={() => handleWhatsAppConversion("inline_meio")}
+            />
+          </div>
+
           {/* 6. FAQ INTERATIVO COM FILTROS + REFERÊNCIAS */}
           <section id="duvidas-frequentes" className="py-16 lg:py-24 scroll-mt-20">
             <div className="container max-w-4xl">

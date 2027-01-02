@@ -15,6 +15,7 @@ import { withTopicRef } from "@shared/topicCodes";
 import {
   cleanTag,
   originCode,
+  originForPage,
   originFromUrl,
   referrerName,
   sameOrigin,
@@ -289,7 +290,8 @@ export function currentOriginCode(): OriginCode {
 
 /** withTopicRef com a origem da visita. */
 export function withOriginRef(message: string, paths: string): string {
-  return withTopicRef(message, paths, currentOriginCode());
+  const pathname = typeof window === "undefined" ? "" : window.location.pathname;
+  return withTopicRef(message, paths, originForPage(currentOriginCode(), pathname));
 }
 
 /** Linha "\n[via: …]" com as etiquetas da origem e, se houver, a primeira origem anterior. */

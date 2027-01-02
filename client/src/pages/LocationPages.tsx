@@ -158,6 +158,8 @@ function LocationPage({ slug }: { slug: string }) {
 
   const locSlug = loc.name.toLowerCase().replace(/ /g, "-");
   const telHref = `https://wa.me/55${loc.phone.replace(/\D/g, "")}`;
+  // CEMED é convênio: quem marca é a Rede D'Or, não o WhatsApp da clínica.
+  const bookingOnly = slug === "cemed-sao-luiz-campinas";
   const bookingHref = `${loc.bookingUrl || "https://www.doctoralia.com.br/perfil/felipe-de-bulhoes"}?utm_source=site&utm_medium=location&utm_campaign=${locSlug}`;
 
   return (
@@ -200,9 +202,11 @@ function LocationPage({ slug }: { slug: string }) {
               <a href={loc.mapUrl} target="_blank" rel="noopener noreferrer" className="flex min-h-11 items-center gap-2 hover:text-white transition-colors">
                 <MapPin className="w-4 h-4" /> {loc.address} — {loc.city}
               </a>
-              <a href={telHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick(`location_${locSlug}`)} className="flex min-h-11 items-center gap-2 hover:text-white transition-colors">
-                <Phone className="w-4 h-4" /> WhatsApp {loc.phone}
-              </a>
+              {!bookingOnly && (
+                <a href={telHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick(`location_${locSlug}`)} className="flex min-h-11 items-center gap-2 hover:text-white transition-colors">
+                  <Phone className="w-4 h-4" /> WhatsApp {loc.phone}
+                </a>
+              )}
             </div>
             <div className="mt-7 flex flex-col gap-3 sm:flex-row">
               <a
@@ -215,16 +219,18 @@ function LocationPage({ slug }: { slug: string }) {
                 <Calendar className="w-4 h-4" />
                 {loc.bookingLabel || "Agendar Consulta"}
               </a>
-              <a
-                href={getWhatsAppUrl({ page: `local-${slug}` })}
-                onClick={() => trackWhatsAppClick(`location_hero_${locSlug}`)}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 px-6 font-semibold text-white transition-colors hover:bg-white/10"
-              >
-                <MessageCircle className="w-4 h-4" />
-                Falar no WhatsApp
-              </a>
+              {!bookingOnly && (
+                <a
+                  href={getWhatsAppUrl({ page: `local-${slug}` })}
+                  onClick={() => trackWhatsAppClick(`location_hero_${locSlug}`)}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="inline-flex min-h-12 items-center justify-center gap-2 rounded-lg border border-white/30 px-6 font-semibold text-white transition-colors hover:bg-white/10"
+                >
+                  <MessageCircle className="w-4 h-4" />
+                  Falar no WhatsApp
+                </a>
+              )}
             </div>
           </motion.div>
         </div>
@@ -374,10 +380,12 @@ function LocationPage({ slug }: { slug: string }) {
                     <Phone className="w-5 h-5 text-[#B87333] mt-0.5 shrink-0" />
                     <div>
                       <p className="text-sm font-semibold text-[#1C3D5A] dark:text-foreground mb-1">Contato</p>
-                      <a href={telHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick(`location_sidebar_${locSlug}`)} className="inline-block py-2 text-sm text-[#4A3A30] underline underline-offset-2">
-                        WhatsApp {loc.phone}
-                      </a>
-                      <p className="text-xs text-[#64748B]">Só mensagens, ou agendamento pelo Doctoralia.</p>
+                      {!bookingOnly && (
+                        <a href={telHref} target="_blank" rel="noopener noreferrer" onClick={() => trackWhatsAppClick(`location_sidebar_${locSlug}`)} className="inline-block py-2 text-sm text-[#4A3A30] underline underline-offset-2">
+                          WhatsApp {loc.phone}
+                        </a>
+                      )}
+                      <p className="text-xs text-[#64748B]">{bookingOnly ? "Agendamento pelo site da Rede D'Or." : "Só mensagens, ou agendamento pelo Doctoralia."}</p>
                     </div>
                   </div>
 
@@ -401,15 +409,17 @@ function LocationPage({ slug }: { slug: string }) {
                   <Calendar className="w-4 h-4" />
                   {loc.bookingLabel || "Agendar Consulta"}
                 </a>
-                <a
-                  href={getWhatsAppUrl({ page: "local" })}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="w-full border border-[#8D7B6B] text-[#4A3A30] dark:text-[#C9B6A3] hover:bg-[#2E2520]/5 py-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2"
-                >
-                  <Phone className="w-4 h-4" />
-                  WhatsApp {loc.whatsapp ? loc.whatsapp : "(11) 98112-4455"}
-                </a>
+                {!bookingOnly && (
+                  <a
+                    href={getWhatsAppUrl({ page: "local" })}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="w-full border border-[#8D7B6B] text-[#4A3A30] dark:text-[#C9B6A3] hover:bg-[#2E2520]/5 py-3 rounded-lg text-sm font-semibold transition-colors flex items-center justify-center gap-2"
+                  >
+                    <Phone className="w-4 h-4" />
+                    WhatsApp {loc.whatsapp ? loc.whatsapp : "(11) 98112-4455"}
+                  </a>
+                )}
               </div>
             </div>
           </div>

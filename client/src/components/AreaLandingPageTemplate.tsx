@@ -162,6 +162,8 @@ export interface AreaLandingPageConfig {
     intro: string;
     modernLabel: string;
     conventionalLabel: string;
+    /** Ícone da segunda coluna; use Info quando ela explica, em vez de contrapor. */
+    conventionalIcon?: LucideIcon;
     rows: AreaComparisonRow[];
     /** Parágrafo opcional logo abaixo da tabela. */
     note?: string;
@@ -228,10 +230,14 @@ const RESERVED_REF_CODES: Record<string, string> = {
 };
 
 export default function AreaLandingPageTemplate({ config }: { config: AreaLandingPageConfig }) {
+  const ConventionalIcon = config.comparison?.conventionalIcon ?? XCircle;
   const reservedRef = RESERVED_REF_CODES[config.campaignSlug] ?? "AR-00";
   const [activeCategory, setActiveCategory] = useState<FaqCategoryKey>("todos");
   const [openFaqId, setOpenFaqId] = useState<string | null>(config.faqs[0]?.id ?? null);
-  const [messageMode, setMessageMode] = useState<MessageModeKey>("direta");
+  const [messageMode, setMessageMode] = useState<MessageModeKey>(
+    // Estética íntima começa na mensagem discreta; quem quiser dizer o motivo escolhe no seletor.
+    config.campaignSlug === "estetica-intima-masculina" ? "discreta" : "direta"
+  );
   // Seletor de mensagem do topo: recolhido no celular, sempre aberto no desktop.
   const [selectorOpen, setSelectorOpen] = useState(false);
 
@@ -268,10 +274,10 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
       messageCampinas: `Olá! Já possuo exames e gostaria de agendar uma avaliação sobre ${config.heroTitle} em Campinas com o Dr. Felipe de Bulhões.`,
     },
     discreta: {
-      label: "100% Discreta (Código Reservado)",
-      badge: "Sigilo Total",
+      label: "Discreta (Código Reservado)",
+      badge: "Sigilo médico",
       description:
-        "Não menciona o motivo clínico na conversa inicial. Ideal para total privacidade na tela do celular e na recepção.",
+        "Não menciona o motivo clínico na conversa inicial. Ideal para mais privacidade na tela do celular e na recepção.",
       messageSp:
         `Olá! Gostaria de agendar uma consulta urológica particular com o Dr. Felipe de Bulhões em São Paulo (Ref: Avaliação Reservada ${reservedRef}).`,
       messageCampinas:
@@ -1006,7 +1012,7 @@ export default function AreaLandingPageTemplate({ config }: { config: AreaLandin
                       className="p-5 sm:p-6 align-top bg-[#2E2520]/[0.015] border-t md:border-t-0 md:border-l border-[#2E2520]/10"
                     >
                       <div className="flex items-center gap-2 mb-2">
-                        <XCircle className="w-4 h-4 text-[#4A3A30] shrink-0" />
+                        <ConventionalIcon className="w-4 h-4 text-[#4A3A30] shrink-0" />
                         <span className="text-xs font-bold uppercase tracking-wider text-[#64748B]">
                           {config.comparison.conventionalLabel}
                         </span>

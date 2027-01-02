@@ -97,7 +97,7 @@ export default function InteractiveMap() {
             <h3 className="font-bold text-sm text-[#2E2520] dark:text-foreground mb-1 font-sans">{clinic.name}</h3>
             <p className="text-xs text-[#2E2520] dark:text-foreground/50 font-sans mb-2">{clinic.address}</p>
             <div className="flex items-center justify-between">
-              {clinic.phone && (
+              {clinic.phone && clinic.id !== "cemed-campinas" && (
                 <div className="flex items-center gap-1.5">
                   <Phone className="w-3 h-3 text-[#4A3A30]" />
                   <span className="text-[11px] text-[#2E2520] dark:text-foreground/60 font-sans">WhatsApp {clinic.phone}</span>

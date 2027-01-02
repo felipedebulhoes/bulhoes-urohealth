@@ -157,7 +157,7 @@ export default function Vasectomia() {
 
             <div className="bg-[#FCFAF7] border border-[#E7E1DA] rounded-lg p-4 mt-6">
               <p className="text-sm text-[#2E2520]">
-                <strong>Importante (AUA 2026):</strong> Não existe idade mínima obrigatória para a vasectomia, mas a decisão deve ser tomada com maturidade e sem pressão. Homens jovens (abaixo de 30 anos) e sem filhos devem ser aconselhados sobre a possibilidade de arrependimento futuro.
+                <strong>Importante:</strong> no Brasil, a Lei 14.443/2022 permite a vasectomia a partir dos 21 anos ou para quem tem pelo menos dois filhos vivos, com prazo de 60 dias entre o pedido e a cirurgia. A decisão deve ser tomada com calma e sem pressão. Segundo a AUA (2026), homens com menos de 30 anos e sem filhos devem ser aconselhados sobre a possibilidade de arrependimento futuro.
               </p>
             </div>
           </motion.div>

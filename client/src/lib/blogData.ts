@@ -452,9 +452,9 @@ Ejaculação dolorosa, sangue no esperma (hemospermia), diminuição do volume e
 
 Se o casal está tentando engravidar há mais de 12 meses sem sucesso, o homem deve ser avaliado. O fator masculino está presente em **40-50% dos casos de infertilidade**. O espermograma é o primeiro exame a ser solicitado.
 
-### 10. Idade acima de 40 anos sem acompanhamento
+### 10. Idade de 45 a 50 anos sem acompanhamento
 
-Mesmo sem sintomas, todo homem acima de 40 anos (ou 35 com fatores de risco) deve fazer check-up urológico anual.
+Mesmo sem sintomas, vale conversar com o urologista sobre o check-up da próstata a partir dos 50 anos, ou dos 45 com fatores de risco. A frequência depende de cada caso.
 
 ---
 
@@ -1449,7 +1449,7 @@ A guideline revisou as recomendações para pacientes com resultado de **ASAP** 
 
 ## O que isso significa para você?
 
-Se você é homem e tem **45 anos ou mais** (ou 40 anos com fatores de risco), converse com seu urologista sobre o rastreamento do câncer de próstata ([como é o check-up da próstata](/saude-da-prostata)). Os pontos-chave são:
+Se você é homem e tem **50 anos ou mais** (ou 45 anos com fatores de risco), converse com seu urologista sobre o rastreamento do câncer de próstata ([como é o check-up da próstata](/saude-da-prostata)). Os pontos-chave são:
 
 1. **O PSA é uma ferramenta valiosa** quando usado de forma inteligente e estratificada por risco
 2. **O rastreamento reduz a mortalidade** — o estudo ERSPC demonstrou redução de 20% na mortalidade por câncer de próstata com rastreamento baseado em PSA

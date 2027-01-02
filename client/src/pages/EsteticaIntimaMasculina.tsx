@@ -2,7 +2,7 @@
  * Landing Page: Estética Íntima Masculina e Cirurgia Genital Funcional (/estetica-intima-masculina)
  * Padrão de Conversão inspirado em /preenchimento-peniano
  */
-import { Eye, ShieldCheck, UserCheck } from "lucide-react";
+import { Eye, Info, ShieldCheck, UserCheck } from "lucide-react";
 import AreaLandingPageTemplate, {
   type AreaLandingPageConfig,
 } from "@/components/AreaLandingPageTemplate";
@@ -50,7 +50,7 @@ const config: AreaLandingPageConfig = {
     {
       icon: UserCheck,
       title: "Protocolos Reversíveis",
-      desc: "Ácido Hialurônico e Toxina Botulínica seguros, sem uso de PMMA",
+      desc: "Ácido hialurônico e toxina botulínica, sem uso de PMMA",
     },
   ],
   synthesisCard: {
@@ -63,7 +63,7 @@ const config: AreaLandingPageConfig = {
       },
       {
         title: "Botox Peniano e Escrotal (Toxina Botulínica)",
-        desc: "Relaxamento seletivo da musculatura lisa (fáscia de Dartos e corpos cavernosos) para reduzir a retração peniana no estado flácido, suavizar a bolsa escrotal e favorecer o fluxo sanguíneo.",
+        desc: "Relaxamento seletivo da musculatura lisa (fáscia de Dartos) para reduzir a retração peniana no estado flácido e suavizar a bolsa escrotal.",
       },
       {
         title: "Postectomia Estética, Frenuloplastia e Escrotoplastia",
@@ -84,11 +84,11 @@ const config: AreaLandingPageConfig = {
       {
         title: "Preenchimento com Ácido Hialurônico & Botox Peniano (Sinergia Não Cirúrgica)",
         paragraphs: [
-          "Enquanto o Preenchimento Peniano com Ácido Hialurônico (depositado com microcânula entre as fáscias de Dartos e Buck) promove ganho imediato de circunferência (calibre), o Botox Peniano (Toxina Botulínica Tipo A) atua relaxando as fibras musculares lisas hiperativas da túnica de Dartos.",
-          "Esse relaxamento muscular bloqueia o reflexo adrenérgico de encolhimento acentuado (muito comum no frio, estresse ou prática esportiva), proporcionando maior projeção e relaxamento no estado flácido e na bolsa escrotal (Scrotox), além de poder atuar como adjuvante vascular na qualidade erétil.",
+          "Enquanto o Preenchimento Peniano com Ácido Hialurônico (depositado com microcânula entre as fáscias de Dartos e Buck) aumenta a circunferência, o Botox Peniano (Toxina Botulínica Tipo A) atua relaxando as fibras musculares lisas hiperativas da túnica de Dartos.",
+          "Esse relaxamento muscular bloqueia o reflexo adrenérgico de encolhimento acentuado (muito comum no frio, estresse ou prática esportiva) e relaxa a bolsa escrotal (Scrotox). Ele não aumenta o tamanho do pênis. A aplicação é superficial e não trata a ereção.",
         ],
         footer:
-          "Ambos são realizados em consultório sob anestesia local em 20–40 minutos, de forma isolada ou combinada.",
+          "Os dois são feitos em consultório, isolados ou juntos: o preenchimento leva cerca de 30 a 45 minutos e a toxina, de 15 a 20 minutos.",
       },
       {
         title: "Refinamento Cirúrgico: Postectomia, Escrotoplastia e Peyronie",
@@ -101,7 +101,7 @@ const config: AreaLandingPageConfig = {
     ],
     metrics: [
       {
-        metric: "100% Sigiloso",
+        metric: "Sigilo médico",
         label: "Privacidade no atendimento",
         detail: "Atendimento codificado desde o WhatsApp até a sala médica privada",
       },
@@ -123,46 +123,47 @@ const config: AreaLandingPageConfig = {
     ],
   },
   comparison: {
-    navLabel: "Urologista vs. Clínicas Comerciais",
-    eyebrow: "Critério Médico e Segurança Anatômica",
-    title: "Estética Íntima com Cirurgião Urologista vs. Clínicas Estéticas Não Especializadas",
+    navLabel: "Por que um urologista",
+    eyebrow: "Critério Médico e Anatomia",
+    title: "Por que fazer a avaliação com um urologista?",
     intro:
-      "A região genital masculina possui vascularização e inervação únicas no corpo humano. Veja por que a avaliação com um urologista titular faz toda a diferença:",
-    modernLabel: "Atendimento com Cirurgião Urologista (Dr. Felipe)",
-    conventionalLabel: "Clínicas Comerciais / Procedimentos Sem Base Urológica",
+      "A região genital tem vasos e nervos próprios. Estes são os pontos que o urologista avalia antes de indicar qualquer procedimento:",
+    modernLabel: "O que o urologista avalia",
+    conventionalLabel: "Por que isso importa",
+    conventionalIcon: Info,
     rows: [
       {
-        criterion: "Domínio da Anatomia Profunda e Funcional",
+        criterion: "Anatomia",
         modernApproach:
-          "O urologista conhece milimetricamente as fáscias de Dartos e Buck, os corpos cavernosos, a uretra e o feixe vasculonervoso dorsal.",
+          "As fáscias de Dartos e Buck, os corpos cavernosos, a uretra e o feixe de vasos e nervos do dorso do pênis.",
         conventionalApproach:
-          "Profissionais sem formação cirúrgica urológica não tratam as estruturas profundas nem possíveis variações anatômicas genitais.",
+          "O produto precisa ficar no plano superficial, longe das estruturas da ereção e da sensibilidade.",
       },
       {
-        criterion: "Avaliação Global (Estética + Ereção + Hormônios)",
+        criterion: "Estética, ereção e hormônios",
         modernApproach:
-          "Integra a queixa estética à avaliação da qualidade erétil, presença de placas de Peyronie, fimose ou retração por gordura pubiana.",
+          "A queixa estética junto com a qualidade da ereção, placas de Peyronie, fimose e gordura pubiana.",
         conventionalApproach:
-          "Visão isolada de venda de procedimento, sem diagnosticar condições urológicas associadas.",
+          "Às vezes a queixa tem outra causa, que precisa ser tratada antes ou no lugar do procedimento.",
       },
       {
-        criterion: "Segurança de Materiais (Proibição de PMMA)",
+        criterion: "Material usado",
         modernApproach:
-          "Utiliza exclusivamente ácido hialurônico biocompatível e reversível com hialuronidase para preenchimento peniano.",
+          "Ácido hialurônico, que pode ser dissolvido com hialuronidase.",
         conventionalApproach:
-          "Risco de indicação de preenchedores definitivos (PMMA) ou enxertos que causam nódulos, fibrose e deformidades irreversíveis.",
+          "Produtos definitivos, como o PMMA, podem causar nódulos, fibrose e deformidade de difícil correção.",
       },
       {
-        criterion: "Postura Ética e Expectativas Realistas (CFM)",
+        criterion: "Expectativa",
         modernApproach:
-          "Transparência total sobre ganhos reais, limites anatômicos e contraindicação quando o procedimento não trará benefício ao paciente.",
+          "O que o procedimento pode e não pode mudar, e quando a melhor conduta é não fazer.",
         conventionalApproach:
-          "Promessas irreais de ganho de comprimento em ereção sem respaldo nas sociedades internacionais (EAU / SMSNA / AUA).",
+          "O preenchimento aumenta a espessura. Ele não aumenta o comprimento em ereção.",
       },
     ],
     calloutTitle: "Deseja conversar de forma confidencial sobre o seu caso?",
     calloutDescription:
-      "Use o modo 'Mensagem 100% Discreta' para agendar sua avaliação particular sem mencionar o procedimento na recepção.",
+      "Use o modo 'Mensagem Discreta' para agendar sua avaliação particular sem mencionar o procedimento na recepção.",
   },
   stepByStep: {
     eyebrow: "Jornada Discreta e Individualizada",
@@ -194,9 +195,9 @@ const config: AreaLandingPageConfig = {
       {
         step: "04",
         title: "Execução com Conforto Anestésico",
-        duration: "30 a 60 min",
+        duration: "Conforme o procedimento",
         description:
-          "Procedimentos realizados com bloqueio anestésico local indolor (ou sedação leve em procedimentos cirúrgicos no Day Hospital).",
+          "Anestesia local para controlar a dor, ou sedação leve nos procedimentos cirúrgicos no Day Hospital. O desconforto varia de pessoa para pessoa.",
       },
       {
         step: "05",
@@ -222,7 +223,7 @@ const config: AreaLandingPageConfig = {
     indicationsTitle: "Queixas e Procedimentos que Realizamos",
     indications: [
       "Preenchimento Peniano com Ácido Hialurônico para aumento de circunferência (espessura) e melhor contorno",
-      "Botox Peniano e Escrotal (Toxina Botulínica) para combater a retração peniana acentuada no estado flácido (reflexo de Dartos hiperativo), relaxar a musculatura escrotal e auxiliar o relaxamento sinusoidal",
+      "Botox Peniano e Escrotal (Toxina Botulínica) para combater a retração peniana acentuada no estado flácido (reflexo de Dartos hiperativo) e relaxar a musculatura escrotal",
       "Postectomia Estética (circuncisão) para excesso de pele, fimose, higienização ou revisão de cicatriz anterior irregular",
       "Frenuloplastia para freio bálano-prepucial curto que causa repuxamento, dor ou pequenas fissuras durante a ereção",
       "Escrotoplastia para correção de pele escrotal redundante ou inserção peno-escrotal alta ('webbed penis') e tratamento da Doença de Peyronie",
@@ -274,7 +275,7 @@ const config: AreaLandingPageConfig = {
     },
     {
       myth: "“O Botox Peniano deixa o pênis flácido ou impede a ereção.”",
-      fact: "É exatamente o oposto na fisiologia urológica! A ereção depende do relaxamento da musculatura lisa para que o sangue preencha os corpos cavernosos, enquanto a contração muscular adrenérgica causa a retração (encolhimento). O Botox Peniano relaxa o músculo de Dartos (reduzindo a retração em repouso); nessa aplicação superficial, não age sobre o mecanismo da ereção.",
+      fact: "O botox peniano relaxa o músculo de Dartos, que fica logo abaixo da pele, e reduz a retração em repouso. A aplicação é superficial e não age sobre o mecanismo da ereção.",
     },
   ],
   quiz: {
@@ -301,20 +302,20 @@ const config: AreaLandingPageConfig = {
     question2Label: "Sua Prioridade",
     question2Prompt: "O que é mais importante para você no atendimento?",
     question2Options: [
-      { id: "sigilo_total", label: "Discrição absoluta desde o agendamento até a consulta" },
+      { id: "sigilo_total", label: "Discrição desde o agendamento até a consulta" },
       { id: "naturalidade", label: "Resultado natural ao toque e segurança anatômica" },
       { id: "recuperacao_rapida", label: "Procedimento sem afastamento prolongado do trabalho" },
     ],
   },
   specialistFocusParagraph:
-    "Urologista formado pelo Instituto D'Or de Ensino e Pesquisa (IDOR) e Cirurgião Geral Titular do Colégio Brasileiro de Cirurgiões (TCBC), o Dr. Felipe de Bulhões conduz os procedimentos de estética íntima e reconstrução genital masculina unindo destreza cirúrgica, materiais de excelência e respeito absoluto à privacidade de cada paciente.",
+    "Urologista formado pelo Instituto D'Or de Ensino e Pesquisa (IDOR) e Cirurgião Geral Titular do Colégio Brasileiro de Cirurgiões (TCBC), o Dr. Felipe de Bulhões conduz os procedimentos de estética íntima e reconstrução genital masculina com avaliação individual e respeito à privacidade de cada paciente.",
   faqs: [
     {
       id: "faq-botox-peniano",
       category: "procedimento",
       question: "O que é o Botox Peniano (Toxina Botulínica) e quais são seus benefícios?",
       answer:
-        "O Botox Peniano consiste na aplicação precisa de Toxina Botulínica Tipo A na região genital com duas finalidades principais avaliadas pelo urologista: 1) Estética/Antirretração (aplicação na fáscia muscular de Dartos peniana e/ou escrotal), que relaxa o reflexo de encolhimento no estado flácido causado pelo frio, adrenalina ou exercício físico, deixando o pênis mais projetado e pendular em repouso; e 2) Funcional/Vascular (aplicação intracavernosa em casos selecionados), que promove o relaxamento da musculatura lisa sinusoidal e auxilia o influxo sanguíneo na ereção. É um procedimento rápido de consultório (15–20 min), com efeito médio de 4 a 6 meses, podendo ser associado ao preenchimento com ácido hialurônico.",
+        "É a aplicação superficial de toxina botulínica tipo A na fáscia de Dartos, a camada muscular fina sob a pele do pênis e do escroto. Ela diminui o reflexo de encolhimento no estado flácido, comum no frio e no exercício. Não engrossa o pênis e não trata a ereção. É um uso fora de bula (off-label), indicado caso a caso depois do exame. A aplicação leva de 15 a 20 minutos no consultório, o efeito dura em média de 4 a 6 meses e pode ser associada ao preenchimento com ácido hialurônico.",
     },
     {
       id: "faq-preenchimento-detalhes",
@@ -349,7 +350,7 @@ const config: AreaLandingPageConfig = {
       category: "seguranca",
       question: "Preciso falar na recepção da clínica qual procedimento quero fazer?",
       answer:
-        "Não. Ao iniciar o contato pelo WhatsApp usando o modo '100% Discreta (Código Reservado)', seu agendamento entra no sistema apenas como consulta urológica particular. Na recepção, ninguém perguntará o motivo da sua consulta.",
+        "Não. Ao iniciar o contato pelo WhatsApp usando o modo 'Discreta (Código Reservado)', seu agendamento entra no sistema apenas como consulta urológica particular. Você não precisa dizer o motivo na recepção.",
     },
     {
       id: "faq-botox-engrossa",

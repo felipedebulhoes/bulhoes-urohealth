@@ -86,8 +86,8 @@ export default function MediaSection() {
             Atualização Contínua e Excelência
           </h2>
           <p className="text-slate-600 max-w-2xl mx-auto">
-            Participação ativa em congressos nacionais e internacionais, garantindo que os pacientes recebam
-            tratamento baseado nas mais recentes evidências científicas.
+            Participação ativa em congressos nacionais e internacionais, para manter a conduta alinhada às
+            evidências científicas mais recentes.
           </p>
         </motion.div>
 

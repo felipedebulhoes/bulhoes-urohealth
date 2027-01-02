@@ -2,6 +2,7 @@ import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import { GENERAL_TOPIC, TOPIC_CODES, topicForPath, withTopicRef } from "../shared/topicCodes";
 import { ORIGIN_CODES } from "../shared/trafficOrigin";
+import { getWhatsAppUrl, isIntimateTopic } from "../client/src/lib/tracking";
 
 describe("códigos de assunto do WhatsApp (Ref: AR-xx)", () => {
   it.each([
@@ -61,5 +62,28 @@ describe("códigos de assunto do WhatsApp (Ref: AR-xx)", () => {
     const legenda = readFileSync("brand_kit/LEGENDA-CODIGOS-WHATSAPP.md", "utf8");
     for (const t of [GENERAL_TOPIC, ...TOPIC_CODES]) expect(legenda).toContain(t.code);
     for (const code of ORIGIN_CODES) expect(legenda).toContain(`| ${code} |`);
+  });
+});
+
+describe("mensagem pronta dos assuntos íntimos", () => {
+  it.each(["preenchimento-peniano", "educativo-engrossamento-peniano", "engrossamento-peniano", "estetica-intima-masculina", "consulta"])(
+    "em %s não diz o motivo da consulta",
+    (page) => {
+      const text = new URL(getWhatsAppUrl({ page })).searchParams.get("text") ?? "";
+      expect(text).toContain("Dr. Felipe de Bulhões");
+      expect(text).not.toMatch(/preench|engross|pên|penian|estétic|íntim/i);
+    },
+  );
+
+  it("o botão flutuante das páginas educativas íntimas também é neutro", () => {
+    for (const page of ["educativo-engrossamento-peniano", "educativo-disfuncao-eretil", "educativo-doenca-peyronie", "educativo-protese-peniana"]) {
+      expect(isIntimateTopic(page)).toBe(true);
+    }
+    expect(isIntimateTopic("educativo-calculos-renais")).toBe(false);
+  });
+
+  it("a página de estética íntima começa na mensagem discreta", () => {
+    const area = readFileSync("client/src/components/AreaLandingPageTemplate.tsx", "utf8");
+    expect(area).toMatch(/"estetica-intima-masculina" \? "discreta" : "direta"/);
   });
 });

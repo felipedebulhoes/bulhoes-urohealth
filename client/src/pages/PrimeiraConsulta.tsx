@@ -112,7 +112,7 @@ export default function PrimeiraConsulta() {
               </div>
               <div>
                 <p className="font-serif text-lg font-semibold text-[#1C3D5A] dark:text-foreground mb-2">
-                  Duração média: 30-45 minutos
+                  Duração: cerca de 1 hora
                 </p>
                 <p className="text-sm text-[#1C3D5A] dark:text-foreground/60 leading-relaxed">
                   A primeira consulta urológica é mais longa que as consultas de retorno, pois inclui uma avaliação completa do seu histórico e estado de saúde. Reserve tempo suficiente e chegue 15 minutos antes para preenchimento de cadastro. Em dúvida se é hora de marcar, veja os{" "}
@@ -260,7 +260,7 @@ export default function PrimeiraConsulta() {
               "Dor ou nódulo nos testículos",
               "Infertilidade ou dificuldade para ter filhos",
               "Infecções urinárias de repetição",
-              "Check-up preventivo (a partir dos 40 anos)",
+              "Check-up da próstata (em geral, a partir dos 45 a 50 anos)",
               "Incontinência urinária",
               "Alteração no PSA ou exame de próstata",
             ].map((symptom, i) => (

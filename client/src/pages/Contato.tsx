@@ -275,7 +275,7 @@ export default function Contato() {
                   <Phone className="w-5 h-5 text-[#B87333] mt-0.5 shrink-0" />
                   <div>
                     <p className="font-semibold text-[#1C3D5A] dark:text-foreground">Agendamento</p>
-                    <p>Contato apenas por WhatsApp ou agendamento pelo Doctoralia.</p>
+                    <p>Por mensagem no WhatsApp ou pela Doctoralia. Você também pode <Link href="/consulta" className="underline underline-offset-4">ver o valor e reservar pelo site</Link>.</p>
                   </div>
                 </div>
               </div>

@@ -135,8 +135,14 @@ export default function LocationCardsSection() {
                 <div>
                   <dt>Contato</dt>
                   <dd>
-                    <a href={`https://wa.me/55${digits(loc.phone)}`} target="_blank" rel="noopener noreferrer">WhatsApp {loc.phone}</a>{" "}
-                    ou agendamento pelo Doctoralia
+                    {loc.slug === "cemed-sao-luiz-campinas" ? (
+                      "Agendamento pelo site da Rede D'Or São Luiz"
+                    ) : (
+                      <>
+                        <a href={`https://wa.me/55${digits(loc.phone)}`} target="_blank" rel="noopener noreferrer">WhatsApp {loc.phone}</a>{" "}
+                        ou agendamento pelo Doctoralia
+                      </>
+                    )}
                   </dd>
                 </div>
                 {loc.payment && (

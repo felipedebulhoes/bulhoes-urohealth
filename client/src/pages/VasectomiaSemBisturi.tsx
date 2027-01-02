@@ -152,7 +152,7 @@ const config: AreaLandingPageConfig = {
     eyebrow: "Jornada Simples e Organizada",
     title: "Como funciona o processo da Vasectomia, passo a passo",
     intro:
-      "Organizamos todas as etapas com transparência, cumprindo rigorosamente a legislação brasileira e garantindo seu conforto do início ao fim.",
+      "Organizamos todas as etapas com transparência, cumprindo rigorosamente a legislação brasileira e com atenção ao seu conforto.",
     steps: [
       {
         step: "01",
@@ -258,7 +258,7 @@ const config: AreaLandingPageConfig = {
     },
     {
       myth: "“Os espermatozoides ficam acumulados e causam inchaço ou câncer.”",
-      fact: "O organismo reabsorve naturalmente as células não utilizadas através de macrófagos (assim como faz com milhões de células todos os dias), sem risco algum à saúde ou à próstata.",
+      fact: "O organismo reabsorve naturalmente as células não utilizadas através de macrófagos (assim como faz com milhões de células todos os dias). Os estudos não mostram que a vasectomia cause câncer de próstata.",
     },
   ],
   quiz: {

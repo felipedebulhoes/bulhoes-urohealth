@@ -82,8 +82,9 @@ export default function Consulta() {
   const preEvalUrl = getWhatsAppUrl({
     // O assunto é sempre estética íntima (AR-02), venha a pessoa de onde vier.
     page: "estetica-intima-masculina",
-    customMessage: "Olá! Gostaria de uma conversa inicial com o Dr. Felipe de Bulhões sobre estética íntima.",
+    customMessage: "Olá! Gostaria de uma conversa inicial por vídeo com o Dr. Felipe de Bulhões.",
   });
+  const teamUrl = getWhatsAppUrl({ page: "consulta" });
 
   return (
     <div className="min-h-screen bg-white dark:bg-card">
@@ -264,7 +265,16 @@ export default function Consulta() {
               </details>
             ))}
           </div>
-          <div className="mt-6 text-center">
+          <div className="mt-6 flex flex-col items-center gap-2">
+            <a
+              href={teamUrl}
+              target="_blank"
+              rel="noopener noreferrer"
+              onClick={() => trackWhatsAppClick("consulta_equipe")}
+              className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-[#2E2520] dark:text-foreground underline underline-offset-4"
+            >
+              Falar com a equipe pelo WhatsApp
+            </a>
             <a
               href={preEvalUrl}
               target="_blank"
@@ -273,7 +283,7 @@ export default function Consulta() {
               className="inline-flex min-h-11 items-center justify-center gap-2 text-sm font-semibold text-[#2E2520] dark:text-foreground underline underline-offset-4"
             >
               <CalendarCheck className="h-4 w-4" aria-hidden="true" />
-              Falar com a equipe pelo WhatsApp
+              Estética íntima: pedir a conversa por vídeo
             </a>
           </div>
         </div>

@@ -239,7 +239,7 @@ const CONSULT_FACTS = [
   { icon: Clock, color: "#B7C0A1", text: "Cerca de 1 hora com o Dr. Felipe de Bulhões, sem pressa para ouvir a sua história." },
   { icon: Stethoscope, color: "#AFC1D0", text: "Exame físico quando indicado e explicação clara das opções." },
   { icon: CheckCircle2, color: "#D9C58A", text: "Retorno em até 30 dias incluso, para ver os exames pedidos." },
-  { icon: CreditCard, color: "#D5B18D", text: "R$ 1.000, com sinal de R$ 300 para reservar. Pix ou cartão." },
+  { icon: CreditCard, color: "#D5B18D", text: "R$ 850, com sinal de R$ 300 para reservar. Pix ou cartão." },
 ];
 
 const UROLOGY_FAQ: Faq[] = [
@@ -251,7 +251,7 @@ const UROLOGY_FAQ: Faq[] = [
   {
     question: "Quanto custa a consulta com urologista particular?",
     answer:
-      "A consulta custa R$ 1.000, presencial ou por vídeo. Na presencial, o sinal de R$ 300 reserva o horário e os R$ 700 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso.",
+      "A consulta custa R$ 850, presencial ou por vídeo. Na presencial, o sinal de R$ 300 reserva o horário e os R$ 550 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso.",
   },
   {
     question: "Atende convênio?",
@@ -413,7 +413,7 @@ const FILLER_FAQ: Faq[] = [
   {
     question: "Quanto custa o preenchimento peniano em São Paulo?",
     answer:
-      "O valor do tratamento depende do exame e é informado por escrito na consulta. A consulta presencial custa R$ 1.000.",
+      "O valor do tratamento depende do exame e é informado por escrito na consulta. A consulta presencial custa R$ 850.",
   },
   {
     question: "Onde é feito o preenchimento peniano em São Paulo?",
@@ -729,7 +729,7 @@ const CAMPINAS_UROLOGY_FAQ: Faq[] = [
   {
     question: "Quanto custa a consulta com urologista particular em Campinas?",
     answer:
-      "A consulta custa R$ 1.000, presencial ou por vídeo. Na presencial, o sinal de R$ 300 reserva o horário e os R$ 700 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso.",
+      "A consulta custa R$ 850, presencial ou por vídeo. Na presencial, o sinal de R$ 300 reserva o horário e os R$ 550 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso.",
   },
   {
     question: "Atende convênio em Campinas?",

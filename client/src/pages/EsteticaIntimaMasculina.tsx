@@ -377,7 +377,7 @@ const config: AreaLandingPageConfig = {
       category: "indicacoes",
       question: "Quanto custa o preenchimento ou o botox peniano?",
       answer:
-        "O valor do procedimento depende do que for indicado no exame (quantidade de ácido hialurônico, número de sessões, aplicação de toxina botulínica) e é informado depois da consulta. A consulta particular custa R$ 1.000, presencial ou teleconsulta, com retorno em até 30 dias incluso.",
+        "O valor do procedimento depende do que for indicado no exame (quantidade de ácido hialurônico, número de sessões, aplicação de toxina botulínica) e é informado depois da consulta. A consulta particular custa R$ 850, presencial ou teleconsulta, com retorno em até 30 dias incluso.",
     },
   ],
   references: {

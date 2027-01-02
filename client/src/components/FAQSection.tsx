@@ -40,7 +40,7 @@ const faqs = [
     questions: [
       {
         q: "Qual o valor da consulta?",
-        a: "A consulta particular custa R$ 1.000, presencial ou teleconsulta, com retorno em até 30 dias incluso. A presencial se reserva com sinal de R$ 300, descontado do valor. O pagamento é por Pix ou cartão. Veja os detalhes e reserve em felipebulhoes.com/consulta.",
+        a: "A consulta particular custa R$ 850, presencial ou teleconsulta, com retorno em até 30 dias incluso. A presencial se reserva com sinal de R$ 300, descontado do valor. O pagamento é por Pix ou cartão. Veja os detalhes e reserve em felipebulhoes.com/consulta.",
         link: { href: "/consulta", label: "Ver valor e reservar a consulta" },
       },
       {

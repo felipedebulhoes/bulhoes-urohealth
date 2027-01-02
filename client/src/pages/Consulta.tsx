@@ -55,7 +55,7 @@ const faqs = [
   },
   {
     q: "Como pago o restante da consulta presencial?",
-    a: "Na consulta presencial, os R$ 700 restantes são pagos no dia, por Pix ou cartão. A teleconsulta é paga inteira antes.",
+    a: "Na consulta presencial, os R$ 550 restantes são pagos no dia, por Pix ou cartão. A teleconsulta é paga inteira antes.",
   },
   {
     q: "E se o meu assunto for estética íntima?",
@@ -71,7 +71,7 @@ export default function Consulta() {
   usePageMeta({
     title: "Consulta particular com urologista",
     description:
-      "Valor da consulta com o Dr. Felipe de Bulhões, urologista em São Paulo e Campinas: R$ 1.000, presencial ou teleconsulta. Reserve com sinal de R$ 300.",
+      "Valor da consulta com o Dr. Felipe de Bulhões, urologista em São Paulo e Campinas: R$ 850, presencial ou teleconsulta. Reserve com sinal de R$ 300.",
     canonical: "https://felipebulhoes.com/consulta",
   });
 
@@ -113,7 +113,7 @@ export default function Consulta() {
             </div>
             <h1 className="text-3xl lg:text-5xl text-white leading-tight mb-4">Consulta particular com urologista</h1>
             <p className="text-white/70 text-base lg:text-lg leading-relaxed">
-              A consulta particular com o urologista Dr. Felipe de Bulhões custa R$ 1.000, presencial ou por teleconsulta, e dura cerca de 1 hora. Na presencial, um sinal de R$ 300 reserva o horário e os R$ 700 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso. O atendimento é na CULT Clinic Vila Olímpia, em São Paulo, e no Campinas Day Hospital, em Campinas.
+              A consulta particular com o urologista Dr. Felipe de Bulhões custa R$ 850, presencial ou por teleconsulta, e dura cerca de 1 hora. Na presencial, um sinal de R$ 300 reserva o horário e os R$ 550 restantes são pagos no dia, por Pix ou cartão. O retorno em até 30 dias para ver os exames está incluso. O atendimento é na CULT Clinic Vila Olímpia, em São Paulo, e no Campinas Day Hospital, em Campinas.
             </p>
             <p className="mt-6 text-sm leading-relaxed text-white/75">
               <span className="font-semibold text-white">Dr. Felipe de Bulhões</span> · Urologista
@@ -136,9 +136,9 @@ export default function Consulta() {
                 </div>
                 <h3 className="text-lg font-semibold text-[#2E2520] dark:text-foreground">Consulta presencial</h3>
               </div>
-              <p className="text-3xl font-bold text-[#8B5A2B] font-sans">R$ 1.000</p>
+              <p className="text-3xl font-bold text-[#8B5A2B] font-sans">R$ 850</p>
               <p className="mt-3 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/75">
-                O sinal de R$ 300 reserva o horário e é descontado do valor. No dia, você paga os R$ 700 restantes.
+                O sinal de R$ 300 reserva o horário e é descontado do valor. No dia, você paga os R$ 550 restantes.
               </p>
               <a
                 href={`/pagar/sinal${PAY_QUERY}`}
@@ -157,7 +157,7 @@ export default function Consulta() {
                 </div>
                 <h3 className="text-lg font-semibold text-[#2E2520] dark:text-foreground">Teleconsulta</h3>
               </div>
-              <p className="text-3xl font-bold text-[#8B5A2B] font-sans">R$ 1.000</p>
+              <p className="text-3xl font-bold text-[#8B5A2B] font-sans">R$ 850</p>
               <p className="mt-3 text-sm leading-relaxed text-[#4A3A30] dark:text-foreground/75">
                 Consulta por vídeo, para todo o Brasil. O valor é pago inteiro antes, e o link chega pelo WhatsApp.
               </p>

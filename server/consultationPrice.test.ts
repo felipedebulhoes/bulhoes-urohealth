@@ -25,7 +25,7 @@ const sources = ["client/src", "shared", "client/public/llms.txt", "client/index
 describe("valor da consulta", () => {
   it("não deixa o valor antigo em nenhuma página", () => {
     const old = sources
-      .filter(({ text }) => /R\$\s?(1\.000(?!\.?\d)|700 restantes)/.test(text))
+      .filter(({ text }) => /R\$(\s|&nbsp;)*(1\.?000(?!\.?\d)|700(?![.\d]))|\b1\.000 reais|\bmil reais/i.test(text))
       .map(({ name }) => name);
     expect(old).toEqual([]);
   });

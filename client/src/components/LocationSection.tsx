@@ -196,7 +196,6 @@ export default function LocationSection() {
           </div>
           <div className="text-center md:text-right shrink-0">
             <p className="text-2xl font-bold text-[#D4884A] font-sans">R$ 850</p>
-            <p className="text-xs text-white/40 font-sans mt-1">A partir de</p>
           </div>
           <a
             href="#agendamento"

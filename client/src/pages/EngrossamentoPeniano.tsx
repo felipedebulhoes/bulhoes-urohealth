@@ -88,7 +88,7 @@ export default function EngrossamentoPeniano() {
     {
       question: "Quanto custa o engrossamento peniano?",
       answer:
-        "O valor depende da quantidade de ácido hialurônico e do número de sessões indicados no exame, por isso é informado depois da consulta. A consulta particular com o Dr. Felipe de Bulhões custa R$ 1.000, com retorno em até 30 dias incluso; os detalhes estão em felipebulhoes.com/consulta.",
+        "O valor depende da quantidade de ácido hialurônico e do número de sessões indicados no exame, por isso é informado depois da consulta. A consulta particular com o Dr. Felipe de Bulhões custa R$ 850, com retorno em até 30 dias incluso; os detalhes estão em felipebulhoes.com/consulta.",
     },
     {
       question: "Onde fazer engrossamento peniano em São Paulo e Campinas?",

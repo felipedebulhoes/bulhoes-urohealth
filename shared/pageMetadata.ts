@@ -89,7 +89,7 @@ const ROUTE_METADATA: Record<string, PageMetadata> = {
   "/consulta": {
     title: "Consulta com urologista particular: valor e reserva",
     description:
-      "Consulta particular com urologista em São Paulo e Campinas: R$ 1.000, presencial ou teleconsulta, retorno em até 30 dias incluso. Reserve com sinal de R$ 300.",
+      "Consulta particular com urologista em São Paulo e Campinas: R$ 850, presencial ou teleconsulta, retorno em até 30 dias incluso. Reserve com sinal de R$ 300.",
     image: DEFAULT_OG_IMAGE,
     imageAlt: "Valor e reserva da consulta com o Dr. Felipe de Bulhões",
     type: "website",
